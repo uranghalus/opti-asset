@@ -114,23 +114,13 @@ export const sidebarData: SidebarData = {
                     },
                 },
                 {
-                    title: 'Laporan',
-                    url: '/reports',
+                    title: 'Laporan Daftar Aset',
+                    url: '/reports/assets',
                     icon: FileDown,
                     permission: {
                         resource: 'asset',
                         actions: ['view'],
                     },
-                    items: [
-                        {
-                            title: 'Laporan Mutasi & Penghapusan',
-                            url: '/reports',
-                        },
-                        {
-                            title: 'Laporan Daftar Aset',
-                            url: '/reports/assets',
-                        },
-                    ],
                 },
                 {
                     title: 'Audit Log',

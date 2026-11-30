@@ -6,10 +6,10 @@ use App\Enums\AssetStatus;
 use App\Models\Asset;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Export Laporan Daftar Aset ke XLSX / PDF.
@@ -34,6 +34,8 @@ class AssetReportExporter
         'model' => ['label' => 'Model', 'align' => 'left'],
         'serial_number' => ['label' => 'Serial Number', 'align' => 'left'],
         'part_number' => ['label' => 'Part Number', 'align' => 'left'],
+        'photo_url' => ['label' => 'Foto Aset', 'align' => 'center'],
+        'document_url' => ['label' => 'Dokumen Pendukung', 'align' => 'center'],
         'purchase_date' => ['label' => 'Tanggal Pembelian', 'align' => 'left'],
         'purchase_price' => ['label' => 'Harga Pembelian', 'align' => 'right'],
         'vendor_name' => ['label' => 'Vendor', 'align' => 'left'],
@@ -44,18 +46,38 @@ class AssetReportExporter
         'useful_life_years' => ['label' => 'Masa Manfaat (Tahun)', 'align' => 'right'],
         'depreciation_method' => ['label' => 'Metode Penyusutan', 'align' => 'left'],
         'accumulated_depreciation' => ['label' => 'Akumulasi Penyusutan', 'align' => 'right'],
+        'type_override_reason' => ['label' => 'Alasan Override Tipe', 'align' => 'left'],
         'in_come_date' => ['label' => 'Tanggal Masuk', 'align' => 'left'],
-        'warranty_expire' => ['label' => 'Masa Garansi', 'align' => 'left'],
-        'garansi_exp' => ['label' => 'Garansi Vendor', 'align' => 'left'],
+        'warranty_expire' => ['label' => 'Masa Garansi (habis)', 'align' => 'left'],
+        'garansi_exp' => ['label' => 'Garansi Vendor (habis)', 'align' => 'left'],
         'broken_date' => ['label' => 'Tanggal Rusak', 'align' => 'left'],
         'status' => ['label' => 'Status', 'align' => 'left'],
         'condition' => ['label' => 'Kondisi', 'align' => 'left'],
         'no_spb' => ['label' => 'No. SPB', 'align' => 'left'],
         'document_number' => ['label' => 'Nomor Dokumen', 'align' => 'left'],
         'pic' => ['label' => 'PIC', 'align' => 'left'],
-        'photo_url' => ['label' => 'Foto', 'align' => 'center'],
-        'document_url' => ['label' => 'Dokumen', 'align' => 'center'],
         'notes' => ['label' => 'Catatan', 'align' => 'left'],
+    ];
+
+    /**
+     * Kolom compact default (11 kolom inti) — dipakai halaman print
+     * ketika user tidak mengirim pilihan kolom. Harus sama dengan
+     * DEFAULT_COLUMN_KEYS di resources/js/lib/asset-report-columns.tsx.
+     *
+     * @var array<int, string>
+     */
+    public const DEFAULT_COLUMNS = [
+        'kode_asset',
+        'item',
+        'brand',
+        'model',
+        'serial_number',
+        'status',
+        'condition',
+        'location',
+        'department',
+        'purchase_date',
+        'purchase_price',
     ];
 
     /**
@@ -64,6 +86,40 @@ class AssetReportExporter
     public static function columnKeys(): array
     {
         return array_keys(self::COLUMNS);
+    }
+
+    /**
+     * Meta kolom (label + align) untuk kolom terpilih, urutan kanonik.
+     *
+     * @param  array<int, string>  $columns
+     * @return array<int, array{label: string, align: string}>
+     */
+    public static function columnMeta(array $columns): array
+    {
+        return array_map(
+            fn (string $key): array => self::COLUMNS[$key],
+            self::normalizeColumns($columns),
+        );
+    }
+
+    /**
+     * Semua baris hasil query dalam bentuk tampilan (dipakai halaman print).
+     *
+     * @param  Builder<Asset>  $query
+     * @param  array<int, string>  $columns
+     * @return array<int, array<int, string>>
+     */
+    public function rows(Builder $query, array $columns): array
+    {
+        $columns = self::normalizeColumns($columns);
+
+        return $query
+            ->lazy(500)
+            ->map(fn (Asset $asset): array => array_map(
+                fn (string $key): string => $this->value($key, $asset, true),
+                $columns,
+            ))
+            ->all();
     }
 
     /**
@@ -119,7 +175,7 @@ class AssetReportExporter
      * @param  array<int, string>  $columns
      * @param  array<string, string>  $filterSummary
      */
-    public function pdf(Builder $query, array $columns, array $filterSummary = []): \Symfony\Component\HttpFoundation\Response
+    public function pdf(Builder $query, array $columns, array $filterSummary = []): Response
     {
         $columns = self::normalizeColumns($columns);
         $filename = 'laporan_daftar_aset_'.now()->format('Y-m-d').'.pdf';
@@ -133,10 +189,7 @@ class AssetReportExporter
             );
         })->all();
 
-        $columnMeta = array_map(
-            fn (string $key): array => self::COLUMNS[$key],
-            $columns,
-        );
+        $columnMeta = self::columnMeta($columns);
 
         // Sedikit kolom → portrait; banyak kolom → landscape.
         $orientation = count($columns) <= 6 ? 'portrait' : 'landscape';
@@ -177,6 +230,7 @@ class AssetReportExporter
             'useful_life_years' => $asset->useful_life_years !== null ? (string) $asset->useful_life_years : '',
             'depreciation_method' => $this->depreciationLabel($asset->depreciation_method),
             'accumulated_depreciation' => $this->money($asset->accumulated_depreciation, $forPdf),
+            'type_override_reason' => (string) ($asset->type_override_reason ?? ''),
             'in_come_date' => $this->date($asset->in_come_date),
             'warranty_expire' => $this->date($asset->warranty_expire),
             'garansi_exp' => $this->date($asset->garansi_exp),

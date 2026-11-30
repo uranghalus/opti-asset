@@ -186,6 +186,15 @@ class AssetReportQuery
         return $user->hasAnyRole(self::DEPT_BYPASS_ROLES);
     }
 
+    /**
+     * Apakah hasil laporan dibatasi pada department user (tanpa bypass)?
+     * Dipakai controller untuk menampilkan banner scoping di UI.
+     */
+    public function isDepartmentScoped(): bool
+    {
+        return ! $this->hasDepartmentBypass();
+    }
+
     private function getEmployeeDepartmentId(): ?string
     {
         $employee = session(EmployeeSessionResolver::SESSION_KEY);

@@ -15,7 +15,6 @@ use Illuminate\Validation\Validator;
  * Nama field sengaja identik dengan form Create (asset-form.tsx).
  * Semua opsional; nilai kosong dinormalisasi menjadi null di filters().
  */
-
 class AssetReportFilterRequest extends FormRequest
 {
     public function authorize(): bool
@@ -157,11 +156,22 @@ class AssetReportFilterRequest extends FormRequest
     /**
      * Filter terpakai: hanya nilai terisi, tanpa null/string kosong/array kosong.
      *
+     * Parameter kontrol (format, columns, page, per_page, sort, direction)
+     * tidak pernah masuk ke props `filters` agar badge/chip filter tidak
+     * menghitung sorting atau pagination sebagai filter aktif.
+     *
      * @return array<string, mixed>
      */
     public function filters(): array
     {
-        $data = $this->safe()->except(['format', 'columns', 'page']);
+        $data = $this->safe()->except([
+            'format',
+            'columns',
+            'page',
+            'per_page',
+            'sort',
+            'direction',
+        ]);
 
         return array_filter(
             $data,
@@ -177,6 +187,20 @@ class AssetReportFilterRequest extends FormRequest
                 return true;
             },
         );
+    }
+
+    /**
+     * Filter + parameter sorting untuk membangun query dan export.
+     *
+     * @return array<string, mixed>
+     */
+    public function queryFilters(): array
+    {
+        return [
+            ...$this->filters(),
+            'sort' => $this->sortColumn(),
+            'direction' => $this->sortDirection(),
+        ];
     }
 
     public function perPage(): int

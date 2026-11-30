@@ -8,8 +8,10 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Item;
 use App\Models\Location;
+use App\Models\Tenant;
 use App\Services\AssetReportExporter;
 use App\Services\AssetReportQuery;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,13 +29,16 @@ class AssetReportController extends Controller
     {
         Gate::authorize('asset.view');
 
-        $query = (new AssetReportQuery($request->filters(), $request->user()))->build();
+        $filters = $request->filters();
+        $reportQuery = new AssetReportQuery($request->queryFilters(), $request->user());
+        $query = $reportQuery->build();
 
         $assets = $query->paginate($request->perPage())->withQueryString();
 
         return Inertia::render('reports/Assets', [
             'assets' => $assets,
-            'filters' => $request->filters(),
+            'filters' => $filters,
+            'departmentScoped' => $reportQuery->isDepartmentScoped(),
             'summary' => [
                 'total_assets' => $assets->total(),
                 'total_purchase_price' => (string) ((clone $query)->sum('purchase_price') ?? 0),
@@ -60,13 +65,46 @@ class AssetReportController extends Controller
             abort(SymfonyResponse::HTTP_UNPROCESSABLE_ENTITY, 'Pilih minimal satu kolom untuk diekspor.');
         }
 
-        $query = (new AssetReportQuery($request->filters(), $request->user()))->build();
+        $filters = $request->filters();
+        $query = (new AssetReportQuery($request->queryFilters(), $request->user()))->build();
 
         if ($request->exportFormat() === 'pdf') {
-            return $exporter->pdf($query, $columns, $this->filterSummary($request->filters()));
+            return $exporter->pdf($query, $columns, $this->filterSummary($filters));
         }
 
         return $exporter->xlsx($query, $columns);
+    }
+
+    /**
+     * Halaman print: semua baris hasil filter (tanpa pagination) dalam
+     * satu halaman bersih tanpa chrome aplikasi, untuk window.print().
+     * Dibuka di tab baru dari halaman laporan.
+     */
+    public function printReport(AssetReportFilterRequest $request, AssetReportExporter $exporter): View
+    {
+        Gate::authorize('asset.view');
+
+        $filters = $request->filters();
+        $query = (new AssetReportQuery($request->queryFilters(), $request->user()))->build();
+
+        $columns = $request->columns();
+
+        if ($columns === []) {
+            $columns = AssetReportExporter::DEFAULT_COLUMNS;
+        }
+
+        $rows = $exporter->rows($query, $columns);
+
+        return view('reports.assets_print', [
+            'rows' => $rows,
+            'columnMeta' => AssetReportExporter::columnMeta($columns),
+            'filterSummary' => $this->filterSummary($filters),
+            'total' => count($rows),
+            'totalPurchasePrice' => (string) ((clone $query)->sum('purchase_price') ?? 0),
+            'totalAcquisitionCost' => (string) ((clone $query)->sum('acquisition_cost') ?? 0),
+            'printedAt' => now(),
+            'tenantName' => Tenant::current()?->name ?? config('app.name'),
+        ]);
     }
 
     /**

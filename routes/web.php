@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\AssetClassificationController;
 use App\Http\Controllers\AssetController;
-use App\Http\Controllers\AssetReportController;
 use App\Http\Controllers\AssetDisposalController;
 use App\Http\Controllers\AssetHistoryController;
+use App\Http\Controllers\AssetReportController;
 use App\Http\Controllers\AssetTransferController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
@@ -16,7 +16,6 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\Org\DepartmentController;
 use App\Http\Controllers\Org\EmployeeController;
 use App\Http\Controllers\PermissionController;
-use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SuperAdminGrantController;
 use App\Http\Controllers\TenantController;
@@ -112,7 +111,6 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::patch('assets/{asset}', [AssetController::class, 'update'])->name('assets.update');
         Route::delete('assets/{asset}', [AssetController::class, 'destroy'])->name('assets.destroy');
 
-
         Route::get('asset-transfers', [AssetTransferController::class, 'index'])->name('asset-transfers.index');
         Route::get('asset-transfers/create', [AssetTransferController::class, 'create'])->name('asset-transfers.create');
         Route::post('asset-transfers', [AssetTransferController::class, 'store'])->name('asset-transfers.store');
@@ -140,11 +138,9 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::delete('asset-disposals/{disposal}', [AssetDisposalController::class, 'destroy'])->name('disposals.destroy');
         Route::post('asset-disposals/bulk', [AssetDisposalController::class, 'bulk'])->name('disposals.bulk');
 
-        Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
-        Route::get('reports/export/transfers', [ReportController::class, 'exportTransfers'])->name('reports.export.transfers');
-        Route::get('reports/export/disposals', [ReportController::class, 'exportDisposals'])->name('reports.export.disposals');
         Route::get('reports/assets', [AssetReportController::class, 'index'])->name('reports.assets.index');
         Route::get('reports/assets/export', [AssetReportController::class, 'export'])->name('reports.assets.export');
+        Route::get('reports/assets/print', [AssetReportController::class, 'printReport'])->name('reports.assets.print');
     });
 
     // Global routes — not tenant-scoped (D2: Role, Permission, Profile, organization excluded from {tenant} prefix)

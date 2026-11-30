@@ -7,6 +7,7 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\AssetReportExporter;
 use App\Services\EmployeeSessionResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -116,6 +117,14 @@ class AssetReportPageTest extends TestCase
         ));
     }
 
+    private function printUrl(array $query = []): string
+    {
+        return route('tenant.reports.assets.print', array_merge(
+            ['tenant' => $this->tenant->code],
+            $query,
+        ));
+    }
+
     public function test_user_without_permission_is_forbidden(): void
     {
         $user = $this->newUserWithRole('viewer', withPermission: false);
@@ -147,6 +156,112 @@ class AssetReportPageTest extends TestCase
                 ->has('departments')
                 ->has('employees')
             );
+    }
+
+    public function test_control_params_are_excluded_from_filters_prop(): void
+    {
+        $this->makeAsset(['brand' => 'Lenovo']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl([
+                'sort' => 'brand',
+                'direction' => 'asc',
+                'per_page' => 10,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters', [])
+                ->where('sort.column', 'brand')
+                ->where('sort.direction', 'asc')
+            );
+    }
+
+    public function test_filters_prop_contains_only_applied_filter_values(): void
+    {
+        $this->makeAsset(['brand' => 'Lenovo ThinkPad']);
+        $this->makeAsset(['brand' => 'HP ProBook']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl([
+                'brand' => 'thinkpad',
+                'sort' => 'brand',
+                'direction' => 'asc',
+                'per_page' => 10,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters.brand', 'thinkpad')
+                ->missing('filters.sort')
+                ->missing('filters.direction')
+                ->missing('filters.per_page')
+                ->where('sort.column', 'brand')
+                ->where('sort.direction', 'asc')
+                ->has('assets.data', 1)
+            );
+    }
+
+    public function test_sort_prop_reflects_request_and_orders_rows(): void
+    {
+        $this->makeAsset(['brand' => 'Alpha']);
+        $this->makeAsset(['brand' => 'Zulu']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['sort' => 'brand', 'direction' => 'desc']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('sort.column', 'brand')
+                ->where('sort.direction', 'desc')
+                ->where('assets.data.0.brand', 'Zulu')
+            );
+    }
+
+    public function test_pagination_returns_requested_page(): void
+    {
+        foreach (range(1, 3) as $i) {
+            $this->makeAsset(['brand' => "Brand {$i}"]);
+        }
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl([
+                'sort' => 'brand',
+                'direction' => 'asc',
+                'per_page' => 2,
+                'page' => 2,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('assets.current_page', 2)
+                ->where('assets.per_page', 2)
+                ->where('assets.total', 3)
+                ->has('assets.data', 1)
+                ->where('assets.data.0.brand', 'Brand 3')
+            );
+    }
+
+    public function test_page_props_include_department_scoping_flag(): void
+    {
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl())
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('departmentScoped', false));
+
+        $manager = $this->newUserWithRole('manager');
+        $this->asEmployeeOf($manager, $this->departmentA);
+
+        $this->actingAs($manager)
+            ->get($this->reportUrl())
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('departmentScoped', true));
     }
 
     public function test_non_bypass_user_only_sees_own_department(): void
@@ -347,6 +462,26 @@ class AssetReportPageTest extends TestCase
             ->assertStatus(422);
     }
 
+    public function test_type_override_reason_is_an_exportable_column(): void
+    {
+        $this->makeAsset(['type_override_reason' => 'Koreksi manual']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->exportUrl(['format' => 'xlsx', 'columns' => ['kode_asset', 'type_override_reason']]))
+            ->assertOk();
+    }
+
+    public function test_columns_are_normalized_to_canonical_order(): void
+    {
+        self::assertContains('type_override_reason', AssetReportExporter::columnKeys());
+        self::assertSame(
+            ['kode_asset', 'item', 'brand'],
+            array_slice(AssetReportExporter::normalizeColumns(['brand', 'item', 'kode_asset', 'unknown']), 0, 3),
+        );
+    }
+
     public function test_export_xlsx_with_selected_columns(): void
     {
         $this->makeAsset(['brand' => 'Lenovo']);
@@ -381,6 +516,71 @@ class AssetReportPageTest extends TestCase
         $disposition = $response->headers->get('Content-Disposition');
         self::assertStringContainsString('laporan_daftar_aset_', $disposition);
         self::assertStringContainsString('.pdf', $disposition);
+    }
+
+    public function test_print_requires_permission(): void
+    {
+        $user = $this->newUserWithRole('viewer', withPermission: false);
+
+        $this->actingAs($user)
+            ->get($this->printUrl())
+            ->assertForbidden();
+    }
+
+    public function test_print_renders_all_filtered_rows_without_pagination(): void
+    {
+        foreach (range(1, 3) as $i) {
+            $this->makeAsset(['kode_asset' => "AST-PRINT-{$i}", 'brand' => 'Lenovo']);
+        }
+
+        $this->makeAsset(['kode_asset' => 'AST-LAIN', 'brand' => 'HP']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->printUrl(['brand' => 'lenovo', 'per_page' => 1]))
+            ->assertOk()
+            ->assertSee('Laporan Daftar Aset')
+            ->assertSee('AST-PRINT-1')
+            ->assertSee('AST-PRINT-2')
+            ->assertSee('AST-PRINT-3')
+            ->assertDontSee('AST-LAIN')
+            ->assertSee('Brand'); // ringkasan filter aktif
+    }
+
+    public function test_print_uses_selected_columns_or_compact_default(): void
+    {
+        $this->makeAsset(['kode_asset' => 'AST-KOLOM', 'type_override_reason' => 'Koreksi manual']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->printUrl(['columns' => ['kode_asset', 'type_override_reason']]))
+            ->assertOk()
+            ->assertSee('Alasan Override Tipe')
+            ->assertSee('Koreksi manual')
+            ->assertDontSee('Tanggal Pembelian');
+
+        $this->actingAs($user)
+            ->get($this->printUrl())
+            ->assertOk()
+            ->assertSee('Tanggal Pembelian')
+            ->assertDontSee('Alasan Override Tipe');
+    }
+
+    public function test_print_respects_department_scoping(): void
+    {
+        $this->makeAsset(['department_id' => $this->departmentA->id_department, 'kode_asset' => 'AST-DEPT-A']);
+        $this->makeAsset(['department_id' => $this->departmentB->id_department, 'kode_asset' => 'AST-DEPT-B']);
+
+        $user = $this->newUserWithRole('manager');
+        $this->asEmployeeOf($user, $this->departmentA);
+
+        $this->actingAs($user)
+            ->get($this->printUrl())
+            ->assertOk()
+            ->assertSee('AST-DEPT-A')
+            ->assertDontSee('AST-DEPT-B');
     }
 
     public function test_export_respects_department_scoping(): void

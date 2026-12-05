@@ -125,10 +125,14 @@ class BrowseTest extends TestCase
                 // Pohon role non-staf berakar cluster (ADR 0001) —
                 // kategori/golongan hidup di level induknya.
                 ->has('tree', 1)
-                ->where('tree.0.level', 'cluster')
-                ->where('tree.0.id', $cluster->id)
-                ->where('tree.0.children.0.level', 'sub-cluster')
-                ->where('tree.0.children.0.id', $subCluster->id)
+                ->where('tree.0.level', 'group')
+                ->where('tree.0.id', $group->id)
+                ->where('tree.0.children.0.level', 'category')
+                ->where('tree.0.children.0.id', $category->id)
+                ->where('tree.0.children.0.children.0.level', 'cluster')
+                ->where('tree.0.children.0.children.0.id', $cluster->id)
+                ->where('tree.0.children.0.children.0.children.0.level', 'sub-cluster')
+                ->where('tree.0.children.0.children.0.children.0.id', $subCluster->id)
                 ->where('selected', null)
                 ->where('breadcrumb', []));
     }
@@ -159,11 +163,13 @@ class BrowseTest extends TestCase
                 ->where('selected.id', $subCluster->id)
                 ->has('assets.data', 1)
                 // Breadcrumb berhenti di akar pohon role (cluster).
-                ->has('breadcrumb', 2)
-                ->where('breadcrumb.0.level', 'cluster')
-                ->where('breadcrumb.0.name', 'Laptop')
-                ->where('breadcrumb.1.level', 'sub-cluster')
-                ->where('breadcrumb.1.name', 'Business Laptop'));
+                ->has('breadcrumb', 4)
+                ->where('breadcrumb.0.level', 'group')
+                ->where('breadcrumb.1.level', 'category')
+                ->where('breadcrumb.2.level', 'cluster')
+                ->where('breadcrumb.2.name', 'Laptop')
+                ->where('breadcrumb.3.level', 'sub-cluster')
+                ->where('breadcrumb.3.name', 'Business Laptop'));
     }
 
     public function test_browse_selected_cluster_node_shows_assets_with_short_breadcrumb(): void
@@ -189,9 +195,9 @@ class BrowseTest extends TestCase
                 ->where('selected.level', 'cluster')
                 ->where('selected.id', $cluster->id)
                 ->has('assets.data', 3)
-                ->has('breadcrumb', 1)
-                ->where('breadcrumb.0.name', 'Laptop')
-                ->where('breadcrumb.0.code', '01.01.01'));
+                ->has('breadcrumb', 3)
+                ->where('breadcrumb.2.name', 'Laptop')
+                ->where('breadcrumb.2.code', '01.01.01'));
     }
 
     public function test_browse_without_node_returns_all_assets(): void
@@ -322,7 +328,8 @@ class BrowseTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->has('tree', 1)
-                ->where('tree.0.code', '01.01.01'));
+                ->where('tree.0.level', 'group')
+                ->where('tree.0.code', '01'));
     }
 
     public function test_browse_invalid_level_falls_through(): void

@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
-import { Clock, MoveRight, ShieldAlert, Trash2 } from 'lucide-react';
+import { Clock, MoveRight, Package, ShieldCheck, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
 import {
     Tooltip,
     TooltipContent,
@@ -12,28 +13,25 @@ import { num } from './register-types';
 import type { Stats, WarrantyAlerts } from './register-types';
 
 /**
- * Rekaan aksen KPI. Warna status hanya untuk makna semantik (LOCKED):
- * garansi kedaluwarsa = merah DSP, menunggu persetujuan = amber RPR,
- * agregat garansi jangka pendek = primary (teal).
+ * Rekaan aksen KPI (DESIGN.md v3): tile ikon netral (bg-muted), hanya makna
+ * semantik yang memakai warna status — garansi kedaluwarsa = merah DSP,
+ * menunggu persetujuan = amber RPR. Kartu KPI: label 12px gray, angka
+ * 30px bold tabular-nums, sub 12px.
  */
 const ACCENT = {
-    dsp: {
-        iconWrap:
-            'border-status-dsp-border bg-status-dsp-bg text-status-dsp-text',
-        icon: 'text-status-dsp-text',
-        value: 'text-status-dsp-text',
+    neutral: {
+        iconWrap: 'border-border bg-muted text-muted-foreground',
+        value: 'text-foreground',
     },
     rpr: {
         iconWrap:
             'border-status-rpr-border bg-status-rpr-bg text-status-rpr-text',
-        icon: 'text-status-rpr-text',
         value: 'text-foreground',
     },
-    primary: {
+    dsp: {
         iconWrap:
-            'border-primary-muted-border bg-primary-muted text-primary',
-        icon: 'text-primary',
-        value: 'text-foreground',
+            'border-status-dsp-border bg-status-dsp-bg text-status-dsp-text',
+        value: 'text-status-dsp-text',
     },
 } as const;
 
@@ -43,42 +41,106 @@ type KpiDef = {
     key: string;
     label: string;
     value: number;
+    /** Awalan/sufiks pada angka (mis. "%" untuk skor integritas). */
+    suffix?: string;
     sub: string;
     href?: string | null;
     accent: AccentKey;
     icon: LucideIcon;
     tooltip: string;
+    /** Bila true, tampilkan progress bar proporsional di bawah angka. */
+    bar?: number | null;
+    barClass?: string;
 };
 
+function integrityLevel(score: number): {
+    label: string;
+    /** Class utilitas penuh (harus literal agar ter-scan Tailwind). */
+    bar: string;
+} {
+    if (score >= 80) {
+        return {
+            label: 'Baik',
+            bar: '[&_[data-slot=progress-indicator]]:bg-success',
+        };
+    }
+
+    if (score >= 50) {
+        return {
+            label: 'Perlu perhatian',
+            bar: '[&_[data-slot=progress-indicator]]:bg-warning',
+        };
+    }
+
+    return {
+        label: 'Rendah',
+        bar: '[&_[data-slot=progress-indicator]]:bg-destructive',
+    };
+}
+
 /**
- * Strip empat KPI terkait pekerjaan: urutan = urgensi (garansi lewat dan
- * pengajuan menunggu ditempatkan paling awal). Semua angka berasal dari
- * props — tidak ada perkiraan/trend yang dikarang.
+ * Strip KPI operasional: lima kartu — Total Aset, Integritas Klasifikasi
+ * (dengan progress bar), Mutasi & Penghapusan belum disetujui, dan Garansi
+ * akan habis (≤30 hari, termasuk yang sudah habis). Semua angka berasal
+ * dari props — tidak ada perkiraan/trend yang dikarang.
  *
  * Adaptasi: di mobile strip menjadi carousel horizontal scroll-snap
- * (edge-bleed, snap-mandatory) agar tiap kartu KPI tetap terbaca penuh;
- * dari sm menjadi grid 2 kolom, lg 4 kolom. Tombol "Kelola" disembunyikan
- * saat print (elemen interaktif).
+ * (edge-bleed, snap-mandatory); dari sm menjadi grid 2 kolom, lg 3 kolom,
+ * xl 5 kolom. Tombol "Kelola" disembunyikan saat print.
  */
 export function RegisterStrip({
     stats,
     warranty,
+    integrityScore,
     hrefs,
 }: {
     stats?: Stats | null;
     warranty?: WarrantyAlerts | null;
+    integrityScore?: number | null;
     hrefs?: {
         transfers?: string | null;
         disposals?: string | null;
         assets?: string | null;
     };
 }) {
+    const total = stats?.total_assets ?? 0;
     const pendingTransfers = stats?.pending_transfers ?? 0;
     const pendingDisposals = stats?.pending_disposals ?? 0;
     const expired = warranty?.expired ?? 0;
     const expiring30 = warranty?.expiring_30 ?? 0;
+    const score = Math.min(
+        100,
+        Math.max(
+            0,
+            Number.isFinite(integrityScore) ? (integrityScore ?? 0) : 0,
+        ),
+    );
+    const level = integrityLevel(score);
 
     const kpis: KpiDef[] = [
+        {
+            key: 'total-assets',
+            label: 'Total Aset',
+            value: total,
+            sub: 'tercatat di tenant ini',
+            href: hrefs?.assets,
+            accent: 'neutral',
+            icon: Package,
+            tooltip: 'Jumlah seluruh aset tercatat dalam tenant ini.',
+        },
+        {
+            key: 'integrity',
+            label: 'Integritas Klasifikasi',
+            value: score,
+            suffix: '%',
+            sub: level.label,
+            accent: 'neutral',
+            icon: ShieldCheck,
+            tooltip:
+                'Persentase aset yang sudah memiliki klasifikasi (golongan) lengkap.',
+            bar: score,
+            barClass: level.bar,
+        },
         {
             key: 'pending-transfers',
             label: 'Mutasi Belum Disetujui',
@@ -114,7 +176,7 @@ export function RegisterStrip({
                     ? 'Termasuk yang sudah habis'
                     : 'Tidak ada dalam 30 hari',
             href: hrefs?.assets,
-            accent: 'primary',
+            accent: expired > 0 ? 'dsp' : 'neutral',
             icon: Clock,
             tooltip:
                 'Aset dengan garansi berakhir dalam 30 hari ke depan, termasuk yang sudah habis.',
@@ -124,11 +186,11 @@ export function RegisterStrip({
     return (
         <div
             className={cn(
-                // Mobile: carousel horizontal scroll-snap (kartar tetap
+                // Mobile: carousel horizontal scroll-snap (kartu tetap
                 // terbaca penuh, ada peek kartu berikutnya) — grid baru dari
-                // sm (2 kolom) dan lg (4 kolom). Tidak ada overflow halaman:
-                // scroll terkurung di container ini.
-                '-mx-4 no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4',
+                // sm (2 kolom), lg (3 kolom), xl (5 kolom). Tidak ada
+                // overflow halaman: scroll terkurung di container ini.
+                '-mx-4 no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-5',
             )}
         >
             {kpis.map((kpi) => {
@@ -140,7 +202,7 @@ export function RegisterStrip({
                     <Card
                         key={kpi.key}
                         className={cn(
-                            'min-w-[15.5rem] shrink-0 snap-center gap-3 rounded-lg border-border p-4 transition-[border-color] duration-200 sm:min-w-0',
+                            'min-w-[15.5rem] shrink-0 snap-center gap-3 rounded-lg border-border bg-card p-4 transition-[border-color] duration-200 sm:min-w-0',
                             'contrast-more:border-border-strong',
                             '[@media(hover:hover)]:hover:border-border-strong',
                             'print:break-inside-avoid',
@@ -155,15 +217,20 @@ export function RegisterStrip({
                                 <Tooltip>
                                     <TooltipTrigger asChild>
                                         <p
-                                            aria-label={`${kpi.label}: ${num(kpi.value)}`}
+                                            aria-label={`${kpi.label}: ${num(kpi.value)}${kpi.suffix ?? ''}`}
                                             className={cn(
-                                                'mt-2 w-fit text-3xl leading-none font-bold tracking-tight tabular-nums',
-                                                zero
+                                                'mt-2 w-fit text-[30px] leading-none font-bold tracking-tight tabular-nums',
+                                                zero && kpi.key !== 'integrity'
                                                     ? 'text-muted-foreground'
                                                     : accent.value,
                                             )}
                                         >
                                             {num(kpi.value)}
+                                            {kpi.suffix ? (
+                                                <span className="text-base font-semibold text-muted-foreground">
+                                                    {kpi.suffix}
+                                                </span>
+                                            ) : null}
                                         </p>
                                     </TooltipTrigger>
                                     <TooltipContent side="top">
@@ -175,17 +242,29 @@ export function RegisterStrip({
                             <span
                                 aria-hidden="true"
                                 className={cn(
-                                    'flex size-10 shrink-0 items-center justify-center rounded-lg border',
+                                    'flex size-10 shrink-0 items-center justify-center rounded-md border',
                                     accent.iconWrap,
                                     zero && 'opacity-60',
                                 )}
                             >
                                 <Icon
-                                    className={cn('size-5', accent.icon)}
+                                    className="size-5"
                                     strokeWidth={2}
+                                    aria-hidden="true"
                                 />
                             </span>
                         </div>
+
+                        {kpi.bar !== null && kpi.bar !== undefined ? (
+                            <Progress
+                                value={kpi.bar}
+                                aria-label={`${kpi.label} ${num(kpi.bar)} persen`}
+                                className={cn(
+                                    'h-1.5 bg-muted [&_[data-slot=progress-indicator]]:rounded-full [&_[data-slot=progress-indicator]]:transition-[width] [&_[data-slot=progress-indicator]]:duration-200',
+                                    kpi.barClass,
+                                )}
+                            />
+                        ) : null}
 
                         <div className="flex items-center justify-between gap-2">
                             <p className="min-w-0 text-xs break-words text-muted-foreground">

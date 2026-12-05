@@ -7,6 +7,7 @@ use App\Actions\GenerateAssetImportTemplateAction;
 use App\Actions\ImportAssetsAction;
 use App\Actions\RecordAssetHistoryAction;
 use App\Enums\AssetStatus;
+use App\Http\Requests\AssetReportFilterRequest;
 use App\Http\Requests\ImportAssetsRequest;
 use App\Http\Requests\StoreAssetRequest;
 use App\Http\Requests\UpdateAssetRequest;
@@ -21,6 +22,8 @@ use App\Models\Employee;
 use App\Models\Item;
 use App\Models\Location;
 use App\Models\Tenant;
+use App\Services\AssetReportExporter;
+use App\Services\AssetReportQuery;
 use App\Services\EmployeeSessionResolver;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Filesystem\FilesystemAdapter;
@@ -279,11 +282,31 @@ class AssetController extends Controller
             ->paginate($perPage)
             ->withQueryString();
 
+        // Ringkasan inventaris untuk strip KPI (total, tipe, siap operasional).
+        // Dihitung dari query terfilter yang sama supaya konsisten dengan daftar.
+        $summaryBase = Asset::query();
+        $this->applyDepartmentFilter($summaryBase);
+
+        $summaryTotal = (clone $summaryBase)->count();
+        $summaryFixed = (clone $summaryBase)->where('asset_type', 'fixed_asset')->count();
+        $summaryEquipment = (clone $summaryBase)->where('asset_type', 'equipment')->count();
+        $summaryActive = (clone $summaryBase)->where('status', AssetStatus::ACTIVE->value)->count();
+
+        $summary = [
+            'total' => $summaryTotal,
+            'fixed_asset' => $summaryFixed,
+            'equipment' => $summaryEquipment,
+            'active' => $summaryActive,
+            'fixed_asset_pct' => $summaryTotal > 0 ? round($summaryFixed / $summaryTotal * 100, 1) : 0.0,
+            'equipment_pct' => $summaryTotal > 0 ? round($summaryEquipment / $summaryTotal * 100, 1) : 0.0,
+        ];
+
         return [
             'tree' => $tree,
             'selected' => $selected,
             'breadcrumb' => $breadcrumb,
             'assets' => $assets,
+            'summary' => $summary,
             'descendantFallback' => $descendantFallback,
             'unclassifiedCount' => Asset::query()
                 ->whereNull($this->unclassifiedColumnForRoot($initialLevel))
@@ -327,6 +350,7 @@ class AssetController extends Controller
                 'selected' => $payload['selected'],
                 'breadcrumb' => $payload['breadcrumb'],
                 'assets' => $payload['assets'],
+                'summary' => $payload['summary'],
                 'descendantFallback' => $payload['descendantFallback'],
                 'unclassifiedCount' => $payload['unclassifiedCount'],
                 'filters' => $payload['filters'],
@@ -341,44 +365,49 @@ class AssetController extends Controller
      */
     private function buildBrowseTree(): array
     {
-        $user = request()->user();
-        if ($user !== null && $user->hasAnyRole(['Asset Staff', 'Accounting', 'staff-asset', 'akunting'])) {
-            return AssetCategory::query()
-                ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
-                ->with([
-                    'clusters' => fn ($query) => $query
-                        ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
-                        ->orderBy('sort_order')
-                        ->orderBy('code')
-                        ->with([
-                            'subClusters' => fn ($query) => $query
-                                ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
-                                ->orderBy('sort_order')
-                                ->orderBy('code'),
-                        ]),
-                ])
-                ->orderBy('sort_order')
-                ->orderBy('code')
-                ->get()
-                ->map(fn (AssetCategory $category) => $this->serializeBrowseCategory($category))
-                ->values()
-                ->all();
-        }
-
-        return AssetCluster::query()
-            ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
+        // Indeks Klasifikasi memakai data klasifikasi aset yang sebenarnya:
+        // akar pohon = Golongan (AssetGroup) lalu Kategori > Cluster > Sub-cluster.
+        return AssetGroup::query()
+            ->withCount(['categories', 'assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
             ->with([
-                'subClusters' => fn ($query) => $query
-                    ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
+                'categories' => fn ($query) => $query
+                    ->withCount(['clusters', 'assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
                     ->orderBy('sort_order')
-                    ->orderBy('code'),
+                    ->orderBy('code')
+                    ->with([
+                        'clusters' => fn ($query) => $query
+                            ->withCount(['subClusters', 'assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
+                            ->orderBy('sort_order')
+                            ->orderBy('code')
+                            ->with([
+                                'subClusters' => fn ($query) => $query
+                                    ->withCount(['assets' => fn (Builder $query) => $this->applyDepartmentFilter($query)])
+                                    ->orderBy('sort_order')
+                                    ->orderBy('code'),
+                            ]),
+                    ]),
             ])
             ->orderBy('sort_order')
             ->orderBy('code')
             ->get()
-            ->map(fn (AssetCluster $cluster) => $this->serializeBrowseCluster($cluster))
+            ->map(fn (AssetGroup $group) => $this->serializeBrowseGroup($group))
             ->values()
             ->all();
+    }
+
+    /** @return BrowseNode */
+    private function serializeBrowseGroup(AssetGroup $group): array
+    {
+        return [
+            'id' => $group->id,
+            'code' => $group->code,
+            'name' => $group->name,
+            'description' => $group->description,
+            'child_count' => $group->categories_count,
+            'asset_count' => $group->assets_count,
+            'level' => 'group',
+            'children' => $group->categories->map(fn (AssetCategory $category) => $this->serializeBrowseCategory($category))->all(),
+        ];
     }
 
     /** @return BrowseNode */
@@ -435,12 +464,7 @@ class AssetController extends Controller
      */
     private function allowedBrowseLevels(): array
     {
-        $user = request()->user();
-        $isStaff = $user !== null && $user->hasAnyRole(['Asset Staff', 'Accounting', 'staff-asset', 'akunting']);
-
-        return $isStaff
-            ? ['category', 'cluster', 'sub-cluster']
-            : ['cluster', 'sub-cluster'];
+        return ['group', 'category', 'cluster', 'sub-cluster'];
     }
 
     /**
@@ -450,7 +474,11 @@ class AssetController extends Controller
      */
     private function unclassifiedColumnForRoot(string $initialLevel): string
     {
-        return $initialLevel === 'category' ? 'asset_category_id' : 'asset_cluster_id';
+        return match ($initialLevel) {
+            'group' => 'asset_group_id',
+            'category' => 'asset_category_id',
+            default => 'asset_cluster_id',
+        };
     }
 
     /**
@@ -475,7 +503,27 @@ class AssetController extends Controller
             ];
         }
 
-        // category level: ids of descendant clusters and sub-clusters.
+        if ($level === 'group') {
+            $categoryIds = AssetCategory::query()
+                ->where('asset_group_id', $nodeId)
+                ->pluck('id')
+                ->all();
+            $clusterIds = AssetCluster::query()
+                ->whereIn('asset_category_id', $categoryIds)
+                ->pluck('id')
+                ->all();
+
+            return [
+                'asset_category_id' => $categoryIds,
+                'asset_cluster_id' => $clusterIds,
+                'asset_sub_cluster_id' => AssetSubCluster::query()
+                    ->whereIn('asset_cluster_id', $clusterIds)
+                    ->pluck('id')
+                    ->all(),
+            ];
+        }
+
+        // category level: ids of descendant clusters + sub-clusters.
         $clusterIds = AssetCluster::query()
             ->where('asset_category_id', $nodeId)
             ->pluck('id')
@@ -493,19 +541,18 @@ class AssetController extends Controller
     /** @return array<int, array{id: string, level: string, code: string|null, name: string}> */
     private function buildBreadcrumb(string $level, string $nodeId): array
     {
-        $user = request()->user();
-        $isStaff = $user !== null && $user->hasAnyRole(['Asset Staff', 'Accounting', 'staff-asset', 'akunting']);
-        $rootLevel = $isStaff ? 'category' : 'cluster';
-
         $levelModels = [
+            'group' => AssetGroup::class,
             'category' => AssetCategory::class,
             'cluster' => AssetCluster::class,
             'sub-cluster' => AssetSubCluster::class,
         ];
         $parentLevels = [
+            'category' => 'group',
             'cluster' => 'category',
             'sub-cluster' => 'cluster',
         ];
+
         $crumbs = [];
         $currentLevel = $level;
         $currentId = $nodeId;
@@ -518,17 +565,18 @@ class AssetController extends Controller
             if ($node === null) {
                 break;
             }
-            $crumbs[] = ['id' => $node->id, 'level' => $currentLevel, 'code' => $node->code, 'name' => $node->name];
-
-            if ($currentLevel === $rootLevel) {
-                break;
-            }
-
+            $crumbs[] = [
+                'id' => $node->id,
+                'level' => $currentLevel,
+                'code' => $node->code,
+                'name' => $node->name,
+            ];
             $nextLevel = $parentLevels[$currentLevel] ?? null;
             if ($nextLevel === null) {
                 break;
             }
             $parentId = match ($currentLevel) {
+                'category' => $node instanceof AssetCategory ? $node->asset_group_id : null,
                 'cluster' => $node instanceof AssetCluster ? $node->asset_category_id : null,
                 'sub-cluster' => $node instanceof AssetSubCluster ? $node->asset_cluster_id : null,
                 default => null,
@@ -729,12 +777,9 @@ class AssetController extends Controller
 
     protected function initialFilterLevel(Request $request): string
     {
-        $user = $request->user();
-        if ($user !== null && $user->hasAnyRole(['Asset Staff', 'Accounting', 'staff-asset', 'akunting'])) {
-            return 'category';
-        }
-
-        return 'cluster';
+        // Indeks Klasifikasi selalu berakar di Golongan agar konsisten dengan
+        // data klasifikasi aset (Golongan > Kategori > Cluster > Sub-cluster).
+        return 'group';
     }
 
     private function safeReturnTo(Request $request): ?string
@@ -882,4 +927,146 @@ class AssetController extends Controller
         ];
     }
 
+    /**
+     * Laporan Daftar Aset - halaman utama.
+     */
+    public function report(AssetReportFilterRequest $request): Response
+    {
+        Gate::authorize('asset.view');
+
+        $filters = $request->filters();
+        $reportQuery = new AssetReportQuery($request->queryFilters(), $request->user());
+        $query = $reportQuery->build();
+
+        $assets = $query->paginate($request->perPage())->withQueryString();
+
+        return Inertia::render('assets/Report', [
+            'assets' => $assets,
+            'filters' => $filters,
+            'departmentScoped' => $reportQuery->isDepartmentScoped(),
+            'summary' => [
+                'total_assets' => $assets->total(),
+                'total_purchase_price' => (string) ((clone $query)->sum('purchase_price') ?? 0),
+                'total_acquisition_cost' => (string) ((clone $query)->sum('acquisition_cost') ?? 0),
+            ],
+            'sort' => [
+                'column' => $request->sortColumn(),
+                'direction' => $request->sortDirection(),
+            ],
+            'items' => Item::query()->orderBy('name')->get(['id', 'code', 'name']),
+            'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
+            'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
+            'employees' => Employee::query()->orderBy('nama_employee')->get(['id_employee', 'nama_employee']),
+        ]);
+    }
+
+    /**
+     * Export laporan ke XLSX atau PDF.
+     */
+    public function exportReport(AssetReportFilterRequest $request, AssetReportExporter $exporter): SymfonyResponse
+    {
+        Gate::authorize('asset.view');
+
+        $columns = $request->columns();
+
+        if ($columns === []) {
+            abort(SymfonyResponse::HTTP_UNPROCESSABLE_ENTITY, 'Pilih minimal satu kolom untuk diekspor.');
+        }
+
+        $filters = $request->filters();
+        $query = (new AssetReportQuery($request->queryFilters(), $request->user()))->build();
+
+        if ($request->exportFormat() === 'pdf') {
+            return $exporter->pdf($query, $columns, $this->filterSummary($filters));
+        }
+
+        return $exporter->xlsx($query, $columns);
+    }
+
+    /**
+     * Ringkasan filter aktif untuk header PDF (label → nilai terbaca).
+     *
+     * @param  array<string, mixed>  $filters
+     * @return array<string, string>
+     */
+    private function filterSummary(array $filters): array
+    {
+        $labels = [
+            'kode_asset' => 'Kode Aset',
+            'item_id' => 'Item',
+            'brand' => 'Brand',
+            'model' => 'Model',
+            'serial_number' => 'Serial Number',
+            'part_number' => 'Part Number',
+            'has_photo' => 'Foto',
+            'has_document' => 'Dokumen',
+            'purchase_date_from' => 'Pembelian dari',
+            'purchase_date_to' => 'Pembelian sampai',
+            'purchase_price_min' => 'Harga min',
+            'purchase_price_max' => 'Harga maks',
+            'vendor_name' => 'Vendor',
+            'location_id' => 'Lokasi',
+            'department_id' => 'Department',
+            'asset_type' => 'Tipe Aset',
+            'acquisition_cost_min' => 'Nilai perolehan min',
+            'acquisition_cost_max' => 'Nilai perolehan maks',
+            'useful_life_years_min' => 'Masa manfaat min',
+            'useful_life_years_max' => 'Masa manfaat maks',
+            'depreciation_method' => 'Metode Penyusutan',
+            'accumulated_depreciation_min' => 'Akumulasi min',
+            'accumulated_depreciation_max' => 'Akumulasi maks',
+            'has_type_override' => 'Override Tipe',
+            'type_override_reason' => 'Alasan override',
+            'in_come_date_from' => 'Masuk dari',
+            'in_come_date_to' => 'Masuk sampai',
+            'warranty_expire_from' => 'Garansi dari',
+            'warranty_expire_to' => 'Garansi sampai',
+            'garansi_exp_from' => 'Garansi vendor dari',
+            'garansi_exp_to' => 'Garansi vendor sampai',
+            'broken_date_from' => 'Rusak dari',
+            'broken_date_to' => 'Rusak sampai',
+            'status' => 'Status',
+            'condition' => 'Kondisi',
+            'no_spb' => 'No. SPB',
+            'document_number' => 'Nomor Dokumen',
+            'pic' => 'PIC',
+            'notes' => 'Catatan',
+        ];
+
+        $summary = [];
+
+        foreach ($filters as $key => $value) {
+            if (! isset($labels[$key]) || $value === null || $value === '') {
+                continue;
+            }
+
+            $summary[$labels[$key]] = $this->readableValue($key, $value);
+        }
+
+        return $summary;
+    }
+
+    private function readableValue(string $key, mixed $value): string
+    {
+        return match ($key) {
+            'item_id' => (string) (Item::query()->whereKey($value)->value('name') ?? $value),
+            'location_id' => (string) (Location::query()->whereKey($value)->value('name') ?? $value),
+            'department_id' => (string) (Department::query()->whereKey($value)->value('nama_department') ?? $value),
+            'asset_type' => match ($value) {
+                'fixed_asset' => 'Aktiva Tetap',
+                'equipment' => 'Peralatan',
+                default => (string) $value,
+            },
+            'depreciation_method' => match ($value) {
+                'straight_line' => 'Garis Lurus',
+                'declining_balance' => 'Saldo Menurun',
+                'none' => 'Tidak Disusutkan',
+                default => (string) $value,
+            },
+            'status' => AssetStatus::tryFrom((string) $value)?->label() ?? (string) $value,
+            'has_photo', 'has_document', 'has_type_override' => $value === 'yes' ? 'Ada' : 'Tidak ada',
+            'pic' => is_array($value) ? implode(', ', $value) : (string) $value,
+            default => (string) $value,
+        };
+    }
 }

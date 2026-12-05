@@ -116,7 +116,30 @@ class DashboardTest extends TestCase
             ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->where('stats.pending_transfers', 3));
+                ->where('stats.pending_transfers', 3)
+                ->has('pending_transfer_rows', 3));
+    }
+
+    public function test_dashboard_exposes_condition_breakdown_and_activity_feed(): void
+    {
+        Asset::factory()->create(['condition' => 'Baik']);
+        Asset::factory()->create(['condition' => 'Rusak Ringan']);
+        Asset::factory()->create(['condition' => null]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->has('condition_breakdown', 4)
+                ->where('condition_breakdown.0.condition', 'Baik')
+                ->where('condition_breakdown.0.count', 1)
+                ->where('condition_breakdown.1.condition', 'Rusak Ringan')
+                ->where('condition_breakdown.1.count', 1)
+                ->where('condition_breakdown.2.condition', 'Rusak Berat')
+                ->where('condition_breakdown.2.count', 0)
+                ->where('condition_breakdown.3.condition', 'Tidak dicatat')
+                ->where('condition_breakdown.3.count', 1)
+                ->has('recent_activity'));
     }
 
     public function test_dashboard_classification_slices_carry_tipe_label(): void
@@ -166,6 +189,22 @@ class DashboardTest extends TestCase
                 ->where('stats.pending_transfers', 0)
                 ->where('warranty_alerts.expired', 0)
                 ->where('warranty_alerts.expiring_soon', 0));
+    }
+
+    public function test_sidebar_stats_share_current_tenant_counts(): void
+    {
+        Asset::factory()->count(4)->create();
+        AssetTransfer::factory()->count(2)->create(['status' => 'pending']);
+        AssetTransfer::factory()->create(['status' => 'approved']);
+
+        $assetCount = Asset::query()->count();
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('sidebarStats.assetCount', $assetCount)
+                ->where('sidebarStats.pendingTransfers', 2));
     }
 
     public function test_dashboard_orders_warranty_alerts_by_expiry_date(): void

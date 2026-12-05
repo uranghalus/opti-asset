@@ -37,6 +37,15 @@ export type PaginatedData<T> = {
 
 export type BrowseNode = ClassificationNode & { children?: BrowseNode[] };
 
+export type AssetSummary = {
+    total: number;
+    fixed_asset: number;
+    equipment: number;
+    active: number;
+    fixed_asset_pct: number;
+    equipment_pct: number;
+};
+
 export type PageProps = {
     tree: BrowseNode[];
     selected: { level: ClassificationLevel; id: string } | null;
@@ -47,6 +56,7 @@ export type PageProps = {
         name: string;
     }>;
     assets: PaginatedData<Asset> | null;
+    summary?: AssetSummary;
     unclassifiedCount: number;
     /** Node scope yang menampilkan semua aset turunannya (tidak ada dead-end). */
     descendantFallback: boolean;
@@ -75,6 +85,7 @@ export type PageProps = {
         location: string;
         level: string;
         node: string;
+        item_id?: string;
         initialLevel: string;
         descendantFallback: boolean;
     };

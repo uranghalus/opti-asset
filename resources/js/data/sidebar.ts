@@ -11,12 +11,10 @@ import {
     Upload,
     ArchiveX,
     Building2,
-    Network,
     Coins,
     ShieldCheck,
     KeyRound,
     Shield,
-    ShieldAlert,
     Users,
     FileDown,
 } from 'lucide-react';
@@ -36,6 +34,7 @@ export const sidebarData: SidebarData = {
         // ---------- UMUM ----------
         {
             title: 'Umum',
+            hideLabel: true,
             items: [
                 {
                     title: 'Dashboard',
@@ -53,6 +52,7 @@ export const sidebarData: SidebarData = {
                     title: 'Daftar Aset',
                     url: '/assets',
                     icon: Boxes,
+                    countKey: 'assetCount',
                     permission: {
                         resource: 'asset',
                         actions: ['view'],
@@ -99,6 +99,7 @@ export const sidebarData: SidebarData = {
                     title: 'Mutasi Aset',
                     url: '/asset-transfers',
                     icon: Move,
+                    alertKey: 'pendingTransfers',
                     permission: {
                         resource: 'asset.transfer',
                         actions: ['view'],

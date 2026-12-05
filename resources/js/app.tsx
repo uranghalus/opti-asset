@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter';
 import { createInertiaApp, router } from '@inertiajs/react';
 import { useEffect } from 'react';
 import { Toaster } from '@/components/ui/sonner';
@@ -71,8 +72,6 @@ createInertiaApp({
                 return null;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
-            case name.startsWith('Auth/'):
-                return null;
             default:
                 return DashboardLayout;
         }
@@ -88,7 +87,7 @@ createInertiaApp({
         );
     },
     progress: {
-        color: '#0D5C56',
+        color: '#292929',
         includeCSS: true,
         delay: 250,
     },

@@ -1,98 +1,100 @@
 ---
 name: Opti-Asset
-description: Operational UI for Indonesian enterprise asset management — field scan first, ledger clarity second, no decorative chrome.
+description: "Enterprise asset management UI — Stitch/Cal-aligned: near-black brand, orange accent, Inter on white/gray neutrals, layered shadcn surfaces."
 colors:
-  # Core (Stripe-style)
-  primary: "#635BFF"
-  primary-hover: "#4F46E5"
-  primary-active: "#3F3FCC"
-  primary-muted: "#EDEFFF"
-  primary-muted-border: "#C7C9FF"
-  ink: "#0A2540"
-  ink-muted: "#425466"
-  ink-subtle: "#6B7B8F"
-  paper: "#F6F9FC"
-  surface: "#FFFFFF"
-  surface-sunken: "#F1F5F9"
-  border: "#D9E2EC"
-  border-strong: "#C2D0E0"
-  focus: "#635BFF"
-  destructive: "#D92D20"
-  destructive-tint: "#FFEBEB"
-  success: "#027A48"
-  warning: "#B45309"
-  info: "#0A7CFF"
-  # Status map (LOCKED — P1). text/bg/border, verified ≥ 6:1 on light.
-  status-act-text: "#166534"
-  status-act-bg: "#DCFCE7"
-  status-act-border: "#86EFAC"
-  status-loan-text: "#1E40AF"
-  status-loan-bg: "#DBEAFE"
-  status-loan-border: "#93C5FD"
-  status-rpr-text: "#92400E"
-  status-rpr-bg: "#FEF3C7"
-  status-rpr-border: "#FCD34D"
-  status-mut-text: "#155E75"
-  status-mut-bg: "#CFFAFE"
-  status-mut-border: "#67E8F9"
-  status-dsp-text: "#9F1239"
-  status-dsp-bg: "#FFE4E6"
-  status-dsp-border: "#FDA4AF"
+  # Brand & accent (Stitch / Cal palette)
+  primary: "#292929"            # color-brand — near-black
+  primary-hover: "#111827"      # gray-900
+  primary-active: "#000000"
+  accent-brand: "#ff7a45"       # color-accent — orange CTA & sorotan
+  accent-brand-hover: "#f2662d"
+  accent-brand-ink: "#292929"
+  # Neutral (Stitch neutral palette)
+  bg: "#f9fafb"                 # gray-50 paper
+  surface: "#ffffff"            # color-bg — card/input/popover
+  surface-sunken: "#f3f4f6"     # color-muted-bg
+  border: "#e5e7eb"             # gray-200
+  border-strong: "#d1d5db"      # gray-300
+  ink: "#111827"                # gray-900 headings/body
+  ink-body: "#374151"           # gray-700 body
+  ink-muted: "#6b7280"          # color-muted — secondary text
+  ink-subtle: "#9ca3af"         # gray-400 — placeholder/disabled
+  focus: "#292929"
+  # Semantic (Stitch)
+  success: "#22c55e"
+  warning: "#f59e0b"
+  error: "#ef4444"
+  destructive: "#ef4444"
+  destructive-tint: "#fef2f2"
+  # Status map (LOCKED — makna tetap; resep warna baru)
+  status-act-text: "#15803d"
+  status-act-bg: "#f0fdf4"
+  status-act-border: "#bbf7d0"
+  status-loan-text: "#1d4ed8"
+  status-loan-bg: "#eff6ff"
+  status-loan-border: "#bfdbfe"
+  status-rpr-text: "#b45309"
+  status-rpr-bg: "#fffbeb"
+  status-rpr-border: "#fde68a"
+  status-mut-text: "#6d28d9"
+  status-mut-bg: "#f5f3ff"
+  status-mut-border: "#ddd6fe"
+  status-dsp-text: "#dc2626"
+  status-dsp-bg: "#fef2f2"
+  status-dsp-border: "#fecaca"
   # Tipe aset
-  tipe-aktiva-text: "#635BFF"
-  tipe-aktiva-bg: "#EDEFFF"
-  tipe-peralatan-text: "#425466"
-  tipe-peralatan-bg: "#F1F5F9"
+  tipe-aktiva-text: "#292929"
+  tipe-aktiva-bg: "#f3f4f6"
+  tipe-peralatan-text: "#6b7280"
+  tipe-peralatan-bg: "#ffffff"
   # Dark theme
-  dark-bg: "#0B0F19"
-  dark-surface: "#111827"
-  dark-surface-raised: "#1F2937"
-  dark-border: "#2A3544"
-  dark-ink: "#E6EEF7"
-  dark-ink-muted: "#9AA8B5"
-  dark-primary: "#7C7CFF"
-  dark-primary-ink: "#0B0F19"
-  # Dark status recipes, verified ≥ 8:1 on dark tints
-  dark-status-act-text: "#86EFAC"
-  dark-status-act-bg: "#052E16"
-  dark-status-loan-text: "#93C5FD"
+  dark-bg: "#111827"
+  dark-surface: "#1f2937"
+  dark-border: "#374151"
+  dark-ink: "#f9fafb"
+  dark-ink-muted: "#9ca3af"
+  dark-primary: "#f3f4f6"
+  dark-primary-ink: "#111827"
+  dark-status-act-text: "#4ade80"
+  dark-status-act-bg: "#052e16"
+  dark-status-loan-text: "#60a5fa"
   dark-status-loan-bg: "#172554"
-  dark-status-rpr-text: "#FCD34D"
-  dark-status-rpr-bg: "#451A03"
-  dark-status-mut-text: "#67E8F9"
-  dark-status-mut-bg: "#083344"
-  dark-status-dsp-text: "#FDA4AF"
-  dark-status-dsp-bg: "#4C0519"
+  dark-status-rpr-text: "#fbbf24"
+  dark-status-rpr-bg: "#451a03"
+  dark-status-mut-text: "#a78bfa"
+  dark-status-mut-bg: "#2e1065"
+  dark-status-dsp-text: "#f87171"
+  dark-status-dsp-bg: "#450a0a"
 typography:
   display:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"       # 30px
     fontWeight: 700
     lineHeight: 1.2
   headline:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.375rem"
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"        # 20px
     fontWeight: 600
     lineHeight: 1.3
   title:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"       # 18px
     fontWeight: 600
     lineHeight: 1.4
   body:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"           # 16px
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
   label:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"       # 14px
     fontWeight: 500
-    lineHeight: 1.4
+    lineHeight: 1.5
   caption:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"        # 12px
+    fontWeight: 400
     lineHeight: 1.4
   mono:
     fontFamily: "Noto Sans Mono, ui-monospace, SFMono-Regular, monospace"
@@ -107,14 +109,9 @@ rounded:
 spacing:
   1: "4px"
   2: "8px"
-  3: "12px"
   4: "16px"
-  5: "20px"
   6: "24px"
   8: "32px"
-  10: "40px"
-  12: "48px"
-  16: "64px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -122,9 +119,9 @@ components:
     rounded: "{rounded.md}"
     padding: "10px 16px"
     height: "40px"
-  button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
-    textColor: "#FFFFFF"
+  button-brand:
+    backgroundColor: "{colors.accent-brand}"
+    textColor: "{colors.accent-brand-ink}"
     rounded: "{rounded.md}"
     padding: "10px 16px"
     height: "40px"
@@ -141,10 +138,10 @@ components:
     padding: "2px 8px"
     height: "22px"
   sidebar-item-active:
-    backgroundColor: "{colors.primary-muted}"
+    backgroundColor: "{colors.surface-sunken}"
     textColor: "{colors.primary}"
     rounded: "{rounded.md}"
-    padding: "8px 12px"
+    padding: "8px 10px"
     height: "36px"
   card:
     backgroundColor: "{colors.surface}"
@@ -153,214 +150,241 @@ components:
     padding: "16px"
 ---
 
-# Design System: Opname Field Desk (v2.1)
+# Design System: Stitch Enterprise Ops (v3.0)
 
 > **Mode:** Operate — task completion over expression.
 > **Product:** Opti-Asset — multi-tenant asset classification & management. Indonesian-language UI, corporate OIDC/SSO.
-> **This document is normative.** If code and this file disagree, code is wrong. Legacy deviations observed in the shell are listed explicitly in Overview and Do's and Don'ts; they are corrections in flight, not permissions.
+> **Source of truth:** the Stitch "Enterprise Asset Management UI" project (Dashboard Operasional Aset) and the Stitch `design.md` (Cal-style tokens), re-expressed on **shadcn/ui** semantic tokens.
+> **This document is normative.** If code and this file disagree, code is wrong.
 
 ## Overview
 
-**Creative North Star: "Opname Field Desk"** — the moment of stocktake: a cool-gray clipboard under fluorescent light, an inventory stamp, a barcode label, a stamped ledger line. Institutional without being cold; precise without being sterile. Arah visual kini Stripe-style: bersih, berlapis, berwarna secara terukur, serius dan terpercaya.
+**Creative North Star: "Stitch Enterprise Ops"** — a clean, trustworthy operations console: near-black ink on white and gray surfaces, one warm orange accent that marks the action that matters, and a neutral gray system that lets data, not chrome, carry the color. Cal.com-style discipline: generous whitespace, crisp 1px borders, 12px cards, 8px controls, no decoration that does not inform.
 
-This is an instrument, not a showcase. Users classify, find, and judge the state of thousands of assets; every surface either shortens that judgment or competes with it. Surfaces are opaque, borders are 1px, codes are monospace, and status color is earned information — never decoration. The shell (sidebar + single top bar) is quiet chrome: paper background, white content card, primary indigo/violet untuk brand mark, selection, dan primary actions.
+This is an instrument, not a showcase. Users classify, find, and judge the state of thousands of assets; every surface either shortens that judgment or competes with it. Chrome is quiet: white sidebar, white top bar, gray-50 page paper, white cards with 1px borders. Brand color is near-black; the orange accent appears on the single primary CTA and a handful of highlights — never as a status hue.
 
 **Key Characteristics:**
 
-- Primary indigo/violet `#635BFF` on paper `#F6F9FC` — clean, layered, measured, serious and trustworthy.
-- Opaque surfaces, 1px soft borders, shadow berlapis sangat halus (`--shadow-card`, `--shadow-card-hover`). No glass, no glow; gradient hanya untuk Masthead.
-- Public Sans for UI, Noto Sans Mono for codes and figures — tabular numerals in every table, angka `tabular-nums`.
-- Status-first color lock: five status hues are semantic (Aktif/Dipinjamkan/Perbaikan/Mutasi/Dihapus), never decorative; badge `habis`/`segera habis` memakai resep DSP.
-- Light-first field UI with an equal dark peer for desk night sessions, kontras minimal WCAG AA.
+- Near-black brand `#292929` + orange accent `#FF7A45` on gray neutrals `#F9FAFB / #F3F4F6 / #E5E7EB`.
+- Inter Variable for UI; Noto Sans Mono for codes, barcodes, and money (domain lock). `tabular-nums` on every figure.
+- Status-first color lock: five asset statuses are semantic (Aktif/Dipinjamkan/Perbaikan/Mutasi/Dihapus), never decorative.
+- Opaque surfaces, 1px borders; elevation only on real layers — card `sm`, popover/dropdown `md`→`lg`, toasts.
+- Light-first with an equal dark peer (gray-900 ground, gray-800 cards) for desk night sessions; minimum WCAG AA.
 - Data density 7/10 desktop lists, 5/10 mobile cards; touch targets ≥ 44×44px.
-- Motion 150–200ms — hover terangkat halus, entrance fade/slide tipis, hormati `prefers-reduced-motion`.
+- Motion 150–200ms, colour/opacity/border transitions only; respect `prefers-reduced-motion`.
 
-**Kept vs corrected (shell audit 2026-11-17, skor 9/20):**
+**Kept from v2.1 (domain rules that still bind):** Operate mode; Indonesian copy and `aria-label`s; the five-status meaning lock; mono codes + `tabular-nums`; honest empty states (no mock data, no dead links); one header system; tenant switcher always visible; light/dark parity; print/PDF light palette; 44px touch targets.
 
-- **Dipertahankan (kept):** struktur shell `AppSidebarLayout` (sidebar kiri + content inset), semantik token shadcn (`--background`, `--primary`, `--border`, …) sebagai lapisan pemetaan, label Indonesia di seluruh chrome, `aria-label` Indonesia pada tombol ikon.
-- **Dikoreksi (corrected, legacy/non-normatif):** font Geist/Geist Mono → Public Sans/Noto Sans Mono; token netral oklch + `slate-*` → palet Opname; aksen `#2D82B7` & sky → `primary` teal; gradien biru-indigo pada logo → brand mark teal solid; Soft-UI inset shadows, glow, `backdrop-blur`, hover-lift pada widget header → surface opaque + border 1px; badge versi dobel (`V.1.0` + `v1.0.0`) → satu badge; dua sistem header (`AppSidebarHeader` vs `DashboardLayoutHeader`) → satu header; notifikasi mock → empty state jujur; tautan mati `/help` `/docs` → user menu sungguhan; active-state sidebar `bg-primary` penuh → `primary-muted` + border teal; label `"..."` saat collapsed → pola SR-friendly.
+**Changed in v3.0:** primary palette indigo→near-black; secondary accent → Stitch orange; UI face Public Sans→Inter; card/paper relationship → white cards on gray-50; shadows re-based on Stitch sm/md/lg; nav items flattened to 36px/radius-md without gradients or hover-lift; dashboard composition → header + KPI cards + charts + queue (hero-metric masthead retired).
 
 ## Colors
 
-Stripe-style, bersih, berlapis, berwarna secara terukur: primary indigo/violet pada neutral cool-paper, plus status map terkunci. `--chart-1..5` selaras dengan palet: `#635BFF`, `#0A7CFF`, `#00C3FF`, `#F59E0B`, `#425466`.
+All colours are consumed through **semantic Tailwind/shadcn tokens** (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-accent-brand`, …). Hex literals belong in `resources/css/app.css` only.
 
-### Primary
-- **Primary Indigo/Violet** (`#635BFF`): CTAs, links, focus ring, brand mark, active tenant dot. 7.8:1 on white.
-- **Primary Hover** (`#4F46E5`) / **Primary Active** (`#3F3FCC`): pressed feedback on primary fills.
-- **Primary Muted** (`#EDEFFF`, border `#C7C9FF`): selected rows, active nav item, active filter chips, Aktiva Tetap tint. Selection is a tint, never a full `bg-primary` block.
+### Stitch → shadcn token map (light)
+
+| Stitch token | Hex | CSS variable | Tailwind utility |
+| --- | --- | --- | --- |
+| `color-brand` | `#292929` | `--primary` | `bg-primary` / `text-primary` |
+| `color-bg` | `#FFFFFF` | `--card`, `--popover` | `bg-card` |
+| `color-muted-bg` | `#F3F4F6` | `--muted`, `--accent`, `--secondary` | `bg-muted` / `bg-accent` |
+| gray-50 (background tint) | `#F9FAFB` | `--background` | `bg-background` |
+| `color-muted` | `#6B7280` | `--muted-foreground` | `text-muted-foreground` |
+| gray-900 | `#111827` | `--foreground` | `text-foreground` |
+| gray-400 | `#9CA3AF` | placeholder/disabled | `text-muted-foreground/70` |
+| gray-200 | `#E5E7EB` | `--border`, `--input` | `border-border` |
+| `color-accent` | `#FF7A45` | `--accent-brand` | `bg-accent-brand` / `text-accent-brand` |
+| `color-success` | `#22C55E` | `--success` | `text-success` / `bg-success` |
+| `color-warning` | `#F59E0B` | `--warning` | `text-warning` / `bg-warning` |
+| `color-error` | `#EF4444` | `--error`, `--destructive` | `text-destructive` |
+
+### Primary & accent
+- **Primary near-black** (`#292929`): default buttons, active nav, focus ring, brand mark, links, selection tints. 14.7:1 on white.
+- **Accent orange** (`#FF7A45`): the single page CTA (`brand` button variant), chart-1, and restrained highlights. Text on orange is `#292929` (5.4:1) — never white (2.6:1, fails AA). ≤ 10% of any screen.
+- **Primary muted** (`#F3F4F6`, border `#E5E7EB`): selected rows, active nav item, active filter chips. Selection is a gray tint, never a filled orange/black block.
 
 ### Neutral
-- **Paper** (`#F6F9FC`): app background.
-- **Surface White** (`#FFFFFF`): cards, sheets, inputs, tables, popovers.
-- **Sunken Surface** (`#F1F5F9`): table header rows, inset panels, Peralatan tint.
-- **Ink** (`#0A2540`): primary text.
-- **Ink Muted** (`#425466`): secondary text, placeholders.
-- **Ink Subtle** (`#6B7B8F`): timestamps, disabled text.
-- **Border** (`#D9E2EC`) / **Border Strong** (`#C2D0E0`): resting dividers and input strokes.
+- **Paper** (`#F9FAFB`): app background. **Surface** (`#FFFFFF`): cards, sheets, inputs, tables, popovers, sidebar.
+- **Sunken** (`#F3F4F6`): table header rows, inset panels, KPI icon tiles.
+- **Ink** (`#111827`), **body** (`#374151`), **muted** (`#6B7280`), **subtle** (`#9CA3AF`).
+- **Border** (`#E5E7EB`) / **Border strong** (`#D1D5DB`): resting dividers and input strokes.
 
-### Semantic Actions
-- **Destructive** (`#D92D20`, tint `#FFEBEB`): Hapus, Tolak, irreversible confirmations only.
-- **Success** (`#027A48`), **Warning** (`#B45309`), **Info** (`#0A7CFF`): toasts and callouts — not status badges.
+### Semantic actions
+- **Destructive/error** (`#EF4444`, tint `#FEF2F2`): Hapus, Tolak, irreversible confirmations only.
+- **Success** (`#22C55E`), **Warning** (`#F59E0B`): toasts and callouts — and status badges via the locked recipes below.
 
 ### Status (LOCKED — P1)
-Badge recipe: `text` on `bg` with 1px `border`; label text always present — color is never the sole channel. Resep status tidak berubah makna; nilai warna disesuaikan agar harmonis dengan palet baru.
+Badge recipe: `text` on `bg` with 1px `border`; label text always present — color is never the sole channel. Meaning never changes; hex values follow the Stitch neutral/semantic family.
 
 | Status | Code | Light text / bg / border | Dark text / bg |
 | --- | --- | --- | --- |
-| Aktif | ACT | `#166534` / `#DCFCE7` / `#86EFAC` | `#86EFAC` / `#052E16` |
-| Dipinjamkan | LOAN | `#1E40AF` / `#DBEAFE` / `#93C5FD` | `#93C5FD` / `#172554` |
-| Dalam Perbaikan | RPR | `#92400E` / `#FEF3C7` / `#FCD34D` | `#FCD34D` / `#451A03` |
-| Dimutasi | MUT | `#155E75` / `#CFFAFE` / `#67E8F9` | `#67E8F9` / `#083344` |
-| Dihapus | DSP | `#9F1239` / `#FFE4E6` / `#FDA4AF` | `#FDA4AF` / `#4C0519` |
+| Aktif | ACT | `#15803D` / `#F0FDF4` / `#BBF7D0` | `#4ADE80` / `#052E16` |
+| Dipinjamkan | LOAN | `#1D4ED8` / `#EFF6FF` / `#BFDBFE` | `#60A5FA` / `#172554` |
+| Dalam Perbaikan | RPR | `#B45309` / `#FFFBEB` / `#FDE68A` | `#FBBF24` / `#451A03` |
+| Dimutasi | MUT | `#6D28D9` / `#F5F3FF` / `#DDD6FE` | `#A78BFA` / `#2E1065` |
+| Dihapus | DSP | `#DC2626` / `#FEF2F2` / `#FECACA` | `#F87171` / `#450A0A` |
 
 **The Status Lock Rule.** These hues are semantic, not free accents. Badge `habis` / `segera habis` memakai resep DSP, bukan destructive merah; setiap badge status disertai teks atau ikon.
 
 **The Two Reds Rule.** `destructive` belongs to actions (buttons that delete/reject). Status DSP owns its own red family.
 
 ### Tipe Aset
-- **Aktiva Tetap**: `#635BFF` on `#EDEFFF`, 1px `#C7C9FF` border.
-- **Peralatan**: `#425466` on `#F1F5F9`, 1px `#C2D0E0` border.
+- **Aktiva Tetap**: `#292929` on `#F3F4F6`, 1px `#E5E7EB` border.
+- **Peralatan**: `#6B7280` on `#FFFFFF`, 1px `#E5E7EB` border.
 Tipe badges are outline-tinted and quieter than status badges.
 
-### Dark Theme
-- **Dark Background** (`#0B0F19`), **Dark Surface** (`#111827`), **Dark Raised** (`#1F2937`), **Dark Border** (`#2A3544`).
-- **Dark Ink** (`#E6EEF7`), **Dark Ink Muted** (`#9AA8B5`).
-- **Dark Primary** (`#7C7CFF`) with **Dark Primary Ink** (`#0B0F19`) as button text.
-- Dark surfaces are cool navy. Status recipes shift to dark variants; hue meaning never changes. Kontras minimal WCAG AA.
+### Dark theme
+- **Background** `#111827`, **surface** `#1F2937`, **border** `#374151`, **ink** `#F9FAFB`, **muted** `#9CA3AF`.
+- **Primary** flips to `#F3F4F6` with `#111827` ink so filled buttons stay legible on dark; orange accent stays `#FF7A45` with `#111827` ink.
+- Status recipes shift to dark variants; hue meaning never changes. Kontras minimal WCAG AA.
 
-**The No-Glass Rule.** No glassmorphism, frosted panels, `backdrop-filter` on chrome, glow, or gradients on surfaces kecuali Masthead. Opaque + 1px border is the cheapest way to look trustworthy. Gradient hanya untuk Masthead mesh indigo→violet→cyan opasitas rendah.
+**The No-Glass Rule.** No glassmorphism, frosted panels, `backdrop-filter` on chrome, glow, or decorative gradients. Opaque + 1px border is the cheapest way to look trustworthy.
 
 ## Typography
 
-**Display Font:** Public Sans (fallback `ui-sans-serif, system-ui, sans-serif`), weights 400/500/600/700.
-**Body Font:** Public Sans.
-**Label/Mono Font:** Noto Sans Mono (fallback `ui-monospace, SFMono-Regular, monospace`).
+**Display/Body Font:** Inter Variable (fallback `ui-sans-serif, system-ui, sans-serif`), weights 400/500/600/700 — loaded from `@fontsource-variable/inter` (self-hosted, no CDN).
+**Code/Figure Font:** Noto Sans Mono (fallback `ui-monospace, SFMono-Regular, monospace`).
 
-**Character:** high x-height, open apertures, unfussy numerals; legible at 12px in dense Indonesian table headers. Angka selalu `tabular-nums`.
+**Character:** high x-height, open apertures, unfussy numerals; legible at 12px in dense Indonesian table headers. All figures use `tabular-nums`.
 
-### Type Ramp
-Minimum 12px, tidak ada ukuran di bawahnya. Semua angka memakai `tabular-nums`.
-
-### Hierarchy
-- **Display** — token `text-[2rem]` / 32px, weight 700, line-height 1.2. Hero angka total aset di Masthead.
-- **Title** — 1.125rem/18px, weight 600, line-height 1.4. Card titles, dialog titles.
-- **Headline** — 1.375rem/22px, weight 600, line-height 1.3. Section headers.
-- **Body** — 1rem/16px, weight 400, line-height 1.5. Forms, descriptions. Caption tetap 12px / Label 14px dipertahankan.
-- **Label** (500, 0.875rem/14px): field labels, table headers, buttons.
-- **Caption** (500, 0.75rem/12px): meta, timestamps, table footnotes.
-- **Mono** (500, 0.875–1rem): kode aset, barcode, nilai buku, selalu `tabular-nums`.
+### Type ramp / hierarchy
+Minimum 12px, nothing below it.
+- **Display** — 30px / 700 / 1.2: page titles (Dashboard header).
+- **Headline** — 20px / 600 / 1.3: section headers, dialog titles.
+- **Title** — 18px / 600 / 1.4: card titles (dashboard cards use 14px semibold inside compact headers).
+- **Body** — 16px / 400 / 1.6; supporting copy 14px.
+- **Label** — 14px / 500: field labels, table headers, buttons.
+- **Caption** — 12px / 400–500: meta, timestamps, table footnotes, KPI labels.
+- **Mono** — 14px / 500: asset codes, barcode, book values — always `tabular-nums`.
 
 **The Code Face Rule.** Asset codes, barcode values, and monetary values are always mono with `font-variant-numeric: tabular-nums` — never the UI sans. Money renders Indonesian-formatted (`Rp1.250.000`).
 
-## Layout
+## Shapes
 
-Shell desktop: collapsible left sidebar (opaque paper, icon rail 52px collapsed) + **one** sticky top bar (h-14, `sticky` shadow when scrolled) + content as an inset white card on paper. The top bar is the single header system: sidebar trigger, search, tenant switcher, notifications, theme, user menu — no second header implementation may ship beside it.
-
-- Screen padding: 16px mobile, 24–32px desktop. Form stack gap 16px; section gap 24–32px.
-- Breakpoints: `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280.
-- Density: 7/10 desktop lists (44px rows, 36px compact with preserved hit area), 5/10 mobile cards.
-- Touch targets ≥ 44×44px everywhere; icon-only buttons get a 44px hit area even when the glyph is 20px.
-- Below `md`, dense tables collapse to card stacks carrying the same decision-relevant fields — responsive is a layout change, never a data downgrade.
-- Tenant name is always visible in the top bar; long names truncate with `ellipsis`, never wrap the bar.
+Gently rectangular, ledger-like. Radii: `sm` 4px (badges, chips) · `md` 8px (buttons, inputs, menus, nav items, icon tiles) · `lg` 12px (cards, sheets, dialogs) · `full` avatars only. Borders are 1px at rest; focus is a 3px `ring`/`ring-primary` halo (shadcn pattern). Badges are soft rectangles, never capsules. **Pill-shaped CTAs are banned** — pills are for avatars and status dots.
 
 ## Elevation & Depth
 
-Berlapis sangat halus. Depth dari paper→surface shift + border tipis + shadow token.
+Depth comes from the paper→surface shift (gray-50 → white) + 1px border + a single structural shadow where a layer truly floats.
 
-### Shadow Vocabulary
-- **shadow-card** (`0 1px 2px rgba(10,37,64,0.06), 0 4px 12px rgba(10,37,64,0.04)`): kartu resting.
-- **shadow-card-hover** (`0 2px 6px rgba(10,37,64,0.08), 0 8px 24px rgba(10,37,64,0.06)`): kartu hover, terangkat halus.
-- **sticky** (`0 1px 0 rgba(10,37,64,0.08)`): sticky headers, tab bars.
-- **overlay** (`0 8px 24px rgba(10,37,64,0.14)`): dialogs, popovers, dropdowns.
-- **toast** (`0 4px 16px rgba(10,37,64,0.12)`): toasts.
+### Shadow vocabulary (Stitch scale)
+- **shadow-card** (`0 1px 2px rgba(0,0,0,0.05)`): resting cards when separation needs a nudge; inputs.
+- **shadow-card-hover** (`0 4px 12px rgba(0,0,0,0.08)`): interactive cards/dropdown trigger on hover.
+- **shadow-overlay** (`0 8px 24px rgba(0,0,0,0.12)`): dialogs, popovers, dropdown menus.
+- **shadow-toast** (`0 4px 16px rgba(0,0,0,0.12)`): toasts.
+- **shadow-sticky** (`0 1px 0 rgba(0,0,0,0.06)`): sticky top bar on scroll.
 
-**The Structural Shadow Rule.** Shadows mark real elevation. Hover terangkat halus dengan shadow/translate kecil, transisi 150-200ms. Multi-layer dekoratif dan glow dilarang.
+**The Structural Shadow Rule.** Shadows mark real elevation. No zero-offset colored halos, no multi-layer decoration, no hover-lift beyond 150–200ms colour/border changes.
 
-## Shapes
+## Layout & Navigation
 
-Gently rectangular, ledger-like. Radii: `sm` 4px (badges, chips) · `md` 8px (buttons, inputs, menus, nav items) · `lg` 12px (cards, sheets, dialogs) · `full` avatars only. Borders are 1px at rest; focus is a 2px `primary` ring with 2px offset. Badges are soft rectangles, never capsules. **Pill-shaped CTAs are banned** — pills are for avatars; controls are rectangles.
+Shell desktop: collapsible left sidebar (white surface, 52px icon rail when collapsed, 1px right border) + **one** sticky top bar (h-14, `bg-background`, bottom border, shadow on scroll) + content as white cards on gray-50 paper.
+
+- Screen padding: 16px mobile, 24–32px desktop. Form stack gap 16px; section gap 24–32px.
+- Breakpoints: `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280.
+- Density: 7/10 desktop lists (36–44px rows), 5/10 mobile cards.
+- Touch targets ≥ 44×44px everywhere; icon-only buttons keep a 44px hit area even when the glyph is 20px.
+- Below `md`, dense tables collapse to card stacks carrying the same decision-relevant fields — responsive is a layout change, never a data downgrade.
+- Tenant name is always visible in the top bar; long names truncate with `ellipsis`, never wrap the bar.
+
+**Desktop navigation:** sidebar groups with uppercase 12px caption labels; items are 36px rows, radius `md`, icon + 14px label. Active = `primary-muted` row with `primary` text and 1px `primary-muted-border`; hover = `accent` fill, no lift.
+
+**Mobile navigation:** below `md`, the shell uses a compact sticky header (logo + page title + tenant pill, then theme toggle, notifications, user menu) and a fixed bottom navigation with five destinations: Beranda, Aset, Scan (center orange action), Aktivitas, and Lainnya. Lainnya opens the shadcn `Sheet` drawer containing the full sidebar menu; the sidebar trigger is not shown in the mobile header. Desktop keeps the sidebar + single sticky top bar. Dashboard content re-orders by priority (see Components — Dashboard) rather than shrinking the desktop grid.
+
+**Print/PDF:** light palette forced; sidebar/top bar hidden; cards avoid page breaks; interactive-only elements hidden.
 
 ## Components
 
 ### Shell — Sidebar (`AppSidebar`)
-Opaque paper surface, 1px right border. Header: teal brand mark (solid, no gradient) + app name + exactly one version badge. Nav groups with uppercase caption headings; items are 36px rows, radius `md`, icon + label.
+White surface, 1px right border. Header: near-black rounded-md brand mark + app name + exactly one version badge. Nav groups with uppercase 12px caption headings; items are 36px rows, radius `md`, icon + label.
 
-- **Active item:** `primary-muted` background, `primary` text/icon, 1px teal border (or 2px left rail) — a selected row, not a filled block.
-- **Hover:** `surface-sunken` background, no lift, no shadow.
-- **Collapsed (icon rail):** no fake label text — a tooltip (or sr-only text) carries the item name; group headings render as `···` with `sr-only` full text, not bare `"..."`.
-- **Footer:** secondary nav + real user menu (avatar → dropdown: Profil, Keamanan, Tampilan, Keluar). Dead links (`/help`, `/docs`) are removed, not restyled.
-- **Scroll:** native scroll; scrollbar styling via CSS, no third-party smooth-scroll wrapper.
+- **Active item:** `primary-muted` background, `primary` text/icon, 1px `primary-muted-border` — a selected row, not a filled block.
+- **Hover:** `accent` background, no lift, no shadow.
+- **Collapsed (icon rail):** tooltip (or sr-only text) carries the item name; group headings use `sr-only` full text, never bare `"..."`.
+- **Footer:** secondary nav + real user menu (avatar → dropdown: Profil, Keamanan, Tampilan, Keluar). Dead links are removed, not restyled.
 
-### Shell — Top Bar (single header, `AppSidebarHeader`)
-Sticky, h-14, opaque `--background`, 1px bottom border, `sticky` shadow on scroll. Left: sidebar trigger (ghost icon button, 44px hit) + search. Right: tenant switcher, notifications, theme toggle, user menu. Nothing else ships a second header.
+### Shell — Top Bar (`AppSidebarHeader`)
+Sticky, h-14, opaque `background`, 1px bottom border, sticky shadow on scroll. Left: sidebar trigger (ghost icon button, 44px hit) + search. Right: tenant switcher, notifications, theme toggle, user menu. Nothing else ships a second header.
 
-### Search Bar
-Opaque `surface` field on 1px `border`, radius `md`, height 40px. Focus: 2px `primary` ring, background stays opaque — no inset shadow, no glow halo, no blur. Placeholder in `ink-muted`. The `⌘K` kbd badge only ships if the shortcut is actually wired; otherwise it is removed.
+### Shell — Mobile Header (`AppMobileHeader`)
+Only below `md`. Sticky 56px header: 32px near-black brand mark, page title (16px semibold, truncating), and a compact tenant pill (initial avatar + name + chevron) on the left; theme toggle, notification, and avatar (44px hit areas) on the right. No sidebar trigger and no search field — full-bleed page content owns its search affordance. Safe-area top inset respected.
 
-### Notification Bell
-Ghost icon button, 44px hit area, `aria-label` "Notifikasi". Unread count as a solid pill (`destructive` red) with real text. Panel: opaque `surface`, radius `lg`, `overlay` shadow, 1px border. **Empty state is honest:** Lucide icon + "Belum ada notifikasi" + no dead actions ("Tandai Dibaca" / "Lihat Semua" ship only when data is real). Unread tint is `primary-muted` — no gradient icon tiles, no glowing dots.
+### Shell — Mobile Bottom Nav (`AppMobileNav`)
+Only below `md`. Fixed 72px bar on `card` with 1px top border, safe-area bottom inset. Five 44px+ destinations: Beranda, Aset, Scan, Aktivitas, Lainnya. Scan is the center action: 48px orange `accent-brand` tile with near-black ink and restrained shadow. Active tab uses `primary` text + heavier icon stroke; inactive uses `muted-foreground`. Lainnya opens the sidebar `Sheet`; when no primary tab matches the current URL it is the active tab. Content reserves bottom space equal to the bar height + safe area.
 
-### Theme Toggle
-Ghost icon button; sun/moon per resolved theme; label describes the target ("Ganti Tema Gelap"). Renders a stable-size placeholder pre-mount — no layout shift. Theme switch is instant or ≤ 220ms; the 800ms clip-path wipe is legacy and is removed or cut to the motion budget.
+### Search bar
+Opaque `card` field on 1px `border`, radius `md`, height 40px. Focus: `ring` halo, background stays opaque. Placeholder in `muted-foreground`. A `⌘K` badge ships only if the shortcut is wired.
 
-### Tenant Switcher
-Outline button, `md` radius, min-height 44px, tenant name truncating at `max-w` with ellipsis. Dropdown: opaque surface, `overlay` shadow; active tenant marked with a solid teal dot + "Aktif" label — `primary-muted` row tint, not a `bg-primary` block.
+### Tenant switcher
+Outline button, `md` radius, min-height 44px, tenant name truncating at `max-w` with ellipsis. Dropdown: opaque surface, `overlay` shadow; active tenant marked with a solid `primary` dot + "Aktif" label and a `primary-muted` row tint.
 
 ### Buttons
-- **Primary (teal):** one per view — the main action. `#FFFFFF` on `primary`, radius `md`, height 40px.
-- **Secondary (outline):** 1px `border`, `surface` fill; cancel and alternatives.
-- **Ghost:** toolbars, icon buttons; 44px hit target, Indonesian `aria-label`.
+- **Primary (near-black):** default variant — the main action in forms and dialogs. `#FFFFFF` on `primary`, radius `md`, height 40px.
+- **Brand (orange):** single page-level CTA only (dashboard "Kelola Aset"). `#292929` on `#FF7A45`, radius `md`; hover darkens to `#F2662D`.
+- **Secondary (outline):** 1px `border`, `card` fill; cancel and alternatives.
+- **Ghost:** toolbars and icon buttons; 44px hit target, Indonesian `aria-label`.
 - **Destructive:** irreversible actions only; bulk requires a confirm dialog.
 - Loading: spinner replaces icon, label persists, `aria-busy="true"`, width locked.
 
 ### Inputs / Fields
-Opaque `surface`, 1px `border`, radius `md`, height 40px. Label above, error below in `destructive` with icon, hint in `ink-muted`. Focus: 2px `primary` ring — never a colored glow. `aria-invalid` + `aria-describedby` wired.
+Opaque `card`, 1px `border`, radius `md`, height 40px. Label above, error below in `destructive` with icon, hint in `muted-foreground`. Focus: `ring` halo — never a colored glow. `aria-invalid` + `aria-describedby` wired.
 
 ### Badges (Status / Tipe / Version)
-Soft rectangle (`sm` 4px), locked recipes, real text content — color-only or `aria-label`-only badges are banned. One version badge in the sidebar header; version strings do not repeat across chrome.
+Soft rectangle (`sm` 4px), locked recipes, real text content — colour-only or `aria-label`-only badges are banned. One version badge in the sidebar header; version strings do not repeat across chrome.
 
 ### Cards / Containers
-`surface` white, radius `lg`, 1px `border`, no resting shadow; internal padding 16px (density allows 24px on feature panels).
+`card` white, radius `lg` (12px), 1px `border`, no resting shadow by default (border carries the edge; `shadow-card` only where a float must read). Internal padding 16px (density allows 24px on feature panels). Dashboard section headers: 14px semibold title + 12px muted description + a neutral 36px icon tile (`bg-muted`, `text-muted-foreground`).
 
-### Empty States
-Lucide icon + one honest Bahasa Indonesia sentence + a real CTA when one exists ("Belum ada notifikasi" ships with no CTA until notifications are real). No mock data to decorate an empty state.
+### Dashboard (`resources/js/pages/dashboard.tsx`)
+- **Header:** 30px/700 "Dashboard" + 14px muted description; actions right — orange `brand` CTA "Kelola Aset" + outline "Mutasi". No hero-metric card.
+- **KPI strip:** five cards — Total Aset, Integritas Klasifikasi (with 1.5px progress bar), Mutasi pending, Penghapusan pending, Garansi ≤30 hari. 12px label, 30px bold `tabular-nums` value, 12px sub, 40px neutral icon tile. Mobile: horizontal scroll-snap carousel; sm 2-col; lg 3-col; xl 5-col.
+- **Charts row:** status donut (2/5) + "Aset per Klasifikasi" ranked list (3/5); status slices always carry label + count + percent.
+- **Activity + warranty:** recent activity feed with Mutasi/Disposal tabs (2/3) + warranty watch (1/3).
+- **Approval queue:** pending transfers/disposals with Setujui/Tolak wired to Wayfinder routes and `useCan` permission checks; disabled-with-reason when tenant null or unauthorised.
+- **Mobile order:** header → KPI → approval queue → charts → activity/warranty. Desktop order: header → KPI → charts → activity/warranty → approval queue.
+
+### Empty states
+Lucide icon + one honest Bahasa Indonesia sentence + a real CTA only when one exists. No mock data to decorate an empty state.
 
 ### Toast
-Solid surface (no glass), semantic icon tint (success/warning/info/destructive), `overlay` radius, `toast` shadow, stacked above the mobile tab bar, `aria-live="polite"` (scan failures `assertive`), max 3 visible.
-
-## Perubahan arah desain
-
-Arah visual diubah dari Opname Field Desk mineral teal ke Stripe-style: bersih, berlapis, berwarna secara terukur, serius dan terpercaya.
-
-**Yang berubah:**
-- Palet utama dari teal `#0D5C56` menjadi indigo/violet `#635BFF` dengan hover `#4F46E5`, teks navy `#0A2540`, slate sekunder `#425466`, latar `#F6F9FC`. Dark mode disesuaikan.
-- Shadow berlapis halus untuk kartu: `--shadow-card` dan `--shadow-card-hover`, menggantikan aturan "tanpa shadow istirahat".
-- Gradient diperbolehkan hanya untuk Masthead mesh indigo→violet→cyan opasitas rendah; tidak pada kartu.
-- Type ramp ditegakkan: minimum 12px, tidak ada `text-[10px]`/`11px`/`15px`/`2rem` arbitrer; angka selalu `tabular-nums`; Display dan Title didefinisikan eksplisit.
-- Radius konsisten kartu 12px/lg, kontrol 8px; padding kartu `p-4`/`p-5`.
-- Interaksi: hover terangkat halus, transisi 150-200ms, entrance fade/slide tipis.
-
-**Yang dipertahankan:**
-- Mode Operate, urutan dashboard, copy Bahasa Indonesia, resep status LOCKED makna tidak berubah.
-- Struktur shell, token shadcn, dan konvensi aksesibilitas.
-- Tidak ada data palsu, tidak mengembalikan ValueLedger atau Aset per Lokasi.
-
-Alasan: meningkatkan scanability, kepercayaan institusional, dan konsistensi visual dengan standar enterprise modern tanpa mengorbankan kejelasan data.
+Solid surface (no glass), semantic icon tint, `md` radius, `toast` shadow, stacked above the mobile nav, `aria-live="polite"`, max 3 visible.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `primary` indigo/violet `#635BFF` for CTAs, links, focus rings, selection tints, and the brand mark — ≤ 10% of any screen.
-- **Do** keep every surface opaque with a 1px `border` (`#D9E2EC` light / `#2A3544` dark); depth comes from paper→surface shift + `--shadow-card`.
-- **Do** set active sidebar/nav state as `primary-muted` + primary border with `primary` text; hover terangkat halus dengan `shadow-card-hover`.
+- **Do** use `primary` near-black `#292929` for default buttons, active nav, focus rings and the brand mark; **Do** reserve `accent-brand` orange `#FF7A45` for the single page CTA and restrained highlights (≤ 10% of a screen).
+- **Do** keep every surface opaque with a 1px `border` (`#E5E7EB` light / `#374151` dark); depth comes from the paper→surface shift + the structural shadow scale.
+- **Do** set active sidebar/nav state as `primary-muted` + 1px border with `primary` text; hover is a flat `accent` fill.
 - **Do** keep codes, barcodes, and money in Noto Sans Mono with `tabular-nums`; label copy in Bahasa Indonesia.
-- **Do** keep exactly one header (the top bar), one version badge, and honest empty states everywhere.
+- **Do** use dark text (`#292929`) on the orange CTA — white fails contrast.
+- **Do** keep exactly one header, one version badge, and honest empty states everywhere.
 - **Do** verify both themes and a 44px touch target before shipping any chrome element.
 
 ### Don't:
-- **Don't** use glass, `backdrop-blur`, glow, or gradients on chrome selain Masthead — gradient hanya untuk Masthead mesh indigo→violet→cyan opasitas rendah.
-- **Don't** hardcode legacy accents (`#2D82B7`, `sky-*`, teal lama) — use semantic tokens; if a value is missing from tokens, add the token, not a hex literal.
-- **Don't** use Soft-UI inset shadows; hover terangkat halus hanya dengan shadow token, motion 150-200ms.
-- **Don't** fill nav or widgets with mock data (fake notifications) or dead links (`/help`, `/docs`); an honest empty state beats a decorated lie.
-- **Don't** reuse status hues for decoration or the primary color for status.
+- **Don't** use glass, `backdrop-blur`, glow, or decorative gradients on chrome.
+- **Don't** hardcode legacy accents (`#2D82B7`, `sky-*`, `slate-*` gradients) or any hex inside components — use semantic tokens; add the token if missing.
+- **Don't** use Soft-UI inset shadows, hover-lift/translate, or gradients on nav items and static controls; motion is feedback only, 150–200ms.
+- **Don't** fill nav or widgets with mock data or dead links; an honest empty state beats a decorated lie.
+- **Don't** reuse status hues for decoration or the primary/accent brand for status.
 - **Don't** pill-shape CTAs, use emoji in chrome, or style asset codes in the UI sans.
+- **Don't** pair white text with the orange accent (2.6:1) — the accent's ink is near-black.
+
+## Perubahan arah desain (v2.1 → v3.0)
+
+Arah visual diselaraskan dengan Stitch "Enterprise Asset Management UI" / `design.md` (Cal-style): dari indigo-violet Strope-tinged/Opname Field Desk ke near-black + orange pada neutral gray, di atas arsitektur shadcn/ui.
+
+**Yang berubah:**
+- Brand `#635BFF` (indigo) → `#292929` (near-black); aksen baru `#FF7A45` (orange) untuk CTA utama; latar `#F6F9FC` → `#F9FAFB`; surface tetap `#FFFFFF`.
+- UI face Public Sans → Inter Variable (self-hosted via `@fontsource-variable/inter`); Noto Sans Mono tetap untuk kode/nilai.
+- Status recipes dipetakan ulang ke keluarga warna Stitch (green/blue/amber/violet/red) dengan makna LOCKED yang sama.
+- Shadow card/hover/overlay/toast memakai skala Stitch (sm 0 1px 2px, md 0 4px 12px, lg 0 8px 24px).
+- Nav sidebar: 36px baris, radius-md, tanpa gradient/glow/hover-lift; item aktif = tint abu + border, bukan blok filled.
+- Dashboard: masthead hero-metric diganti header halaman + lima kartu KPI; chart donut 2/5 + peringkat 3/5; urutan mobile/desktop dipertahankan berbasis prioritas.
+- Radius token: `sm` 4 / `md` 8 / `lg` 12 / `full` 9999; `--radius` dasar 8px.
+
+**Yang dipertahankan:**
+- Mode Operate, copy Bahasa Indonesia, resep status LOCKED (makna tidak berubah), mono + `tabular-nums`, empty state jujur, print-safe dashboard.
+- Struktur shell (sidebar kiri + satu top bar), token semantik shadcn, konvensi aksesibilitas, tenant switcher, dark mode, permission checks.
+- Tidak ada data palsu; `asset_by_type`/`asset_by_location` tidak dirender ulang sebagai ValueLedger (sesuai keputusan v2.1).
+
+Alasan: menyelaraskan shell & dashboard dengan sistem desain Stitch yang bersih, terpercaya, dan berlapis — tanpa mengorbankan kejelasan data maupun fungsi yang sudah berjalan.

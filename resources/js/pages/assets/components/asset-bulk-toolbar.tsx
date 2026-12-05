@@ -1,20 +1,29 @@
-import { Trash2, X } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { QrCode, Trash2, X } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { labels } from '@/routes/tenant/assets';
 
 /**
  * Slip pilihan kaca — struk melayang saat ada pos terpilih,
- * berisi cap hitungan dan dua aksi: batalkan atau hapus massal.
+ * berisi cap hitungan dan aksi: cetak label massal, batalkan, atau hapus
+ * massal.
  */
 export function AssetBulkToolbar({
     selectedCount,
+    selectedIds,
     onClear,
     onBulkDelete,
 }: {
     selectedCount: number;
+    selectedIds: string[];
     onClear: () => void;
     onBulkDelete: () => void;
 }) {
+    const page = usePage().props as { tenant?: { code: string } | null };
+    const tenantCode = page.tenant?.code;
+
     if (selectedCount === 0) {
         return null;
     }
@@ -27,7 +36,7 @@ export function AssetBulkToolbar({
                 'stamp-slam fixed inset-x-3 z-40 flex items-center justify-between gap-3',
                 'rounded-xl border border-border bg-card p-2.5 pl-4',
                 'shadow-[var(--shadow-overlay)]',
-                'bottom-[calc(56px+env(safe-area-inset-bottom))]',
+                'bottom-[calc(72px+env(safe-area-inset-bottom))]',
                 'lg:sticky lg:bottom-6 lg:mx-auto lg:w-fit lg:min-w-[420px]',
             )}
         >
@@ -48,6 +57,23 @@ export function AssetBulkToolbar({
                 >
                     <X className="size-4" />
                 </Button>
+                {tenantCode && (
+                    <Button
+                        asChild
+                        variant="outline"
+                        className="h-10 gap-2 px-3 font-medium"
+                    >
+                        <Link
+                            href={labels.url(
+                                { tenant: tenantCode },
+                                { query: { ids: selectedIds } },
+                            )}
+                        >
+                            <QrCode className="size-4" />
+                            Cetak Label
+                        </Link>
+                    </Button>
+                )}
                 <Button
                     type="button"
                     variant="destructive"

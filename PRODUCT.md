@@ -44,7 +44,7 @@ Multi-tenant asset classification system with SSO-first authentication. Differen
 
 - Indonesian language interface (all UI labels, toast messages, descriptions)
 - Corporate/enterprise visual tone — professional, clean, functional
-- Follows the **Opname Field Desk** design system in DESIGN.md: mineral teal on cool paper, status-first color lock, opaque surfaces (no glassmorphism), Public Sans + Noto Sans Mono, light-first field UI with equal dark peer, data density 7/10 desktop / 5/10 mobile, motion 3/10 feedback-only
+- Follows the **Stitch Enterprise Ops** design system in DESIGN.md (v3.0): near-black brand `#292929` + orange accent `#FF7A45` on gray neutrals, status-first color lock, opaque surfaces (no glassmorphism), Inter Variable + Noto Sans Mono, light-first UI with equal dark peer, data density 7/10 desktop / 5/10 mobile, motion feedback-only (150–200ms)
 
 ## Evidence on Hand
 

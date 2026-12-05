@@ -1,5 +1,5 @@
-﻿import { router } from '@inertiajs/react';
-import { Check, TriangleAlert } from 'lucide-react';
+﻿import { router, usePage } from '@inertiajs/react';
+import { Check, Download, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,12 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { destroy, destroyBulk, importMethod } from '@/routes/tenant/assets';
+import {
+    destroy,
+    destroyBulk,
+    importMethod,
+    importTemplate,
+} from '@/routes/tenant/assets';
 import type { Asset } from './types';
 
 /**
@@ -185,6 +190,8 @@ export function AssetImportDialog({
     const [file, setFile] = useState<File | null>(null);
     const [itemId, setItemId] = useState('');
     const [importing, setImporting] = useState(false);
+    const tenantCode = (usePage().props as { tenant?: { code: string } | null })
+        .tenant?.code;
 
     // `items` dimuat lazy (Inertia optional prop) - ambil saat dialog
     // dibuka pertama kali lewat partial reload, bukan di setiap kunjungan.
@@ -270,6 +277,16 @@ export function AssetImportDialog({
                 </div>
 
                 <div className="mt-5 space-y-4">
+                    {tenantCode && (
+                        <a
+                            href={importTemplate.url({ tenant: tenantCode })}
+                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-primary hover:underline"
+                        >
+                            <Download className="size-3.5" />
+                            Unduh template spreadsheet
+                        </a>
+                    )}
+
                     <div>
                         <label
                             htmlFor="import-file"
@@ -346,4 +363,3 @@ export function AssetImportDialog({
         </div>
     );
 }
-

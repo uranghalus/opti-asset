@@ -1,227 +1,148 @@
-﻿import { Link } from '@inertiajs/react';
-import {
-    Building2,
-    FileText,
-    MapPin,
-    Package,
-    Pencil,
-    Trash2,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
+﻿import { Link, usePage } from '@inertiajs/react';
+import { Eye, QrCode } from 'lucide-react';
+
 import { Checkbox } from '@/components/ui/checkbox';
 import { withReturnTo } from '@/lib/asset-return';
-import { StatusBadge, TipeBadge } from '@/lib/asset-status';
-import { LEVEL_SHORT } from '@/lib/classification-levels';
 import { cn } from '@/lib/utils';
-import { edit, show } from '@/routes/tenant/assets';
+import { labels, show } from '@/routes/tenant/assets';
 import type { ClassificationLevel } from '@/types/classification';
+
+import { assetTypeLabel, StatusPill } from './status-pill';
 import type { Asset } from './types';
 
 /**
- * Kartu aset - komponen tanda tangan sistem (DESIGN.md Â§7).
- * Hierarki baca: status â†’ nama â†’ kode (mono) â†’ lokasi/departemen.
- * Chain klasifikasi scope-relative (ADR 0002): hanya level di bawah
- * scope, kode mono-first, wrap dua baris - truncation tidak pernah
- * mengenai kode.
+ * Kartu bento aset (gaya Stitch "Data Aset"): kepala kode + status, nama
+ * 14px + merek, lalu grid dua kolom Tipe & Klasifikasi / Lokasi & PIC, dan
+ * kaki aksi Lihat Detail + Cetak Label. Pilihan kartu tetap memakai
+ * checkbox yang sama dengan tabel.
  */
 export function AssetCard({
     asset,
     selected,
     scopeLevel,
     onSelect,
-    onDelete,
 }: {
     asset: Asset;
     selected: boolean;
     scopeLevel: ClassificationLevel | null;
     onSelect: () => void;
-    onDelete: () => void;
 }) {
-    const byLevel = {
-        group: asset.asset_group,
-        category: asset.asset_category,
-        cluster: asset.asset_cluster,
-        'sub-cluster': asset.asset_sub_cluster,
-    };
+    const page = usePage().props as { tenant?: { code: string } | null };
+    const tenantCode = page.tenant?.code;
+
     const order: ClassificationLevel[] = [
         'group',
         'category',
         'cluster',
         'sub-cluster',
     ];
+    const byLevel: Record<ClassificationLevel, Asset['asset_group']> = {
+        group: asset.asset_group,
+        category: asset.asset_category,
+        cluster: asset.asset_cluster,
+        'sub-cluster': asset.asset_sub_cluster,
+    };
     const chainLevels = scopeLevel
         ? order.slice(order.indexOf(scopeLevel) + 1)
         : order;
-    const chainParts = chainLevels
-        .map((level) => {
-            const node = byLevel[level];
+    const classification =
+        chainLevels.map((level) => byLevel[level]).find(Boolean) ?? null;
 
-            return node
-                ? {
-                      key: level,
-                      code: node.code,
-                      name: node.name,
-                      label: LEVEL_SHORT[level],
-                  }
-                : null;
-        })
-        .filter((p) => p !== null);
-
-    const photoUrl = asset.photo_url?.[0] ?? null;
+    const brandModel =
+        [asset.brand, asset.model].filter(Boolean).join(' ') || '-';
     const isDisposed = asset.status === 'DSP';
 
     return (
         <article
             aria-label={asset.kode_asset ?? 'Aset tanpa kode'}
             className={cn(
-                'group relative flex gap-3 rounded-lg border border-border bg-card p-3 transition-[border-color,background-color] duration-200',
+                'group flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-4 transition-colors',
                 'hover:border-border-strong',
-                selected && 'bg-primary-muted border-primary-muted-border',
+                selected && 'border-primary-muted-border bg-primary-muted',
                 isDisposed && 'opacity-70 saturate-[0.6]',
             )}
         >
-            {/* Pilihan - target 44px, jelas di kedua tema */}
-            <label className="flex shrink-0 cursor-pointer items-start pt-0.5">
-                <Checkbox
-                    checked={selected}
-                    onCheckedChange={onSelect}
-                    aria-label={`Pilih ${asset.kode_asset ?? asset.id}`}
-                    className="size-5"
-                />
-            </label>
-
-            {/* Thumbnail - identitas visual, bukan spanduk */}
-            <Link
-                href={withReturnTo(show.url({ asset: asset.id }))}
-                aria-hidden={photoUrl ? undefined : true}
-                tabIndex={photoUrl ? undefined : -1}
-                className="block size-12 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-sunken "
-            >
-                {photoUrl ? (
-                    <img
-                        src={photoUrl}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover"
-                    />
-                ) : (
-                    <span className="flex size-full items-center justify-center text-muted-foreground">
-                        <Package
-                            aria-hidden
-                            className="size-5"
-                            strokeWidth={1.5}
+            <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                    <label className="flex min-w-0 cursor-pointer items-center gap-2">
+                        <Checkbox
+                            checked={selected}
+                            onCheckedChange={onSelect}
+                            aria-label={`Pilih ${asset.kode_asset ?? asset.id}`}
+                            className="size-4"
                         />
-                    </span>
-                )}
-            </Link>
-
-            {/* Badan kartu */}
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                        <Link
-                            href={withReturnTo(show.url({ asset: asset.id }))}
-                            className="block truncate text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                        >
-                            {asset.item?.name ?? 'Tanpa nama'}
-                        </Link>
-                        <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
+                        <span className="truncate font-mono text-[12px] text-foreground tabular-nums">
                             {asset.kode_asset ?? '-'}
-                        </p>
-                    </div>
-                    <div className="flex shrink-0 flex-col items-end gap-1">
-                        <StatusBadge value={asset.status} withIcon={false} />
-                        <TipeBadge value={asset.asset_type} />
-                    </div>
+                        </span>
+                    </label>
+                    <StatusPill value={asset.status} />
                 </div>
 
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                    {[asset.brand, asset.model].filter(Boolean).join(' Â· ')}
-                    {asset.serial_number && ` Â· SN ${asset.serial_number}`}
-                </p>
-
-                {chainParts.length > 0 && (
-                    <p
-                        aria-label="Klasifikasi"
-                        className="line-clamp-2 text-xs leading-relaxed break-words text-muted-foreground"
+                <div className="min-w-0">
+                    <Link
+                        href={withReturnTo(show.url({ asset: asset.id }))}
+                        className="block truncate text-[14px] leading-tight font-semibold text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
-                        {chainParts.map((part) => (
-                            <span
-                                key={part.key}
-                                className="mr-2 inline-flex items-baseline gap-1"
-                            >
-                                {part.code && (
-                                    <span className="font-mono font-semibold text-foreground/80">
-                                        {part.code}
-                                    </span>
-                                )}
-                                <span>{part.name}</span>
-                                <span className="text-muted-foreground/70">
-                                    {part.label}
-                                </span>
-                            </span>
-                        ))}
-                    </p>
-                )}
-
-                <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                    <div className="flex min-w-0 flex-col gap-0.5 text-xs text-muted-foreground">
-                        <span className="inline-flex min-w-0 items-center gap-1.5">
-                            <MapPin aria-hidden className="size-3.5 shrink-0" />
-                            <span className="truncate">
-                                {asset.location?.name ?? '-'}
-                            </span>
-                        </span>
-                        <span className="inline-flex min-w-0 items-center gap-1.5">
-                            <Building2
-                                aria-hidden
-                                className="size-3.5 shrink-0"
-                            />
-                            <span className="truncate">
-                                {asset.department?.nama_department ?? '-'}
-                            </span>
-                        </span>
+                        {asset.item?.name ?? 'Tanpa nama'}
+                    </Link>
+                    <div className="mt-0.5 truncate text-[12px] text-muted-foreground">
+                        {brandModel}
                     </div>
-
-                    {/* Aksi selalu terlihat - target 44px */}
-                    <span className="flex shrink-0 items-center gap-0.5">
-                        <Link
-                            href={withReturnTo(show.url({ asset: asset.id }))}
-                        >
-                            <Button
-                                variant="soft-secondary"
-                                size="icon"
-                                aria-label="Lihat detail"
-                                className="size-9 rounded-md hover:bg-accent"
-                            >
-                                <FileText className="size-4" />
-                            </Button>
-                        </Link>
-                        <Link
-                            href={withReturnTo(edit.url({ asset: asset.id }))}
-                        >
-                            <Button
-                                variant="soft-secondary"
-                                size="icon"
-                                aria-label="Ubah aset"
-                                className="size-9 rounded-md hover:bg-accent"
-                            >
-                                <Pencil className="size-4" />
-                            </Button>
-                        </Link>
-                        <Button
-                            variant="soft-secondary"
-                            size="icon"
-                            aria-label="Hapus aset"
-                            onClick={onDelete}
-                            className="size-9 rounded-md hover:bg-accent hover:text-destructive"
-                        >
-                            <Trash2 className="size-4 text-destructive" />
-                        </Button>
-                    </span>
                 </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-1 text-[12px]">
+                    <div className="min-w-0">
+                        <div className="text-[11px] text-subtle">
+                            Tipe &amp; Klasifikasi
+                        </div>
+                        <div className="truncate font-medium text-ink-body">
+                            {assetTypeLabel(asset.asset_type) ?? '-'}
+                        </div>
+                        <div className="truncate text-[11px] text-muted-foreground">
+                            {classification?.name ?? '-'}
+                        </div>
+                    </div>
+                    <div className="min-w-0">
+                        <div className="text-[11px] text-subtle">
+                            Lokasi &amp; PIC
+                        </div>
+                        <div className="truncate font-medium text-foreground">
+                            {asset.location?.name ?? '-'}
+                        </div>
+                        <div className="truncate text-[11px] text-muted-foreground">
+                            {asset.department?.nama_department ?? '-'}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5">
+                <Link
+                    href={withReturnTo(show.url({ asset: asset.id }))}
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-sunken px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                    <Eye
+                        aria-hidden="true"
+                        className="size-[15px] text-muted-foreground"
+                    />
+                    <span>Lihat Detail</span>
+                </Link>
+                {tenantCode ? (
+                    <Link
+                        href={labels.url(
+                            { tenant: tenantCode },
+                            { query: { ids: [asset.id] } },
+                        )}
+                        className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-[12px] font-medium text-ink-body transition-colors hover:bg-surface-sunken focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                        <QrCode
+                            aria-hidden="true"
+                            className="size-[15px] text-muted-foreground"
+                        />
+                        <span>Cetak Label</span>
+                    </Link>
+                ) : null}
             </div>
         </article>
     );
 }
-

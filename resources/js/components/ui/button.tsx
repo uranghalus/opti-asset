@@ -25,6 +25,10 @@ const buttonVariants = cva(
           "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:bg-primary/95",
         "soft-secondary":
           "border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground",
+        /* CTA sorotan oranye (DESIGN.md v3 — accent-brand #FF7A45 untuk aksi
+           utama; teks near-black agar kontras teks ≥ 4.5:1). */
+        brand:
+          "bg-accent-brand text-accent-brand-ink shadow-xs hover:bg-accent-brand-hover active:bg-accent-brand-hover/90",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3 sm:min-h-[36px] min-h-[44px]",

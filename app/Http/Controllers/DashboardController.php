@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Asset;
 use App\Models\AssetDisposal;
 use App\Models\AssetGroup;
@@ -126,6 +127,69 @@ class DashboardController extends Controller
         $totalForScore = max($totalAssets, 1);
         $integrityScore = round(($classifiedCount / $totalForScore) * 100);
 
+        // Kondisi fisik aset — hanya tiga nilai yang dipakai form aset; sisa
+        // (null/kosong) tetap dihitung sebagai "Tidak dicatat" agar total
+        // persentase tidak menyesatkan.
+        /**
+         * @var array<string, int|string> $conditionCounts
+         */
+        $conditionCounts = Asset::query()
+            ->selectRaw('`condition` as asset_condition, count(*) as total')
+            ->groupBy('condition')
+            ->pluck('total', 'asset_condition')
+            ->toArray();
+
+        $conditionBreakdown = collect(['Baik', 'Rusak Ringan', 'Rusak Berat'])
+            ->map(fn (string $condition): array => [
+                'condition' => $condition,
+                'count' => (int) ($conditionCounts[$condition] ?? 0),
+            ]);
+
+        $uncataloguedCondition = (int) ($conditionCounts[''] ?? 0);
+
+        if ($uncataloguedCondition > 0) {
+            $conditionBreakdown->push([
+                'condition' => 'Tidak dicatat',
+                'count' => $uncataloguedCondition,
+            ]);
+        }
+
+        $recentActivity = ActivityLog::query()
+            ->latest()
+            ->take(5)
+            ->get(['id', 'action', 'subject_type', 'subject_label', 'user_name', 'created_at'])
+            ->map(fn (ActivityLog $log): array => [
+                'id' => $log->id,
+                'action' => $log->action,
+                'subject_type' => class_basename($log->subject_type),
+                'subject_label' => $log->subject_label,
+                'user_name' => $log->user_name,
+                'date' => $log->created_at?->toIso8601String(),
+            ])
+            ->toArray();
+
+        // Baris persetujuan mutasi untuk panel workspace bawah.
+        $pendingTransferRows = AssetTransfer::query()
+            ->where('status', 'pending')
+            ->with([
+                'asset:id,kode_asset,item_id',
+                'asset.item:id,name',
+                'fromLocation:id,name',
+                'toLocation:id,name',
+            ])
+            ->latest()
+            ->take(5)
+            ->get()
+            ->map(fn (AssetTransfer $t): array => [
+                'id' => $t->id,
+                'asset_kode' => $t->asset?->kode_asset ?? '—',
+                'asset_name' => $t->asset?->item?->name,
+                'from' => $t->fromLocation->name ?? '—',
+                'to' => $t->toLocation->name ?? '—',
+                'date' => $t->created_at->toIso8601String(),
+            ])
+            ->toArray();
+
         $warrantyAlerts = $this->getWarrantyAlerts();
 
         return Inertia::render('dashboard', [
@@ -144,15 +208,18 @@ class DashboardController extends Controller
             'asset_by_classification' => $assetByClassification,
             'asset_by_type' => $assetByType,
             'asset_by_location' => $assetByLocation,
+            'condition_breakdown' => $conditionBreakdown->all(),
             'recent_transfers' => $recentTransfers,
+            'pending_transfer_rows' => $pendingTransferRows,
             'recent_disposals' => $recentDisposals,
+            'recent_activity' => $recentActivity,
             'integrity_score' => $integrityScore,
             'warranty_alerts' => $warrantyAlerts,
         ]);
     }
 
     /**
-     * @return array{expired: int, expiring_soon: int, expiring_30: int, assets: array<int, array{id: string, kode_asset: string|null, brand: string|null, model: string|null, warranty_expire: string, days_until: int}>}
+     * @return array{expired: int, expiring_soon: int, expiring_30: int, assets: array<int, array{id: string, kode_asset: string|null, name: string|null, brand: string|null, model: string|null, asset_type: string|null, asset_type_label: string, location: string|null, condition: string|null, warranty_expire: string, days_until: int}>}
      */
     private function getWarrantyAlerts(): array
     {
@@ -172,14 +239,24 @@ class DashboardController extends Controller
         $assets = Asset::query()
             ->whereNotNull('warranty_expire')
             ->where('warranty_expire', '<=', $thirtyDays)
+            ->with(['item:id,name', 'location:id,name'])
             ->orderBy('warranty_expire')
             ->take(10)
-            ->get(['id', 'kode_asset', 'brand', 'model', 'warranty_expire'])
+            ->get(['id', 'kode_asset', 'item_id', 'brand', 'model', 'asset_type', 'location_id', 'condition', 'warranty_expire'])
             ->map(fn (Asset $asset): array => [
                 'id' => $asset->id,
                 'kode_asset' => $asset->kode_asset,
+                'name' => $asset->item?->name ?? $asset->brand ?? $asset->model,
                 'brand' => $asset->brand,
                 'model' => $asset->model,
+                'asset_type' => $asset->asset_type,
+                'asset_type_label' => match ($asset->asset_type) {
+                    'fixed_asset' => 'Aktiva Tetap',
+                    'equipment' => 'Peralatan',
+                    default => 'Tidak ditentukan',
+                },
+                'location' => $asset->location?->name,
+                'condition' => $asset->condition,
                 'warranty_expire' => $asset->warranty_expire->toIso8601String(),
                 'days_until' => (int) round($now->diffInDays($asset->warranty_expire)),
             ])

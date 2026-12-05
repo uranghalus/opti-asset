@@ -27,8 +27,8 @@ export function NavMain({ groups = [] }: { groups: SidebarNavGroup[] }) {
 
     const tenantUrl = (url: string) => {
         if (!tenantCode) {
-return url;
-}
+            return url;
+        }
 
         const cleanUrl = url.startsWith('/') ? url.slice(1) : url;
 
@@ -53,48 +53,39 @@ return url;
 
     const isActiveRoute = (item: SidebarNavItem): boolean => {
         if (item.url && isCurrentUrl(tenantUrl(item.url))) {
-return true;
-}
+            return true;
+        }
 
         if (item.items) {
-return item.items.some(isActiveRoute);
-}
+            return item.items.some(isActiveRoute);
+        }
 
         return false;
     };
 
-    const activeItemStyles = (
-        'bg-gradient-to-r from-[#2D82B7] to-[#2571A1] text-white shadow-[0_8px_20px_-4px_rgba(45,130,183,0.45),inset_0_1px_1px_rgba(255,255,255,0.35)]'
-    );
-    const inactiveItemStyles = (
-        'text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_2px_8px_rgba(0,0,0,0.03)] dark:hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_4px_12px_rgba(0,0,0,0.2)] hover:-translate-y-0.5'
-    );
-    const itemBaseStyles = (
-        'group/nav-item relative h-11 w-full justify-start gap-3 rounded-2xl px-3 text-xs font-bold transition-all duration-300 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'
-    );
-    const iconBaseStyles = (
-        'flex size-7 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-data-[collapsible=icon]:size-8'
-    );
-    const iconActiveStyles = (
-        'bg-white/20 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]'
-    );
-    const iconInactiveStyles = (
-        'bg-slate-200/70 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 group-hover/nav-item:bg-[#2D82B7]/15 group-hover/nav-item:text-[#2D82B7] dark:group-hover/nav-item:text-sky-300'
-    );
+    // DESIGN.md v3 — nav item: baris 36px radius-md; aktif = primary-muted
+    // + border + teks primary (bukan blok filled/gradient); hover = accent
+    // polos tanpa lift/shadow.
+    const activeItemStyles =
+        'bg-primary-muted text-primary border border-primary-muted-border';
+    const inactiveItemStyles =
+        'text-muted-foreground hover:bg-accent hover:text-foreground';
+    const itemBaseStyles =
+        'group/nav-item relative h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-sm font-medium transition-colors duration-150 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0';
 
-    const renderIcon = (icon: LucideIcon | undefined, active: boolean) => {
+    const renderIcon = (icon: LucideIcon | undefined) => {
         if (!icon) {
-return null;
-}
+            return null;
+        }
 
         const Icon = icon;
 
         return (
-            <div className={cn(iconBaseStyles, active ? iconActiveStyles : iconInactiveStyles)}>
-                <Icon
-                    className="size-4 transition-transform duration-300 group-hover/nav-item:scale-110"
-                />
-            </div>
+            <Icon
+                aria-hidden="true"
+                className="size-4 shrink-0"
+                strokeWidth={2}
+            />
         );
     };
 
@@ -103,18 +94,15 @@ return null;
         href: string,
         active: boolean,
     ) => (
-        <Link href={href} prefetch className="flex items-center w-full">
-            {renderIcon(item.icon, active)}
-            <span
-                className={cn(
-                    'truncate text-xs tracking-tight font-bold group-data-[collapsible=icon]:hidden',
-                )}
-            >
+        <Link href={href} prefetch className="flex w-full items-center">
+            {renderIcon(item.icon)}
+            <span className="truncate text-sm font-medium group-data-[collapsible=icon]:hidden">
                 {item.title}
             </span>
             {active && (
                 <span
-                    className="ml-auto size-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] group-data-[collapsible=icon]:hidden"
+                    aria-hidden="true"
+                    className="ml-auto size-1.5 rounded-full bg-primary group-data-[collapsible=icon]:hidden"
                 />
             )}
         </Link>
@@ -162,7 +150,7 @@ return null;
 
                 <SidebarMenuSub
                     className={cn(
-                        'pl-3 ml-5 border-l border-border',
+                        'ml-4 border-l border-border pl-3',
                         isCollapse ? 'hidden' : '',
                     )}
                 >
@@ -171,21 +159,23 @@ return null;
                         const subActive = isCurrentUrl(subHref);
 
                         return (
-                            <SidebarMenuSubItem
-                                key={sub.title ?? subIndex}
-                            >
+                            <SidebarMenuSubItem key={sub.title ?? subIndex}>
                                 <SidebarMenuSubButton
                                     asChild
                                     isActive={subActive}
                                     className={cn(
-                                        'rounded-md px-2 py-1 text-xs font-bold transition-all duration-200',
+                                        'rounded-md px-2 py-1.5 text-sm font-medium transition-colors duration-150',
                                         subActive
-                                            ? 'bg-primary/5 text-primary'
+                                            ? 'bg-primary-muted text-primary'
                                             : '',
                                     )}
                                 >
-                                    <Link href={subHref} prefetch className="block w-full">
-                                        <span className="truncate text-xs tracking-tight font-bold">
+                                    <Link
+                                        href={subHref}
+                                        prefetch
+                                        className="block w-full"
+                                    >
+                                        <span className="truncate text-sm font-medium">
                                             {sub.title}
                                         </span>
                                     </Link>
@@ -199,12 +189,11 @@ return null;
     };
 
     const renderItem = (item: SidebarNavItem, index: number) => {
-        const hasChildren =
-            Array.isArray(item.items) && item.items.length > 0;
+        const hasChildren = Array.isArray(item.items) && item.items.length > 0;
 
         if (!hasChildren) {
-return renderLeafItem(item, index);
-}
+            return renderLeafItem(item, index);
+        }
 
         return renderCollapsibleItem(item, index);
     };
@@ -213,16 +202,17 @@ return renderLeafItem(item, index);
         <>
             {visibleGroups.map((group, groupIndex) => (
                 <SidebarGroup key={group.title} className="px-2.5 py-1">
-                    <SidebarGroupLabel className="mt-2 mb-1.5 h-auto px-3 py-0 text-[10px] font-extrabold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+                    <SidebarGroupLabel className="mt-2 mb-1.5 h-auto px-2.5 py-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                         {group.title}
                     </SidebarGroupLabel>
                     <SidebarMenu className="space-y-1">
-                        {group.items.map((item, index) => renderItem(item, index))}
+                        {group.items.map((item, index) =>
+                            renderItem(item, index),
+                        )}
                     </SidebarMenu>
 
-                    {/* Soft UI Inset Divider */}
                     {groupIndex < visibleGroups.length - 1 && (
-                        <div className="mx-3 my-3 h-px bg-gradient-to-r from-transparent via-slate-200/80 to-transparent dark:via-slate-800/80" />
+                        <div className="mx-3 my-2 h-px bg-border" />
                     )}
                 </SidebarGroup>
             ))}

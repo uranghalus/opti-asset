@@ -1,45 +1,22 @@
 ﻿import { Link, usePage } from '@inertiajs/react';
-import { MoreHorizontal, Plus, ScanLine, UploadCloud } from 'lucide-react';
+import { Plus, QrCode, UploadCloud } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useCan } from '@/hooks/use-can';
 import { withReturnTo } from '@/lib/asset-return';
 import { LEVEL_SHORT } from '@/lib/classification-levels';
-import {
-    create,
-    importTemplate,
-    labels,
-    labelsBatch,
-    scan,
-} from '@/routes/tenant/assets';
+import { create, labelsBatch } from '@/routes/tenant/assets';
 import type { ClassificationLevel } from '@/types/classification';
 
-type Crumb = {
-    id: string;
-    level: ClassificationLevel;
-    code: string | null;
-    name: string;
-};
-
 /**
- * Kepala halaman Aset - identitas scope sekali di sini (ADR 0001):
- * induk scope sebagai eyebrow, node aktif sebagai H1 (+ kode mono + label
- * level). Baris kedua = hitungan hasil, bukan pengulangan scope.
- * Navigasi/import tidak berubah.
+ * Kepala halaman Aset (gaya Stitch "Data Aset"): eyebrow seksi + judul 24px,
+ * baris hitungan sebaris, dan aksi utama kanan (Impor Spreadsheet, Cetak
+ * Label Massal, Tambah Aset). Navigasi drill-down tetap lewat breadcrumb.
  */
 export function AssetsPageHeader({
     selectedCount,
-    selectedIds,
     total,
     activeFilterCount,
-    breadcrumb,
     scopeNode,
     descendantFallback,
     onToggleDrawer,
@@ -49,7 +26,12 @@ export function AssetsPageHeader({
     selectedIds: string[];
     total: number;
     activeFilterCount: number;
-    breadcrumb: Crumb[];
+    breadcrumb: Array<{
+        id: string;
+        level: ClassificationLevel;
+        code: string | null;
+        name: string;
+    }>;
     scopeNode: {
         level: ClassificationLevel;
         name: string;
@@ -60,181 +42,128 @@ export function AssetsPageHeader({
     onOpenImport: () => void;
 }) {
     const { can } = useCan();
-    const page = usePage().props as { tenant?: { code: string } | null };
+    const page = usePage().props as {
+        tenant?: { code: string; name?: string } | null;
+    };
     const tenantCode = page.tenant?.code;
+    const tenantName = page.tenant?.name ?? null;
     const canCreate = can('asset.create');
-    const parents = breadcrumb.slice(0, -1);
     const scopeCode = scopeNode?.code ?? null;
     const scopeLevelLabel = scopeNode ? LEVEL_SHORT[scopeNode.level] : null;
 
     return (
         <header
             aria-label="Kendali aset"
-            className="rounded-xl border border-border bg-card shadow-[var(--shadow-sticky)]"
+            className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center print:break-inside-avoid"
         >
-            <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="min-w-0">
-                    {parents.length > 0 ? (
-                        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs font-medium tracking-wide text-muted-foreground">
-                            {parents.map((c, i) => (
-                                <span
-                                    key={c.id}
-                                    className="inline-flex min-w-0 items-center gap-1.5"
-                                >
-                                    {i > 0 && (
-                                        <span
-                                            aria-hidden
-                                            className="text-muted-foreground/50"
-                                        >
-                                            /
-                                        </span>
-                                    )}
-                                    <span className="truncate">{c.name}</span>
-                                </span>
-                            ))}
-                        </p>
-                    ) : (
-                        <p className="text-xs font-medium tracking-wide text-muted-foreground">
-                            Semua aset
-                        </p>
-                    )}
-                    <h1 className="mt-0.5 flex min-w-0 items-baseline gap-2 text-2xl font-bold tracking-[-0.02em] text-foreground">
+            <div className="flex min-w-0 flex-col gap-1">
+                <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold tracking-wider text-accent-brand uppercase">
+                        01 / Inventaris Fisik
+                    </span>
+                    <span aria-hidden className="text-subtle">
+                        •
+                    </span>
+                    <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase tabular-nums">
+                        Sync: Real-time
+                    </span>
+                </div>
+
+                <div className="flex min-w-0 flex-wrap items-baseline gap-3">
+                    <h1 className="flex min-w-0 items-baseline gap-2 text-2xl leading-[30px] font-bold tracking-tight text-foreground">
                         <span className="truncate">
-                            {scopeNode?.name ?? 'Aset'}
+                            {scopeNode?.name ?? 'Data Aset'}
                         </span>
                         {scopeCode && (
-                            <span className="shrink-0 rounded-md bg-surface-sunken px-1.5 py-0.5 font-mono text-sm font-semibold text-muted-foreground dark:bg-muted dark:text-muted-foreground">
+                            <span className="shrink-0 rounded-md bg-surface-sunken px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
                                 {scopeCode}
                             </span>
                         )}
                         {scopeLevelLabel && (
-                            <span className="shrink-0 text-sm font-medium text-muted-foreground">
+                            <span className="shrink-0 text-xs font-medium text-muted-foreground">
                                 {scopeLevelLabel}
                             </span>
                         )}
                     </h1>
+
                     <p
                         aria-live="polite"
-                        className="mt-1 text-sm text-muted-foreground"
+                        className="min-w-0 text-[13px] text-muted-foreground"
                     >
                         <span className="font-semibold text-foreground tabular-nums">
                             {total}
                         </span>{' '}
-                        aset
+                        unit aset terkelola
+                        {tenantName ? (
+                            <>
+                                {' '}
+                                di{' '}
+                                <span className="font-medium text-foreground">
+                                    {tenantName}
+                                </span>
+                            </>
+                        ) : (
+                            '.'
+                        )}
                         {descendantFallback && (
-                            <span className="ml-2 rounded-sm bg-surface-sunken px-1.5 py-0.5 text-xs font-medium text-muted-foreground dark:bg-muted dark:text-muted-foreground">
-                                termasuk aset di sub-scope
+                            <span className="ml-2 rounded-sm bg-surface-sunken px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                                termasuk aset sub-scope
                             </span>
                         )}
                         {activeFilterCount > 0 &&
-                            ` Â· ${activeFilterCount} filter aktif`}
-                        {selectedCount > 0 && ` Â· ${selectedCount} dipilih`}
+                            ` · ${activeFilterCount} filter aktif`}
+                        {selectedCount > 0 && ` · ${selectedCount} dipilih`}
                     </p>
                 </div>
+            </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    <Button
-                        variant="outline"
-                        onClick={onToggleDrawer}
-                        className="lg:hidden"
-                    >
-                        Indeks klasifikasi
-                    </Button>
+            <div className="flex shrink-0 flex-wrap items-center gap-2 print:hidden">
+                <Button
+                    variant="outline"
+                    onClick={onToggleDrawer}
+                    className="h-9 rounded-lg border-border bg-card px-3.5 text-[13px] font-medium text-foreground hover:bg-background xl:hidden"
+                >
+                    Indeks klasifikasi
+                </Button>
 
-                    {tenantCode && (
-                        <Link href={scan.url({ tenant: tenantCode })}>
-                            <Button
-                                variant="outline"
-                                aria-label="Pindai barcode aset"
+                {canCreate && (
+                    <>
+                        <Button
+                            variant="outline"
+                            onClick={onOpenImport}
+                            className="h-9 gap-1.5 rounded-lg border-border bg-card px-3.5 text-[13px] font-medium text-foreground hover:bg-background"
+                        >
+                            <UploadCloud className="size-[17px] text-muted-foreground" />
+                            Impor Spreadsheet
+                        </Button>
+
+                        {tenantCode && (
+                            <Link
+                                href={labelsBatch.url({ tenant: tenantCode })}
                             >
-                                <ScanLine className="size-4 text-primary" />
-                                Pindai
-                            </Button>
-                        </Link>
-                    )}
-
-                    {canCreate && (
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
                                 <Button
                                     variant="outline"
-                                    size="icon"
-                                    aria-label="Aksi lainnya"
+                                    className="h-9 gap-1.5 rounded-lg border-border bg-card px-3.5 text-[13px] font-medium text-foreground hover:bg-background"
                                 >
-                                    <MoreHorizontal className="size-4" />
+                                    <QrCode className="size-[17px] text-muted-foreground" />
+                                    Cetak Label Massal
                                 </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent
-                                align="end"
-                                className="min-w-[220px]"
-                            >
-                                <DropdownMenuLabel>Impor</DropdownMenuLabel>
-                                <DropdownMenuItem
-                                    disabled={!tenantCode}
-                                    onClick={() => {
-                                        if (!tenantCode) return;
-                                        window.open(
-                                            importTemplate.url({
-                                                tenant: tenantCode,
-                                            }),
-                                            '_blank',
-                                        );
-                                    }}
-                                >
-                                    <UploadCloud className="size-4" />
-                                    Unduh template
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={onOpenImport}>
-                                    <UploadCloud className="size-4" />
-                                    Import spreadsheet
-                                </DropdownMenuItem>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuLabel>
-                                    Label barcode
-                                </DropdownMenuLabel>
-                                <DropdownMenuItem
-                                    disabled={selectedCount === 0}
-                                    asChild
-                                >
-                                    <Link
-                                        href={
-                                            selectedCount > 0 && tenantCode
-                                                ? labels.url(
-                                                      { tenant: tenantCode },
-                                                      { query: { ids: selectedIds } },
-                                                  )
-                                                : '#'
-                                        }
-                                    >
-                                        Cetak yang dipilih
-                                    </Link>
-                                </DropdownMenuItem>
-                                {tenantCode && (
-                                    <DropdownMenuItem asChild>
-                                        <Link
-                                            href={labelsBatch.url({
-                                                tenant: tenantCode,
-                                            })}
-                                        >
-                                            Cetak massal
-                                        </Link>
-                                    </DropdownMenuItem>
-                                )}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    )}
+                            </Link>
+                        )}
 
-                    {canCreate && tenantCode && (
-                        <Link href={withReturnTo(create.url({ tenant: tenantCode }))}>
-                            <Button className="gap-2 px-4 font-semibold">
-                                <Plus className="size-4" />
-                                Tambah aset
+                        <Link
+                            href={withReturnTo(
+                                create.url({ tenant: tenantCode as string }),
+                            )}
+                        >
+                            <Button className="h-9 gap-1.5 rounded-lg bg-primary px-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary-hover">
+                                <Plus className="size-[17px]" />
+                                Tambah Aset
                             </Button>
                         </Link>
-                    )}
-                </div>
+                    </>
+                )}
             </div>
         </header>
     );
 }
-

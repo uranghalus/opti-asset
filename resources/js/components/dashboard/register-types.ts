@@ -45,6 +45,30 @@ export type RecentTransfer = {
     date: string;
 };
 
+/** Baris persetujuan mutasi yang masih `pending`. */
+export type PendingTransferRow = {
+    id: string;
+    asset_kode: string;
+    asset_name: string | null;
+    from: string;
+    to: string;
+    date: string;
+};
+
+export type ConditionSlice = {
+    condition: string;
+    count: number;
+};
+
+export type ActivityEntry = {
+    id: string;
+    action: string;
+    subject_type: string;
+    subject_label: string | null;
+    user_name: string | null;
+    date: string | null;
+};
+
 export type RecentDisposal = {
     id: string;
     asset_kode: string;
@@ -56,8 +80,13 @@ export type RecentDisposal = {
 export type WarrantyAsset = {
     id: string;
     kode_asset: string | null;
+    name: string | null;
     brand: string | null;
     model: string | null;
+    asset_type: string | null;
+    asset_type_label: string;
+    location: string | null;
+    condition: string | null;
     warranty_expire: string;
     days_until: number;
 };
@@ -75,8 +104,11 @@ export type DashboardPageProps = {
     asset_by_classification: ClassificationSlice[];
     asset_by_type: AssetTypeSlice[];
     asset_by_location: LocationSlice[];
+    condition_breakdown: ConditionSlice[];
     recent_transfers: RecentTransfer[];
+    pending_transfer_rows: PendingTransferRow[];
     recent_disposals: RecentDisposal[];
+    recent_activity: ActivityEntry[];
     integrity_score: number;
     warranty_alerts: WarrantyAlerts;
 };

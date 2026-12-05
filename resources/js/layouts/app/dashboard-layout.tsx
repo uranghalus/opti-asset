@@ -1,9 +1,7 @@
-import { isValidElement, type ReactNode } from 'react';
 import { usePage } from '@inertiajs/react';
-import { AppContent } from '@/components/app-content';
-import { AppShell } from '@/components/app-shell';
-import { AppSidebar } from '@/components/app-sidebar';
-import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import { isValidElement } from 'react';
+import type { ReactNode } from 'react';
+import AppSidebarLayout from '@/layouts/app/app-sidebar-layout';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 type PageLayoutMeta = {
@@ -23,6 +21,7 @@ function resolveBreadcrumbs(
     }
 
     const layout = (children.type as { layout?: unknown }).layout;
+
     if (!layout) {
         return [];
     }
@@ -43,15 +42,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     const breadcrumbs = resolveBreadcrumbs(children, props);
 
     return (
-        <AppShell variant="sidebar">
-            <AppSidebar />
-            <AppContent
-                variant="sidebar"
-                className="overflow-x-hidden bg-transparent"
-            >
-                <AppSidebarHeader breadcrumbs={breadcrumbs} />
-                {children}
-            </AppContent>
-        </AppShell>
+        <AppSidebarLayout breadcrumbs={breadcrumbs}>
+            {children}
+        </AppSidebarLayout>
     );
 }

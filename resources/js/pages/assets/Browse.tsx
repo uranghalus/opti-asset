@@ -20,10 +20,10 @@ import {
     AssetBulkDeleteDialog,
     AssetImportDialog,
 } from './components/asset-dialogs';
-import { AssetFilterBar, SelectAllBar } from './components/asset-filter-bar';
+import { AssetFilterBar } from './components/asset-filter-bar';
 import { AssetsPageHeader } from './components/asset-page-header';
+import { AssetSummaryStrip } from './components/asset-summary-strip';
 import { ClassificationSidebar } from './components/classification-sidebar';
-import { FolderChips } from './components/folder-chips';
 import { ImportResultPanel } from './components/import-result-panel';
 import type {
     Asset,
@@ -43,6 +43,7 @@ export default function Browse({ pageProps }: BrowseProps) {
         selected: serverSelected,
         breadcrumb,
         assets,
+        summary,
         unclassifiedCount,
         descendantFallback,
         items = [],
@@ -56,7 +57,7 @@ export default function Browse({ pageProps }: BrowseProps) {
         filters.asset_type ?? '',
     );
     const [departmentFilter, setDepartmentFilter] = useState(
-        filters.department,
+        filters.department ?? '',
     );
     const [locationFilter, setLocationFilter] = useState(
         filters.location ?? '',
@@ -67,14 +68,16 @@ export default function Browse({ pageProps }: BrowseProps) {
     const [selectedId, setSelectedId] = useState<string | null>(
         serverSelected?.id ?? null,
     );
+
     const [deleting, setDeleting] = useState<Asset | null>(null);
     const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
     const [selected, setSelected] = useState<Set<string>>(new Set());
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [importOpen, setImportOpen] = useState(false);
+    const [classifierHidden, setClassifierHidden] = useState(false);
     const [listView, setListView] = useLocalStorage<AssetListView>(
         'opti-asset.assets-list-view',
-        'table',
+        'cards',
     );
 
     const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -153,6 +156,7 @@ export default function Browse({ pageProps }: BrowseProps) {
                     'selected',
                     'breadcrumb',
                     'assets',
+                    'summary',
                     'unclassifiedCount',
                     'descendantFallback',
                     'items',
@@ -214,7 +218,6 @@ export default function Browse({ pageProps }: BrowseProps) {
         const p = currentParams();
         p.level = node.level;
         p.node = node.id;
-
         navigate(p);
     };
 
@@ -236,40 +239,32 @@ export default function Browse({ pageProps }: BrowseProps) {
 
     const toggleSelect = (id: string) => {
         setSelected((prev) => {
-            const n = new Set(prev);
+            const next = new Set(prev);
 
-            if (n.has(id)) {
-                n.delete(id);
-            } else if (n.size < MAX_BULK) {
-                n.add(id);
+            if (next.has(id)) {
+                next.delete(id);
+            } else if (next.size < MAX_BULK) {
+                next.add(id);
             } else {
                 toast.warning(`Maksimal ${MAX_BULK} aset per perintah.`);
             }
 
-            return n;
+            return next;
         });
     };
 
     const toggleSelectAll = () => {
-        if (allSelected) {
-            setSelected((p) => {
-                const n = new Set(p);
-                pageIds.forEach((id) => n.delete(id));
+        setSelected((prev) => {
+            const next = new Set(prev);
 
-                return n;
-            });
-        } else {
-            const avail = MAX_BULK - selected.size;
-            const toAdd = pageIds
-                .filter((id) => !selected.has(id))
-                .slice(0, Math.max(0, avail));
-            setSelected((p) => {
-                const n = new Set(p);
-                toAdd.forEach((id) => n.add(id));
+            if (allSelected) {
+                pageIds.forEach((id) => next.delete(id));
+            } else {
+                pageIds.forEach((id) => next.add(id));
+            }
 
-                return n;
-            });
-        }
+            return next;
+        });
     };
 
     const goToPage = (url: string | null) => {
@@ -296,7 +291,7 @@ export default function Browse({ pageProps }: BrowseProps) {
                 isProcessing && 'pointer-events-none opacity-60',
             )}
         >
-            <div className="mx-auto w-full max-w-[1400px] p-4 sm:p-6 lg:p-8">
+            <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
                 <div className="relative transition-all duration-200">
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-[200] -translate-x-1/2 -translate-y-1/2">
@@ -315,9 +310,14 @@ export default function Browse({ pageProps }: BrowseProps) {
                         breadcrumb={breadcrumb}
                         scopeNode={selectedNode}
                         descendantFallback={descendantFallback}
-                        onToggleDrawer={() => setDrawerOpen((v) => !v)}
+                        onToggleDrawer={() => {
+                            setClassifierHidden(false);
+                            setDrawerOpen((v) => !v);
+                        }}
                         onOpenImport={() => setImportOpen(true)}
                     />
+
+                    <AssetSummaryStrip summary={summary} />
 
                     {breadcrumb.length > 0 && (
                         <AssetBreadcrumb
@@ -331,28 +331,31 @@ export default function Browse({ pageProps }: BrowseProps) {
                         <ImportResultPanel />
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
-                        <ClassificationSidebar
-                            tree={tree}
-                            selectedId={selectedId}
-                            selectedNode={selectedNode}
-                            visibleFolders={visibleFolders}
-                            treeSearch={treeSearch}
-                            totalAssets={safeAssets.total}
-                            unclassifiedCount={unclassifiedCount ?? 0}
-                            unclassifiedLevel={
-                                (filters.initialLevel as ClassificationLevel) ||
-                                'cluster'
-                            }
-                            drawerOpen={drawerOpen}
-                            onTreeSearch={setTreeSearch}
-                            onSelect={handleNodeSelect}
-                            onClear={clearNode}
-                        />
+                    <div className="mt-4 flex flex-col items-start gap-5 xl:flex-row">
+                        {!classifierHidden && (
+                            <ClassificationSidebar
+                                tree={tree}
+                                selectedId={selectedId}
+                                selectedNode={selectedNode}
+                                visibleFolders={visibleFolders}
+                                treeSearch={treeSearch}
+                                totalAssets={safeAssets.total}
+                                unclassifiedCount={unclassifiedCount ?? 0}
+                                unclassifiedLevel={
+                                    (filters.initialLevel as ClassificationLevel) ??
+                                    'cluster'
+                                }
+                                drawerOpen={drawerOpen}
+                                onTreeSearch={setTreeSearch}
+                                onSelect={handleNodeSelect}
+                                onClear={clearNode}
+                                onCollapse={() => setClassifierHidden(true)}
+                            />
+                        )}
 
                         <section
                             aria-label="Daftar aset"
-                            className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-0"
+                            className="flex w-full min-w-0 flex-1 flex-col gap-3"
                         >
                             <AssetFilterBar
                                 search={search}
@@ -365,80 +368,60 @@ export default function Browse({ pageProps }: BrowseProps) {
                                 onClearFilters={clearFilters}
                                 assetType={
                                     assetTypeFilter as
-                                        '' | 'fixed_asset' | 'equipment'
+                                        'fixed_asset' | 'equipment' | ''
                                 }
                                 onAssetTypeChange={(v) => {
                                     setAssetTypeFilter(v);
-                                    reload(
-                                        v
-                                            ? { asset_type: v }
-                                            : { asset_type: '' },
-                                    );
+                                    reload({
+                                        asset_type: v ?? '',
+                                    });
                                 }}
                                 status={statusFilter}
                                 onStatusChange={(v) => {
                                     setStatusFilter(v);
-                                    reload(v ? { status: v } : { status: '' });
+                                    reload({ status: v });
+                                }}
+                                condition={conditionFilter}
+                                onConditionChange={(v) => {
+                                    setConditionFilter(v);
+                                    reload({ condition: v });
                                 }}
                                 locations={locations}
                                 location={locationFilter}
                                 onLocationChange={(v) => {
                                     setLocationFilter(v);
-                                    reload(
-                                        v ? { location: v } : { location: '' },
-                                    );
+                                    reload({ location: v });
                                 }}
-                                items={items ?? []}
+                                items={items}
                                 itemId={itemIdFilter}
                                 onItemIdChange={(v) => {
                                     setItemIdFilter(v);
-                                    reload(v ? { item_id: v } : { item_id: '' });
+                                    reload({ item_id: v });
                                 }}
-                                hasAssets={safeAssets.data.length > 0}
-                            />
-
-                            {selectedNode && childFolders.length > 0 && (
-                                <FolderChips
-                                    selectedNode={selectedNode}
-                                    childFolders={childFolders}
-                                    onSelect={handleNodeSelect}
-                                />
-                            )}
-
-                            <SelectAllBar
-                                allSelected={allSelected}
-                                onToggleSelectAll={toggleSelectAll}
-                                disabled={safeAssets.data.length === 0}
-                                label={
-                                    selectedNode
-                                        ? `Aset di ${breadcrumb[breadcrumb.length - 1]?.name ?? selectedNode.name}`
-                                        : 'Semua aset'
+                                view={listView}
+                                onViewChange={setListView}
+                                classifierHidden={classifierHidden}
+                                onShowClassifier={() =>
+                                    setClassifierHidden(false)
                                 }
-                                total={safeAssets.total}
-                                selectedCount={selected.size}
                             />
 
                             <AssetCardGrid
                                 assets={safeAssets}
                                 selected={selected}
+                                allSelected={allSelected}
                                 scopeLevel={
-                                    (selectedNode?.level as
-                                        ClassificationLevel | undefined) ?? null
+                                    (selectedNode?.level as ClassificationLevel) ??
+                                    null
                                 }
                                 onToggleSelect={toggleSelect}
+                                onToggleAll={toggleSelectAll}
                                 onDelete={setDeleting}
                                 search={search}
-                                canClearFilters={Boolean(
-                                    search.trim() ||
-                                    statusFilter ||
-                                    departmentFilter ||
-                                    locationFilter ||
-                                    conditionFilter,
-                                )}
+                                canClearFilters={activeFilterCount > 0}
                                 onClearFilters={clearFilters}
                                 goToPage={goToPage}
                                 view={listView}
-                                onViewChange={setListView}
                             />
                         </section>
                     </div>
@@ -449,6 +432,7 @@ export default function Browse({ pageProps }: BrowseProps) {
                 asset={deleting}
                 onClose={() => setDeleting(null)}
             />
+
             <AssetBulkDeleteDialog
                 open={bulkDeleteOpen}
                 count={selected.size}
@@ -456,6 +440,7 @@ export default function Browse({ pageProps }: BrowseProps) {
                 onOpenChange={setBulkDeleteOpen}
                 onSuccess={() => setSelected(new Set())}
             />
+
             <AssetImportDialog
                 open={importOpen}
                 items={items ?? []}
@@ -464,10 +449,10 @@ export default function Browse({ pageProps }: BrowseProps) {
 
             <AssetBulkToolbar
                 selectedCount={selected.size}
+                selectedIds={Array.from(selected)}
                 onClear={() => setSelected(new Set())}
                 onBulkDelete={() => setBulkDeleteOpen(true)}
             />
         </div>
     );
 }
-

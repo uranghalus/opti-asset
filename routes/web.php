@@ -104,6 +104,8 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::post('assets/upload', [AssetController::class, 'upload'])->name('assets.upload');
         Route::delete('assets/bulk', [AssetController::class, 'destroyBulk'])->name('assets.destroy-bulk');
         Route::get('assets/create', [AssetController::class, 'create'])->name('assets.create');
+        Route::get('assets/report', [AssetController::class, 'report'])->name('assets.report');
+        Route::get('assets/report/export', [AssetController::class, 'exportReport'])->name('assets.report.export');
         Route::get('assets/{asset}', [AssetController::class, 'show'])->name('assets.show');
         Route::get('assets/{asset}/history', [AssetHistoryController::class, 'index'])->name('assets.history');
         Route::get('assets/{asset}/edit', [AssetController::class, 'edit'])->name('assets.edit');

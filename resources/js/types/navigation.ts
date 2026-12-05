@@ -23,6 +23,12 @@ export type SidebarTeam = {
     plan: string;
 };
 
+/** Angka nyata dari shared Inertia props untuk indikator sidebar. */
+export type SidebarStats = {
+    assetCount: number;
+    pendingTransfers: number;
+};
+
 export type SidebarNavItem = {
     title: string;
     url: string;
@@ -31,12 +37,18 @@ export type SidebarNavItem = {
         resource: string;
         actions: string[];
     };
+    /** Tampilkan angka dari shared sidebar stats di ujung kanan item. */
+    countKey?: keyof SidebarStats;
+    /** Tampilkan titik status saat nilai statistik terkait lebih dari 0. */
+    alertKey?: keyof SidebarStats;
     /** Optional nested sub-items for collapsible sub-menus. */
     items?: SidebarNavItem[];
 };
 
 export type SidebarNavGroup = {
     title: string;
+    /** Sembunyikan caption grup (mis. Dashboard langsung di bawah header). */
+    hideLabel?: boolean;
     items: SidebarNavItem[];
 };
 

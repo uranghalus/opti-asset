@@ -2,6 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\AssetTransferStatus;
+use App\Models\Asset;
+use App\Models\AssetTransfer;
 use App\Models\Tenant;
 use App\Services\EmployeeSessionResolver;
 use Illuminate\Http\Request;
@@ -20,6 +23,11 @@ class HandleInertiaRequests extends Middleware
         $currentTenant = null;
         $availableTenants = collect();
 
+        $sidebarStats = [
+            'assetCount' => 0,
+            'pendingTransfers' => 0,
+        ];
+
         try {
             $activeTenant = Tenant::current();
             if ($activeTenant) {
@@ -29,6 +37,15 @@ class HandleInertiaRequests extends Middleware
                 if ($fallback) {
                     $currentTenant = $fallback->only(['id', 'code', 'name']);
                 }
+            }
+
+            if ($currentTenant !== null) {
+                $sidebarStats = [
+                    'assetCount' => Asset::query()->count(),
+                    'pendingTransfers' => AssetTransfer::query()
+                        ->where('status', AssetTransferStatus::Pending->value)
+                        ->count(),
+                ];
             }
 
             if ($user) {
@@ -85,6 +102,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'tenant' => $currentTenant,
             'availableTenants' => $availableTenants->toArray(),
+            'sidebarStats' => $sidebarStats,
             'auth' => [
                 'user' => $user
                     ? array_merge($user->toArray(), [

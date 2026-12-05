@@ -1,6 +1,15 @@
-import { Search, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+import {
+    CircleDot,
+    HeartPulse,
+    LayoutGrid,
+    MapPin,
+    RotateCcw,
+    Search,
+    Shapes,
+    Table2,
+    X,
+} from 'lucide-react';
+
 import { Input } from '@/components/ui/input';
 import {
     Select,
@@ -10,6 +19,8 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+
+import type { AssetListView } from './asset-card-grid';
 
 export type AssetType = 'fixed_asset' | 'equipment';
 
@@ -21,29 +32,53 @@ const STATUS_OPTIONS: { value: string; label: string }[] = [
     { value: 'DSP', label: 'Dihapus' },
 ];
 
+const QUICK_STATUS: { value: string; label: string; dot: string }[] = [
+    { value: 'ACT', label: 'ACT • Aktif', dot: 'bg-success' },
+    { value: 'LOAN', label: 'LOAN • Dipinjam', dot: 'bg-info' },
+    { value: 'RPR', label: 'RPR • Perbaikan', dot: 'bg-warning' },
+];
+
+const CONDITION_OPTIONS: { value: string; label: string }[] = [
+    { value: 'Baik', label: 'Baik' },
+    { value: 'Rusak Ringan', label: 'Rusak Ringan' },
+    { value: 'Rusak Berat', label: 'Rusak Berat' },
+];
+
+const VIEW_OPTIONS: {
+    value: AssetListView;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+}[] = [
+    { value: 'table', label: 'Tampilan Tabel', icon: Table2 },
+    { value: 'cards', label: 'Tampilan Bento Card', icon: LayoutGrid },
+];
+
 /**
- * Bar pencarian + panel filter (tiket 05): pencarian dominan, Tipe/Status/
- * Lokasi di dalam satu panel berlabel dengan badge jumlah filter aktif.
- * Chip di bawah bar menampilkan filter yang sedang aktif — semuanya bisa
- * dilepas satu per satu. Panel digerakkan tombol "Filter", bukan reset.
+ * Bar pencarian + filter (gaya Stitch "Data Aset"): panel ringkas tiga
+ * lapis — pencarian dominan + Reset, empat select Tipe / Lokasi / Status /
+ * Kondisi, lalu chip status cepat dan saklar tampilan Tabel / Bento Card.
  */
 export function AssetFilterBar({
     search,
     onSearchChange,
     onSearchClear,
-    activeFilterCount,
     onClearFilters,
     assetType,
     onAssetTypeChange,
     status,
     onStatusChange,
+    condition,
+    onConditionChange,
     locations,
     location,
     onLocationChange,
-    hasAssets,
     items = [],
     itemId,
     onItemIdChange,
+    view,
+    onViewChange,
+    classifierHidden,
+    onShowClassifier,
 }: {
     search: string;
     onSearchChange: (value: string) => void;
@@ -54,363 +89,281 @@ export function AssetFilterBar({
     onAssetTypeChange: (value: AssetType | '') => void;
     status: string;
     onStatusChange: (status: string) => void;
+    condition?: string;
+    onConditionChange?: (value: string) => void;
     locations: { id: string; name: string }[];
     location: string;
     onLocationChange: (value: string) => void;
-    hasAssets: boolean;
     items?: { id: string; code: string; name: string }[];
     itemId?: string;
     onItemIdChange?: (value: string) => void;
+    view: AssetListView;
+    onViewChange: (view: AssetListView) => void;
+    classifierHidden: boolean;
+    onShowClassifier: () => void;
 }) {
-    const chips: { key: string; label: string; onRemove: () => void }[] = [];
-
-    if (assetType) {
-        chips.push({
-            key: 'asset_type',
-            label: assetType === 'fixed_asset' ? 'Aktiva Tetap' : 'Peralatan',
-            onRemove: () => onAssetTypeChange(''),
-        });
-    }
-
-    if (status) {
-        chips.push({
-            key: 'status',
-            label:
-                STATUS_OPTIONS.find((s) => s.value === status)?.label ?? status,
-            onRemove: () => onStatusChange(''),
-        });
-    }
-
-    if (location) {
-        chips.push({
-            key: 'location',
-            label:
-                locations.find((loc) => loc.id === location)?.name ?? 'Lokasi',
-            onRemove: () => onLocationChange(''),
-        });
-    }
-
-    if (itemId && onItemIdChange) {
-        const item = items?.find(i => i.id === itemId);
-        chips.push({
-            key: 'item_id',
-            label: item ? `${item.code} - ${item.name}` : 'Item',
-            onRemove: () => onItemIdChange(''),
-        });
-    }
-
     return (
-        <div className="border-b border-border px-4 py-3 sm:px-5">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <div className="relative min-w-0 flex-1">
-                    <Search
-                        aria-hidden
-                        className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-                    />
+        <section
+            aria-label="Pencarian dan filter aset"
+            className="overflow-hidden rounded-xl border border-border bg-card"
+        >
+            <div className="flex items-center gap-2.5 px-3.5 py-2.5">
+                <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 size-[17px] -translate-y-1/2 text-subtle" />
                     <Input
                         value={search}
                         onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder="Cari nama, kode, serial, brand, model…"
+                        placeholder="Cari kode aset, nama, merek, atau barcode..."
                         aria-label="Cari aset"
-                        className="h-11 rounded-md pr-12 pl-10 text-sm"
+                        className="h-9 rounded-lg border-border bg-background pr-12 pl-9 text-[13px] placeholder:text-subtle focus-visible:bg-card"
                     />
                     {search ? (
                         <button
                             type="button"
                             onClick={onSearchClear}
                             aria-label="Bersihkan pencarian"
-                            className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-sunken hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                         >
-                            <X className="size-4" />
+                            <X className="size-3.5" />
                         </button>
-                    ) : null}
+                    ) : (
+                        <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 items-center rounded-sm border border-border bg-card px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+                            ⌘F
+                        </kbd>
+                    )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
-                    {hasAssets && (
-                        <div className="flex items-center gap-1.5">
-                            {/* Tipe tetap tersedia cepat di luar panel. */}
-                            <Select
-                                value={assetType || 'all'}
-                                onValueChange={(v) =>
-                                    onAssetTypeChange(
-                                        v === 'all' ? '' : (v as AssetType),
-                                    )
-                                }
-                            >
-                                <SelectTrigger
-                                    className="h-9 w-[130px]"
-                                    aria-label="Filter tipe aset"
-                                >
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">
-                                        Semua Tipe
-                                    </SelectItem>
-                                    <SelectItem value="fixed_asset">
-                                        Aktiva Tetap
-                                    </SelectItem>
-                                    <SelectItem value="equipment">
-                                        Peralatan
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
-
-                            <FilterPanelButton
-                                status={status}
-                                onStatusChange={onStatusChange}
-                                locations={locations}
-                                location={location}
-                                onLocationChange={onLocationChange}
-                                activeFilterCount={activeFilterCount}
-                                items={items}
-                                itemId={itemId}
-                                onItemIdChange={onItemIdChange}
-                            />
-                        </div>
-                    )}
-                    {activeFilterCount > 0 && (
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            onClick={onClearFilters}
-                            className="size-10 rounded-md"
-                            aria-label="Reset semua saringan"
-                        >
-                            <X className="size-4" />
-                        </Button>
-                    )}
-                </div>
-            </div>
-
-            {(chips.length > 0 || Boolean(search)) && (
-                <div
-                    aria-label="Filter aktif"
-                    className="mt-2.5 flex flex-wrap items-center gap-1.5"
-                >
-                    {Boolean(search) && (
-                        <button
-                            type="button"
-                            onClick={onSearchClear}
-                            className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-border bg-surface-sunken px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:bg-muted"
-                        >
-                            “{search}”
-                            <X className="size-3" aria-hidden />
-                        </button>
-                    )}
-                    {chips.map((chip) => (
-                        <button
-                            key={chip.key}
-                            type="button"
-                            onClick={chip.onRemove}
-                            className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-border bg-surface-sunken px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:bg-muted"
-                        >
-                            {chip.label}
-                            <X className="size-3" aria-hidden />
-                            <span className="sr-only">— hapus filter</span>
-                        </button>
-                    ))}
-                    {chips.length > 1 && (
-                        <button
-                            type="button"
-                            onClick={onClearFilters}
-                            className="inline-flex h-7 items-center rounded-sm px-2 text-xs font-medium text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                        >
-                            Bersihkan semua
-                        </button>
-                    )}
-                </div>
-            )}
-        </div>
-    );
-}
-
-/** Tombol + popover panel filter berlabel (Status, Lokasi). */
-function FilterPanelButton({
-    status,
-    onStatusChange,
-    locations,
-    location,
-    onLocationChange,
-    activeFilterCount,
-    items = [],
-    itemId,
-    onItemIdChange,
-}: {
-    status: string;
-    onStatusChange: (status: string) => void;
-    locations: { id: string; name: string }[];
-    location: string;
-    onLocationChange: (value: string) => void;
-    activeFilterCount: number;
-    items?: { id: string; code: string; name: string }[];
-    itemId?: string;
-    onItemIdChange?: (value: string) => void;
-}) {
-    const panelCount = (status ? 1 : 0) + (location ? 1 : 0) + (itemId ? 1 : 0);
-
-    return (
-        <details className="group relative">
-            <summary
-                className={cn(
-                    'inline-flex h-9 cursor-pointer list-none items-center gap-2 rounded-md border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors',
-                    'hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                    'marker:hidden [&::-webkit-details-marker]:hidden',
-                )}
-            >
-                Filter
-                {activeFilterCount > 0 && (
-                    <span className="rounded-sm bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground tabular-nums">
-                        {activeFilterCount}
-                    </span>
-                )}
-            </summary>
-            <div className="absolute right-0 z-30 mt-2 w-72 rounded-lg border border-border bg-card p-4 shadow-overlay">
-                <p className="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    Filter
-                </p>
-                <div className="flex flex-col gap-3">
-                    {onItemIdChange && (
-                        <label className="flex flex-col gap-1">
-                            <span className="text-xs font-medium text-foreground">
-                                Item
-                            </span>
-                            <Select
-                                value={itemId || 'all'}
-                                onValueChange={(v) => onItemIdChange(v === 'all' ? '' : v)}
-                            >
-                                <SelectTrigger className="h-9" aria-label="Filter item">
-                                    <SelectValue placeholder="Semua Item" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">Semua Item</SelectItem>
-                                    {items.map((it) => (
-                                        <SelectItem key={it.id} value={it.id}>
-                                            {it.code} - {it.name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </label>
-                    )}
-                    <label className="flex flex-col gap-1">
-                        <span className="text-xs font-medium text-foreground">
-                            Status
-                        </span>
-                        <Select
-                            value={status || 'all'}
-                            onValueChange={(v) =>
-                                onStatusChange(v === 'all' ? '' : v)
-                            }
-                        >
-                            <SelectTrigger
-                                className="h-9"
-                                aria-label="Filter status"
-                            >
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="all">
-                                    Semua Status
-                                </SelectItem>
-                                {STATUS_OPTIONS.map((s) => (
-                                    <SelectItem key={s.value} value={s.value}>
-                                        {s.label}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </label>
-                    <label className="flex flex-col gap-1">
-                        <span className="text-xs font-medium text-foreground">
-                            Lokasi
-                        </span>
-                        <Select
-                            value={location || 'all'}
-                            onValueChange={(v) =>
-                                onLocationChange(v === 'all' ? '' : v)
-                            }
-                        >
-                            <SelectTrigger
-                                className="h-9"
-                                aria-label="Filter lokasi"
-                            >
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="all">
-                                    Semua Lokasi
-                                </SelectItem>
-                                {locations.map((loc) => (
-                                    <SelectItem key={loc.id} value={loc.id}>
-                                        {loc.name}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </label>
-                </div>
-                {panelCount > 0 && (
-                    <Button
+                {classifierHidden && (
+                    <button
                         type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="mt-3 w-full"
-                        onClick={() => {
-                            onStatusChange('');
-                            onLocationChange('');
-                            onItemIdChange?.('');
-                        }}
+                        onClick={onShowClassifier}
+                        title="Tampilkan Indeks Klasifikasi"
+                        className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none xl:flex"
                     >
-                        Reset panel
-                    </Button>
+                        <LayoutGrid className="size-4 text-muted-foreground" />
+                        Tampilkan Klasifikasi
+                    </button>
+                )}
+
+                <button
+                    type="button"
+                    onClick={onClearFilters}
+                    className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-sunken hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                    <RotateCcw className="size-4" />
+                    Reset Filter
+                </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 border-t border-border bg-surface-sunken/70 px-3.5 py-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="relative">
+                    <Shapes className="pointer-events-none absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-subtle" />
+                    <Select
+                        value={assetType || 'all'}
+                        onValueChange={(v) =>
+                            onAssetTypeChange(
+                                v === 'all' ? '' : (v as AssetType),
+                            )
+                        }
+                    >
+                        <SelectTrigger
+                            className="h-8 w-full rounded-lg border-border bg-card py-0 pr-7 pl-8 text-xs font-medium text-foreground"
+                            aria-label="Filter tipe aset"
+                        >
+                            <SelectValue placeholder="Tipe Aset: Semua" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">
+                                Tipe Aset: Semua
+                            </SelectItem>
+                            <SelectItem value="fixed_asset">
+                                Aktiva Tetap
+                            </SelectItem>
+                            <SelectItem value="equipment">Peralatan</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                <div className="relative">
+                    <MapPin className="pointer-events-none absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-subtle" />
+                    <Select
+                        value={location || 'all'}
+                        onValueChange={(v) =>
+                            onLocationChange(v === 'all' ? '' : v)
+                        }
+                    >
+                        <SelectTrigger
+                            className="h-8 w-full rounded-lg border-border bg-card py-0 pr-7 pl-8 text-xs font-medium text-foreground"
+                            aria-label="Filter lokasi"
+                        >
+                            <SelectValue placeholder="Lokasi: Semua" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Lokasi: Semua</SelectItem>
+                            {locations.map((loc) => (
+                                <SelectItem key={loc.id} value={loc.id}>
+                                    {loc.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                <div className="relative">
+                    <CircleDot className="pointer-events-none absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-subtle" />
+                    <Select
+                        value={status || 'all'}
+                        onValueChange={(v) =>
+                            onStatusChange(v === 'all' ? '' : v)
+                        }
+                    >
+                        <SelectTrigger
+                            className="h-8 w-full rounded-lg border-border bg-card py-0 pr-7 pl-8 text-xs font-medium text-foreground"
+                            aria-label="Filter status"
+                        >
+                            <SelectValue placeholder="Status: Semua" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Status: Semua</SelectItem>
+                            {STATUS_OPTIONS.map((s) => (
+                                <SelectItem key={s.value} value={s.value}>
+                                    {s.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                <div className="relative">
+                    <HeartPulse className="pointer-events-none absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-subtle" />
+                    <Select
+                        value={condition || 'all'}
+                        onValueChange={(v) =>
+                            onConditionChange?.(v === 'all' ? '' : v)
+                        }
+                    >
+                        <SelectTrigger
+                            className="h-8 w-full rounded-lg border-border bg-card py-0 pr-7 pl-8 text-xs font-medium text-foreground"
+                            aria-label="Filter kondisi"
+                        >
+                            <SelectValue placeholder="Kondisi: Semua" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Kondisi: Semua</SelectItem>
+                            {CONDITION_OPTIONS.map((c) => (
+                                <SelectItem key={c.value} value={c.value}>
+                                    {c.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                {items.length > 0 && (
+                    <div className="relative">
+                        <Shapes className="pointer-events-none absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-subtle" />
+                        <Select
+                            value={itemId || 'all'}
+                            onValueChange={(v) =>
+                                onItemIdChange?.(v === 'all' ? '' : v)
+                            }
+                        >
+                            <SelectTrigger
+                                className="h-8 w-full rounded-lg border-border bg-card py-0 pr-7 pl-8 text-xs font-medium text-foreground"
+                                aria-label="Filter item"
+                            >
+                                <SelectValue placeholder="Item: Semua" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">Item: Semua</SelectItem>
+                                {items.map((it) => (
+                                    <SelectItem key={it.id} value={it.id}>
+                                        {it.code} {it.name}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
                 )}
             </div>
-        </details>
-    );
-}
 
-export function SelectAllBar({
-    allSelected,
-    onToggleSelectAll,
-    disabled,
-    label,
-    total,
-    selectedCount,
-}: {
-    allSelected: boolean;
-    onToggleSelectAll: () => void;
-    disabled: boolean;
-    label: string;
-    total: number;
-    selectedCount: number;
-}) {
-    return (
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-sunken px-4 py-2.5 text-xs sm:px-5">
-            <label className="flex min-w-0 cursor-pointer items-center gap-2.5 font-semibold text-foreground">
-                <Checkbox
-                    id="select-all"
-                    checked={allSelected}
-                    onCheckedChange={onToggleSelectAll}
-                    disabled={disabled}
-                    aria-label="Pilih semua di halaman ini"
-                    className="data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                />
-                <span className="min-w-0 truncate">{label}</span>
-                <span className="shrink-0 rounded-sm bg-primary px-1.5 py-0.5 font-semibold text-primary-foreground tabular-nums">
-                    {total}
-                </span>
-            </label>
-            {selectedCount > 0 && (
-                <span
-                    aria-live="polite"
-                    className="shrink-0 font-semibold text-foreground"
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-border bg-card px-3.5 py-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                        type="button"
+                        onClick={() => onStatusChange('')}
+                        aria-pressed={!status}
+                        className={cn(
+                            'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none',
+                            !status
+                                ? 'bg-primary text-primary-foreground'
+                                : 'border border-border bg-card text-ink-body hover:bg-background hover:text-foreground',
+                        )}
+                    >
+                        Semua Status
+                    </button>
+
+                    {QUICK_STATUS.map((quick) => {
+                        const active = status === quick.value;
+
+                        return (
+                            <button
+                                key={quick.value}
+                                type="button"
+                                onClick={() =>
+                                    onStatusChange(active ? '' : quick.value)
+                                }
+                                aria-pressed={active}
+                                className={cn(
+                                    'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none',
+                                    active
+                                        ? 'bg-primary text-primary-foreground'
+                                        : 'border border-border bg-card text-ink-body hover:bg-background hover:text-foreground',
+                                )}
+                            >
+                                <span
+                                    className={cn(
+                                        'size-1.5 rounded-full',
+                                        quick.dot,
+                                    )}
+                                    aria-hidden="true"
+                                />
+                                {quick.label}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <div
+                    role="tablist"
+                    aria-label="Tampilan daftar aset"
+                    className="inline-flex shrink-0 items-center rounded-lg border border-border bg-surface-sunken p-0.5"
                 >
-                    {selectedCount} dipilih
-                </span>
-            )}
-        </div>
+                    {VIEW_OPTIONS.map((option) => {
+                        const active = view === option.value;
+                        const Icon = option.icon;
+
+                        return (
+                            <button
+                                key={option.value}
+                                type="button"
+                                role="tab"
+                                aria-selected={active}
+                                onClick={() => onViewChange(option.value)}
+                                className={cn(
+                                    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none',
+                                    active
+                                        ? 'bg-card text-foreground shadow-sm'
+                                        : 'text-muted-foreground hover:text-foreground',
+                                )}
+                            >
+                                <Icon className="size-[15px]" />
+                                {option.label}
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+        </section>
     );
 }

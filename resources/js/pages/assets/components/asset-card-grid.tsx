@@ -1,56 +1,125 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Inbox, LayoutGrid, Plus, Table2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Inbox, Plus } from 'lucide-react';
+
 import { EmptyState } from '@/components/empty-state';
-import { ResourcePagination } from '@/components/resource-pagination';
 import { Button } from '@/components/ui/button';
 import { useCan } from '@/hooks/use-can';
 import { withReturnTo } from '@/lib/asset-return';
 import { cn } from '@/lib/utils';
 import { create } from '@/routes/tenant/assets';
 import type { ClassificationLevel } from '@/types/classification';
+
 import { AssetCard } from './asset-card';
 import { AssetLedgerTable } from './asset-ledger-table';
 import type { Asset, PaginatedData } from './types';
 
 export type AssetListView = 'cards' | 'table';
 
-const VIEW_OPTIONS: {
-    value: AssetListView;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-}[] = [
-    { value: 'table', label: 'Tabel', icon: Table2 },
-    { value: 'cards', label: 'Kartu', icon: LayoutGrid },
-];
+function ListPagination({
+    assets,
+    goToPage,
+}: {
+    assets: PaginatedData<Asset>;
+    goToPage: (url: string | null) => void;
+}) {
+    const links = assets.links;
+    const previous = links[0];
+    const next = links[links.length - 1];
+    const pages = links.slice(1, -1);
+
+    return (
+        <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+            <div className="text-[12px] text-muted-foreground tabular-nums">
+                Menampilkan {assets.from ?? 0}–{assets.to ?? 0} dari{' '}
+                {assets.total.toLocaleString('id-ID')} aset
+            </div>
+            <div className="flex items-center gap-1">
+                <button
+                    type="button"
+                    onClick={() => goToPage(previous?.url ?? null)}
+                    disabled={!previous?.url}
+                    aria-label="Halaman sebelumnya"
+                    className="flex h-7 items-center justify-center rounded-md border border-border bg-card px-2 text-muted-foreground transition-colors hover:bg-surface-sunken hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    <ChevronLeft className="size-[15px]" />
+                </button>
+
+                {pages.map((link, index) => {
+                    if (link.label === '...') {
+                        return (
+                            <span
+                                key={`gap-${index}`}
+                                className="px-1 text-[12px] text-muted-foreground"
+                            >
+                                ...
+                            </span>
+                        );
+                    }
+
+                    return (
+                        <button
+                            key={`${link.label}-${index}`}
+                            type="button"
+                            onClick={() => goToPage(link.url)}
+                            disabled={!link.url}
+                            aria-current={link.active ? 'page' : undefined}
+                            className={cn(
+                                'flex h-7 min-w-7 items-center justify-center rounded-md px-2 text-[12px] font-medium tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none',
+                                link.active
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'border border-border bg-card text-foreground hover:bg-surface-sunken',
+                            )}
+                        >
+                            {link.label}
+                        </button>
+                    );
+                })}
+
+                <button
+                    type="button"
+                    onClick={() => goToPage(next?.url ?? null)}
+                    disabled={!next?.url}
+                    aria-label="Halaman berikutnya"
+                    className="flex h-7 items-center justify-center rounded-md border border-border bg-card px-2 text-muted-foreground transition-colors hover:bg-surface-sunken hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    <ChevronRight className="size-[15px]" />
+                </button>
+            </div>
+        </div>
+    );
+}
 
 /**
- * Badan daftar aset - Kartu (<1280) atau Tabel ledger (â‰¥1280, default).
- * Kondisi kosong dan paginasi sama di kedua tampilan.
+ * Badan daftar aset (gaya Stitch "Data Aset"): grid bento tiga kolom atau
+ * tabel ledger, dengan kartu paginasi terpisah untuk bento dan footer
+ * menyatu untuk tabel. Kondisi kosong tampil di kartu berbingkai.
  */
 export function AssetCardGrid({
     assets,
     selected,
+    allSelected,
     scopeLevel,
     onToggleSelect,
+    onToggleAll,
     onDelete,
     search,
     canClearFilters,
     onClearFilters,
     goToPage,
     view,
-    onViewChange,
 }: {
     assets: PaginatedData<Asset>;
     selected: Set<string>;
+    allSelected: boolean;
     scopeLevel: ClassificationLevel | null;
     onToggleSelect: (id: string) => void;
+    onToggleAll: () => void;
     onDelete: (asset: Asset) => void;
     search: string;
     canClearFilters: boolean;
     onClearFilters: () => void;
     goToPage: (url: string | null) => void;
     view: AssetListView;
-    onViewChange: (view: AssetListView) => void;
 }) {
     const { can } = useCan();
     const page = usePage().props as { tenant?: { code: string } | null };
@@ -61,7 +130,7 @@ export function AssetCardGrid({
         const filtered = canClearFilters || search.trim() !== '';
 
         return (
-            <div className="flex min-h-[450px] items-center justify-center px-4 py-6">
+            <div className="flex min-h-[420px] items-center justify-center rounded-xl border border-border bg-card px-4 py-6">
                 <EmptyState
                     icon={Inbox}
                     variant="plain"
@@ -78,9 +147,7 @@ export function AssetCardGrid({
                                 variant="outline"
                                 size="sm"
                                 onClick={onClearFilters}
-                                className="border-border"
                             >
-                                <X className="mr-2 size-4" />
                                 Bersihkan filter
                             </Button>
                         ) : canCreate && tenantCode ? (
@@ -99,95 +166,51 @@ export function AssetCardGrid({
                             </Link>
                         ) : undefined
                     }
-                    secondaryAction={
-                        filtered && canCreate && tenantCode ? (
-                            <Link
-                                href={withReturnTo(
-                                    create.url({ tenant: tenantCode }),
-                                )}
-                            >
-                                <Button variant="ghost" size="sm">
-                                    <Plus className="mr-2 size-4" />
-                                    Tambah aset
-                                </Button>
-                            </Link>
-                        ) : undefined
-                    }
                 />
             </div>
         );
     }
 
+    if (view === 'table') {
+        return (
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+                <AssetLedgerTable
+                    assets={assets.data}
+                    selected={selected}
+                    allSelected={allSelected}
+                    scopeLevel={scopeLevel}
+                    onToggleSelect={onToggleSelect}
+                    onToggleAll={onToggleAll}
+                    onDelete={onDelete}
+                />
+                <div className="border-t border-border bg-surface-sunken px-4 py-2.5">
+                    <ListPagination assets={assets} goToPage={goToPage} />
+                </div>
+            </div>
+        );
+    }
+
     return (
-        <div className="flex min-h-[500px] flex-1 flex-col">
-            {/* Saklar tampilan - hanya relevan di lebar tabel (xl) */}
-            <div className="hidden items-center justify-end gap-1 border-b border-border px-4 py-2 xl:flex">
-                <span className="mr-auto text-xs text-muted-foreground">
-                    Tampilan
-                </span>
-                {VIEW_OPTIONS.map((option) => (
-                    <button
-                        key={option.value}
-                        type="button"
-                        onClick={() => onViewChange(option.value)}
-                        aria-pressed={view === option.value}
-                        className={cn(
-                            'inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors',
-                            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                            view === option.value
-                                ? 'bg-surface-sunken text-foreground'
-                                : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                        )}
-                    >
-                        <option.icon className="size-3.5" />
-                        {option.label}
-                    </button>
+        <div className="flex flex-col gap-3">
+            <div
+                role="feed"
+                aria-label="Kartu aset"
+                className="grid flex-1 grid-cols-1 content-start gap-3.5 md:grid-cols-2 xl:grid-cols-3"
+            >
+                {assets.data.map((asset) => (
+                    <AssetCard
+                        key={asset.id}
+                        asset={asset}
+                        selected={selected.has(asset.id)}
+                        scopeLevel={scopeLevel}
+                        onSelect={() => onToggleSelect(asset.id)}
+                    />
                 ))}
             </div>
 
-            {view === 'table' ? (
-                <div className="flex-1">
-                    <AssetLedgerTable
-                        assets={assets.data}
-                        selected={selected}
-                        scopeLevel={scopeLevel}
-                        onToggleSelect={onToggleSelect}
-                        onDelete={onDelete}
-                    />
-                </div>
-            ) : (
-                <div
-                    role="feed"
-                    aria-label="Kartu aset"
-                    className="grid flex-1 grid-cols-1 content-start gap-4 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3"
-                >
-                    {assets.data.map((asset) => (
-                        <AssetCard
-                            key={asset.id}
-                            asset={asset}
-                            selected={selected.has(asset.id)}
-                            scopeLevel={scopeLevel}
-                            onSelect={() => onToggleSelect(asset.id)}
-                            onDelete={() => onDelete(asset)}
-                        />
-                    ))}
-                </div>
-            )}
-
-            {assets.last_page > 1 && (
-                <div className="border-t border-border p-4 sm:px-5">
-                    <ResourcePagination
-                        links={assets.links}
-                        currentPage={assets.current_page}
-                        lastPage={assets.last_page}
-                        from={assets.from}
-                        to={assets.to}
-                        total={assets.total}
-                        onPageChange={goToPage}
-                    />
-                </div>
-            )}
+            <div className="rounded-xl border border-border bg-surface-sunken px-4 py-2.5">
+                <ListPagination assets={assets} goToPage={goToPage} />
+            </div>
         </div>
     );
 }
-

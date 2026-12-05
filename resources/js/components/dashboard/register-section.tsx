@@ -73,7 +73,7 @@ export function RegisterSection({
                     {Icon ? (
                         <span
                             aria-hidden="true"
-                            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary-muted-border bg-primary-muted text-primary"
+                            className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground"
                         >
                             <Icon className="size-4.5" strokeWidth={2} />
                         </span>

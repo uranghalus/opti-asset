@@ -1,13 +1,18 @@
-import { useState } from 'react';
 import { Bell } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
-export function NotificationBell() {
+export function NotificationBell({
+    variant = 'default',
+}: {
+    variant?: 'default' | 'mobile';
+}) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -18,9 +23,14 @@ export function NotificationBell() {
                     size="icon"
                     aria-expanded={open}
                     aria-label="Notifikasi"
-                    className="size-11 shrink-0 cursor-pointer rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground"
+                    className={cn(
+                        'shrink-0 cursor-pointer text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground',
+                        variant === 'mobile'
+                            ? 'size-11 rounded-full'
+                            : 'size-10 rounded-lg sm:size-9',
+                    )}
                 >
-                    <Bell className="size-5" aria-hidden="true" />
+                    <Bell className="size-[18px]" aria-hidden="true" />
                     <span className="sr-only">Notifikasi</span>
                 </Button>
             </PopoverTrigger>

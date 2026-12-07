@@ -15,7 +15,7 @@ import {
     TriangleAlert,
     X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
 import { toast } from 'sonner';
 import {
@@ -164,7 +164,7 @@ function ancestorsOf(
         list: ClassificationNode[],
         trail: ClassificationNode[],
     ): ClassificationNode[] | null => {
-        for (const node of nodes) {
+        for (const node of list) {
             if (node.id === id) {
                 return trail;
             }
@@ -391,6 +391,7 @@ export default function AssetClassification() {
     const [formState, setFormState] = useState<FormState | null>(null);
     const [deleteState, setDeleteState] = useState<DeleteState | null>(null);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const hasInitializedSelectionRef = useRef(false);
 
     const queryActive = query.trim().length > 0;
 
@@ -453,14 +454,19 @@ export default function AssetClassification() {
           : 'lg:col-span-3';
     const clusterSpan = fourColumnMode ? 'lg:col-span-3' : 'lg:col-span-6';
 
-    /* Reset seleksi: bila id terpilih tidak ada lagi pada daftar terlihat
-       levelnya, kosongkan level itu dan semua di bawahnya lalu pilih yang
-       terlihat pertama hingga level terdalam yang dirender (focusDepth).
+    /* Reset seleksi (ruling fix round 1 — spec menang atas brief Step 2):
+       - Muat awal: isi hanya Group + Category pertama yang terlihat
+         (dibatasi focusDepth), level di bawahnya tetap kosong.
+       - Reset berikutnya: bila id terpilih hilang dari daftar terlihat,
+         isi HANYA level pertama yang patah itu dengan yang terlihat
+         pertama; level di bawahnya dikosongkan (tidak diisi ulang).
        Mempersempit fokus tidak menghapus seleksi level yang lebih dalam
        selama rantainya masih valid. Hanya set bila benar-benar berubah
        untuk menghindari loop. */
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- brief Step 2 mewajibkan reset seleksi dalam satu useEffect pada visibleTree; updater mengembalikan prev bila tidak berubah sehingga tidak loop.
+        const isInitialMount = !hasInitializedSelectionRef.current;
+        hasInitializedSelectionRef.current = true;
+
         setSelection((prev) => {
             const currentIds = [
                 prev.groupId,
@@ -470,7 +476,7 @@ export default function AssetClassification() {
             ];
             const nextIds: (string | null)[] = [null, null, null, null];
             let parent: ClassificationNode | null = null;
-            let broken = false;
+            let stopped = false;
 
             for (let depth = 0; depth < LEVEL_ORDER.length; depth++) {
                 const list: ClassificationNode[] =
@@ -479,15 +485,28 @@ export default function AssetClassification() {
 
                 let chosen: string | null = null;
 
-                if (
-                    !broken &&
+                if (stopped) {
+                    chosen = null;
+                } else if (
                     currentId &&
                     list.some((node) => node.id === currentId)
                 ) {
                     chosen = currentId;
-                } else {
-                    broken = true;
+                } else if (currentId) {
+                    // Id terpilih hilang: isi hanya level pertama yang
+                    // patah ini, level di bawahnya dikosongkan.
                     chosen = depth < focusDepth ? (list[0]?.id ?? null) : null;
+                    stopped = true;
+                } else if (isInitialMount && depth < Math.min(focusDepth, 2)) {
+                    // Muat awal: isi Group lalu Category, lalu berhenti.
+                    chosen = list[0]?.id ?? null;
+
+                    if (depth === 1 || chosen === null) {
+                        stopped = true;
+                    }
+                } else {
+                    chosen = null;
+                    stopped = true;
                 }
 
                 nextIds[depth] = chosen;
@@ -602,7 +621,7 @@ export default function AssetClassification() {
         setDeletingId(item.id);
 
         router.delete(DESTROY[levelKey](tenantCode, item.id).url, {
-            only: ['groups'],
+            only: ['groups', 'classification_stats'],
             preserveState: true,
             onSuccess: () => {
                 setDeleteState(null);
@@ -668,7 +687,9 @@ export default function AssetClassification() {
     }, [formState, groups]);
 
     const deleteBreakdown = deleteState
-        ? descendantBreakdown(deleteState.item)
+        ? descendantBreakdown(
+              findInfo(groups, deleteState.item.id)?.node ?? deleteState.item,
+          )
         : null;
     const affectedParts =
         deleteState && deleteBreakdown

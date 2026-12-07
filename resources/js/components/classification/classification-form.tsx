@@ -149,7 +149,7 @@ export function ClassificationForm({
         const parentField = PARENT_FIELD[selectedLevel];
 
         const options = {
-            only: ['groups'],
+            only: ['groups', 'classification_stats'],
             preserveState: true,
             preserveScroll: true,
             onSuccess: () => {

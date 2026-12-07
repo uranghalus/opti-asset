@@ -9,7 +9,7 @@ export const LEVEL_SHORT: Record<ClassificationLevel, string> = {
     'sub-cluster': 'Sub Cluster',
 };
 
-export type LevelTint = {
+type LevelTint = {
     bg: string;
     fg: string;
     solid: string;

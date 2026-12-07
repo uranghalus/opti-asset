@@ -135,6 +135,13 @@ export function ClassificationForm({
         setSelectedParentId(parentOptionsByLevel[next]?.[0]?.id ?? null);
     };
 
+    const selectedParentOption = parentOptionsByLevel[selectedLevel]?.find(
+        (option) => option.id === selectedParentId,
+    );
+    const effectiveParentType = selectedParentOption
+        ? selectedParentOption.classificationType
+        : parentType;
+
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!tenantCode) return;
@@ -178,7 +185,7 @@ export function ClassificationForm({
                       classification_type:
                           selectedLevel === 'group'
                               ? data.classification_type || null
-                              : parentType || null,
+                              : effectiveParentType || null,
                       ...(parentField
                           ? { [parentField]: selectedParentId }
                           : {}),
@@ -347,9 +354,9 @@ export function ClassificationForm({
                             <Label>Tipe Klasifikasi</Label>
                             <Input
                                 value={
-                                    parentType
-                                        ? (TIPE_LABELS[parentType] ??
-                                          parentType)
+                                    effectiveParentType
+                                        ? (TIPE_LABELS[effectiveParentType] ??
+                                          effectiveParentType)
                                         : ''
                                 }
                                 disabled

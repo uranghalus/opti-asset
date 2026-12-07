@@ -30,6 +30,7 @@ export type ClassificationFormValues = {
 export type ClassificationParentOption = {
     id: string;
     label: string;
+    classificationType: string | null;
 };
 
 export const LEVEL_LABELS: Record<ClassificationLevel, string> = {

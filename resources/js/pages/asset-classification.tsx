@@ -261,10 +261,13 @@ function buildParentOptions(
         depth: number,
         ancestorsActive: boolean,
         trail: ClassificationNode[],
+        rootType: string | null,
     ) => {
         for (const node of nodes) {
             const effectivelyActive = ancestorsActive && node.is_active;
             const path = [...trail, node];
+            const currentRootType =
+                depth === 0 ? (node.classification_type ?? null) : rootType;
 
             if (effectivelyActive) {
                 const candidateLevel = LEVEL_ORDER[depth + 1];
@@ -273,15 +276,22 @@ function buildParentOptions(
                     byLevel[candidateLevel].push({
                         id: node.id,
                         label: path.map(segmentLabel).join(' > '),
+                        classificationType: currentRootType,
                     });
                 }
             }
 
-            walk(node.children ?? [], depth + 1, effectivelyActive, path);
+            walk(
+                node.children ?? [],
+                depth + 1,
+                effectivelyActive,
+                path,
+                currentRootType,
+            );
         }
     };
 
-    walk(groups, 0, true, []);
+    walk(groups, 0, true, [], null);
 
     return byLevel;
 }

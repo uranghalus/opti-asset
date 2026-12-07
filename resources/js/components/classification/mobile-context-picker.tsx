@@ -20,17 +20,22 @@ type ClassificationContextPickerProps = {
     onSelect: (groupId: string, categoryId: string) => void;
 };
 
-function matchesQuery(node: ClassificationNode, query: string): boolean {
-    const q = query.trim().toLowerCase();
-
-    if (!q) {
-        return true;
-    }
-
+function matchesSelf(node: ClassificationNode, q: string): boolean {
     return (
         node.name.toLowerCase().includes(q) ||
         (node.code?.toLowerCase().includes(q) ?? false)
     );
+}
+
+/* Node cocok bila dirinya sendiri atau keturunan mana pun cocok —
+   seperti pencarian desktop, leluhur hasil cocok dipertahankan
+   supaya tetap bisa dinavigasi menuju hasil. */
+function subtreeMatches(node: ClassificationNode, q: string): boolean {
+    if (matchesSelf(node, q)) {
+        return true;
+    }
+
+    return (node.children ?? []).some((child) => subtreeMatches(child, q));
 }
 
 function formatCount(value: number): string {
@@ -110,9 +115,13 @@ export function ClassificationContextPicker({
 
     /* Hanya Group efektif-aktif yang ditawarkan (flag sendiri aktif;
        leluhur tidak ada untuk root). Category efektif-aktif berarti
-       group induknya aktif dan flag category sendiri aktif. */
+       group induknya aktif dan flag category sendiri aktif. Kata kunci
+       diperlakukan sebagai filter jalur: leluhur dari hasil yang cocok
+       tetap tampil. Bila group yang diketuk sendiri yang cocok, semua
+       category efektif-aktifnya ditawarkan. */
+    const q = query.trim().toLowerCase();
     const activeGroups = groups.filter(
-        (node) => node.is_active && matchesQuery(node, query),
+        (node) => node.is_active && (!q || subtreeMatches(node, q)),
     );
     const pickedGroup =
         pickedGroupId === null
@@ -122,7 +131,12 @@ export function ClassificationContextPicker({
         pickedGroup?.is_active
             ? (pickedGroup.children ?? []).filter((node) => node.is_active)
             : []
-    ).filter((node) => matchesQuery(node, query));
+    ).filter(
+        (node) =>
+            !q ||
+            (pickedGroup !== null && matchesSelf(pickedGroup, q)) ||
+            subtreeMatches(node, q),
+    );
 
     const handleSelectCategory = (categoryId: string) => {
         if (pickedGroupId === null) {

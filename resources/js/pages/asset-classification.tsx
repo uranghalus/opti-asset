@@ -1238,21 +1238,28 @@ export default function AssetClassification() {
                             </button>
                         )}
                     </div>
-                    <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        aria-label={`${isExpanded ? 'Tutup' : 'Buka'} sub-cluster ${node.name}`}
-                        onClick={() => toggleClusterExpanded(node.id)}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2.5 py-1 text-sm font-medium text-accent-brand transition-colors duration-150 hover:bg-accent-brand/10"
-                    >
-                        <span>Sub-cluster</span>
-                        <ChevronRight
-                            className={cn(
-                                'size-[18px] transition-transform duration-150',
-                                isExpanded && 'rotate-90',
-                            )}
-                        />
-                    </button>
+                    {effectiveMobileMode === 'subcluster' ? (
+                        <span className="inline-flex min-h-11 items-center gap-1 px-2.5 py-1 text-sm font-medium text-accent-brand">
+                            <span>Sub-cluster</span>
+                            <ChevronRight className="size-[18px] rotate-90" />
+                        </span>
+                    ) : (
+                        <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            aria-label={`${isExpanded ? 'Tutup' : 'Buka'} sub-cluster ${node.name}`}
+                            onClick={() => toggleClusterExpanded(node.id)}
+                            className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2.5 py-1 text-sm font-medium text-accent-brand transition-colors duration-150 hover:bg-accent-brand/10"
+                        >
+                            <span>Sub-cluster</span>
+                            <ChevronRight
+                                className={cn(
+                                    'size-[18px] transition-transform duration-150',
+                                    isExpanded && 'rotate-90',
+                                )}
+                            />
+                        </button>
+                    )}
                 </div>
 
                 {isExpanded && (

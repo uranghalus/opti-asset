@@ -108,13 +108,17 @@ export function ClassificationForm({
     const [selectedLevel, setSelectedLevel] =
         useState<ClassificationLevel>(level);
     const [selectedParentId, setSelectedParentId] = useState<string | null>(
-        () =>
-            (parentId &&
-            parentOptionsByLevel[level]?.some(
+        () => {
+            if (!parentId) {
+                return parentOptionsByLevel[level]?.[0]?.id ?? null;
+            }
+
+            return parentOptionsByLevel[level]?.some(
                 (option) => option.id === parentId,
             )
                 ? parentId
-                : parentOptionsByLevel[level]?.[0]?.id) ?? null,
+                : null;
+        },
     );
 
     const form = useForm<ClassificationFormValues>({
@@ -290,6 +294,11 @@ export function ClassificationForm({
                                         )
                                     }
                                 >
+                                    {selectedParentId === null && (
+                                        <option value="" disabled>
+                                            Pilih induk aktif
+                                        </option>
+                                    )}
                                     {parentOptionsByLevel[selectedLevel].map(
                                         (option) => (
                                             <option
@@ -519,14 +528,14 @@ export function ClassificationForm({
                             type="button"
                             variant="outline"
                             onClick={onClose}
-                            className="ease-premium rounded-lg transition-all duration-200 active:scale-[0.98]"
+                            className="rounded-lg transition-all duration-200"
                         >
                             Batal
                         </Button>
                         <Button
                             type="submit"
                             disabled={submitDisabled}
-                            className="ease-premium rounded-lg transition-all duration-200 active:scale-[0.98]"
+                            className="rounded-lg transition-all duration-200"
                         >
                             {form.processing ? (
                                 <Loader2 className="mr-2 size-4 animate-spin" />

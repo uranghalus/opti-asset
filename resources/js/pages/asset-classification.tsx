@@ -279,21 +279,17 @@ function descendantBreakdown(item: ClassificationNode) {
         'sub-cluster': 0,
     };
 
-    const walk = (nodes: ClassificationNode[] | undefined, depth: number) => {
+    const walk = (nodes: ClassificationNode[] | undefined) => {
         nodes?.forEach((node) => {
-            if (depth === 0) {
-                breakdown.category += 1;
-            } else if (depth === 1) {
-                breakdown.cluster += 1;
-            } else if (depth === 2) {
-                breakdown['sub-cluster'] += 1;
+            if (node.level !== 'group') {
+                breakdown[node.level] += 1;
             }
 
-            walk(node.children, depth + 1);
+            walk(node.children);
         });
     };
 
-    walk(item.children, 0);
+    walk(item.children);
 
     return breakdown;
 }

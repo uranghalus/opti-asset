@@ -81,14 +81,23 @@ class AssetClassificationController extends Controller
 
         $tenantId = Tenant::current()?->id;
 
-        $payload = Cache::remember(
-            "classification.tree.{$tenantId}",
-            now()->addDay(),
-            fn () => [
-                'groups' => $this->buildTree(),
-                'stats' => $this->buildStats($tenantId),
-            ],
-        );
+        $cacheKey = "classification.tree.{$tenantId}";
+
+        $producer = fn (): array => [
+            'groups' => $this->buildTree(),
+            'stats' => $this->buildStats($tenantId),
+        ];
+
+        $payload = Cache::remember($cacheKey, now()->addDay(), $producer);
+
+        // Entri dari kode lama (sebelum payload dibungkus groups+stats)
+        // berbentuk groups-list polos; lupakan dan hitung ulang agar tidak
+        // membaca kunci yang tidak ada.
+        if (! is_array($payload) || ! array_key_exists('groups', $payload) || ! array_key_exists('stats', $payload)) {
+            Cache::forget($cacheKey);
+
+            $payload = Cache::remember($cacheKey, now()->addDay(), $producer);
+        }
 
         return Inertia::render('asset-classification', [
             'groups' => $payload['groups'],

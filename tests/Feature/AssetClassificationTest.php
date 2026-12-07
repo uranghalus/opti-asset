@@ -15,9 +15,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Inertia\Testing\AssertableInertia as Assert;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer;
+use Spatie\Multitenancy\Events\MadeTenantCurrentEvent;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -308,6 +310,34 @@ class AssetClassificationTest extends TestCase
         $this->actingAs($this->user)
             ->get(route('tenant.asset-classification.index', ['tenant' => $this->tenant->code]))
             ->assertInertia(fn (Assert $page) => $page->where('groups.0.name', 'Baru'));
+    }
+
+    public function test_index_recovers_from_legacy_cache_shape(): void
+    {
+        $group = AssetGroup::factory()->create(['code' => '01', 'name' => 'Grup Asli']);
+
+        // Simulasikan entri cache lama (bentuk groups-list polos, TTL 1 hari)
+        // yang ditulis kode sebelum payload dibungkus groups+stats. Prime
+        // dilakukan dari listener MadeTenantCurrentEvent — tepat saat
+        // middleware membuat tenant current (prefix cache sudah dipasang,
+        // sebelum controller membaca cache); prime sebelum request akan
+        // hilang karena PrefixCacheTask me-reset resolved cache instances
+        // dan array store test tidak membawa data antar-instance.
+        Event::listen(MadeTenantCurrentEvent::class, function (): void {
+            Cache::put("classification.tree.{$this->tenant->id}", ['stale-group'], now()->addDay());
+        });
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-classification.index', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('groups.0.name', 'Grup Asli')
+                ->where('classification_stats.total_classifications', 1));
+
+        $cached = Cache::get("classification.tree.{$this->tenant->id}");
+        $this->assertIsArray($cached);
+        $this->assertArrayHasKey('groups', $cached);
+        $this->assertArrayHasKey('stats', $cached);
     }
 
     public function test_reorder_updates_sibling_order(): void

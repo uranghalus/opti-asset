@@ -1,5 +1,6 @@
 import { useForm, usePage } from '@inertiajs/react';
-import { Loader2 } from 'lucide-react';
+import { Info, Loader2 } from 'lucide-react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import {
     storeCategory,
@@ -12,28 +13,27 @@ import {
     updateSubCluster,
 } from '@/actions/App/Http/Controllers/AssetClassificationController';
 import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-    Sheet,
-    SheetContent,
-    SheetDescription,
-    SheetFooter,
-    SheetHeader,
-    SheetTitle,
-} from '@/components/ui/sheet';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import type {
     ClassificationFormValues,
     ClassificationLevel,
     ClassificationNode,
+    ClassificationParentOption,
 } from '@/types/classification';
 import { LEVEL_LABELS, TIPE_LABELS } from '@/types/classification';
 
-type RouteFn = (
-    args?: any,
-) => { url: string; method: string };
+type RouteFn = (args?: any) => { url: string; method: string };
 
 const STORE: Record<ClassificationLevel, RouteFn> = {
     group: storeGroup,
@@ -64,11 +64,30 @@ const PARENT_FIELD: Partial<Record<ClassificationLevel, string>> = {
 
 const TIPE_OPTIONS = ['peralatan', 'aktiva_tetap'] as const;
 
+const LEVEL_OPTIONS: { value: ClassificationLevel; label: string }[] = [
+    { value: 'group', label: 'Group (Level 1)' },
+    { value: 'category', label: 'Category (Level 2)' },
+    { value: 'cluster', label: 'Cluster (Level 3)' },
+    { value: 'sub-cluster', label: 'Sub-cluster (Level 4)' },
+];
+
+const STATUS_OPTIONS = [
+    { value: true, label: 'Aktif' },
+    { value: false, label: 'Nonaktif' },
+] as const;
+
+const SELECT_CLASS =
+    'h-10 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground focus:border-ring focus:ring-2 focus:ring-ring/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50';
+
 type FormProps = {
     level: ClassificationLevel;
     parentId: string | null;
-    parentName: string | null;
     parentType: string | null;
+    parentOptionsByLevel: Record<
+        ClassificationLevel,
+        ClassificationParentOption[]
+    >;
+    currentParentLabel: string | null;
     item: ClassificationNode | null;
     onClose: () => void;
 };
@@ -76,15 +95,27 @@ type FormProps = {
 export function ClassificationForm({
     level,
     parentId,
-    parentName,
     parentType,
+    parentOptionsByLevel,
+    currentParentLabel,
     item,
     onClose,
 }: FormProps) {
     const page = usePage().props as { tenant?: { code: string } | null };
     const tenantCode = page.tenant?.code;
     const isEditing = item !== null;
-    const parentField = PARENT_FIELD[level];
+
+    const [selectedLevel, setSelectedLevel] =
+        useState<ClassificationLevel>(level);
+    const [selectedParentId, setSelectedParentId] = useState<string | null>(
+        () =>
+            (parentId &&
+            parentOptionsByLevel[level]?.some(
+                (option) => option.id === parentId,
+            )
+                ? parentId
+                : parentOptionsByLevel[level]?.[0]?.id) ?? null,
+    );
 
     const form = useForm<ClassificationFormValues>({
         code: item?.code ?? '',
@@ -92,12 +123,23 @@ export function ClassificationForm({
         description: item?.description ?? '',
         notes: item?.notes ?? '',
         classification_type:
-            level === 'group' ? (item?.classification_type ?? '') : (parentType ?? ''),
+            level === 'group'
+                ? (item?.classification_type ?? '')
+                : (parentType ?? ''),
+        is_active: item?.is_active ?? true,
+        asset_code_prefix: item?.asset_code_prefix ?? '',
     });
+
+    const handleLevelChange = (next: ClassificationLevel) => {
+        setSelectedLevel(next);
+        setSelectedParentId(parentOptionsByLevel[next]?.[0]?.id ?? null);
+    };
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!tenantCode) return;
+
+        const parentField = PARENT_FIELD[selectedLevel];
 
         const options = {
             only: ['groups'],
@@ -107,216 +149,365 @@ export function ClassificationForm({
                 onClose();
                 toast.success(
                     isEditing
-                        ? `${LEVEL_LABELS[level]} berhasil diperbarui.`
-                        : `${LEVEL_LABELS[level]} berhasil ditambahkan.`,
+                        ? `${LEVEL_LABELS[selectedLevel]} berhasil diperbarui.`
+                        : `${LEVEL_LABELS[selectedLevel]} berhasil ditambahkan.`,
                 );
             },
         };
 
         // Moves happen via reorder only: the PATCH validators whitelist
-        // code/name/description/notes, so the parent id and tipe are sent on
-        // create (where the store validators require them) but never on
-        // update — a node's type is immutable after creation.
-        form.transform((data) => ({
-            code: data.code || null,
-            name: data.name,
-            description: data.description || null,
-            ...(!isEditing && parentField ? { [parentField]: parentId } : {}),
-            ...(!isEditing
+        // code/name/description/asset_code_prefix/is_active, so the parent
+        // id and tipe are sent on create (where the store validators require
+        // them) but never on update — a node's type is immutable after
+        // creation, and stored notes are left untouched on update.
+        form.transform((data) =>
+            isEditing
                 ? {
-                      classification_type:
-                          level === 'group'
-                              ? (data.classification_type || null)
-                              : (parentType || null),
+                      code: data.code || null,
+                      name: data.name,
+                      description: data.description || null,
+                      asset_code_prefix: data.asset_code_prefix || null,
+                      is_active: data.is_active,
                   }
-                : {}),
-            ...(level === 'sub-cluster' ? { notes: data.notes || null } : {}),
-        }));
+                : {
+                      code: data.code || null,
+                      name: data.name,
+                      description: data.description || null,
+                      asset_code_prefix: data.asset_code_prefix || null,
+                      is_active: data.is_active,
+                      classification_type:
+                          selectedLevel === 'group'
+                              ? data.classification_type || null
+                              : parentType || null,
+                      ...(parentField
+                          ? { [parentField]: selectedParentId }
+                          : {}),
+                  },
+        );
 
         if (isEditing) {
             form.patch(
-                UPDATE[level]({
+                UPDATE[selectedLevel]({
                     tenant: tenantCode,
-                    [ROUTE_PARAM[level]]: item.id,
+                    [ROUTE_PARAM[selectedLevel]]: item.id,
                 }).url,
                 options,
             );
         } else {
-            form.post(STORE[level]({ tenant: tenantCode }).url, options);
+            form.post(
+                STORE[selectedLevel]({ tenant: tenantCode }).url,
+                options,
+            );
         }
     };
 
+    const submitDisabled =
+        form.processing ||
+        (!isEditing && selectedLevel !== 'group' && selectedParentId === null);
+
     return (
-        <Sheet open onOpenChange={(open) => !open && onClose()}>
-            <SheetContent side="right" className="sm:max-w-md">
-                <SheetHeader>
-                    <SheetTitle>
+        <Dialog open onOpenChange={(open) => !open && onClose()}>
+            <DialogContent className="max-w-lg">
+                <DialogHeader>
+                    <DialogTitle>
                         {isEditing
-                            ? `Edit ${LEVEL_LABELS[level]}`
-                            : `Tambah ${LEVEL_LABELS[level]}`}
-                    </SheetTitle>
-                    <SheetDescription>
+                            ? 'Edit Klasifikasi'
+                            : 'Tambah Klasifikasi Baru'}
+                    </DialogTitle>
+                    <DialogDescription>
                         {isEditing
-                            ? `Perbarui informasi ${LEVEL_LABELS[level].toLowerCase()}.`
-                            : `Buat ${LEVEL_LABELS[level].toLowerCase()} baru pada struktur klasifikasi.`}
-                    </SheetDescription>
-                </SheetHeader>
+                            ? 'Perbarui informasi, kode, atau status klasifikasi aset yang dipilih.'
+                            : 'Buat Group, Category, atau Cluster baru dalam struktur hierarki aset.'}
+                    </DialogDescription>
+                </DialogHeader>
 
-                <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
-                    <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-2">
-                        {parentField && (
-                            <div className="grid gap-2">
-                                <Label>Parent</Label>
-                                <Input value={parentName ?? ''} disabled />
-                            </div>
-                        )}
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                    <div className="grid gap-2">
+                        <Label>Tingkat Klasifikasi</Label>
+                        <div
+                            role="radiogroup"
+                            aria-label="Tingkat Klasifikasi"
+                            className="grid grid-cols-2 gap-2"
+                        >
+                            {LEVEL_OPTIONS.map((option) => {
+                                const selected = selectedLevel === option.value;
 
-                        {!isEditing && level === 'group' && (
-                            <div className="grid gap-2">
-                                <Label>Tipe Klasifikasi</Label>
-                                <div
-                                    role="radiogroup"
-                                    aria-label="Tipe Klasifikasi"
-                                    className="grid grid-cols-2 gap-2"
-                                >
-                                    {TIPE_OPTIONS.map((tipe) => {
-                                        const selected =
-                                            form.data.classification_type ===
-                                            tipe;
-
-                                        return (
-                                            <button
-                                                key={tipe}
-                                                type="button"
-                                                role="radio"
-                                                aria-checked={selected}
-                                                onClick={() =>
-                                                    form.setData(
-                                                        'classification_type',
-                                                        tipe,
-                                                    )
-                                                }
-                                                className={cn(
-                                                    'flex h-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150',
-                                                    selected
-                                                        ? 'border-primary-muted-border bg-primary-muted text-primary'
-                                                        : 'border-border bg-surface-sunken text-muted-foreground hover:border-border-strong hover:text-foreground',
-                                                )}
-                                            >
-                                                {TIPE_LABELS[tipe]}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                                {form.errors.classification_type && (
-                                    <p className="text-xs text-destructive">
-                                        {form.errors.classification_type}
-                                    </p>
-                                )}
-                            </div>
-                        )}
-
-                        {!isEditing && level !== 'group' && (
-                            <div className="grid gap-2">
-                                <Label>Tipe Klasifikasi</Label>
-                                <Input
-                                    value={
-                                        parentType
-                                            ? (TIPE_LABELS[parentType] ??
-                                              parentType)
-                                            : ''
-                                    }
-                                    disabled
-                                />
-                                <p className="text-xs text-muted-foreground">
-                                    Tipe mengikuti induk — node baru berada di
-                                    dalam pohon yang sama.
-                                </p>
-                            </div>
-                        )}
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="classification-code">Kode</Label>
-                            <Input
-                                id="classification-code"
-                                value={form.data.code}
-                                onChange={(event) =>
-                                    form.setData('code', event.target.value)
-                                }
-                                placeholder="Contoh: 01.02"
-                                maxLength={20}
-                            />
-                            {form.errors.code && (
-                                <p className="text-xs text-destructive">
-                                    {form.errors.code}
-                                </p>
-                            )}
-                            <p className="text-xs text-muted-foreground">
-                                Opsional, maksimal 20 karakter.
-                            </p>
+                                return (
+                                    <button
+                                        key={option.value}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={selected}
+                                        disabled={isEditing}
+                                        onClick={() =>
+                                            handleLevelChange(option.value)
+                                        }
+                                        className={cn(
+                                            'flex h-11 items-center justify-center rounded-lg border px-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60',
+                                            selected
+                                                ? 'border-accent-brand bg-accent-brand/10 text-accent-brand'
+                                                : 'border-border bg-surface-sunken text-muted-foreground hover:border-border-strong hover:text-foreground',
+                                        )}
+                                    >
+                                        {option.label}
+                                    </button>
+                                );
+                            })}
                         </div>
+                    </div>
 
+                    {selectedLevel !== 'group' && (
                         <div className="grid gap-2">
-                            <Label htmlFor="classification-name">Nama</Label>
-                            <Input
-                                id="classification-name"
-                                value={form.data.name}
-                                onChange={(event) =>
-                                    form.setData('name', event.target.value)
-                                }
-                                placeholder="Nama klasifikasi"
-                                required
-                            />
-                            {form.errors.name && (
-                                <p className="text-xs text-destructive">
-                                    {form.errors.name}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="classification-description">
-                                Deskripsi
+                            <Label htmlFor="classification-parent">
+                                Induk Klasifikasi
                             </Label>
-                            <Textarea
-                                id="classification-description"
-                                value={form.data.description}
-                                onChange={(event) =>
-                                    form.setData(
-                                        'description',
-                                        event.target.value,
-                                    )
-                                }
-                                placeholder="Deskripsi singkat (opsional)"
-                            />
-                            {form.errors.description && (
-                                <p className="text-xs text-destructive">
-                                    {form.errors.description}
-                                </p>
-                            )}
-                        </div>
-
-                        {level === 'sub-cluster' && (
-                            <div className="grid gap-2">
-                                <Label htmlFor="classification-notes">
-                                    Keterangan
-                                </Label>
-                                <Textarea
-                                    id="classification-notes"
-                                    value={form.data.notes}
+                            {isEditing ? (
+                                <select
+                                    id="classification-parent"
+                                    className={SELECT_CLASS}
+                                    value={currentParentLabel ?? ''}
+                                    disabled
+                                >
+                                    <option value={currentParentLabel ?? ''}>
+                                        {currentParentLabel ?? ''}
+                                    </option>
+                                </select>
+                            ) : (
+                                <select
+                                    id="classification-parent"
+                                    className={SELECT_CLASS}
+                                    value={selectedParentId ?? ''}
                                     onChange={(event) =>
-                                        form.setData(
-                                            'notes',
-                                            event.target.value,
+                                        setSelectedParentId(
+                                            event.target.value || null,
                                         )
                                     }
-                                    placeholder="Keterangan tambahan (opsional)"
-                                />
+                                >
+                                    {parentOptionsByLevel[selectedLevel].map(
+                                        (option) => (
+                                            <option
+                                                key={option.id}
+                                                value={option.id}
+                                            >
+                                                {option.label}
+                                            </option>
+                                        ),
+                                    )}
+                                </select>
+                            )}
+                        </div>
+                    )}
+
+                    {!isEditing && selectedLevel === 'group' && (
+                        <div className="grid gap-2">
+                            <Label>Tipe Klasifikasi</Label>
+                            <div
+                                role="radiogroup"
+                                aria-label="Tipe Klasifikasi"
+                                className="grid grid-cols-2 gap-2"
+                            >
+                                {TIPE_OPTIONS.map((tipe) => {
+                                    const selected =
+                                        form.data.classification_type === tipe;
+
+                                    return (
+                                        <button
+                                            key={tipe}
+                                            type="button"
+                                            role="radio"
+                                            aria-checked={selected}
+                                            onClick={() =>
+                                                form.setData(
+                                                    'classification_type',
+                                                    tipe,
+                                                )
+                                            }
+                                            className={cn(
+                                                'flex h-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150',
+                                                selected
+                                                    ? 'border-primary-muted-border bg-primary-muted text-primary'
+                                                    : 'border-border bg-surface-sunken text-muted-foreground hover:border-border-strong hover:text-foreground',
+                                            )}
+                                        >
+                                            {TIPE_LABELS[tipe]}
+                                        </button>
+                                    );
+                                })}
                             </div>
+                            {form.errors.classification_type && (
+                                <p className="text-xs text-destructive">
+                                    {form.errors.classification_type}
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    {!isEditing && selectedLevel !== 'group' && (
+                        <div className="grid gap-2">
+                            <Label>Tipe Klasifikasi</Label>
+                            <Input
+                                value={
+                                    parentType
+                                        ? (TIPE_LABELS[parentType] ??
+                                          parentType)
+                                        : ''
+                                }
+                                disabled
+                            />
+                            <p className="text-xs text-muted-foreground">
+                                Tipe mengikuti induk — node baru berada di dalam
+                                pohon yang sama.
+                            </p>
+                            {form.errors.classification_type && (
+                                <p className="text-xs text-destructive">
+                                    {form.errors.classification_type}
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="grid gap-2">
+                        <Label htmlFor="classification-code">
+                            Kode Klasifikasi
+                        </Label>
+                        <Input
+                            id="classification-code"
+                            className="font-mono"
+                            value={form.data.code}
+                            onChange={(event) =>
+                                form.setData('code', event.target.value)
+                            }
+                            placeholder="Contoh: CLS-04"
+                            maxLength={20}
+                        />
+                        {form.errors.code && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.code}
+                            </p>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                            Otomatis / Unik
+                        </p>
+                    </div>
+
+                    <div className="grid gap-2">
+                        <Label htmlFor="classification-asset-code-prefix">
+                            Prefix Kode Aset
+                        </Label>
+                        <Input
+                            id="classification-asset-code-prefix"
+                            className="font-mono"
+                            value={form.data.asset_code_prefix}
+                            onChange={(event) =>
+                                form.setData(
+                                    'asset_code_prefix',
+                                    event.target.value,
+                                )
+                            }
+                            placeholder="Contoh: LPT-"
+                            maxLength={20}
+                        />
+                        {form.errors.asset_code_prefix && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.asset_code_prefix}
+                            </p>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                            Penomoran Otomatis
+                        </p>
+                    </div>
+
+                    <div className="grid gap-2">
+                        <Label htmlFor="classification-name">
+                            Nama Klasifikasi *
+                        </Label>
+                        <Input
+                            id="classification-name"
+                            value={form.data.name}
+                            onChange={(event) =>
+                                form.setData('name', event.target.value)
+                            }
+                            placeholder="Contoh: Perangkat Audio Visual"
+                            required
+                        />
+                        {form.errors.name && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.name}
+                            </p>
                         )}
                     </div>
 
-                    <SheetFooter>
+                    <div className="grid gap-2">
+                        <Label htmlFor="classification-description">
+                            Deskripsi
+                        </Label>
+                        <Textarea
+                            id="classification-description"
+                            value={form.data.description}
+                            onChange={(event) =>
+                                form.setData('description', event.target.value)
+                            }
+                            placeholder="Jelaskan cakupan jenis aset dalam klasifikasi ini..."
+                        />
+                        {form.errors.description && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.description}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="grid gap-2">
+                        <Label>Status Klasifikasi</Label>
+                        <div
+                            role="radiogroup"
+                            aria-label="Status Klasifikasi"
+                            className="grid grid-cols-2 gap-2"
+                        >
+                            {STATUS_OPTIONS.map((option) => {
+                                const selected =
+                                    form.data.is_active === option.value;
+
+                                return (
+                                    <button
+                                        key={option.label}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={selected}
+                                        onClick={() =>
+                                            form.setData(
+                                                'is_active',
+                                                option.value,
+                                            )
+                                        }
+                                        className={cn(
+                                            'flex h-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors duration-150',
+                                            selected
+                                                ? 'border-primary-muted-border bg-primary-muted text-primary'
+                                                : 'border-border bg-surface-sunken text-muted-foreground hover:border-border-strong hover:text-foreground',
+                                        )}
+                                    >
+                                        {option.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        {form.errors.is_active && (
+                            <p className="text-xs text-destructive">
+                                {form.errors.is_active}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="flex gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
+                        <Info className="mt-0.5 size-4 shrink-0" />
+                        <p>
+                            {isEditing
+                                ? `Perubahan pada klasifikasi akan langsung diperbarui pada ${item.asset_count.toLocaleString('id-ID')} unit aset terkait dan tercatat di Audit Trail.`
+                                : 'Klasifikasi baru akan langsung tersedia untuk pengelompokan aset dan tercatat di Audit Trail.'}
+                        </p>
+                    </div>
+
+                    <DialogFooter>
                         <Button
                             type="button"
                             variant="outline"
@@ -327,17 +518,19 @@ export function ClassificationForm({
                         </Button>
                         <Button
                             type="submit"
-                            disabled={form.processing}
+                            disabled={submitDisabled}
                             className="ease-premium rounded-lg transition-all duration-200 active:scale-[0.98]"
                         >
                             {form.processing ? (
                                 <Loader2 className="mr-2 size-4 animate-spin" />
                             ) : null}
-                            Simpan
+                            {isEditing
+                                ? 'Simpan Perubahan'
+                                : 'Simpan Klasifikasi'}
                         </Button>
-                    </SheetFooter>
+                    </DialogFooter>
                 </form>
-            </SheetContent>
-        </Sheet>
+            </DialogContent>
+        </Dialog>
     );
 }

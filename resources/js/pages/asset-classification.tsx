@@ -73,6 +73,7 @@ import { index } from '@/routes/tenant/asset-classification';
 import type {
     ClassificationLevel,
     ClassificationNode,
+    ClassificationParentOption,
 } from '@/types/classification';
 import { LEVEL_LABELS } from '@/types/classification';
 
@@ -239,6 +240,65 @@ function descendantBreakdown(item: ClassificationNode) {
     walk(item.children, 0);
 
     return breakdown;
+}
+
+function segmentLabel(node: ClassificationNode): string {
+    return `${node.code ? `${node.code} • ` : ''}${node.name}`;
+}
+
+function buildParentOptions(
+    groups: ClassificationNode[],
+): Record<ClassificationLevel, ClassificationParentOption[]> {
+    const byLevel: Record<ClassificationLevel, ClassificationParentOption[]> = {
+        group: [],
+        category: [],
+        cluster: [],
+        'sub-cluster': [],
+    };
+
+    const walk = (
+        nodes: ClassificationNode[],
+        depth: number,
+        ancestorsActive: boolean,
+        trail: ClassificationNode[],
+    ) => {
+        for (const node of nodes) {
+            const effectivelyActive = ancestorsActive && node.is_active;
+            const path = [...trail, node];
+
+            if (effectivelyActive) {
+                const candidateLevel = LEVEL_ORDER[depth + 1];
+
+                if (candidateLevel) {
+                    byLevel[candidateLevel].push({
+                        id: node.id,
+                        label: path.map(segmentLabel).join(' > '),
+                    });
+                }
+            }
+
+            walk(node.children ?? [], depth + 1, effectivelyActive, path);
+        }
+    };
+
+    walk(groups, 0, true, []);
+
+    return byLevel;
+}
+
+function pathLabelOf(
+    groups: ClassificationNode[],
+    nodeId: string,
+): string | null {
+    const info = findInfo(groups, nodeId);
+
+    if (!info) {
+        return null;
+    }
+
+    return [...ancestorsOf(groups, nodeId), info.node]
+        .map(segmentLabel)
+        .join(' > ');
 }
 
 export default function AssetClassification() {
@@ -792,6 +852,21 @@ export default function AssetClassification() {
                   )
             : [];
 
+    const parentOptionsByLevel = useMemo(
+        () => buildParentOptions(groups),
+        [groups],
+    );
+
+    const currentParentLabel = useMemo(() => {
+        if (!formState?.item || formState.level === 'group') {
+            return null;
+        }
+
+        const parent = findInfo(groups, formState.item.id)?.parent ?? null;
+
+        return parent ? pathLabelOf(groups, parent.id) : null;
+    }, [formState, groups]);
+
     const renderRows = (nodes: ClassificationNode[]) =>
         nodes.map((node) => (
             <TreeNodeRow
@@ -1325,13 +1400,8 @@ export default function AssetClassification() {
                               ? (selectedInfo?.parent?.id ?? null)
                               : (selectedInfo?.node.id ?? null)
                     }
-                    parentName={
-                        formState.level === 'group'
-                            ? null
-                            : formState.item
-                              ? (selectedInfo?.parent?.name ?? null)
-                              : (selectedInfo?.node.name ?? null)
-                    }
+                    parentOptionsByLevel={parentOptionsByLevel}
+                    currentParentLabel={currentParentLabel}
                     parentType={
                         formState.item
                             ? rootTypeOf(

@@ -123,6 +123,8 @@ export function ClassificationSidebar({
         description: null,
         child_count: 0,
         asset_count: unclassifiedCount,
+        asset_code_prefix: null,
+        is_active: true,
         children: [],
     } as BrowseNode;
     const showUnclassified =

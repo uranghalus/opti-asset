@@ -92,6 +92,8 @@ export function ClassificationDetailPanel({
         description: node.description ?? '',
         notes: node.notes ?? '',
         classification_type: '',
+        is_active: node.is_active,
+        asset_code_prefix: node.asset_code_prefix ?? '',
     });
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {

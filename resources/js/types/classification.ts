@@ -9,7 +9,9 @@ export type ClassificationNode = {
     classification_type?: string | null;
     notes?: string | null;
     child_count: number;
-    asset_count?: number;
+    asset_count: number;
+    asset_code_prefix: string | null;
+    is_active: boolean;
     item_count?: number;
     level: ClassificationLevel;
     children?: ClassificationNode[];
@@ -21,6 +23,13 @@ export type ClassificationFormValues = {
     description: string;
     notes: string;
     classification_type: string;
+    asset_code_prefix: string;
+    is_active: boolean;
+};
+
+export type ClassificationParentOption = {
+    id: string;
+    label: string;
 };
 
 export const LEVEL_LABELS: Record<ClassificationLevel, string> = {

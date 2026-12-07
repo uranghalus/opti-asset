@@ -57,6 +57,9 @@ export function AssetBreadcrumb({
                                     ...c,
                                     description: null,
                                     child_count: 0,
+                                    asset_count: 0,
+                                    asset_code_prefix: null,
+                                    is_active: true,
                                     children: [],
                                 } as BrowseNode)
                             }

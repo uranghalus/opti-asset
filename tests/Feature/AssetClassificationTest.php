@@ -756,6 +756,88 @@ class AssetClassificationTest extends TestCase
                 ->where('groups.0.children.0.children.0.children.0.item_count', 1));
     }
 
+    public function test_store_group_saves_status_and_prefix(): void
+    {
+        $this->actingAs($this->user)
+            ->post(route('tenant.asset-classification.groups.store', ['tenant' => $this->tenant->code]), [
+                'classification_type' => 'peralatan',
+                'code' => 'GRPX',
+                'name' => 'Grup Uji',
+                'is_active' => false,
+                'asset_code_prefix' => 'UJI-',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('asset_groups', [
+            'code' => 'GRPX',
+            'is_active' => false,
+            'asset_code_prefix' => 'UJI-',
+        ]);
+    }
+
+    public function test_update_cluster_can_change_status_and_prefix(): void
+    {
+        $cluster = AssetCluster::factory()->create(['code' => 'CLX']);
+
+        $this->actingAs($this->user)
+            ->patch(route('tenant.asset-classification.clusters.update', [
+                'tenant' => $this->tenant->code,
+                'cluster' => $cluster->id,
+            ]), [
+                'code' => 'CLX',
+                'name' => 'Cluster Baru',
+                'is_active' => false,
+                'asset_code_prefix' => 'CB-',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('asset_clusters', [
+            'id' => $cluster->id,
+            'is_active' => false,
+            'asset_code_prefix' => 'CB-',
+        ]);
+    }
+
+    public function test_index_payload_carries_status_prefix_counts_and_stats(): void
+    {
+        $group = AssetGroup::factory()->create(['code' => '01', 'is_active' => true]);
+        $category = AssetCategory::factory()->create(['asset_group_id' => $group->id, 'code' => '01.01']);
+        $cluster = AssetCluster::factory()->create(['asset_category_id' => $category->id, 'code' => '01.01.01']);
+        $subCluster = AssetSubCluster::factory()->create(['asset_cluster_id' => $cluster->id, 'code' => '01.01.01.01']);
+
+        // Aset yang rantainya berhenti di Group saja (tanpa category/cluster/sub).
+        Asset::factory()->create([
+            'item_id' => Item::factory()->create()->id,
+            'asset_group_id' => $group->id,
+        ]);
+        // Aset penuh sampai sub-cluster.
+        Asset::factory()->create([
+            'item_id' => Item::factory()->create()->id,
+            'asset_group_id' => $group->id,
+            'asset_category_id' => $category->id,
+            'asset_cluster_id' => $cluster->id,
+            'asset_sub_cluster_id' => $subCluster->id,
+        ]);
+        // Aset belum terklasifikasi.
+        Asset::factory()->create(['item_id' => Item::factory()->create()->id]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-classification.index', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('groups.0.is_active', true)
+                ->where('groups.0.asset_code_prefix', null)
+                ->where('groups.0.asset_count', 2)
+                ->where('groups.0.children.0.asset_count', 1)
+                ->where('groups.0.children.0.children.0.asset_count', 1)
+                ->where('groups.0.children.0.children.0.children.0.asset_count', 1)
+                ->where('groups.0.children.0.children.0.children.0.item_count', 1)
+                ->where('classification_stats.total_classifications', 4)
+                ->where('classification_stats.total_assets', 3)
+                ->where('classification_stats.classified_assets', 2)
+                ->where('classification_stats.unclassified_assets', 1));
+    }
+
     public function test_classification_permission_seeder_grants_super_admin_access(): void
     {
         Permission::query()->delete();

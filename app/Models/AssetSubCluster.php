@@ -24,6 +24,8 @@ use Illuminate\Support\Carbon;
  * @property string|null $notes
  * @property string $type
  * @property ClassificationType|null $classification_type
+ * @property bool $is_active
+ * @property string|null $asset_code_prefix
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -41,12 +43,15 @@ class AssetSubCluster extends Model
         'notes',
         'type',
         'classification_type',
+        'is_active',
+        'asset_code_prefix',
     ];
 
     protected function casts(): array
     {
         return [
             'classification_type' => ClassificationType::class,
+            'is_active' => 'boolean',
         ];
     }
 

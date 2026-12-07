@@ -22,6 +22,8 @@ use Illuminate\Support\Carbon;
  * @property int $sort_order
  * @property string|null $description
  * @property ClassificationType|null $classification_type
+ * @property bool $is_active
+ * @property string|null $asset_code_prefix
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -37,12 +39,15 @@ class AssetCluster extends Model
         'sort_order',
         'description',
         'classification_type',
+        'is_active',
+        'asset_code_prefix',
     ];
 
     protected function casts(): array
     {
         return [
             'classification_type' => ClassificationType::class,
+            'is_active' => 'boolean',
         ];
     }
 

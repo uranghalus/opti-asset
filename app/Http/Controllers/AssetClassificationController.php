@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\ImportClassificationsAction;
 use App\Enums\ClassificationType;
+use App\Models\Asset;
 use App\Models\AssetCategory;
 use App\Models\AssetCluster;
 use App\Models\AssetGroup;
@@ -28,6 +29,9 @@ use Inertia\Response;
  *     name: string,
  *     description: string|null,
  *     notes: string|null,
+ *     is_active: bool,
+ *     asset_code_prefix: string|null,
+ *     asset_count: int<0, max>,
  *     item_count: int<0, max>,
  *     level: string,
  * }
@@ -37,6 +41,9 @@ use Inertia\Response;
  *     name: string,
  *     description: string|null,
  *     child_count: int<0, max>,
+ *     is_active: bool,
+ *     asset_code_prefix: string|null,
+ *     asset_count: int<0, max>,
  *     level: string,
  *     children: array<int, SerializedSubCluster>,
  * }
@@ -46,6 +53,9 @@ use Inertia\Response;
  *     name: string,
  *     description: string|null,
  *     child_count: int<0, max>,
+ *     is_active: bool,
+ *     asset_code_prefix: string|null,
+ *     asset_count: int<0, max>,
  *     level: string,
  *     children: array<int, SerializedCluster>,
  * }
@@ -56,6 +66,9 @@ use Inertia\Response;
  *     description: string|null,
  *     classification_type: string|null,
  *     child_count: int<0, max>,
+ *     is_active: bool,
+ *     asset_code_prefix: string|null,
+ *     asset_count: int<0, max>,
  *     level: string,
  *     children: array<int, SerializedCategory>,
  * }
@@ -68,14 +81,18 @@ class AssetClassificationController extends Controller
 
         $tenantId = Tenant::current()?->id;
 
-        $groups = Cache::remember(
+        $payload = Cache::remember(
             "classification.tree.{$tenantId}",
             now()->addDay(),
-            fn () => $this->buildTree(),
+            fn () => [
+                'groups' => $this->buildTree(),
+                'stats' => $this->buildStats($tenantId),
+            ],
         );
 
         return Inertia::render('asset-classification', [
-            'groups' => $groups,
+            'groups' => $payload['groups'],
+            'classification_stats' => $payload['stats'],
             'classification_v2' => (bool) config('features.classification_v2'),
         ]);
     }
@@ -85,14 +102,17 @@ class AssetClassificationController extends Controller
     {
         return AssetGroup::query()
             ->withCount('categories')
+            ->withCount('assets')
             ->with([
                 'categories' => fn ($query) => $query
                     ->withCount('clusters')
+                    ->withCount('assets')
                     ->orderBy('sort_order')
                     ->orderBy('code')
                     ->with([
                         'clusters' => fn ($query) => $query
                             ->withCount('subClusters')
+                            ->withCount('assets')
                             ->orderBy('sort_order')
                             ->orderBy('code')
                             ->with([
@@ -121,6 +141,9 @@ class AssetClassificationController extends Controller
             'description' => $group->description,
             'classification_type' => $group->classification_type?->value,
             'child_count' => $group->categories_count,
+            'is_active' => (bool) $group->is_active,
+            'asset_code_prefix' => $group->asset_code_prefix,
+            'asset_count' => $group->assets_count,
             'level' => 'group',
             'children' => $group->categories
                 ->map(fn (AssetCategory $category): array => [
@@ -129,6 +152,9 @@ class AssetClassificationController extends Controller
                     'name' => $category->name,
                     'description' => $category->description,
                     'child_count' => $category->clusters_count,
+                    'is_active' => (bool) $category->is_active,
+                    'asset_code_prefix' => $category->asset_code_prefix,
+                    'asset_count' => $category->assets_count,
                     'level' => 'category',
                     'children' => $category->clusters
                         ->map(fn (AssetCluster $cluster): array => [
@@ -137,6 +163,9 @@ class AssetClassificationController extends Controller
                             'name' => $cluster->name,
                             'description' => $cluster->description,
                             'child_count' => $cluster->sub_clusters_count,
+                            'is_active' => (bool) $cluster->is_active,
+                            'asset_code_prefix' => $cluster->asset_code_prefix,
+                            'asset_count' => $cluster->assets_count,
                             'level' => 'cluster',
                             'children' => $cluster->subClusters
                                 ->map(fn (AssetSubCluster $subCluster): array => [
@@ -145,6 +174,9 @@ class AssetClassificationController extends Controller
                                     'name' => $subCluster->name,
                                     'description' => $subCluster->description,
                                     'notes' => $subCluster->notes,
+                                    'is_active' => (bool) $subCluster->is_active,
+                                    'asset_code_prefix' => $subCluster->asset_code_prefix,
+                                    'asset_count' => $subCluster->assets_count,
                                     'item_count' => $subCluster->assets_count,
                                     'level' => 'sub-cluster',
                                 ])
@@ -156,6 +188,40 @@ class AssetClassificationController extends Controller
                 ])
                 ->values()
                 ->all(),
+        ];
+    }
+
+    /**
+     * @return array{total_classifications: int, total_assets: int, classified_assets: int, unclassified_assets: int}
+     */
+    private function buildStats(?string $tenantId): array
+    {
+        $totalAssets = Asset::query()
+            ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+            ->count();
+        $classifiedAssets = Asset::query()
+            ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+            ->whereNotNull('asset_group_id')
+            ->count();
+
+        $totalClassifications = AssetGroup::query()
+            ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+            ->count()
+            + AssetCategory::query()
+                ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+                ->count()
+            + AssetCluster::query()
+                ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+                ->count()
+            + AssetSubCluster::query()
+                ->when($tenantId !== null, fn ($query) => $query->where('tenant_id', $tenantId))
+                ->count();
+
+        return [
+            'total_classifications' => $totalClassifications,
+            'total_assets' => $totalAssets,
+            'classified_assets' => $classifiedAssets,
+            'unclassified_assets' => $totalAssets - $classifiedAssets,
         ];
     }
 
@@ -175,6 +241,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         AssetGroup::create($validated);
@@ -202,6 +270,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         $group->update($validated);
@@ -240,6 +310,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         $group = AssetGroup::whereKey($validated['asset_group_id'])->firstOrFail();
@@ -270,6 +342,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         $category->update($validated);
@@ -308,6 +382,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         $category = AssetCategory::whereKey($validated['asset_category_id'])->firstOrFail();
@@ -338,6 +414,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
         ]);
 
         $cluster->update($validated);
@@ -376,6 +454,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -407,6 +487,8 @@ class AssetClassificationController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+            'asset_code_prefix' => ['nullable', 'string', 'max:20'],
             'notes' => ['nullable', 'string'],
         ]);
 

@@ -1,4 +1,4 @@
-﻿import { router } from '@inertiajs/react';
+﻿import { router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -50,6 +50,8 @@ export default function Browse({ pageProps }: BrowseProps) {
         locations,
         filters,
     } = pageProps;
+
+    const tenantCode = (usePage().props as { tenant?: { code: string | number } | null }).tenant?.code as string | number;
 
     const [search, setSearch] = useState(filters.search);
     const [statusFilter, setStatusFilter] = useState(filters.status);
@@ -146,7 +148,7 @@ export default function Browse({ pageProps }: BrowseProps) {
 
     const navigate = (params: Record<string, string>) => {
         router.get(
-            index.url({ query: params }),
+            index.url({ tenant: tenantCode }, { query: params }),
             {},
             {
                 preserveState: true,
@@ -343,8 +345,9 @@ export default function Browse({ pageProps }: BrowseProps) {
                                 unclassifiedCount={unclassifiedCount ?? 0}
                                 unclassifiedLevel={
                                     (filters.initialLevel as ClassificationLevel) ??
-                                    'cluster'
+                                    'group'
                                 }
+
                                 drawerOpen={drawerOpen}
                                 onTreeSearch={setTreeSearch}
                                 onSelect={handleNodeSelect}

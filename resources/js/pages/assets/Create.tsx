@@ -70,15 +70,19 @@ export default function AssetCreate() {
     );
 }
 
-AssetCreate.layout = {
+AssetCreate.layout = (props: {
+    tenant?: { code: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
             title: 'Daftar Aset',
-            href: indexRoute().url,
+            href: props.tenant?.code
+                ? indexRoute({ tenant: props.tenant.code }).url
+                : '/',
         },
         {
             title: 'Tambah Aset',
         },
     ],
-};
+});
 

@@ -1609,7 +1609,7 @@ class AssetTest extends TestCase
     {
         [$group, $category, $cluster] = $this->classificationChain();
         $item = Item::factory()->create();
-        Asset::factory()->create(['item_id' => $item->id, 'asset_category_id' => $category->id, 'asset_cluster_id' => $cluster->id]);
+        Asset::factory()->create(['item_id' => $item->id, 'asset_group_id' => $group->id, 'asset_category_id' => $category->id, 'asset_cluster_id' => $cluster->id]);
         Asset::factory()->count(2)->create(['item_id' => $item->id, 'asset_cluster_id' => null]);
 
         $this->actingAs($this->user)

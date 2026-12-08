@@ -18,8 +18,8 @@ type EditProps = {
 };
 
 export default function AssetEdit() {
-    const { asset, tenant } = usePage().props as unknown as EditProps;
-    const tenantCode = tenant?.code as string | number;
+    const props = usePage().props as unknown as EditProps;
+    const tenantCode = props.tenant?.code as string | number;
 
     return (
         <>

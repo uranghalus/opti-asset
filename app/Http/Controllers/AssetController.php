@@ -919,7 +919,20 @@ class AssetController extends Controller
     private function formProps(?string $exceptAssetId = null): array
     {
         return [
-            'items' => Item::query()->with('category:id,code')->orderBy('name')->get(['id', 'code', 'name', 'category_id'])->map(fn (Item $item): array => ['id' => $item->id, 'code' => $item->code, 'name' => $item->name, 'category_code' => $item->category?->code])->values(),
+            'items' => Item::query()
+                ->with('category:id,code,name,classification_type')
+                ->orderBy('name')
+                ->get(['id', 'code', 'name', 'category_id'])
+                ->map(fn (Item $item): array => [
+                    'id' => $item->id,
+                    'code' => $item->code,
+                    'name' => $item->name,
+                    'category_code' => $item->category?->code,
+                    // Metadata klasifikasi untuk memfilter pilihan item di form.
+                    'asset_type' => $item->category?->classification_type?->toAssetType(),
+                    'classification_label' => $item->category?->name,
+                ])
+                ->values(),
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
             'employees' => Employee::query()->orderBy('nama_employee')->get(['id_employee', 'nama_employee']),

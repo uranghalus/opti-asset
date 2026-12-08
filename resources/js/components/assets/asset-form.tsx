@@ -9,12 +9,14 @@ import {
     FileText,
     MapPin,
     Package,
+    RotateCcw,
+    Search,
     ShoppingBag,
     Tags,
     UserRound,
     Wallet,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { MediaUploader } from '@/components/assets/media-uploader';
 import { MultiSelect } from '@/components/multi-select';
@@ -40,6 +42,8 @@ export type AssetOption = {
     code: string;
     name: string;
     category_code: string | null;
+    asset_type?: 'fixed_asset' | 'equipment' | null;
+    classification_label?: string | null;
 };
 
 export type AssetInitial = {
@@ -152,6 +156,12 @@ export function AssetForm({
     const [photoBusy, setPhotoBusy] = useState(false);
     const [docBusy, setDocBusy] = useState(false);
 
+    // Filter pilihan Item Aset (klien-side, tanpa request tambahan).
+    const [itemSearch, setItemSearch] = useState('');
+    const [itemTypeFilter, setItemTypeFilter] = useState<
+        '' | 'fixed_asset' | 'equipment'
+    >('');
+
     const mediaBusy = photoBusy || docBusy;
 
     const form = useForm({
@@ -190,6 +200,43 @@ export function AssetForm({
     const showAccountingFields = form.data.asset_type === 'fixed_asset';
 
     const selectedItem = items.find((item) => item.id === form.data.item_id);
+
+    const filteredItems = useMemo(() => {
+        const query = itemSearch.trim().toLowerCase();
+
+        return items.filter((item) => {
+            const matchesType =
+                !itemTypeFilter || item.asset_type === itemTypeFilter;
+            const matchesSearch =
+                !query ||
+                item.name.toLowerCase().includes(query) ||
+                item.code.toLowerCase().includes(query) ||
+                (item.category_code ?? '').toLowerCase().includes(query);
+
+            return matchesType && matchesSearch;
+        });
+    }, [items, itemSearch, itemTypeFilter]);
+
+    // Item terpilih selalu ikut ditampilkan agar nilai Select tidak hilang
+    // ketika filter menyembunyikannya.
+    const itemOptions = useMemo(() => {
+        const selected = items.find((item) => item.id === form.data.item_id);
+
+        if (
+            selected &&
+            !filteredItems.some((item) => item.id === selected.id)
+        ) {
+            return [selected, ...filteredItems];
+        }
+
+        return filteredItems;
+    }, [items, filteredItems, form.data.item_id]);
+
+    const itemFilterActive = itemSearch.trim() !== '' || itemTypeFilter !== '';
+    const resetItemFilter = () => {
+        setItemSearch('');
+        setItemTypeFilter('');
+    };
 
     const itemUnchanged =
         mode === 'edit' && asset?.item_id === form.data.item_id;
@@ -237,9 +284,7 @@ export function AssetForm({
             form.patch(
                 update(
                     { tenant: tenantCode, asset: asset.id },
-                    returnTo
-                        ? { query: { return_to: returnTo } }
-                        : undefined,
+                    returnTo ? { query: { return_to: returnTo } } : undefined,
                 ).url,
                 options,
             );
@@ -265,6 +310,85 @@ export function AssetForm({
                     description="Pilih item (wajib). Kode aset dibuat otomatis dari kategori item."
                 />
 
+                <div className="rounded-lg border border-border bg-card p-3">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <div className="relative flex-1">
+                            <Search
+                                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                                aria-hidden="true"
+                            />
+                            <Input
+                                value={itemSearch}
+                                onChange={(event) =>
+                                    setItemSearch(event.target.value)
+                                }
+                                placeholder="Cari kode atau nama item…"
+                                className="h-9 pl-9"
+                                aria-label="Cari item"
+                            />
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Select
+                                value={
+                                    itemTypeFilter === ''
+                                        ? 'all'
+                                        : itemTypeFilter
+                                }
+                                onValueChange={(value) =>
+                                    setItemTypeFilter(
+                                        value === 'all'
+                                            ? ''
+                                            : (value as
+                                                  'fixed_asset' | 'equipment'),
+                                    )
+                                }
+                            >
+                                <SelectTrigger
+                                    className="h-9 w-full sm:w-44"
+                                    aria-label="Filter tipe aset"
+                                >
+                                    <SelectValue placeholder="Tipe Aset: Semua" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Tipe Aset: Semua
+                                    </SelectItem>
+                                    <SelectItem value="fixed_asset">
+                                        Aktiva Tetap
+                                    </SelectItem>
+                                    <SelectItem value="equipment">
+                                        Peralatan
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+                            {itemFilterActive ? (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-9 shrink-0 gap-1.5 px-2.5"
+                                    onClick={resetItemFilter}
+                                >
+                                    <RotateCcw
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    Reset
+                                </Button>
+                            ) : null}
+                        </div>
+                    </div>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                        Menampilkan {itemOptions.length} dari {items.length}{' '}
+                        item
+                        {itemTypeFilter === 'fixed_asset'
+                            ? ' · Aktiva Tetap'
+                            : itemTypeFilter === 'equipment'
+                              ? ' · Peralatan'
+                              : ''}
+                    </p>
+                </div>
+
                 <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 shadow-sm md:p-5">
                     <div className="grid grid-cols-1 gap-4">
                         <div>
@@ -288,12 +412,14 @@ export function AssetForm({
                                     <SelectValue placeholder="Pilih Item" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {items.length === 0 ? (
+                                    {itemOptions.length === 0 ? (
                                         <SelectItem value="__none__" disabled>
-                                            Tidak ada item tersedia
+                                            {items.length === 0
+                                                ? 'Tidak ada item tersedia'
+                                                : 'Tidak ada item yang cocok'}
                                         </SelectItem>
                                     ) : (
-                                        items.map((item) => (
+                                        itemOptions.map((item) => (
                                             <SelectItem
                                                 key={item.id}
                                                 value={item.id}
@@ -1014,4 +1140,3 @@ export function AssetForm({
         </form>
     );
 }
-

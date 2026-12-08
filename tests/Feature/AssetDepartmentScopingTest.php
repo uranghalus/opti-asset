@@ -86,6 +86,7 @@ class AssetDepartmentScopingTest extends TestCase
         foreach (range(1, 2) as $i) {
             $asset = Asset::factory()->create([
                 'department_id' => $department->id_department,
+                'asset_group_id' => $this->category->asset_group_id,
                 'asset_category_id' => $this->category->id,
                 'kode_asset' => "AST-A-{$i}-{$department->id_department}",
             ]);

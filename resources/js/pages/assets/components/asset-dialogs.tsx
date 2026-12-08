@@ -32,6 +32,7 @@ export function AssetDeleteDialog({
     asset: Asset | null;
     onClose: () => void;
 }) {
+    const tenantCode = (usePage().props as { tenant?: { code: string | number } | null }).tenant?.code as string | number;
     const [deleting, setDeleting] = useState(false);
 
     const handleDelete = () => {
@@ -41,7 +42,7 @@ export function AssetDeleteDialog({
 
         setDeleting(true);
 
-        router.delete(destroy.url({ asset: asset.id }), {
+        router.delete(destroy.url({ tenant: tenantCode, asset: asset.id }), {
             only: ['assets', 'tree', 'selected', 'breadcrumb'],
             preserveState: true,
             preserveScroll: true,
@@ -112,6 +113,7 @@ export function AssetBulkDeleteDialog({
     onOpenChange: (v: boolean) => void;
     onSuccess: () => void;
 }) {
+    const tenantCode = (usePage().props as { tenant?: { code: string | number } | null }).tenant?.code as string | number;
     const [bulkDeleting, setBulkDeleting] = useState(false);
 
     const handleConfirm = () => {
@@ -121,7 +123,7 @@ export function AssetBulkDeleteDialog({
 
         setBulkDeleting(true);
 
-        router.delete(destroyBulk.url(), {
+        router.delete(destroyBulk.url({ tenant: tenantCode }), {
             data: { ids: selectedIds },
             only: ['assets', 'tree', 'selected', 'breadcrumb'],
             preserveState: true,
@@ -191,7 +193,7 @@ export function AssetImportDialog({
     const [itemId, setItemId] = useState('');
     const [importing, setImporting] = useState(false);
     const tenantCode = (usePage().props as { tenant?: { code: string } | null })
-        .tenant?.code;
+        .tenant?.code as string | number;
 
     // `items` dimuat lazy (Inertia optional prop) - ambil saat dialog
     // dibuka pertama kali lewat partial reload, bukan di setiap kunjungan.
@@ -215,7 +217,7 @@ export function AssetImportDialog({
             d.append('item_id', itemId);
         }
 
-        router.post(importMethod.url(), d, {
+        router.post(importMethod.url({ tenant: tenantCode }), d, {
             forceFormData: true,
             preserveState: true,
             preserveScroll: true,

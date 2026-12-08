@@ -105,7 +105,7 @@ export function AssetLedgerTable({
 }) {
     const scopeCols = scopeColumns(scopeLevel);
     const page = usePage().props as { tenant?: { code: string } | null };
-    const tenantCode = page.tenant?.code;
+    const tenantCode = page.tenant?.code as string | number;
 
     return (
         <div className="overflow-x-auto">
@@ -180,7 +180,7 @@ export function AssetLedgerTable({
                                 onClick={() => {
                                     router.visit(
                                         withReturnTo(
-                                            show.url({ asset: asset.id }),
+                                            show.url({ tenant: tenantCode, asset: asset.id }),
                                         ),
                                     );
                                 }}
@@ -210,7 +210,7 @@ export function AssetLedgerTable({
                                 <td className="max-w-[220px] px-2.5 py-3">
                                     <Link
                                         href={withReturnTo(
-                                            show.url({ asset: asset.id }),
+                                            show.url({ tenant: tenantCode, asset: asset.id }),
                                         )}
                                         onClick={(e) => e.stopPropagation()}
                                         className="block truncate text-[13px] leading-tight font-medium text-foreground transition-colors hover:text-primary"
@@ -261,6 +261,7 @@ export function AssetLedgerTable({
                                             <Link
                                                 href={withReturnTo(
                                                     show.url({
+                                                        tenant: tenantCode,
                                                         asset: asset.id,
                                                     }),
                                                 )}
@@ -312,6 +313,7 @@ export function AssetLedgerTable({
                                                     <Link
                                                         href={withReturnTo(
                                                             edit.url({
+                                                                tenant: tenantCode,
                                                                 asset: asset.id,
                                                             }),
                                                         )}

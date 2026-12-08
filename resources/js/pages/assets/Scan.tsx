@@ -1,4 +1,4 @@
-﻿import { router } from '@inertiajs/react';
+﻿import { router, usePage } from '@inertiajs/react';
 import { Html5Qrcode } from 'html5-qrcode';
 import {
     ArrowLeft,
@@ -97,7 +97,7 @@ export default function AssetScan() {
         setNotFound(null);
 
         try {
-            const response = await fetch(scanLookup.url({ query: { code } }), {
+            const response = await fetch(scanLookup.url({ tenant: tenantCode }, { query: { code } }), {
                 headers: { Accept: 'application/json' },
             });
 
@@ -168,7 +168,7 @@ export default function AssetScan() {
         }
 
         setResultOpen(false);
-        router.visit(showRoute(result.id).url);
+        router.visit(showRoute({ tenant: tenantCode, asset: result.id }).url);
     };
 
     const chain = result

@@ -58,10 +58,11 @@ class DashboardTest extends TestCase
                 ->has('warranty_alerts')
                 ->has('asset_by_classification')
                 ->has('asset_by_type')
-                ->has('asset_by_location')
-                ->has('recent_transfers')
-                ->has('recent_disposals')
-                ->has('integrity_score'));
+                ->has('condition_breakdown')
+                ->has('needs_action')
+                ->has('loaned_assets')
+                ->has('priority_items')
+                ->where('stock_opname', null));
     }
 
     // ---------- FR-13.8: breakdown jumlah & nilai per Tipe Aset ----------
@@ -120,7 +121,7 @@ class DashboardTest extends TestCase
                 ->has('pending_transfer_rows', 3));
     }
 
-    public function test_dashboard_exposes_condition_breakdown_and_activity_feed(): void
+    public function test_dashboard_exposes_condition_breakdown(): void
     {
         Asset::factory()->create(['condition' => 'Baik']);
         Asset::factory()->create(['condition' => 'Rusak Ringan']);
@@ -138,14 +139,16 @@ class DashboardTest extends TestCase
                 ->where('condition_breakdown.2.condition', 'Rusak Berat')
                 ->where('condition_breakdown.2.count', 0)
                 ->where('condition_breakdown.3.condition', 'Tidak dicatat')
-                ->where('condition_breakdown.3.count', 1)
-                ->has('recent_activity'));
+                ->where('condition_breakdown.3.count', 1));
     }
 
     public function test_dashboard_classification_slices_carry_tipe_label(): void
     {
-        AssetGroup::factory()->peralatan()->create(['name' => 'Mesin']);
-        AssetGroup::factory()->create(['name' => 'Tanah']);
+        $mesin = AssetGroup::factory()->peralatan()->create(['name' => 'Mesin']);
+        $tanah = AssetGroup::factory()->create(['name' => 'Tanah']);
+
+        Asset::factory()->count(2)->create(['asset_group_id' => $tanah->id]);
+        Asset::factory()->create(['asset_group_id' => $mesin->id]);
 
         $this->actingAs($this->user)
             ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
@@ -187,8 +190,58 @@ class DashboardTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->where('stats.total_assets', 0)
                 ->where('stats.pending_transfers', 0)
+                ->where('needs_action.total', 0)
                 ->where('warranty_alerts.expired', 0)
-                ->where('warranty_alerts.expiring_soon', 0));
+                ->where('warranty_alerts.expiring_soon', 0)
+                ->where('stock_opname', null));
+    }
+
+    public function test_dashboard_composes_needs_action_from_damaged_assets_and_warranty(): void
+    {
+        Asset::factory()->count(2)->create([
+            'condition' => 'Rusak Berat',
+            'warranty_expire' => null,
+        ]);
+        Asset::factory()->create([
+            'condition' => 'Baik',
+            'warranty_expire' => Carbon::now()->subDays(3),
+        ]);
+        Asset::factory()->create([
+            'condition' => 'Baik',
+            'warranty_expire' => Carbon::now()->addDays(10),
+        ]);
+        Asset::factory()->create([
+            'condition' => 'Baik',
+            'warranty_expire' => Carbon::now()->addDays(90),
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('needs_action.rusak_berat', 2)
+                ->where('needs_action.warranty_due', 2)
+                ->where('needs_action.total', 4)
+                ->has('priority_items', 3)
+                ->where('priority_items.0.tone', 'danger'));
+    }
+
+    public function test_dashboard_lists_loaned_assets_with_pic(): void
+    {
+        Asset::factory()->create([
+            'status' => AssetStatus::LOANED,
+            'kode_asset' => 'AST-LOAN-1',
+            'pic' => ['Budi S.'],
+        ]);
+        Asset::factory()->create(['status' => AssetStatus::ACTIVE]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.dashboard', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->has('loaned_assets', 1)
+                ->where('loaned_assets.0.kode_asset', 'AST-LOAN-1')
+                ->where('loaned_assets.0.pic', 'Budi S.'));
     }
 
     public function test_sidebar_stats_share_current_tenant_counts(): void

@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ActivityLog;
 use App\Models\Asset;
 use App\Models\AssetDisposal;
 use App\Models\AssetGroup;
 use App\Models\AssetTransfer;
-use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -25,6 +23,10 @@ class DashboardController extends Controller
             ->toArray();
 
         $totalAssets = array_sum($assetCounts);
+
+        $createdThisMonth = Asset::query()
+            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
+            ->count();
 
         $pendingTransfers = AssetTransfer::query()
             ->where('status', 'pending')
@@ -58,10 +60,15 @@ class DashboardController extends Controller
             ])
             ->toArray();
 
+        $typeCounts = $typeRows->keyBy('asset_type');
+        $fixedAssetCount = (int) ($typeCounts->get('fixed_asset')?->total ?? 0);
+        $equipmentCount = (int) ($typeCounts->get('equipment')?->total ?? 0);
+
         $assetByClassification = AssetGroup::query()
+            ->has('assets')
             ->withCount('assets')
             ->orderByDesc('assets_count')
-            ->take(8)
+            ->take(4)
             ->get(['id', 'code', 'name', 'assets_count', 'classification_type'])
             ->map(fn (AssetGroup $group): array => [
                 'name' => $group->name,
@@ -69,63 +76,6 @@ class DashboardController extends Controller
                 'tipe' => $group->classification_type?->label(),
             ])
             ->toArray();
-
-        /**
-         * @var Collection<int, object{location_id: string, total: int|string}> $locationRows
-         */
-        $locationRows = Asset::query()
-            ->selectRaw('location_id, count(*) as total')
-            ->whereNotNull('location_id')
-            ->groupBy('location_id')
-            ->orderByDesc('total')
-            ->take(6)
-            ->get();
-
-        $assetByLocation = $locationRows
-            ->map(function ($row): array {
-                $location = Location::query()->find($row->location_id);
-
-                return [
-                    'name' => ($location !== null ? $location->name : null) ?? 'Tidak diketahui',
-                    'count' => (int) $row->total,
-                ];
-            })
-            ->toArray();
-
-        $recentTransfers = AssetTransfer::query()
-            ->with(['asset:id,kode_asset', 'fromLocation:id,name', 'toLocation:id,name'])
-            ->latest()
-            ->take(5)
-            ->get()
-            ->map(fn (AssetTransfer $t): array => [
-                'id' => $t->id,
-                'asset_kode' => $t->asset->kode_asset ?? '—',
-                'from' => $t->fromLocation->name ?? '—',
-                'to' => $t->toLocation->name ?? '—',
-                'status' => $t->status->value,
-                'date' => $t->created_at->toIso8601String(),
-            ])
-            ->toArray();
-
-        $recentDisposals = AssetDisposal::query()
-            ->with(['asset:id,kode_asset'])
-            ->latest()
-            ->take(5)
-            ->get()
-            ->map(fn (AssetDisposal $d): array => [
-                'id' => $d->id,
-                'asset_kode' => $d->asset->kode_asset ?? '—',
-                'reason' => $d->reason ?? '—',
-                'status' => $d->status->value,
-                'date' => ($d->disposal_date ?? $d->created_at)->toIso8601String(),
-            ])
-            ->toArray();
-
-        $classifiedCount = Asset::query()
-            ->whereNotNull('asset_group_id')
-            ->count();
-        $totalForScore = max($totalAssets, 1);
-        $integrityScore = round(($classifiedCount / $totalForScore) * 100);
 
         // Kondisi fisik aset — hanya tiga nilai yang dipakai form aset; sisa
         // (null/kosong) tetap dihitung sebagai "Tidak dicatat" agar total
@@ -154,21 +104,28 @@ class DashboardController extends Controller
             ]);
         }
 
-        $recentActivity = ActivityLog::query()
-            ->latest()
+        // Aset berstatus LOAN — tab "Dipinjamkan" pada kartu tindak lanjut.
+        $loanedAssets = Asset::query()
+            ->where('status', 'LOAN')
+            ->with(['item:id,name', 'location:id,name'])
+            ->latest('updated_at')
             ->take(5)
-            ->get(['id', 'action', 'subject_type', 'subject_label', 'user_name', 'created_at'])
-            ->map(fn (ActivityLog $log): array => [
-                'id' => $log->id,
-                'action' => $log->action,
-                'subject_type' => class_basename($log->subject_type),
-                'subject_label' => $log->subject_label,
-                'user_name' => $log->user_name,
-                'date' => $log->created_at?->toIso8601String(),
-            ])
+            ->get(['id', 'kode_asset', 'item_id', 'location_id', 'brand', 'model', 'pic', 'updated_at'])
+            ->map(function (Asset $asset): array {
+                $pic = is_array($asset->pic) ? collect($asset->pic)->filter()->first() : $asset->pic;
+
+                return [
+                    'id' => $asset->id,
+                    'kode_asset' => $asset->kode_asset,
+                    'name' => $asset->item?->name ?? trim(($asset->brand ?? '').' '.($asset->model ?? '')) ?: null,
+                    'location' => $asset->location?->name,
+                    'pic' => $pic ?: null,
+                    'since' => $asset->updated_at?->toIso8601String(),
+                ];
+            })
             ->toArray();
 
-        // Baris persetujuan mutasi untuk panel workspace bawah.
+        // Baris persetujuan mutasi untuk panel tindak lanjut.
         $pendingTransferRows = AssetTransfer::query()
             ->where('status', 'pending')
             ->with([
@@ -192,9 +149,57 @@ class DashboardController extends Controller
 
         $warrantyAlerts = $this->getWarrantyAlerts();
 
+        $rusakBeratCount = (int) ($conditionCounts['Rusak Berat'] ?? 0);
+
+        $needsAction = [
+            'rusak_berat' => $rusakBeratCount,
+            'warranty_due' => $warrantyAlerts['expiring_30'],
+            'total' => $rusakBeratCount + $warrantyAlerts['expiring_30'],
+        ];
+
+        // Daftar "Prioritas Hari Ini" (panel mobile): aset rusak berat + garansi
+        // yang sudah jatuh tempo, diurutkan dari yang paling mendesak.
+        $priorityItems = collect()
+            ->concat(
+                collect($warrantyAlerts['assets'])
+                    ->filter(fn (array $asset): bool => $asset['days_until'] < 0)
+                    ->map(fn (array $asset): array => [
+                        'id' => $asset['id'],
+                        'title' => $asset['name'] ?? $asset['kode_asset'] ?? 'Aset',
+                        'subtitle' => collect([$asset['kode_asset'], $asset['location']])->filter()->implode(' · '),
+                        'tag' => 'Garansi lewat '.abs($asset['days_until']).' hari',
+                        'tone' => 'danger',
+                        'sort' => 0,
+                    ])
+            )
+            ->concat(
+                Asset::query()
+                    ->where('condition', 'Rusak Berat')
+                    ->with(['item:id,name', 'location:id,name'])
+                    ->latest('updated_at')
+                    ->take(3)
+                    ->get(['id', 'kode_asset', 'item_id', 'location_id', 'brand', 'model'])
+                    ->map(fn (Asset $asset): array => [
+                        'id' => $asset->id,
+                        'title' => $asset->item?->name ?? trim(($asset->brand ?? '').' '.($asset->model ?? '')) ?: ($asset->kode_asset ?? 'Aset'),
+                        'subtitle' => collect([$asset->kode_asset, $asset->location?->name])->filter()->implode(' · '),
+                        'tag' => 'Rusak Berat',
+                        'tone' => 'danger',
+                        'sort' => 1,
+                    ])
+            )
+            ->sortBy('sort')
+            ->take(4)
+            ->map(fn (array $item): array => collect($item)->except('sort')->all())
+            ->values()
+            ->all();
+
         return Inertia::render('dashboard', [
             'stats' => [
                 'total_assets' => $totalAssets,
+                'created_this_month' => $createdThisMonth,
+                'fixed_asset_count' => $fixedAssetCount,
+                'equipment_count' => $equipmentCount,
                 'asset_by_status' => [
                     'ACT' => $assetCounts['ACT'] ?? 0,
                     'LOAN' => $assetCounts['LOAN'] ?? 0,
@@ -207,14 +212,16 @@ class DashboardController extends Controller
             ],
             'asset_by_classification' => $assetByClassification,
             'asset_by_type' => $assetByType,
-            'asset_by_location' => $assetByLocation,
             'condition_breakdown' => $conditionBreakdown->all(),
-            'recent_transfers' => $recentTransfers,
+            'needs_action' => $needsAction,
+            'loaned_assets' => $loanedAssets,
+            'priority_items' => $priorityItems,
             'pending_transfer_rows' => $pendingTransferRows,
-            'recent_disposals' => $recentDisposals,
-            'recent_activity' => $recentActivity,
-            'integrity_score' => $integrityScore,
             'warranty_alerts' => $warrantyAlerts,
+            // Modul Stock Opname belum punya tabel/model — kirim null secara
+            // eksplisit agar kartu menampilkan empty state jujur (bukan angka
+            // contoh). Bentuk data sudah disiapkan di kontrak TypeScript.
+            'stock_opname' => null,
         ]);
     }
 

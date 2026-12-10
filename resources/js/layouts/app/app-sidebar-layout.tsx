@@ -19,9 +19,9 @@ export default function AppSidebarLayout({
             <AppSidebar />
             <AppContent
                 variant="sidebar"
-                className="overflow-x-clip pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0"
+                className="overflow-x-clip pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0"
             >
-                <AppMobileHeader breadcrumbs={breadcrumbs} />
+                <AppMobileHeader />
                 <AppSidebarHeader
                     breadcrumbs={breadcrumbs}
                     className="hidden md:block"

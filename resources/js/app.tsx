@@ -1,4 +1,9 @@
 import '@fontsource-variable/inter';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 import { useEffect } from 'react';
 import { Toaster } from '@/components/ui/sonner';

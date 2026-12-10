@@ -130,12 +130,86 @@
     --radius-2xl: 20px;
     --radius-3xl: 24px;
     --radius-4xl: 28px;
+
+    /* Figcraft dashboard redesign (Dec 2026) — dipetakan dari opti-asset.figcraft */
+    --color-fc-canvas: var(--fc-canvas);
+    --color-fc-panel: var(--fc-panel);
+    --color-fc-track: var(--fc-track);
+    --color-fc-border: var(--fc-border);
+    --color-fc-border-soft: var(--fc-border-soft);
+    --color-fc-ink: var(--fc-ink);
+    --color-fc-ink-muted: var(--fc-ink-muted);
+    --color-fc-primary: var(--fc-primary);
+    --color-fc-primary-hover: var(--fc-primary-hover);
+    --color-fc-primary-tint: var(--fc-indigo-tint);
+    --color-fc-indigo-ink: var(--fc-indigo-ink);
+    --color-fc-sky-deep: var(--fc-sky-deep);
+    --color-fc-amber-deep: var(--fc-amber-deep);
+    --color-fc-red-deep: var(--fc-red-deep);
+    --color-fc-teal: var(--fc-teal);
+    --color-fc-teal-ink: var(--fc-teal-ink);
+    --color-fc-teal-tint: var(--fc-teal-tint);
+    --color-fc-sky: var(--fc-sky);
+    --color-fc-sky-ink: var(--fc-sky-ink);
+    --color-fc-sky-tint: var(--fc-sky-tint);
+    --color-fc-amber: var(--fc-amber);
+    --color-fc-amber-tint: var(--fc-amber-tint);
+    --color-fc-violet: var(--fc-violet);
+    --color-fc-violet-tint: var(--fc-violet-tint);
+    --color-fc-red: var(--fc-red);
+    --color-fc-red-ink: var(--fc-red-ink);
+    --color-fc-red-tint: var(--fc-red-tint);
+    --color-fc-green: var(--fc-green);
+    --color-fc-green-tint: var(--fc-green-tint);
+    --color-fc-green-ink: var(--fc-green-ink);
+    --color-fc-neutral: var(--fc-neutral);
+    --shadow-fc: 0 1px 0 rgba(0, 0, 0, 0.04);
+    --font-jakarta: var(--font-jakarta-sans);
 }
 
 :root {
     --font-inter:
         'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-noto-mono: 'Noto Sans Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-jakarta-sans:
+        'Plus Jakarta Sans', 'Inter Variable', ui-sans-serif, system-ui,
+        sans-serif;
+    /*
+     * Kanvas Figcraft (light-first). Latar halaman ~putih susu, panel kartu
+     * abu hangat #F9F7F6, tinta #25221E — diambil 1:1 dari opti-asset.figcraft
+     * (frame Dashboard Desktop/Mobile, status readyForDev).
+     */
+    --fc-canvas: #ffffff;
+    --fc-panel: #f9f7f6;
+    --fc-track: #f2efed;
+    --fc-border: #d8d4d0;
+    --fc-border-soft: #e8e5e2;
+    --fc-ink: #25221e;
+    --fc-ink-muted: #6b6762;
+    --fc-primary: #4f46e5;
+    --fc-primary-hover: #4338ca;
+    --fc-indigo-tint: #eef2ff;
+    --fc-indigo-ink: #3730a3;
+    --fc-teal: #0d9488;
+    --fc-teal-ink: #0f766e;
+    --fc-teal-tint: #e6f7f5;
+    --fc-sky: #0284c7;
+    --fc-sky-ink: #0369a1;
+    --fc-sky-deep: #035388;
+    --fc-sky-tint: #ebf5ff;
+    --fc-amber: #8a5300;
+    --fc-amber-deep: #8a5300;
+    --fc-amber-tint: #fef6e6;
+    --fc-violet: #7c3aed;
+    --fc-violet-tint: #f3eeff;
+    --fc-red: #de483a;
+    --fc-red-ink: #b42318;
+    --fc-red-deep: #b93226;
+    --fc-red-tint: #fdf0ee;
+    --fc-green: #2e6f40;
+    --fc-green-ink: #2e6f40;
+    --fc-green-tint: #edf6ee;
+    --fc-neutral: #a8a29e;
     /*
      * Core — Stitch/Cal (DESIGN.md v3): brand near-black #292929 di atas
      * neutral gray; oranye #FF7A45 hanya untuk CTA sorotan.
@@ -216,14 +290,14 @@
     --chart-4: #f59e0b;
     --chart-5: #6b7280;
     /* Sidebar */
-    --sidebar: #ffffff;
-    --sidebar-foreground: #111827;
-    --sidebar-primary: #292929;
+    --sidebar: #f9f7f6;
+    --sidebar-foreground: #25221e;
+    --sidebar-primary: #4f46e5;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f3f4f6;
-    --sidebar-accent-foreground: #111827;
-    --sidebar-border: #e5e7eb;
-    --sidebar-ring: #292929;
+    --sidebar-accent: #f2efed;
+    --sidebar-accent-foreground: #25221e;
+    --sidebar-border: #d8d4d0;
+    --sidebar-ring: #4f46e5;
 }
 
 .dark {
@@ -299,14 +373,46 @@
     --chart-4: #fbbf24;
     --chart-5: #9ca3af;
     /* Sidebar */
-    --sidebar: #111827;
-    --sidebar-foreground: #f9fafb;
-    --sidebar-primary: #f3f4f6;
-    --sidebar-primary-foreground: #111827;
-    --sidebar-accent: #1f2937;
-    --sidebar-accent-foreground: #f9fafb;
-    --sidebar-border: #374151;
-    --sidebar-ring: #f3f4f6;
+    --sidebar: #171512;
+    --sidebar-foreground: #f2efec;
+    --sidebar-primary: #818cf8;
+    --sidebar-primary-foreground: #171512;
+    --sidebar-accent: #2a2723;
+    --sidebar-accent-foreground: #f2efec;
+    --sidebar-border: #2e2a26;
+    --sidebar-ring: #818cf8;
+    /* Figcraft — dark peer (hangat, selaras palet light). */
+    --fc-canvas: #171512;
+    --fc-panel: #201d1a;
+    --fc-track: #2a2723;
+    --fc-border: #38342f;
+    --fc-border-soft: #2e2a26;
+    --fc-ink: #f2efec;
+    --fc-ink-muted: #a8a29a;
+    --fc-primary: #818cf8;
+    --fc-primary-hover: #a5b4fc;
+    --fc-indigo-tint: rgba(99, 102, 241, 0.16);
+    --fc-indigo-ink: #a5b4fc;
+    --fc-teal: #2dd4bf;
+    --fc-teal-ink: #5eead4;
+    --fc-teal-tint: rgba(13, 148, 136, 0.16);
+    --fc-sky: #38bdf8;
+    --fc-sky-ink: #7dd3fc;
+    --fc-sky-deep: #7dd3fc;
+    --fc-amber-deep: #fbbf24;
+    --fc-red-deep: #fca5a5;
+    --fc-sky-tint: rgba(2, 132, 199, 0.18);
+    --fc-amber: #fbbf24;
+    --fc-amber-tint: rgba(138, 83, 0, 0.28);
+    --fc-violet: #a78bfa;
+    --fc-violet-tint: rgba(124, 58, 237, 0.2);
+    --fc-red: #f87171;
+    --fc-red-ink: #fca5a5;
+    --fc-red-tint: rgba(222, 72, 58, 0.16);
+    --fc-green: #34d399;
+    --fc-green-ink: #6ee7b7;
+    --fc-green-tint: rgba(46, 111, 64, 0.2);
+    --fc-neutral: #78716c;
 }
 
 @layer base {
@@ -428,6 +534,38 @@
         --tipe-aktiva-bg: #f3f4f6;
         --tipe-peralatan-text: #6b7280;
         --tipe-peralatan-bg: #ffffff;
+        /* Figcraft — cetak selalu light */
+        --fc-canvas: #ffffff;
+        --fc-panel: #ffffff;
+        --fc-track: #f2efed;
+        --fc-border: #d8d4d0;
+        --fc-border-soft: #e8e5e2;
+        --fc-ink: #25221e;
+        --fc-ink-muted: #6b6762;
+        --fc-primary: #4f46e5;
+        --fc-primary-hover: #4338ca;
+        --fc-indigo-tint: #eef2ff;
+        --fc-indigo-ink: #3730a3;
+        --fc-teal: #0d9488;
+        --fc-teal-ink: #0f766e;
+        --fc-teal-tint: #e6f7f5;
+        --fc-sky: #0284c7;
+        --fc-sky-ink: #0369a1;
+        --fc-sky-tint: #ebf5ff;
+        --fc-sky-deep: #035388;
+        --fc-amber: #8a5300;
+        --fc-amber-tint: #fef6e6;
+        --fc-amber-deep: #8a5300;
+        --fc-violet: #7c3aed;
+        --fc-violet-tint: #f3eeff;
+        --fc-red: #de483a;
+        --fc-red-ink: #b42318;
+        --fc-red-tint: #fdf0ee;
+        --fc-red-deep: #b93226;
+        --fc-green: #2e6f40;
+        --fc-green-ink: #2e6f40;
+        --fc-green-tint: #edf6ee;
+        --fc-neutral: #a8a29e;
 
         background: #ffffff;
     }

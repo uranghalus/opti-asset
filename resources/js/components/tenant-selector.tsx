@@ -1,5 +1,5 @@
 import { router, usePage } from '@inertiajs/react';
-import { Building2, ChevronsUpDown } from 'lucide-react';
+import { Building2, ChevronsUpDown, Info } from 'lucide-react';
 import { useState } from 'react';
 import {
     DropdownMenu,
@@ -31,9 +31,9 @@ type PageProps = {
 };
 
 /**
- * Kartu identitas tenant aktif sekaligus switcher di header sidebar
- * (pola Stitch: avatar inisial + nama + status + chevron). `compact`
- * merender pill ringkas untuk header mobile.
+ * Kartu identitas tenant aktif sekaligus switcher (frame FigCraft:
+ * kartu tint indigo berlabel "ORGANISASI AKTIF" + baris nama + chevron).
+ * `compact` merender pill ringkas untuk header mobile.
  */
 export function TenantSelector({ compact = false }: { compact?: boolean }) {
     const page = usePage().props as unknown as PageProps;
@@ -64,8 +64,8 @@ export function TenantSelector({ compact = false }: { compact?: boolean }) {
 
     return (
         <DropdownMenu open={open} onOpenChange={setOpen}>
-            <DropdownMenuTrigger asChild>
-                {compact ? (
+            {compact ? (
+                <DropdownMenuTrigger asChild>
                     <button
                         type="button"
                         aria-label={
@@ -73,74 +73,88 @@ export function TenantSelector({ compact = false }: { compact?: boolean }) {
                                 ? `Ganti tenant — aktif: ${currentTenant.name}`
                                 : 'Pilih tenant'
                         }
-                        className="inline-flex max-w-full cursor-pointer items-center gap-1.5 self-start rounded-full bg-muted px-2 py-0.5 text-left transition-colors duration-150 outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-accent"
+                        className="inline-flex h-7 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-fc-primary/10 bg-fc-primary-tint px-3 text-left transition-colors duration-150 outline-none hover:bg-fc-primary-tint/70 focus-visible:ring-2 focus-visible:ring-fc-primary/40 data-[state=open]:bg-fc-primary-tint/70"
                     >
                         <span
-                            className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                            className="flex size-4 shrink-0 items-center justify-center rounded-full bg-fc-primary text-white dark:text-fc-canvas"
                             aria-hidden="true"
                         >
-                            <span className="text-[8px] font-bold tracking-wide">
-                                {initials}
-                            </span>
+                            <Building2 className="size-2.5" strokeWidth={2.4} />
                         </span>
-                        <span className="max-w-[112px] truncate text-[11px] leading-4 font-semibold text-foreground">
+                        <span className="max-w-[132px] truncate text-[13px] leading-[18px] font-semibold text-fc-ink">
                             {currentTenant
                                 ? currentTenant.name
                                 : 'Pilih Tenant'}
                         </span>
                         <ChevronsUpDown
-                            className="size-3.5 shrink-0 text-muted-foreground"
+                            className="size-4 shrink-0 text-fc-primary/80"
                             aria-hidden="true"
                         />
                     </button>
-                ) : (
-                    <button
-                        type="button"
-                        aria-label={
-                            currentTenant
-                                ? `Ganti tenant — aktif: ${currentTenant.name}`
-                                : 'Pilih tenant'
-                        }
-                        className={cn(
-                            'flex w-full cursor-pointer items-center gap-2.5 rounded-lg text-left transition-colors duration-150 outline-none hover:bg-sidebar-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-sidebar-accent',
-                            isCollapsed ? 'justify-center p-1' : 'p-1.5',
-                        )}
-                    >
-                        <span
-                            className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground ring-1 ring-primary/20"
-                            aria-hidden="true"
-                        >
-                            <span className="text-[11px] font-bold tracking-wide">
-                                {initials}
+                </DropdownMenuTrigger>
+            ) : (
+                <div
+                    className={cn(
+                        'rounded-[10px] border border-fc-primary/10 bg-fc-primary-tint',
+                        isCollapsed ? 'p-1.5' : 'p-3',
+                    )}
+                >
+                    {!isCollapsed && (
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] leading-[14px] font-semibold tracking-[0.04em] text-fc-primary uppercase">
+                                Organisasi Aktif
                             </span>
-                        </span>
-                        <span
+                            <Info
+                                className="size-[15px] shrink-0 text-fc-primary/80"
+                                aria-hidden="true"
+                            />
+                        </div>
+                    )}
+
+                    <DropdownMenuTrigger asChild>
+                        <button
+                            type="button"
+                            aria-label={
+                                currentTenant
+                                    ? `Ganti tenant — aktif: ${currentTenant.name}`
+                                    : 'Pilih tenant'
+                            }
                             className={cn(
-                                'min-w-0 flex-1',
-                                isCollapsed && 'hidden',
+                                'flex w-full cursor-pointer items-center gap-2 rounded-md text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/40 data-[state=open]:bg-white/40 dark:data-[state=open]:bg-white/5',
+                                isCollapsed
+                                    ? 'justify-center'
+                                    : 'mt-1 hover:bg-white/40 dark:hover:bg-white/5',
                             )}
                         >
-                            <span className="block truncate text-sm leading-tight font-semibold text-sidebar-foreground">
+                            <span
+                                className="flex size-7 shrink-0 items-center justify-center rounded-md bg-fc-primary text-white ring-1 ring-fc-primary/20 dark:text-fc-canvas"
+                                aria-hidden="true"
+                            >
+                                <span className="text-[10px] leading-none font-bold tracking-wide">
+                                    {initials}
+                                </span>
+                            </span>
+                            <span
+                                className={cn(
+                                    'min-w-0 flex-1 truncate text-[13px] leading-[18px] font-semibold text-fc-ink',
+                                    isCollapsed && 'hidden',
+                                )}
+                            >
                                 {currentTenant
                                     ? currentTenant.name
                                     : 'Pilih Tenant'}
                             </span>
-                            <span className="block truncate text-xs leading-tight text-muted-foreground">
-                                {availableTenants.length > 1
-                                    ? `${availableTenants.length} tenant tersedia`
-                                    : 'Multi-Tenant • Aktif'}
-                            </span>
-                        </span>
-                        <ChevronsUpDown
-                            className={cn(
-                                'size-[18px] shrink-0 text-muted-foreground',
-                                isCollapsed && 'hidden',
-                            )}
-                            aria-hidden="true"
-                        />
-                    </button>
-                )}
-            </DropdownMenuTrigger>
+                            <ChevronsUpDown
+                                className={cn(
+                                    'size-[18px] shrink-0 text-fc-primary/80',
+                                    isCollapsed && 'hidden',
+                                )}
+                                aria-hidden="true"
+                            />
+                        </button>
+                    </DropdownMenuTrigger>
+                </div>
+            )}
 
             <DropdownMenuContent
                 align="start"
@@ -160,7 +174,7 @@ export function TenantSelector({ compact = false }: { compact?: boolean }) {
                             className={cn(
                                 'flex min-h-[44px] cursor-pointer items-center gap-2 px-4 py-2 text-sm',
                                 active &&
-                                    'bg-primary-muted text-primary focus:bg-primary-muted focus:text-primary',
+                                    'bg-fc-primary-tint text-fc-primary focus:bg-fc-primary-tint focus:text-fc-primary',
                             )}
                             onClick={() => handleSwitch(tenant.code)}
                         >
@@ -173,7 +187,7 @@ export function TenantSelector({ compact = false }: { compact?: boolean }) {
                             {active && (
                                 <span className="flex shrink-0 items-center gap-1 text-xs">
                                     <span
-                                        className="size-2 rounded-full bg-primary"
+                                        className="size-2 rounded-full bg-fc-primary"
                                         aria-hidden="true"
                                     />
                                     Aktif

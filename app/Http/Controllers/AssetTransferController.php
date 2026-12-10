@@ -6,6 +6,7 @@ use App\Actions\RecordAssetHistoryAction;
 use App\Enums\AssetStatus;
 use App\Enums\AssetTransferStatus;
 use App\Http\Requests\StoreAssetTransferRequest;
+use App\Http\Requests\StoreBulkAssetTransferRequest;
 use App\Models\Asset;
 use App\Models\AssetTransfer;
 use App\Models\Department;
@@ -107,6 +108,64 @@ class AssetTransferController extends Controller
         Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Permohonan mutasi aset berhasil diajukan.',
+        ]);
+
+        return redirect()->route('tenant.asset-transfers.index', [
+            'tenant' => Tenant::current()?->code,
+        ]);
+    }
+
+    /**
+     * Ajukan Mutasi massal dari seleksi halaman Data Aset (frame FigCraft:
+     * tombol "Ajukan Mutasi" pada bulk action bar). Satu permohonan per aset
+     * memakai alur persetujuan yang sudah ada.
+     */
+    public function bulkStore(StoreBulkAssetTransferRequest $request): RedirectResponse
+    {
+        Gate::authorize('asset.transfer.create');
+
+        $validated = $request->validated();
+        $assetIds = array_values(array_unique($validated['asset_ids']));
+
+        $assets = Asset::query()->whereIn('id', $assetIds)->get();
+        $created = 0;
+        $skipped = 0;
+
+        foreach ($assets as $asset) {
+            if ($asset->status === AssetStatus::DISPOSED) {
+                $skipped++;
+
+                continue;
+            }
+
+            AssetTransfer::create([
+                'asset_id' => $asset->id,
+                'from_location_id' => $asset->location_id,
+                'from_department_id' => $asset->department_id,
+                'from_user_id' => $asset->assigned_user_id,
+                'to_location_id' => $validated['to_location_id'] ?? null,
+                'to_department_id' => $validated['to_department_id'] ?? null,
+                'quantity' => 1,
+                'notes' => $validated['notes'] ?? null,
+                'status' => AssetTransferStatus::Pending,
+                'requested_by' => $request->user()->id,
+            ]);
+
+            $created++;
+        }
+
+        if ($created === 0) {
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => 'Tidak ada aset yang bisa diajukan mutasi.',
+            ]);
+
+            return back();
+        }
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $created.' permohonan mutasi berhasil diajukan'.($skipped > 0 ? ", {$skipped} dilewati (aset dihapus)." : '.'),
         ]);
 
         return redirect()->route('tenant.asset-transfers.index', [

@@ -25,7 +25,7 @@ export default function AssetEdit() {
         <>
             <Head title="Edit Aset" />
 
-            <div className="relative flex min-h-[100dvh] flex-col bg-background text-foreground p-4 md:p-8">
+            <div className="relative flex min-h-[100dvh] flex-col bg-background p-4 text-foreground md:p-8">
                 <div className="mx-auto w-full max-w-3xl">
                     <Link
                         href={assetListUrl()}
@@ -35,7 +35,7 @@ export default function AssetEdit() {
                         Kembali ke Daftar Aset
                     </Link>
 
-                    <header className="mt-5 rounded-xl border border-border bg-card p-5 ">
+                    <header className="mt-5 rounded-xl border border-border bg-card p-5">
                         <div className="flex items-center gap-3.5">
                             <div className="flex size-12 items-center justify-center rounded-lg bg-surface-sunken text-muted-foreground">
                                 <Boxes className="size-6" strokeWidth={1.5} />
@@ -86,4 +86,3 @@ AssetEdit.layout = (props: { tenant?: { code: string | number } | null }) => ({
         },
     ],
 });
-

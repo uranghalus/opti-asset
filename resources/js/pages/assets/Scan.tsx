@@ -56,7 +56,9 @@ type ScannedAsset = {
 const SCANNER_ID = 'asset-scanner-region';
 
 export default function AssetScan() {
-    const { tenant } = usePage().props as unknown as { tenant?: { code: string | number } | null };
+    const { tenant } = usePage().props as unknown as {
+        tenant?: { code: string | number } | null;
+    };
     const tenantCode = tenant?.code as string | number;
     const [cameraActive, setCameraActive] = useState(false);
     const [startingCamera, setStartingCamera] = useState(false);
@@ -97,9 +99,12 @@ export default function AssetScan() {
         setNotFound(null);
 
         try {
-            const response = await fetch(scanLookup.url({ tenant: tenantCode }, { query: { code } }), {
-                headers: { Accept: 'application/json' },
-            });
+            const response = await fetch(
+                scanLookup.url({ tenant: tenantCode }, { query: { code } }),
+                {
+                    headers: { Accept: 'application/json' },
+                },
+            );
 
             if (!response.ok) {
                 const error = (await response.json().catch(() => ({}))) as {
@@ -184,11 +189,13 @@ export default function AssetScan() {
         : '';
 
     return (
-        <div className="relative flex min-h-[100dvh] flex-col bg-background text-foreground p-4 md:p-8">
+        <div className="relative flex min-h-[100dvh] flex-col bg-background p-4 text-foreground md:p-8">
             <div className="mx-auto w-full max-w-3xl">
                 <button
                     type="button"
-                    onClick={() => router.visit(indexRoute({ tenant: tenantCode }).url)}
+                    onClick={() =>
+                        router.visit(indexRoute({ tenant: tenantCode }).url)
+                    }
                     className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                     <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -406,4 +413,3 @@ export default function AssetScan() {
         </div>
     );
 }
-

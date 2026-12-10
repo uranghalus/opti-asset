@@ -80,7 +80,9 @@ export function AssetCard({
 
                 <div className="min-w-0">
                     <Link
-                        href={withReturnTo(show.url({ tenant: tenantCode, asset: asset.id }))}
+                        href={withReturnTo(
+                            show.url({ tenant: tenantCode, asset: asset.id }),
+                        )}
                         className="block truncate text-[14px] leading-tight font-semibold text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                         {asset.item?.name ?? 'Tanpa nama'}
@@ -118,7 +120,9 @@ export function AssetCard({
 
             <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5">
                 <Link
-                    href={withReturnTo(show.url({ tenant: tenantCode, asset: asset.id }))}
+                    href={withReturnTo(
+                        show.url({ tenant: tenantCode, asset: asset.id }),
+                    )}
                     className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-sunken px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                     <Eye

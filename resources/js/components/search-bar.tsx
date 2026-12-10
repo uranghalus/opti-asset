@@ -48,9 +48,9 @@ export function SearchBar({ className }: { className?: string }) {
             onSubmit={handleSubmit}
             className={cn('max-w-[360px] min-w-48 flex-1', className)}
         >
-            <div className="flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 transition-colors duration-150 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/40">
+            <div className="flex h-9 items-center gap-2 rounded-[13px] border border-fc-border bg-fc-panel transition-colors duration-150 focus-within:border-fc-primary focus-within:ring-2 focus-within:ring-fc-primary/30 dark:bg-fc-canvas">
                 <Search
-                    className="size-4 shrink-0 text-muted-foreground"
+                    className="size-[18px] shrink-0 text-fc-ink-muted"
                     aria-hidden="true"
                 />
                 <input
@@ -59,11 +59,11 @@ export function SearchBar({ className }: { className?: string }) {
                     name="search"
                     id="search-aset"
                     maxLength={100}
-                    aria-label="Cari aset, kode, atau barcode"
-                    placeholder="Cari aset, kode, atau barcode…"
-                    className="w-full border-none bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground focus:outline-none"
+                    aria-label="Cari kode aset, nama, atau scan barcode"
+                    placeholder="Cari kode aset atau nama"
+                    className="w-full border-none bg-transparent text-[13px] text-fc-ink outline-none placeholder:text-fc-ink-muted focus:outline-none"
                 />
-                <kbd className="hidden shrink-0 items-center gap-0.5 rounded-sm border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground md:flex">
+                <kbd className="hidden shrink-0 items-center gap-0.5 rounded-sm border border-fc-border bg-card px-1.5 py-0.5 text-[10px] font-medium text-fc-ink-muted md:flex">
                     <span className="text-[11px]">⌘</span>K
                 </kbd>
             </div>

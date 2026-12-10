@@ -32,7 +32,9 @@ export function AssetDeleteDialog({
     asset: Asset | null;
     onClose: () => void;
 }) {
-    const tenantCode = (usePage().props as { tenant?: { code: string | number } | null }).tenant?.code as string | number;
+    const tenantCode = (
+        usePage().props as { tenant?: { code: string | number } | null }
+    ).tenant?.code as string | number;
     const [deleting, setDeleting] = useState(false);
 
     const handleDelete = () => {
@@ -113,7 +115,9 @@ export function AssetBulkDeleteDialog({
     onOpenChange: (v: boolean) => void;
     onSuccess: () => void;
 }) {
-    const tenantCode = (usePage().props as { tenant?: { code: string | number } | null }).tenant?.code as string | number;
+    const tenantCode = (
+        usePage().props as { tenant?: { code: string | number } | null }
+    ).tenant?.code as string | number;
     const [bulkDeleting, setBulkDeleting] = useState(false);
 
     const handleConfirm = () => {

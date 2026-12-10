@@ -18,9 +18,9 @@ export function AppContent({
             <SidebarInset
                 className={cn(
                     // Mobile: full-bleed di bawah header + ruang bottom nav.
-                    'relative m-0 max-w-full overflow-x-clip rounded-none outline-0',
-                    // Desktop: inset ala shadcn dengan garis tepi.
-                    'md:m-2 md:outline md:outline-border',
+                    'relative m-0 max-w-full min-w-0 overflow-x-clip rounded-none outline-0',
+                    // Desktop: menempel ke sidebar seperti frame FigCraft (tanpa inset).
+                    'md:m-0 md:outline-0',
                     className,
                 )}
                 {...props}

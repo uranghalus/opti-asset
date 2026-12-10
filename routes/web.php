@@ -17,6 +17,7 @@ use App\Http\Controllers\Org\DepartmentController;
 use App\Http\Controllers\Org\EmployeeController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StockOpnameController;
 use App\Http\Controllers\SuperAdminGrantController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\TenantSwitchController;
@@ -106,6 +107,8 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::get('assets/create', [AssetController::class, 'create'])->name('assets.create');
         Route::get('assets/report', [AssetController::class, 'report'])->name('assets.report');
         Route::get('assets/report/export', [AssetController::class, 'exportReport'])->name('assets.report.export');
+        Route::get('assets/export', [AssetController::class, 'exportBrowse'])->name('assets.export');
+        Route::post('assets/bulk-transfer', [AssetTransferController::class, 'bulkStore'])->name('assets.bulk-transfer');
         Route::get('assets/{asset}', [AssetController::class, 'show'])->name('assets.show');
         Route::get('assets/{asset}/history', [AssetHistoryController::class, 'index'])->name('assets.history');
         Route::get('assets/{asset}/edit', [AssetController::class, 'edit'])->name('assets.edit');
@@ -119,6 +122,14 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::get('asset-transfers/{assetTransfer}', [AssetTransferController::class, 'show'])->name('asset-transfers.show');
         Route::post('asset-transfers/{assetTransfer}/approve', [AssetTransferController::class, 'approve'])->name('asset-transfers.approve');
         Route::post('asset-transfers/{assetTransfer}/reject', [AssetTransferController::class, 'reject'])->name('asset-transfers.reject');
+
+        Route::get('stock-opnames', [StockOpnameController::class, 'index'])->name('stock-opnames.index');
+        Route::get('stock-opnames/create', [StockOpnameController::class, 'create'])->name('stock-opnames.create');
+        Route::post('stock-opnames', [StockOpnameController::class, 'store'])->name('stock-opnames.store');
+        Route::get('stock-opnames/{stockOpname}', [StockOpnameController::class, 'show'])->name('stock-opnames.show');
+        Route::post('stock-opnames/{stockOpname}/verify', [StockOpnameController::class, 'verify'])->name('stock-opnames.verify');
+        Route::post('stock-opnames/{stockOpname}/missing', [StockOpnameController::class, 'markMissing'])->name('stock-opnames.missing');
+        Route::post('stock-opnames/{stockOpname}/close', [StockOpnameController::class, 'close'])->name('stock-opnames.close');
 
         Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
         Route::get('departments/{department}', [DepartmentController::class, 'show'])->name('departments.show');

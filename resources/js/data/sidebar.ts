@@ -1,26 +1,34 @@
 import {
-    LayoutDashboard,
-    Package,
-    Boxes,
-    Tags,
-    MapPin,
-    Move,
-    History,
-    UserCircle,
-    Sliders,
-    Upload,
     ArchiveX,
+    Boxes,
     Building2,
     Coins,
-    ShieldCheck,
-    KeyRound,
-    Shield,
-    Users,
     FileDown,
+    History,
+    KeyRound,
+    LayoutDashboard,
+    MapPin,
+    Move,
+    Package,
+    ScanLine,
+    Shield,
+    ShieldCheck,
+    Sliders,
+    Tags,
+    Upload,
+    UserCircle,
+    Users,
 } from 'lucide-react';
 
 import type { SidebarData } from '@/types/navigation';
 
+/**
+ * Struktur navigasi mengikuti pengelompokan frame Figcraft
+ * "Opti-Asset — Dashboard Desktop" (UTAMA / SIKLUS HIDUP / MASTER & AUDIT).
+ * Hanya rute yang benar-benar ada di aplikasi yang ditampilkan — item desain
+ * tanpa modul (Peminjaman, Pemeliharaan & Servis, Stock Opname) sengaja tidak
+ * ditambahkan agar tidak menjadi tautan mati.
+ */
 export const sidebarData: SidebarData = {
     teams: [
         {
@@ -31,25 +39,26 @@ export const sidebarData: SidebarData = {
     ],
 
     navGroups: [
-        // ---------- UMUM ----------
+        // ---------- UTAMA ----------
         {
-            title: 'Umum',
-            hideLabel: true,
+            title: 'Utama',
             items: [
                 {
                     title: 'Dashboard',
                     url: '/dashboard',
                     icon: LayoutDashboard,
                 },
-            ],
-        },
-
-        // ---------- MANAJEMEN ASET ----------
-        {
-            title: 'Manajemen Aset',
-            items: [
                 {
-                    title: 'Daftar Aset',
+                    title: 'Scan Barcode',
+                    url: '/assets/scan',
+                    icon: ScanLine,
+                    permission: {
+                        resource: 'asset',
+                        actions: ['view'],
+                    },
+                },
+                {
+                    title: 'Data Aset',
                     url: '/assets',
                     icon: Boxes,
                     countKey: 'assetCount',
@@ -58,6 +67,39 @@ export const sidebarData: SidebarData = {
                         actions: ['view'],
                     },
                 },
+            ],
+        },
+
+        // ---------- SIKLUS HIDUP ----------
+        {
+            title: 'Siklus Hidup',
+            items: [
+                {
+                    title: 'Mutasi Aset',
+                    url: '/asset-transfers',
+                    icon: Move,
+                    alertKey: 'pendingTransfers',
+                    permission: {
+                        resource: 'asset.transfer',
+                        actions: ['view'],
+                    },
+                },
+                {
+                    title: 'Penghapusan Aset',
+                    url: '/asset-disposals',
+                    icon: ArchiveX,
+                    permission: {
+                        resource: 'asset.disposal',
+                        actions: ['view'],
+                    },
+                },
+            ],
+        },
+
+        // ---------- MASTER DATA ----------
+        {
+            title: 'Master Data',
+            items: [
                 {
                     title: 'Klasifikasi Aset',
                     url: '/asset-classification',
@@ -94,26 +136,31 @@ export const sidebarData: SidebarData = {
                         actions: ['view'],
                     },
                 },
+                {
+                    title: 'Pegawai',
+                    url: '/employees',
+                    icon: Users,
+                    permission: {
+                        resource: 'employee',
+                        actions: ['view'],
+                    },
+                },
+                {
+                    title: 'Departemen',
+                    url: '/departments',
+                    icon: Building2,
+                    permission: {
+                        resource: 'organization.department',
+                        actions: ['view'],
+                    },
+                },
+            ],
+        },
 
-                {
-                    title: 'Mutasi Aset',
-                    url: '/asset-transfers',
-                    icon: Move,
-                    alertKey: 'pendingTransfers',
-                    permission: {
-                        resource: 'asset.transfer',
-                        actions: ['view'],
-                    },
-                },
-                {
-                    title: 'Penghapusan Aset',
-                    url: '/asset-disposals',
-                    icon: ArchiveX,
-                    permission: {
-                        resource: 'asset.disposal',
-                        actions: ['view'],
-                    },
-                },
+        // ---------- LAPORAN & AUDIT ----------
+        {
+            title: 'Laporan & Audit',
+            items: [
                 {
                     title: 'Laporan Daftar Aset',
                     url: '/reports/assets',
@@ -139,81 +186,6 @@ export const sidebarData: SidebarData = {
                     permission: {
                         resource: 'super-admin',
                         actions: ['view'],
-                    },
-                },
-            ],
-        },
-
-        // ---------- INVENTORY ----------
-        // {
-        //   title: 'Persediaan',
-        //   items: [
-        //     {
-        //       title: 'Stok Barang',
-        //       url: '/stocks',
-        //       icon: Warehouse,
-        //       permission: {
-        //         resource: 'inventory',
-        //         actions: ['view'],
-        //       },
-        //     },
-        //     {
-        //       title: 'Pemrosesan',
-        //       url: '/processing',
-        //       icon: Factory,
-        //       permission: {
-        //         resource: 'inventory.processing',
-        //         actions: ['view'],
-        //       },
-        //     },
-        //   ],
-        // },
-
-        // ---------- USER ----------
-        {
-            title: 'Pengguna',
-            items: [
-                {
-                    title: 'Pegawai',
-                    url: '/employees',
-                    icon: Users,
-                    permission: {
-                        resource: 'employee',
-                        actions: ['view'],
-                    },
-                },
-                {
-                    title: 'Departemen',
-                    url: '/departments',
-                    icon: Building2,
-                    permission: {
-                        resource: 'organization.department',
-                        actions: ['view'],
-                    },
-                },
-            ],
-        },
-
-        // ---------- PERIZINAN ----------
-        {
-            title: 'Perizinan',
-            items: [
-                {
-                    title: 'Peran',
-                    url: '/roles',
-                    icon: ShieldCheck,
-                    permission: {
-                        resource: 'role',
-                        actions: ['view', 'create', 'update', 'delete'],
-                    },
-                },
-                {
-                    title: 'Hak Akses',
-                    url: '/permissions',
-                    icon: KeyRound,
-                    permission: {
-                        resource: 'permission',
-                        actions: ['view', 'create', 'update', 'delete'],
                     },
                 },
             ],
@@ -246,6 +218,24 @@ export const sidebarData: SidebarData = {
                     title: 'Impor & Ekspor',
                     url: '/settings/import-export',
                     icon: Upload,
+                },
+                {
+                    title: 'Peran',
+                    url: '/roles',
+                    icon: ShieldCheck,
+                    permission: {
+                        resource: 'role',
+                        actions: ['view', 'create', 'update', 'delete'],
+                    },
+                },
+                {
+                    title: 'Hak Akses',
+                    url: '/permissions',
+                    icon: KeyRound,
+                    permission: {
+                        resource: 'permission',
+                        actions: ['view', 'create', 'update', 'delete'],
+                    },
                 },
             ],
         },

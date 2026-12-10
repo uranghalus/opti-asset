@@ -15,7 +15,9 @@ type CreateProps = {
 };
 
 export default function AssetCreate() {
-    const { tenant } = usePage().props as unknown as { tenant?: { code: string | number } | null };
+    const { tenant } = usePage().props as unknown as {
+        tenant?: { code: string | number } | null;
+    };
     const tenantCode = tenant?.code as string | number;
     const props = usePage().props as unknown as CreateProps;
 
@@ -23,7 +25,7 @@ export default function AssetCreate() {
         <>
             <Head title="Tambah Aset" />
 
-            <div className="relative flex min-h-[100dvh] flex-col bg-background text-foreground p-4 md:p-8">
+            <div className="relative flex min-h-[100dvh] flex-col bg-background p-4 text-foreground md:p-8">
                 <div className="mx-auto w-full max-w-4xl">
                     <Link
                         href={assetListUrl()}
@@ -48,7 +50,7 @@ export default function AssetCreate() {
                                 </p>
                             </div>
                         </div>
-                        <span className="border-primary-muted-border bg-primary-muted mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-sm border px-3.5 py-1.5 text-xs font-semibold text-primary sm:mt-0">
+                        <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-sm border border-primary-muted-border bg-primary-muted px-3.5 py-1.5 text-xs font-semibold text-primary sm:mt-0">
                             <Boxes className="size-3.5" strokeWidth={2} />
                             Kode dibuat otomatis
                         </span>
@@ -85,4 +87,3 @@ AssetCreate.layout = (props: {
         },
     ],
 });
-

@@ -646,8 +646,7 @@ export default function AssetShow() {
                                     icon={Building2}
                                     label="Department"
                                     value={
-                                        asset.department?.nama_department ??
-                                        '-'
+                                        asset.department?.nama_department ?? '-'
                                     }
                                 />
                             </div>

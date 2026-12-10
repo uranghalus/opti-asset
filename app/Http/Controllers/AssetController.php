@@ -21,6 +21,7 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Item;
 use App\Models\Location;
+use App\Models\StockOpnameItem;
 use App\Models\Tenant;
 use App\Services\AssetReportExporter;
 use App\Services\AssetReportQuery;
@@ -127,6 +128,92 @@ class AssetController extends Controller
     }
 
     /**
+     * Status opname terakhir untuk satu aset — dipakai badge
+     * "Opname Terverifikasi" pada halaman Detail Aset (frame FigCraft).
+     *
+     * @return array{status: string, session_title: string|null, verified_at: string|null}|null
+     */
+    private function assetOpnameStatus(Asset $asset): ?array
+    {
+        $item = StockOpnameItem::query()
+            ->where('asset_id', $asset->id)
+            ->latest('updated_at')
+            ->first();
+
+        if (! $item) {
+            return null;
+        }
+
+        return [
+            'status' => $item->status->value,
+            'session_title' => $item->stockOpname?->title,
+            'verified_at' => $item->verified_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * Predikat preset cepat chip filter (frame FigCraft "Preset Cepat").
+     * Dipakai bersama oleh daftar, ekspor, dan hitungan chip supaya angka
+     * pada chip selalu sama dengan baris yang benar-benar ditampilkan.
+     *
+     * @param  Builder<Asset>  $query
+     */
+    private function applyBrowsePreset(Builder $query, string $preset): void
+    {
+        if ($preset === 'needs_repair') {
+            $query->where(fn (Builder $inner) => $inner
+                ->where('condition', 'Rusak Berat')
+                ->orWhere('status', AssetStatus::REPAIR->value));
+
+            return;
+        }
+
+        if ($preset === 'loaned') {
+            $query->where('status', AssetStatus::LOANED->value);
+
+            return;
+        }
+
+        $query->where('asset_type', 'fixed_asset');
+    }
+
+    /**
+     * Query dasar berfilter department untuk hitungan preset (tanpa pagination).
+     *
+     * @return Builder<Asset>
+     */
+    private function browsePresetBase(): Builder
+    {
+        $query = Asset::query();
+        $this->applyDepartmentFilter($query);
+
+        return $query;
+    }
+
+    /**
+     * Jumlah aset per preset — label chip memakai angka ini.
+     *
+     * @return array<string, int>
+     */
+    private function browsePresetCounts(): array
+    {
+        return [
+            'all' => $this->browsePresetBase()->count(),
+            'needs_repair' => (clone $this->browsePresetBase())
+                ->where(fn (Builder $query) => $query
+                    ->where('condition', 'Rusak Berat')
+                    ->orWhere('status', AssetStatus::REPAIR->value))
+                ->count(),
+            'loaned' => (clone $this->browsePresetBase())
+                ->where('status', AssetStatus::LOANED->value)
+                ->count(),
+            'fixed_asset' => (clone $this->browsePresetBase())
+                ->where('asset_type', 'fixed_asset')
+                ->count(),
+        ];
+    }
+
+    /**
      * Pastikan aset milik department yang sama dengan employee login.
      * Abort 403 jika aset berada di department lain.
      */
@@ -196,6 +283,10 @@ class AssetController extends Controller
         $serialNumber = $request->string('serial_number')->trim()->toString();
         $partNumber = $request->string('part_number')->trim()->toString();
         $vendorName = $request->string('vendor_name')->trim()->toString();
+        // Preset cepat (chip di panel filter lanjutan) — dipetakan ke predikat
+        // OR tersendiri supaya angka chip sama dengan hasil yang ditampilkan.
+        $preset = $request->string('preset')->trim()->toString();
+        $preset = in_array($preset, ['needs_repair', 'loaned', 'fixed_asset'], true) ? $preset : '';
 
         $tree = $this->buildBrowseTree();
         $breadcrumb = [];
@@ -278,6 +369,7 @@ class AssetController extends Controller
             ->when($serialNumber !== '', fn ($query) => $query->where('serial_number', 'like', "%{$serialNumber}%"))
             ->when($partNumber !== '', fn ($query) => $query->where('part_number', 'like', "%{$partNumber}%"))
             ->when($vendorName !== '', fn ($query) => $query->where('vendor_name', 'like', "%{$vendorName}%"))
+            ->when($preset !== '', fn ($query) => $this->applyBrowsePreset($query, $preset))
             ->orderBy('created_at', 'desc')
             ->paginate($perPage)
             ->withQueryString();
@@ -307,6 +399,8 @@ class AssetController extends Controller
             'breadcrumb' => $breadcrumb,
             'assets' => $assets,
             'summary' => $summary,
+            'presetCounts' => $this->browsePresetCounts(),
+            'preset' => $preset,
             'descendantFallback' => $descendantFallback,
             'unclassifiedCount' => Asset::query()
                 ->whereNull($this->unclassifiedColumnForRoot($initialLevel))
@@ -317,6 +411,7 @@ class AssetController extends Controller
             // Daftar item hanya dibutuhkan dialog impor ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â partial reload
             // tidak memintanya, jadi muat optional untuk memangkas payload browse.
             'items' => Inertia::optional(fn () => Item::query()->with('category:id,code')->orderBy('name')->get(['id', 'code', 'name', 'category_id'])),
+            'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
             'filters' => [
@@ -689,7 +784,10 @@ class AssetController extends Controller
             'histories' => fn ($query) => $query->latest()->limit(50),
         ]);
 
-        return Inertia::render('assets/Show', ['asset' => $asset]);
+        return Inertia::render('assets/Show', [
+            'asset' => $asset,
+            'opname' => $this->assetOpnameStatus($asset),
+        ]);
     }
 
     public function edit(string $tenant, string $asset): Response
@@ -971,6 +1069,190 @@ class AssetController extends Controller
             'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
             'employees' => Employee::query()->orderBy('nama_employee')->get(['id_employee', 'nama_employee']),
         ]);
+    }
+
+    /**
+     * Ekspor inventaris Data Aset (filter panel lanjutan) ke XLSX atau PDF.
+     * Menghasilkan persis baris yang sedang ditampilkan di halaman browse.
+     */
+    public function exportBrowse(Request $request, AssetReportExporter $exporter): SymfonyResponse
+    {
+        Gate::authorize('asset.view');
+
+        $format = $request->string('format')->trim()->toString();
+        $format = $format === 'pdf' ? 'pdf' : 'xlsx';
+
+        $columns = $request->array('columns');
+        $columns = is_array($columns) ? array_values(array_intersect($columns, array_keys(AssetReportExporter::COLUMNS))) : [];
+
+        if ($columns === []) {
+            $columns = AssetReportExporter::DEFAULT_COLUMNS;
+        }
+
+        $query = $this->browseExportQuery($request);
+
+        if ($format === 'pdf') {
+            return $exporter->pdf($query, $columns, $this->browseExportSummary($request));
+        }
+
+        return $exporter->xlsx($query, $columns);
+    }
+
+    /**
+     * Query inventaris dengan filter browse yang sama seperti halaman Data Aset.
+     *
+     * @return Builder<Asset>
+     */
+    private function browseExportQuery(Request $request): Builder
+    {
+        $query = Asset::query()->with([
+            'item:id,name,code',
+            'location:id,name',
+            'department:id_department,nama_department',
+            'assetGroup:id,code,name',
+            'assetCategory:id,code,name',
+            'assetCluster:id,code,name',
+            'assetSubCluster:id,code,name',
+        ]);
+
+        $this->applyDepartmentFilter($query);
+
+        $level = $request->string('level')->trim()->toString();
+        $nodeId = $request->string('node')->trim()->toString();
+        $allowedLevels = $this->allowedBrowseLevels();
+        $validLevel = $level !== '' && in_array($level, $allowedLevels, true) && $nodeId !== '' && $nodeId !== self::UNCLASSIFIED_NODE;
+
+        if ($validLevel) {
+            $field = match ($level) {
+                'group' => 'asset_group_id',
+                'category' => 'asset_category_id',
+                'cluster' => 'asset_cluster_id',
+                'sub-cluster' => 'asset_sub_cluster_id',
+                default => 'asset_group_id',
+            };
+
+            $descendantIds = $this->descendantScopeIds($level, $nodeId);
+
+            $query->where(function ($inner) use ($field, $nodeId, $descendantIds): void {
+                $inner->where($field, $nodeId);
+
+                foreach ($descendantIds as $descendantField => $ids) {
+                    $inner->orWhereIn($descendantField, $ids);
+                }
+            });
+        }
+
+        $search = $request->string('search')->trim()->toString();
+
+        if ($search !== '') {
+            $query->where(fn ($inner) => $inner
+                ->where('kode_asset', 'like', "%{$search}%")
+                ->orWhere('serial_number', 'like', "%{$search}%")
+                ->orWhere('brand', 'like', "%{$search}%")
+                ->orWhere('model', 'like', "%{$search}%")
+                ->orWhereHas('item', fn ($item) => $item->where('name', 'like', "%{$search}%")));
+        }
+
+        $status = $request->string('status')->trim()->toString();
+
+        if ($status !== '') {
+            $query->where('status', $status);
+        }
+
+        $assetType = $request->string('asset_type')->trim()->toString();
+
+        if (in_array($assetType, ['fixed_asset', 'equipment'], true)) {
+            $query->where('asset_type', $assetType);
+        }
+
+        $department = $request->string('department')->trim()->toString();
+
+        if ($department !== '') {
+            $query->where('department_id', $department);
+        }
+
+        $condition = $request->string('condition')->trim()->toString();
+
+        if ($condition !== '') {
+            $query->where('condition', $condition);
+        }
+
+        $location = $request->string('location')->trim()->toString();
+
+        if ($location !== '') {
+            $query->where('location_id', $location);
+        }
+
+        $itemId = $request->string('item_id')->trim()->toString();
+
+        if ($itemId !== '') {
+            $query->where('item_id', $itemId);
+        }
+
+        $preset = $request->string('preset')->trim()->toString();
+
+        if (in_array($preset, ['needs_repair', 'loaned', 'fixed_asset'], true)) {
+            $this->applyBrowsePreset($query, $preset);
+        }
+
+        return $query->orderBy('created_at', 'desc');
+    }
+
+    /**
+     * Ringkasan filter aktif untuk header ekspor (label terbaca manusia).
+     *
+     * @return array<string, string>
+     */
+    private function browseExportSummary(Request $request): array
+    {
+        $labels = [
+            'search' => 'Kata Kunci',
+            'status' => 'Status',
+            'asset_type' => 'Tipe Aset',
+            'department' => 'Department',
+            'condition' => 'Kondisi',
+            'location' => 'Lokasi',
+            'item_id' => 'Item',
+            'preset' => 'Preset',
+        ];
+
+        $presetLabels = [
+            'needs_repair' => 'Rusak Berat / Perbaikan',
+            'loaned' => 'Sedang Dipinjam',
+            'fixed_asset' => 'Aktiva Tetap',
+        ];
+
+        $summary = [];
+
+        foreach ($labels as $key => $label) {
+            $value = $request->string($key)->trim()->toString();
+
+            if ($value === '') {
+                continue;
+            }
+
+            if ($key === 'item_id') {
+                $value = (string) (Item::query()->whereKey($value)->value('name') ?? $value);
+            } elseif ($key === 'location') {
+                $value = (string) (Location::query()->whereKey($value)->value('name') ?? $value);
+            } elseif ($key === 'department') {
+                $value = (string) (Department::query()->where('id_department', $value)->value('nama_department') ?? $value);
+            } elseif ($key === 'status') {
+                $value = AssetStatus::tryFrom($value)?->label() ?? $value;
+            } elseif ($key === 'asset_type') {
+                $value = match ($value) {
+                    'fixed_asset' => 'Aktiva Tetap',
+                    'equipment' => 'Peralatan',
+                    default => $value,
+                };
+            } elseif ($key === 'preset') {
+                $value = $presetLabels[$value] ?? $value;
+            }
+
+            $summary[$label] = $value;
+        }
+
+        return $summary;
     }
 
     /**

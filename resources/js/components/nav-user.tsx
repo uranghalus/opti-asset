@@ -1,11 +1,5 @@
-import {
-    ChevronDown,
-    LogOut,
-    Palette,
-    ShieldCheck,
-    User,
-} from 'lucide-react';
 import { Link, router, usePage } from '@inertiajs/react';
+import { ChevronDown, LogOut, Palette, ShieldCheck, User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
     DropdownMenu,
@@ -52,30 +46,27 @@ export function NavUser() {
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton
                             size="lg"
-                            className="cursor-pointer"
+                            className="h-[42px] cursor-pointer gap-2 rounded-[10px] border border-fc-border-soft bg-card px-2 py-0 group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:border-0 group-data-[state=collapsed]:bg-transparent hover:bg-fc-track data-[state=open]:bg-fc-track dark:bg-fc-panel"
                             aria-label="Menu pengguna"
                         >
-                            <Avatar className="size-8 rounded-full">
+                            <Avatar className="size-6 rounded-full">
                                 {user.avatar ? (
                                     <AvatarImage
                                         src={user.avatar}
                                         alt={user.name}
                                     />
                                 ) : null}
-                                <AvatarFallback>
+                                <AvatarFallback className="bg-fc-primary text-[10px] font-semibold text-white dark:text-fc-canvas">
                                     {getInitials(user.name)}
                                 </AvatarFallback>
                             </Avatar>
-                            <div className="grid flex-1 text-left text-sm leading-tight">
-                                <span className="truncate font-medium">
+                            <div className="hide-menu grid min-w-0 flex-1 text-left text-[12px] leading-tight">
+                                <span className="truncate font-semibold text-fc-ink">
                                     {user.name}
-                                </span>
-                                <span className="truncate text-xs text-muted-foreground">
-                                    {user.email}
                                 </span>
                             </div>
                             <ChevronDown
-                                className="ml-auto size-4 text-muted-foreground"
+                                className="hide-menu ml-auto size-4 shrink-0 text-fc-ink-muted"
                                 aria-hidden="true"
                             />
                         </SidebarMenuButton>

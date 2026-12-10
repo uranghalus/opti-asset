@@ -3,8 +3,8 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
 
 /**
- * Pemilih tema gaya Stitch: segmented control pill (terang/gelap) pada layar
- * >= sm, dan tombol ikon tunggal di layar sempit agar top bar tidak meluap.
+ * Pemilih tema — frame FigCraft memakai pill tint amber (34px) berisi ikon
+ * matahari/bulan; di layar sempit dipadatkan menjadi satu tombol ikon.
  */
 export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
     const { appearance, resolvedAppearance, updateAppearance } =
@@ -17,7 +17,7 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
                 type="button"
                 onClick={() => updateAppearance(isDark ? 'light' : 'dark')}
                 aria-label={isDark ? 'Ganti Tema Terang' : 'Ganti Tema Gelap'}
-                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
+                className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-fc-ink-muted transition-colors duration-150 hover:bg-fc-track hover:text-fc-ink"
             >
                 {isDark ? (
                     <Sun className="size-5" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
                 type="button"
                 onClick={() => updateAppearance(isDark ? 'light' : 'dark')}
                 aria-label={isDark ? 'Ganti Tema Terang' : 'Ganti Tema Gelap'}
-                className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground sm:hidden"
+                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fc-ink-muted transition-colors duration-150 hover:bg-fc-track hover:text-fc-ink sm:hidden"
             >
                 {isDark ? (
                     <Sun className="size-5" aria-hidden="true" />
@@ -46,7 +46,7 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
             <div
                 role="group"
                 aria-label="Pilih tema"
-                className="hidden h-9 shrink-0 items-center gap-0.5 rounded-full border border-border bg-card p-0.5 sm:flex"
+                className="hidden h-[34px] shrink-0 items-center gap-1 rounded-full border border-fc-amber/10 bg-fc-amber-tint p-1 sm:flex"
             >
                 <button
                     type="button"
@@ -54,13 +54,13 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
                     aria-label="Tema terang"
                     aria-pressed={!isDark}
                     className={cn(
-                        'flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors duration-150',
+                        'flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors duration-150',
                         !isDark
-                            ? 'bg-muted text-foreground'
-                            : 'text-muted-foreground hover:text-foreground',
+                            ? 'bg-fc-panel text-fc-amber shadow-fc'
+                            : 'text-fc-amber/70 hover:text-fc-amber',
                     )}
                 >
-                    <Sun className="size-[18px]" aria-hidden="true" />
+                    <Sun className="size-[15px]" aria-hidden="true" />
                 </button>
                 <button
                     type="button"
@@ -68,13 +68,13 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
                     aria-label="Tema gelap"
                     aria-pressed={isDark}
                     className={cn(
-                        'flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors duration-150',
+                        'flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors duration-150',
                         isDark
-                            ? 'bg-muted text-foreground'
-                            : 'text-muted-foreground hover:text-foreground',
+                            ? 'bg-fc-panel text-fc-amber shadow-fc'
+                            : 'text-fc-amber/70 hover:text-fc-amber',
                     )}
                 >
-                    <Moon className="size-[18px]" aria-hidden="true" />
+                    <Moon className="size-[15px]" aria-hidden="true" />
                 </button>
             </div>
         </>

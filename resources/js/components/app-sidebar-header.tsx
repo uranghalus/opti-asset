@@ -1,7 +1,13 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { Palette, PanelLeft, ScanLine, ShieldCheck, User } from 'lucide-react';
+import {
+    ChevronDown,
+    Palette,
+    PanelLeft,
+    ScanLine,
+    ShieldCheck,
+    User,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
-import AppLogoIcon from '@/components/app-logo-icon';
 import { NotificationBell } from '@/components/notification-bell';
 import { ProfileDropdown } from '@/components/profile-dropdown';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -34,11 +40,16 @@ type PageProps = {
 };
 
 /**
- * Top bar desktop gaya Stitch:
- * - kiri: trigger sidebar, lalu konteks halaman "Tenant / Judul Halaman"
- *   (mis. "Tenant A Demo / Daftar Aset"). Judul diambil dari breadcrumb
- *   halaman atau label menu sidebar — bukan selalu "Dashboard".
- * - kanan: pencarian, aksi Scan Aset, pemilih tema, notifikasi, menu pengguna.
+ * Top bar desktop — frame FigCraft `id:2`, header `id:116`
+ * ("Header - STICKY TOP HEADER (72px)").
+ * - Baris 1 frame berisi judul halaman (Plus Jakarta Sans 22/600) + deskripsi;
+ *   di aplikasi ini setiap halaman sudah merender `h1`-nya sendiri, jadi baris
+ *   judul dipadatkan: judul 15/600 + nama tenant sebagai meta 12/400.
+ * - Baris kontrol frame: pencarian 300×36 (radius 13, latar `fc-panel`), CTA
+ *   indigo 34px (radius 8, padding 8/16, ikon 18), pemilih tema pill amber
+ *   34px dengan dua pilihan lingkaran 24px, lalu blok pengguna (avatar 32
+ *   inisial indigo + nama 13/600 + chevron). Pencarian memakai ikon dialog di
+ *   bawah `lg`, CTA memakai label pendek di bawah `xl`.
  *
  * Hanya tampil pada `md` ke atas; di bawahnya `AppMobileHeader` yang tampil.
  */
@@ -94,42 +105,32 @@ export function AppSidebarHeader({
         <header
             data-scrolled={scrolled}
             className={cn(
-                'sticky top-0 z-30 border-b border-border bg-card data-[scrolled=true]:shadow-sticky',
+                'sticky top-0 z-30 border-b border-fc-border bg-card data-[scrolled=true]:shadow-sticky',
                 className,
             )}
         >
-            <div className="flex h-16 items-center gap-2 px-4">
+            <div className="flex h-[72px] items-center gap-3 px-4 md:px-6">
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="size-9 shrink-0 cursor-pointer rounded-lg transition-colors duration-150 hover:bg-accent"
+                    className="size-8 shrink-0 cursor-pointer rounded-lg text-fc-ink-muted transition-colors duration-150 hover:bg-fc-track hover:text-fc-ink"
                     onClick={toggleSidebar}
                     aria-label="Buka menu navigasi"
                 >
-                    <PanelLeft className="size-5" />
+                    <PanelLeft className="size-[18px]" />
                 </Button>
 
-                {/* Konteks halaman gaya Stitch: "Tenant / Judul Halaman" */}
-                <div className="flex min-w-0 items-center gap-1.5 text-sm">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-hero text-hero-foreground ring-1 ring-hero/20">
-                        <AppLogoIcon className="size-5 fill-current" />
-                    </div>
-                    {tenant?.name ? (
-                        <>
-                            <span className="hidden max-w-40 truncate text-muted-foreground lg:inline">
-                                {tenant.name}
-                            </span>
-                            <span
-                                className="hidden text-muted-foreground/60 lg:inline"
-                                aria-hidden="true"
-                            >
-                                /
-                            </span>
-                        </>
-                    ) : null}
-                    <span className="min-w-0 truncate font-semibold text-foreground">
+                {/* Judul halaman + meta tenant (baris judul frame FigCraft,
+                    dipadatkan karena halaman merender h1 sendiri). */}
+                <div className="flex min-w-0 flex-col justify-center">
+                    <span className="truncate font-jakarta text-[15px] leading-[20px] font-semibold tracking-[-0.01em] text-fc-ink">
                         {pageTitle}
                     </span>
+                    {tenant?.name ? (
+                        <span className="truncate text-[12px] leading-[16px] text-fc-ink-muted">
+                            {tenant.name}
+                        </span>
+                    ) : null}
                 </div>
 
                 <div className="flex-1" />
@@ -140,14 +141,13 @@ export function AppSidebarHeader({
                 </div>
 
                 <div className="hidden lg:block">
-                    <SearchBar className="lg:w-56 lg:flex-none xl:w-64" />
+                    <SearchBar className="lg:w-[240px] lg:flex-none xl:w-[260px] 2xl:w-[300px]" />
                 </div>
 
                 {canScan && tenant?.code ? (
                     <Button
                         asChild
-                        variant="brand"
-                        className="hidden h-9 min-h-9 gap-2 rounded-lg px-3 shadow-none xl:inline-flex"
+                        className="hidden h-[34px] min-h-[34px] gap-1 rounded-lg bg-fc-primary px-4 text-[13px] font-semibold text-white shadow-none hover:bg-fc-primary-hover xl:inline-flex dark:text-fc-canvas"
                     >
                         <Link href={scan.url({ tenant: tenant.code })}>
                             <ScanLine className="size-[18px]" />
@@ -164,7 +164,7 @@ export function AppSidebarHeader({
                         trigger={
                             <button
                                 aria-label="Menu pengguna"
-                                className="flex h-10 max-w-full cursor-pointer items-center gap-2 rounded-lg px-1.5 transition-colors duration-150 outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:h-9"
+                                className="flex h-10 max-w-full cursor-pointer items-center gap-2 rounded-lg px-1.5 transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:h-9"
                             >
                                 <Avatar className="size-8 rounded-full">
                                     {user.avatar ? (
@@ -173,13 +173,17 @@ export function AppSidebarHeader({
                                             alt={user.name}
                                         />
                                     ) : null}
-                                    <AvatarFallback>
+                                    <AvatarFallback className="bg-fc-primary text-[11px] font-semibold text-white dark:text-fc-canvas">
                                         {getInitials(user.name)}
                                     </AvatarFallback>
                                 </Avatar>
-                                <span className="hidden max-w-36 truncate text-sm font-medium text-foreground xl:block">
+                                <span className="hidden max-w-40 truncate text-[13px] font-semibold text-fc-ink xl:block">
                                     {user.name}
                                 </span>
+                                <ChevronDown
+                                    className="hidden size-4 shrink-0 text-fc-ink-muted xl:block"
+                                    aria-hidden="true"
+                                />
                             </button>
                         }
                         user={{

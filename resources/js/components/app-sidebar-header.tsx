@@ -8,6 +8,7 @@ import {
     User,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { GlobalSearch } from '@/components/global-search';
 import { NotificationBell } from '@/components/notification-bell';
 import { ProfileDropdown } from '@/components/profile-dropdown';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -25,8 +26,6 @@ import { edit as editSecurity } from '@/routes/security';
 import { scan } from '@/routes/tenant/assets';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 import type { User as AuthUser } from '@/types/auth';
-import { SearchBar } from './search-bar';
-import { SearchDialog } from './search-dialog';
 import { ThemeToggle } from './theme-toggle';
 
 type PageProps = {
@@ -40,16 +39,17 @@ type PageProps = {
 };
 
 /**
- * Top bar desktop — frame FigCraft `id:2`, header `id:116`
- * ("Header - STICKY TOP HEADER (72px)").
- * - Baris 1 frame berisi judul halaman (Plus Jakarta Sans 22/600) + deskripsi;
- *   di aplikasi ini setiap halaman sudah merender `h1`-nya sendiri, jadi baris
- *   judul dipadatkan: judul 15/600 + nama tenant sebagai meta 12/400.
- * - Baris kontrol frame: pencarian 300×36 (radius 13, latar `fc-panel`), CTA
- *   indigo 34px (radius 8, padding 8/16, ikon 18), pemilih tema pill amber
- *   34px dengan dua pilihan lingkaran 24px, lalu blok pengguna (avatar 32
- *   inisial indigo + nama 13/600 + chevron). Pencarian memakai ikon dialog di
- *   bawah `lg`, CTA memakai label pendek di bawah `xl`.
+ * Top bar desktop — satu baris 72px mengikuti kontrol frame FigCraft
+ * `id:116`: pencarian 300×36 radius 13, CTA indigo 34px radius 8, pemilih
+ * tema pill amber 34px, lalu blok pengguna (avatar 32 inisial indigo +
+ * nama 13/600 + chevron). Judul halaman dipadatkan satu baris karena
+ * halaman merender `h1`-nya sendiri di konten.
+ *
+ * Pencarian memakai palette global (`GlobalSearch`, `Ctrl/Cmd+K`) yang
+ * mencari halaman, aset, lokasi, departemen, pegawai, dan item — bukan
+ * hanya daftar aset. Tombol toggle sidebar hanya ada di header ini
+ * (di luar sidebar) supaya tetap terlihat saat sidebar diciutkan; cara
+ * lain membuka sidebar: klik rail tepi atau shortcut `Ctrl/Cmd+B`.
  *
  * Hanya tampil pada `md` ke atas; di bawahnya `AppMobileHeader` yang tampil.
  */
@@ -60,7 +60,7 @@ export function AppSidebarHeader({
     breadcrumbs?: BreadcrumbItemType[];
     className?: string;
 }) {
-    const { toggleSidebar } = useSidebar();
+    const { toggleSidebar, open } = useSidebar();
     const page = usePage();
     const { auth, tenant } = page.props as unknown as PageProps;
     const user = auth.user;
@@ -113,45 +113,35 @@ export function AppSidebarHeader({
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 shrink-0 cursor-pointer rounded-lg text-fc-ink-muted transition-colors duration-150 hover:bg-fc-track hover:text-fc-ink"
+                    className="size-9 shrink-0 cursor-pointer rounded-lg text-fc-ink-muted transition-colors duration-150 hover:bg-fc-track hover:text-fc-ink"
                     onClick={toggleSidebar}
-                    aria-label="Buka menu navigasi"
+                    aria-expanded={open}
+                    aria-label={open ? 'Ciutkan sidebar' : 'Buka sidebar'}
+                    title={
+                        open
+                            ? 'Ciutkan sidebar (Ctrl+B)'
+                            : 'Buka sidebar (Ctrl+B)'
+                    }
                 >
                     <PanelLeft className="size-[18px]" />
                 </Button>
 
-                {/* Judul halaman + meta tenant (baris judul frame FigCraft,
-                    dipadatkan karena halaman merender h1 sendiri). */}
-                <div className="flex min-w-0 flex-col justify-center">
-                    <span className="truncate font-jakarta text-[15px] leading-[20px] font-semibold tracking-[-0.01em] text-fc-ink">
-                        {pageTitle}
-                    </span>
-                    {tenant?.name ? (
-                        <span className="truncate text-[12px] leading-[16px] text-fc-ink-muted">
-                            {tenant.name}
-                        </span>
-                    ) : null}
-                </div>
+                <span className="min-w-0 flex-1 truncate font-jakarta text-[15px] leading-5 font-semibold tracking-[-0.01em] text-fc-ink md:flex-none">
+                    {pageTitle}
+                </span>
 
                 <div className="flex-1" />
 
-                {/* Entry search mobile/tablet: ikon dialog */}
-                <div className="lg:hidden">
-                    <SearchDialog />
-                </div>
-
-                <div className="hidden lg:block">
-                    <SearchBar className="lg:w-[240px] lg:flex-none xl:w-[260px] 2xl:w-[300px]" />
-                </div>
+                <GlobalSearch barClassName="lg:w-[240px] lg:flex-none xl:w-[280px] 2xl:w-[300px]" />
 
                 {canScan && tenant?.code ? (
                     <Button
                         asChild
-                        className="hidden h-[34px] min-h-[34px] gap-1 rounded-lg bg-fc-primary px-4 text-[13px] font-semibold text-white shadow-none hover:bg-fc-primary-hover xl:inline-flex dark:text-fc-canvas"
+                        className="hidden h-[34px] min-h-[34px] shrink-0 gap-1.5 rounded-lg bg-fc-primary px-3 text-[13px] font-semibold text-white shadow-none hover:bg-fc-primary-hover sm:inline-flex xl:px-4 dark:text-fc-canvas"
                     >
                         <Link href={scan.url({ tenant: tenant.code })}>
-                            <ScanLine className="size-[18px]" />
-                            Scan Aset
+                            <ScanLine className="size-[18px] shrink-0" />
+                            <span className="hidden xl:inline">Scan Aset</span>
                         </Link>
                     </Button>
                 ) : null}
@@ -164,9 +154,9 @@ export function AppSidebarHeader({
                         trigger={
                             <button
                                 aria-label="Menu pengguna"
-                                className="flex h-10 max-w-full cursor-pointer items-center gap-2 rounded-lg px-1.5 transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:h-9"
+                                className="flex h-9 max-w-full cursor-pointer items-center gap-2 rounded-lg px-1.5 transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             >
-                                <Avatar className="size-8 rounded-full">
+                                <Avatar className="size-8 shrink-0 rounded-full">
                                     {user.avatar ? (
                                         <AvatarImage
                                             src={user.avatar}

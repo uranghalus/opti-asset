@@ -15,7 +15,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
-import { index as indexRoute, store as storeRoute } from '@/routes/tenant/disposals';
+import {
+    index as indexRoute,
+    store as storeRoute,
+} from '@/routes/tenant/disposals';
 
 type AssetOption = {
     id: string;
@@ -26,12 +29,14 @@ type AssetOption = {
 
 type PageProps = {
     assets: AssetOption[];
+    preselectedAssetId?: string | null;
 };
 
 export default function AssetDisposalsCreate() {
-    const { assets } = usePage().props as unknown as PageProps;
+    const { assets, preselectedAssetId } = usePage()
+        .props as unknown as PageProps;
     const { data, setData, post, errors } = useForm({
-        asset_id: '',
+        asset_id: preselectedAssetId ?? '',
         reason: '',
         disposal_date: '',
     });
@@ -247,4 +252,3 @@ AssetDisposalsCreate.layout = {
         },
     ],
 };
-

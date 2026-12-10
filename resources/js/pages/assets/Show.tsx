@@ -12,6 +12,8 @@ import {
     FileText,
     Hash,
     History,
+    QrCode,
+    Wrench,
     MapPin,
     Package,
     PackagePlus,
@@ -41,6 +43,7 @@ import { TipeBadge } from '@/lib/asset-status';
 import { StatusBadge } from '@/lib/asset-status';
 import { LEVEL_TINTS } from '@/lib/classification-levels';
 import { cn } from '@/lib/utils';
+import { create as transferCreateRoute } from '@/routes/tenant/asset-transfers';
 import {
     destroy,
     edit as editRoute,
@@ -110,8 +113,25 @@ type HistoryEntry = {
     created_at: string;
 };
 
+type TransferEntry = {
+    id: string;
+    from_location: { id: string; name: string } | null;
+    to_location: { id: string; name: string } | null;
+    requester: { id: string; name: string } | null;
+    status: string;
+    quantity: number;
+    notes: string | null;
+    created_at: string;
+};
+
 type PageProps = {
     asset: AssetDetail;
+    opname?: {
+        status: string;
+        session_title: string | null;
+        verified_at: string | null;
+    } | null;
+    transfers?: TransferEntry[];
     tenant?: { code: string | number } | null;
 };
 
@@ -254,6 +274,30 @@ function formatPrice(value: string | null): string {
     }).format(Number(value));
 }
 
+function assetTypeLabel(value: string | null): string {
+    if (value === 'fixed_asset') {
+        return 'Aktiva Tetap';
+    }
+
+    if (value === 'equipment') {
+        return 'Peralatan';
+    }
+
+    return value ?? '-';
+}
+
+function formatShortDate(value: string | null): string {
+    if (!value) {
+        return '-';
+    }
+
+    return new Date(value).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+    });
+}
+
 function DetailItem({
     icon: Icon,
     label,
@@ -267,16 +311,16 @@ function DetailItem({
 }) {
     return (
         <div className="flex items-start gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted text-primary">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white text-fc-primary">
                 <Icon className="size-4" strokeWidth={1.75} />
             </div>
             <div className="min-w-0">
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                <p className="text-xs font-semibold text-fc-ink-muted">
                     {label}
                 </p>
                 <p
                     className={cn(
-                        'mt-0.5 truncate text-sm font-semibold text-foreground',
+                        'mt-0.5 truncate text-[13px] font-medium text-fc-ink',
                         mono && 'font-mono tabular-nums',
                     )}
                 >
@@ -299,17 +343,20 @@ function Section({
     children: React.ReactNode;
 }) {
     return (
-        <section className="rounded-xl border border-border bg-card p-5 md:p-6">
+        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
             <div className="flex items-center gap-3">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
-                    <Icon className="size-4 text-primary" strokeWidth={1.75} />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
+                    <Icon
+                        className="size-4 text-fc-primary"
+                        strokeWidth={1.75}
+                    />
                 </div>
                 <div>
-                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                    <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                         {title}
                     </h2>
                     {description ? (
-                        <p className="mt-0.5 text-xs text-muted-foreground">
+                        <p className="mt-0.5 text-xs text-fc-ink-muted">
                             {description}
                         </p>
                     ) : null}
@@ -321,7 +368,12 @@ function Section({
 }
 
 export default function AssetShow() {
-    const { asset, tenant } = usePage().props as unknown as PageProps;
+    const {
+        asset,
+        opname,
+        transfers = [],
+        tenant,
+    } = usePage().props as unknown as PageProps;
     const tenantCode = tenant?.code as string | number;
 
     const [photoIndex, setPhotoIndex] = useState(0);
@@ -330,6 +382,10 @@ export default function AssetShow() {
     const [historyFilter, setHistoryFilter] = useState<HistoryCategory | 'all'>(
         'all',
     );
+    const [labelSize, setLabelSize] = useState<'50x30' | '70x40'>('50x30');
+    const [transferFilter, setTransferFilter] = useState<
+        'all' | 'loan' | 'mutasi'
+    >('all');
 
     const historyGroups = useMemo(() => {
         const filtered = asset.histories.filter(
@@ -365,6 +421,81 @@ export default function AssetShow() {
     const hasDocuments = (asset.document_url?.length ?? 0) > 0;
     const hasPhotos = (asset.photo_url?.length ?? 0) > 0;
 
+    const transferList = transfers ?? [];
+    const loanEvents = asset.histories.filter(
+        (entry) =>
+            entry.field === 'status' &&
+            (entry.new_value === 'LOAN' || entry.old_value === 'LOAN'),
+    );
+    const serviceEntries = asset.histories.filter(
+        (entry) =>
+            entry.field === 'condition' ||
+            (entry.field === 'status' &&
+                (entry.new_value === 'RPR' || entry.old_value === 'RPR')),
+    );
+    const lastServiceEntry = serviceEntries[0] ?? null;
+
+    type LifecycleLogEntry = {
+        key: string;
+        createdAt: string;
+        activity: string;
+        detail: string;
+        movement: string;
+        pic: string;
+        statusLabel: string;
+        statusClass: string;
+        type: 'loan' | 'mutasi';
+    };
+
+    const lifecycleLog: LifecycleLogEntry[] = [
+        ...transferList.map((transfer) => ({
+            key: transfer.id,
+            createdAt: transfer.created_at,
+            activity: 'Mutasi Lokasi',
+            detail: transfer.notes || `Qty ${transfer.quantity}`,
+            movement: `${transfer.from_location?.name ?? '-'} → ${transfer.to_location?.name ?? '-'}`,
+            pic: transfer.requester?.name ?? '-',
+            statusLabel:
+                transfer.status === 'approved'
+                    ? 'Disetujui'
+                    : transfer.status === 'rejected'
+                      ? 'Ditolak'
+                      : 'Menunggu',
+            statusClass:
+                transfer.status === 'approved'
+                    ? 'bg-fc-green-tint text-fc-green-ink'
+                    : transfer.status === 'rejected'
+                      ? 'bg-fc-red-tint text-fc-red-deep'
+                      : 'bg-fc-amber-tint text-fc-amber-deep',
+            type: 'mutasi' as const,
+        })),
+        ...loanEvents.map((entry) => ({
+            key: entry.id,
+            createdAt: entry.created_at,
+            activity:
+                entry.new_value === 'LOAN'
+                    ? 'Peminjaman Unit'
+                    : 'Pengembalian Unit',
+            detail: `${entry.old_value ?? '-'} → ${entry.new_value ?? '-'}`,
+            movement: asset.location?.name ?? '-',
+            pic: entry.changed_by_name ?? '-',
+            statusLabel: entry.new_value === 'LOAN' ? 'Dipinjam' : 'Selesai',
+            statusClass:
+                entry.new_value === 'LOAN'
+                    ? 'bg-fc-amber-tint text-fc-amber-deep'
+                    : 'bg-fc-green-tint text-fc-green-ink',
+            type: 'loan' as const,
+        })),
+    ].sort(
+        (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+
+    const filteredLifecycleLog =
+        transferFilter === 'all'
+            ? lifecycleLog
+            : lifecycleLog.filter((entry) => entry.type === transferFilter);
+
     const handleDelete = () => {
         setDeleting(true);
 
@@ -382,8 +513,8 @@ export default function AssetShow() {
     };
 
     return (
-        <div className="relative flex min-h-[100dvh] flex-col bg-background p-4 text-foreground md:p-8">
-            <div className="mx-auto w-full max-w-5xl">
+        <div className="relative flex min-h-[100dvh] flex-col bg-fc-canvas p-4 text-fc-ink md:p-8">
+            <div className="mx-auto w-full max-w-[1100px]">
                 <Link
                     href={assetListUrl()}
                     className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -392,17 +523,17 @@ export default function AssetShow() {
                     Kembali ke Daftar Aset
                 </Link>
 
-                <header className="mt-5 rounded-xl border border-border bg-card p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+                <header className="mt-5 flex flex-col gap-5 rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                     <div className="flex min-w-0 items-center gap-4">
                         <div className="relative size-16 shrink-0">
                             {hasPhotos ? (
                                 <img
                                     src={asset.photo_url[0]}
                                     alt="Foto aset"
-                                    className="size-16 rounded-lg border border-border object-cover"
+                                    className="size-14 rounded-[10px] border border-fc-sky/30 object-cover sm:size-16"
                                 />
                             ) : (
-                                <div className="flex size-16 items-center justify-center rounded-lg bg-surface-sunken text-muted-foreground dark:bg-muted dark:text-muted-foreground">
+                                <div className="flex size-14 items-center justify-center rounded-[10px] border border-fc-sky/30 bg-fc-sky-tint text-fc-sky sm:size-16">
                                     <Boxes
                                         className="size-7"
                                         strokeWidth={1.5}
@@ -412,35 +543,75 @@ export default function AssetShow() {
                         </div>
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                                <h1 className="text-2xl font-bold tracking-[-0.02em] text-foreground">
-                                    {asset.item?.name ?? 'Aset'}
-                                </h1>
+                                <span className="inline-flex h-6 items-center rounded-md bg-fc-primary-tint px-2 font-mono text-xs font-semibold text-fc-indigo-ink tabular-nums">
+                                    {asset.kode_asset ?? '-'}
+                                </span>
                                 <StatusBadge value={asset.status} />
+                                <span
+                                    className={cn(
+                                        'inline-flex h-6 items-center rounded-md px-2 text-xs font-medium ring-1 ring-inset',
+                                        CONDITION_STYLES[
+                                            asset.condition ?? ''
+                                        ] ?? CONDITION_FALLBACK,
+                                    )}
+                                >
+                                    Kondisi: {asset.condition ?? '-'}
+                                </span>
+                                {opname?.status ? (
+                                    <span className="inline-flex h-6 items-center gap-1 rounded-md bg-fc-green-tint px-2 text-xs font-medium text-fc-green-ink">
+                                        <ShieldCheck className="size-3" />
+                                        {opname.status === 'verified'
+                                            ? 'Opname Terverifikasi'
+                                            : opname.status === 'missing'
+                                              ? 'Opname: Tidak ditemukan'
+                                              : 'Opname: Menunggu'}
+                                    </span>
+                                ) : null}
                             </div>
-                            <p className="mt-1 truncate font-mono text-sm font-bold text-foreground tabular-nums">
-                                {asset.kode_asset ?? '-'}
-                            </p>
-                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                                {[asset.brand, asset.model]
+                            <h1 className="mt-2 font-jakarta text-[22px] leading-7 font-semibold tracking-tight text-fc-ink">
+                                {asset.item?.name ?? 'Aset'}
+                            </h1>
+                            <p className="mt-1 truncate text-[13px] text-fc-ink-muted">
+                                {[
+                                    chain
+                                        .map((level) => level.name)
+                                        .join(' › '),
+                                    asset.serial_number
+                                        ? `No. Seri: ${asset.serial_number}`
+                                        : null,
+                                    `Tipe: ${assetTypeLabel(asset.asset_type)}`,
+                                ]
                                     .filter(Boolean)
                                     .join(' Â· ') || '-'}
                             </p>
                         </div>
                     </div>
 
-                    <div className="mt-4 flex shrink-0 flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                        <Link
+                            href={`${transferCreateRoute({ tenant: tenantCode }).url}?asset_id=${encodeURIComponent(asset.id)}`}
+                            className="inline-flex"
+                        >
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-9 w-full gap-2 rounded-lg border-fc-sky bg-fc-sky-tint text-fc-sky-deep hover:bg-fc-sky-tint sm:w-auto"
+                            >
+                                <ArrowLeftRight className="size-4" />
+                                Catat Mutasi
+                            </Button>
+                        </Link>
                         <Link
                             href={labelsRoute({ tenant: tenantCode }).url}
                             data={{ ids: [asset.id] }}
                             className="inline-flex"
                         >
                             <Button
-                                variant="outline"
                                 size="sm"
-                                className="h-9 gap-2 rounded-md"
+                                className="h-9 w-full gap-2 rounded-lg bg-fc-primary text-white hover:bg-fc-primary-hover sm:w-auto"
                             >
                                 <Barcode className="size-4" />
-                                Cetak Barcode
+                                Cetak Label QR
                             </Button>
                         </Link>
                         <Link
@@ -454,7 +625,7 @@ export default function AssetShow() {
                             <Button
                                 variant="outline"
                                 size="sm"
-                                className="h-9 gap-2 rounded-md"
+                                className="h-9 w-full gap-2 rounded-lg border-fc-border bg-white text-fc-ink hover:bg-fc-track sm:w-auto"
                             >
                                 <Pencil className="size-4" />
                                 Edit Aset
@@ -463,7 +634,7 @@ export default function AssetShow() {
                         <Button
                             variant="destructive"
                             size="sm"
-                            className="h-9 gap-2 rounded-md"
+                            className="h-9 w-full gap-2 rounded-lg sm:w-auto"
                             onClick={() => setDeleteOpen(true)}
                         >
                             <Trash2 className="size-4" />
@@ -510,7 +681,509 @@ export default function AssetShow() {
                     )}
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <section
+                    aria-label="Ringkasan siklus hidup aset"
+                    className="mt-6 grid gap-6 xl:grid-cols-[308px_minmax(0,1fr)]"
+                >
+                    <div className="space-y-6">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
+                            <div className="flex items-center justify-between gap-3">
+                                <h2 className="flex items-center gap-2 font-jakarta text-base font-semibold text-fc-ink">
+                                    <QrCode className="size-[18px] text-fc-primary" />
+                                    Pratinjau Label QR
+                                </h2>
+                                <span
+                                    title="Label fisik memuat kode unik untuk scan opname cepat."
+                                    className="inline-flex size-6 items-center justify-center rounded-full text-fc-ink-muted"
+                                >
+                                    <Hash className="size-4" />
+                                </span>
+                            </div>
+
+                            <div
+                                className={cn(
+                                    'mx-auto mt-5 rounded-[10px] border border-fc-border-soft bg-white p-4 shadow-fc transition-all duration-200',
+                                    labelSize === '50x30'
+                                        ? 'max-w-[260px]'
+                                        : 'max-w-[300px]',
+                                )}
+                            >
+                                <div className="flex items-start justify-between gap-3 border-b border-fc-border-soft pb-3">
+                                    <p className="text-[11px] leading-4 font-bold tracking-wide text-fc-indigo-ink uppercase">
+                                        Opti-Asset
+                                    </p>
+                                    <p className="text-right text-[11px] leading-4 text-fc-ink-muted">
+                                        {labelSize === '50x30'
+                                            ? '50 × 30 mm'
+                                            : '70 × 40 mm'}
+                                    </p>
+                                </div>
+                                {asset.kode_asset ? (
+                                    <>
+                                        <AssetBarcode
+                                            value={asset.kode_asset}
+                                            className="mt-4 h-14"
+                                        />
+                                        <p className="mt-2 text-center font-mono text-sm font-bold tracking-wide text-fc-ink tabular-nums">
+                                            *{asset.kode_asset}*
+                                        </p>
+                                        <div className="mt-4 border-t border-fc-border-soft pt-3">
+                                            <p className="line-clamp-2 text-[13px] leading-5 font-semibold text-fc-ink">
+                                                {asset.item?.name ?? 'Aset'}
+                                            </p>
+                                            <p className="mt-1 line-clamp-2 text-xs text-fc-ink-muted">
+                                                {[
+                                                    asset.location?.name,
+                                                    asset.serial_number
+                                                        ? `SN: ${asset.serial_number}`
+                                                        : null,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
+                                            </p>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <p className="py-8 text-center text-sm text-fc-ink-muted">
+                                        Belum ada kode aset untuk label.
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                                <p className="text-xs font-medium text-fc-ink-muted">
+                                    Ukuran Stiker:
+                                </p>
+                                <div className="flex rounded-lg bg-fc-track p-1">
+                                    {(
+                                        [
+                                            ['50x30', '50×30 mm'],
+                                            ['70x40', '70×40 mm'],
+                                        ] as const
+                                    ).map(([value, label]) => (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            aria-pressed={labelSize === value}
+                                            onClick={() => setLabelSize(value)}
+                                            className={cn(
+                                                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                                                labelSize === value
+                                                    ? 'bg-white text-fc-ink shadow-fc'
+                                                    : 'text-fc-ink-muted hover:text-fc-ink',
+                                            )}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
+                            <div className="flex items-center justify-between gap-3">
+                                <h2 className="font-jakarta text-base font-semibold text-fc-ink">
+                                    Spesifikasi &amp; Lokasi Unit
+                                </h2>
+                                <ShieldCheck className="size-[18px] text-fc-teal" />
+                            </div>
+                            <dl className="mt-4">
+                                {[
+                                    {
+                                        label: 'Lokasi Terkini',
+                                        value: asset.location?.name ?? '-',
+                                        className: 'text-fc-ink',
+                                    },
+                                    {
+                                        label: 'Pemegang (PIC)',
+                                        value:
+                                            (asset.pic?.length ?? 0) > 0
+                                                ? (asset.pic ?? []).join(', ')
+                                                : '-',
+                                        className:
+                                            (asset.pic?.length ?? 0) > 0
+                                                ? 'text-fc-indigo-ink'
+                                                : 'text-fc-ink',
+                                    },
+                                    {
+                                        label: 'Tipe Pencatatan',
+                                        value: `${assetTypeLabel(asset.asset_type)}${asset.asset_type === 'equipment' ? ' (Non-Kapitalisasi)' : ''}`,
+                                        className: 'text-fc-ink',
+                                    },
+                                    {
+                                        label: 'Tanggal Perolehan',
+                                        value: formatDate(asset.purchase_date),
+                                        className: 'text-fc-ink',
+                                    },
+                                    {
+                                        label: 'Garansi Pabrikan',
+                                        value: asset.warranty_expire
+                                            ? new Date(asset.warranty_expire) >=
+                                              new Date()
+                                                ? `Aktif s/d ${formatShortDate(asset.warranty_expire)}`
+                                                : formatDate(
+                                                      asset.warranty_expire,
+                                                  )
+                                            : '-',
+                                        className:
+                                            asset.warranty_expire &&
+                                            new Date(asset.warranty_expire) >=
+                                                new Date()
+                                                ? 'text-fc-green-ink'
+                                                : 'text-fc-ink',
+                                    },
+                                    {
+                                        label: 'Opname Terakhir',
+                                        value: opname?.verified_at
+                                            ? `${formatShortDate(opname.verified_at)} (${opname.status === 'verified' ? 'Cocok' : opname.status})`
+                                            : opname
+                                              ? 'Belum terverifikasi'
+                                              : '-',
+                                        className: 'text-fc-ink',
+                                    },
+                                ].map((row, rowIndex) => (
+                                    <div
+                                        key={row.label}
+                                        className={cn(
+                                            'flex items-start justify-between gap-4 py-3',
+                                            rowIndex > 0 &&
+                                                'border-t border-fc-border-soft',
+                                        )}
+                                    >
+                                        <dt className="shrink-0 text-xs leading-5 font-medium text-fc-ink-muted">
+                                            {row.label}
+                                        </dt>
+                                        <dd
+                                            className={cn(
+                                                'text-right text-[13px] leading-5 font-medium',
+                                                row.className,
+                                            )}
+                                        >
+                                            {row.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
+                    </div>
+
+                    <div className="min-w-0 space-y-6">
+                        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+                            {[
+                                {
+                                    label: 'Total Mutasi',
+                                    value: String(transferList.length),
+                                    unit: 'Kali',
+                                    cardClass: 'bg-fc-sky-tint',
+                                    labelClass: 'text-fc-sky-deep',
+                                    valueClass: 'text-[22px]',
+                                },
+                                {
+                                    label: 'Peminjaman',
+                                    value: String(loanEvents.length),
+                                    unit: 'Kali',
+                                    cardClass: 'bg-fc-amber-tint',
+                                    labelClass: 'text-fc-amber-deep',
+                                    valueClass: 'text-[22px]',
+                                },
+                                {
+                                    label: 'Riwayat Servis',
+                                    value: String(serviceEntries.length),
+                                    unit: 'Kali',
+                                    cardClass: 'bg-fc-red-tint',
+                                    labelClass: 'text-fc-red-deep',
+                                    valueClass: 'text-[22px]',
+                                },
+                                {
+                                    label: 'Servis Terakhir',
+                                    value: lastServiceEntry
+                                        ? formatShortDate(
+                                              lastServiceEntry.created_at,
+                                          )
+                                        : '-',
+                                    unit: '',
+                                    cardClass: 'bg-fc-green-tint',
+                                    labelClass: 'text-fc-green-ink',
+                                    valueClass: 'text-[15px]',
+                                },
+                            ].map((card) => (
+                                <div
+                                    key={card.label}
+                                    className={cn(
+                                        'rounded-[10px] border border-fc-border-soft p-4 shadow-fc',
+                                        card.cardClass,
+                                    )}
+                                >
+                                    <p
+                                        className={cn(
+                                            'truncate text-xs font-medium',
+                                            card.labelClass,
+                                        )}
+                                    >
+                                        {card.label}
+                                    </p>
+                                    <p className="mt-1 flex items-baseline gap-1.5">
+                                        <span
+                                            className={cn(
+                                                'font-jakarta leading-7 font-semibold text-fc-ink tabular-nums',
+                                                card.valueClass,
+                                            )}
+                                        >
+                                            {card.value}
+                                        </span>
+                                        {card.unit ? (
+                                            <span
+                                                className={cn(
+                                                    'text-[11px] font-semibold',
+                                                    card.labelClass,
+                                                )}
+                                            >
+                                                {card.unit}
+                                            </span>
+                                        ) : null}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
+                            <div className="flex flex-wrap items-start justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-sky-tint">
+                                        <ArrowLeftRight className="size-[18px] text-fc-sky" />
+                                    </div>
+                                    <div>
+                                        <h2 className="font-jakarta text-base font-semibold text-fc-ink">
+                                            Log Mutasi &amp; Peminjaman
+                                        </h2>
+                                        <p className="mt-0.5 text-xs text-fc-ink-muted">
+                                            Jejak perpindahan lokasi dan
+                                            peminjaman unit
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="flex rounded-lg bg-fc-track p-1">
+                                    {(
+                                        [
+                                            ['all', 'Semua'],
+                                            ['loan', 'Peminjaman'],
+                                            ['mutasi', 'Mutasi Lokasi'],
+                                        ] as const
+                                    ).map(([value, label]) => (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            aria-pressed={
+                                                transferFilter === value
+                                            }
+                                            onClick={() =>
+                                                setTransferFilter(value)
+                                            }
+                                            className={cn(
+                                                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                                                transferFilter === value
+                                                    ? 'bg-white text-fc-ink shadow-fc'
+                                                    : 'text-fc-ink-muted hover:text-fc-ink',
+                                            )}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {filteredLifecycleLog.length === 0 ? (
+                                <div className="mt-5 rounded-lg border border-dashed border-fc-border bg-white px-6 py-8 text-center">
+                                    <p className="text-sm font-medium text-fc-ink">
+                                        Belum ada log pada filter ini.
+                                    </p>
+                                    <p className="mt-1 text-xs text-fc-ink-muted">
+                                        Mutasi yang disetujui dan perubahan
+                                        status pinjam akan tercatat di sini.
+                                    </p>
+                                </div>
+                            ) : (
+                                <>
+                                    <div className="mt-5 hidden overflow-x-auto rounded-lg border border-fc-border-soft bg-white md:block">
+                                        <table className="w-full min-w-[620px] border-collapse text-left">
+                                            <thead className="bg-fc-panel text-[11px] tracking-wide text-fc-ink-muted uppercase">
+                                                <tr>
+                                                    <th className="px-4 py-3 font-semibold">
+                                                        Tanggal
+                                                    </th>
+                                                    <th className="px-4 py-3 font-semibold">
+                                                        Aktivitas
+                                                    </th>
+                                                    <th className="px-4 py-3 font-semibold">
+                                                        Perpindahan Lokasi
+                                                    </th>
+                                                    <th className="px-4 py-3 font-semibold">
+                                                        PIC / Pengguna
+                                                    </th>
+                                                    <th className="px-4 py-3 font-semibold">
+                                                        Status
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-fc-border-soft">
+                                                {filteredLifecycleLog.map(
+                                                    (entry) => (
+                                                        <tr key={entry.key}>
+                                                            <td className="px-4 py-4 align-top text-[13px] whitespace-nowrap text-fc-ink-muted">
+                                                                {formatShortDate(
+                                                                    entry.createdAt,
+                                                                )}
+                                                            </td>
+                                                            <td className="px-4 py-4 align-top">
+                                                                <p className="text-[13px] font-semibold text-fc-ink">
+                                                                    {
+                                                                        entry.activity
+                                                                    }
+                                                                </p>
+                                                                <p className="mt-1 text-xs text-fc-ink-muted">
+                                                                    {
+                                                                        entry.detail
+                                                                    }
+                                                                </p>
+                                                            </td>
+                                                            <td className="px-4 py-4 align-top text-[13px] text-fc-ink">
+                                                                {entry.movement}
+                                                            </td>
+                                                            <td className="px-4 py-4 align-top text-[13px] text-fc-ink">
+                                                                {entry.pic}
+                                                            </td>
+                                                            <td className="px-4 py-4 align-top">
+                                                                <span
+                                                                    className={cn(
+                                                                        'inline-flex rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap',
+                                                                        entry.statusClass,
+                                                                    )}
+                                                                >
+                                                                    {
+                                                                        entry.statusLabel
+                                                                    }
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    ),
+                                                )}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div className="mt-5 space-y-3 md:hidden">
+                                        {filteredLifecycleLog.map((entry) => (
+                                            <article
+                                                key={entry.key}
+                                                className="rounded-lg border border-fc-border-soft bg-white p-4"
+                                            >
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <p className="text-sm font-semibold text-fc-ink">
+                                                        {entry.activity}
+                                                    </p>
+                                                    <span
+                                                        className={cn(
+                                                            'inline-flex shrink-0 rounded-md px-2 py-1 text-xs font-medium',
+                                                            entry.statusClass,
+                                                        )}
+                                                    >
+                                                        {entry.statusLabel}
+                                                    </span>
+                                                </div>
+                                                <p className="mt-1 text-xs text-fc-ink-muted">
+                                                    {formatShortDate(
+                                                        entry.createdAt,
+                                                    )}{' '}
+                                                    · {entry.pic}
+                                                </p>
+                                                <p className="mt-2 text-[13px] text-fc-ink">
+                                                    {entry.movement}
+                                                </p>
+                                                <p className="mt-1 text-xs text-fc-ink-muted">
+                                                    {entry.detail}
+                                                </p>
+                                            </article>
+                                        ))}
+                                    </div>
+                                </>
+                            )}
+                        </section>
+
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
+                            <div className="flex flex-wrap items-start justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-red-tint">
+                                        <Wrench className="size-[18px] text-fc-red-deep" />
+                                    </div>
+                                    <div>
+                                        <h2 className="font-jakarta text-base font-semibold text-fc-ink">
+                                            Riwayat Servis &amp; Pemeliharaan
+                                        </h2>
+                                        <p className="mt-0.5 text-xs text-fc-ink-muted">
+                                            Perubahan kondisi dan status
+                                            perbaikan unit
+                                        </p>
+                                    </div>
+                                </div>
+                                <span className="inline-flex rounded-full bg-fc-teal-tint px-3 py-1 text-xs font-medium text-fc-teal-ink">
+                                    {serviceEntries.length} catatan
+                                </span>
+                            </div>
+
+                            {serviceEntries.length === 0 ? (
+                                <div className="mt-5 rounded-lg border border-dashed border-fc-border bg-white px-6 py-8 text-center">
+                                    <p className="text-sm font-medium text-fc-ink">
+                                        Belum ada riwayat servis atau perubahan
+                                        kondisi.
+                                    </p>
+                                    <p className="mt-1 text-xs text-fc-ink-muted">
+                                        Kejadian perbaikan akan muncul setelah
+                                        status atau kondisi unit berubah.
+                                    </p>
+                                </div>
+                            ) : (
+                                <div className="mt-5 space-y-4">
+                                    {serviceEntries.slice(0, 4).map((entry) => (
+                                        <article
+                                            key={entry.id}
+                                            className="rounded-lg border border-fc-border-soft bg-white p-4"
+                                        >
+                                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                                <p className="text-sm font-semibold text-fc-ink">
+                                                    {entry.field === 'condition'
+                                                        ? 'Perubahan Kondisi'
+                                                        : 'Perubahan Status Perbaikan'}
+                                                </p>
+                                                <span className="inline-flex rounded-full bg-fc-green-tint px-2 py-1 text-xs font-medium text-fc-green-ink">
+                                                    Tercatat
+                                                </span>
+                                            </div>
+                                            <p className="mt-2 text-[13px] leading-6 text-fc-ink-muted">
+                                                {[
+                                                    entry.old_value
+                                                        ? `Dari ${entry.old_value}`
+                                                        : null,
+                                                    `Menjadi ${entry.new_value ?? '-'}`,
+                                                    entry.changed_by_name
+                                                        ? `oleh ${entry.changed_by_name}`
+                                                        : null,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
+                                            </p>
+                                            <p className="mt-3 text-xs text-fc-ink-muted tabular-nums">
+                                                {formatHistoryTime(
+                                                    entry.created_at,
+                                                )}
+                                            </p>
+                                        </article>
+                                    ))}
+                                </div>
+                            )}
+                        </section>
+                    </div>
+                </section>
+
+                <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
                     <div className="space-y-4 lg:col-span-2">
                         <Section
                             icon={Camera}
@@ -659,7 +1332,7 @@ export default function AssetShow() {
                         >
                             <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                                 <div className="flex items-start gap-3">
-                                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted text-primary">
+                                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white text-primary">
                                         <Tags
                                             className="size-4"
                                             strokeWidth={1.75}
@@ -786,51 +1459,16 @@ export default function AssetShow() {
                     </div>
 
                     <div className="space-y-4">
-                        <section className="rounded-xl border border-border bg-card p-5">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
-                                    <Barcode
-                                        className="size-4 text-primary"
-                                        strokeWidth={1.75}
-                                    />
-                                </div>
-                                <div>
-                                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
-                                        Barcode Aset
-                                    </h2>
-                                </div>
-                            </div>
-                            <div className="mt-5">
-                                {asset.kode_asset ? (
-                                    <>
-                                        <div className="rounded-lg border border-border bg-surface-sunken/60 p-4 dark:bg-muted/40">
-                                            <AssetBarcode
-                                                value={asset.kode_asset}
-                                                className="h-20"
-                                            />
-                                            <p className="mt-2 text-center font-mono text-sm font-bold text-foreground tabular-nums">
-                                                {asset.kode_asset}
-                                            </p>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <p className="text-sm text-muted-foreground">
-                                        Belum ada kode aset.
-                                    </p>
-                                )}
-                            </div>
-                        </section>
-
-                        <section className="rounded-xl border border-border bg-card p-5">
-                            <div className="flex items-center gap-3">
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
                                     <ClipboardList
-                                        className="size-4 text-primary"
+                                        className="size-4 text-fc-primary"
                                         strokeWidth={1.75}
                                     />
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                                    <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                                         Status & Kondisi
                                     </h2>
                                 </div>
@@ -862,16 +1500,16 @@ export default function AssetShow() {
                             </div>
                         </section>
 
-                        <section className="rounded-xl border border-border bg-card p-5">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
                                     <FileText
-                                        className="size-4 text-primary"
+                                        className="size-4 text-fc-primary"
                                         strokeWidth={1.75}
                                     />
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                                    <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                                         Dokumen & Referensi
                                     </h2>
                                 </div>
@@ -924,16 +1562,16 @@ export default function AssetShow() {
                             </div>
                         </section>
 
-                        <section className="rounded-xl border border-border bg-card p-5">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
                                     <UserRound
-                                        className="size-4 text-primary"
+                                        className="size-4 text-fc-primary"
                                         strokeWidth={1.75}
                                     />
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                                    <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                                         Penanggung Jawab
                                     </h2>
                                 </div>
@@ -962,16 +1600,16 @@ export default function AssetShow() {
                             </div>
                         </section>
 
-                        <section className="rounded-xl border border-border bg-card p-5">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
                                     <ClipboardList
-                                        className="size-4 text-primary"
+                                        className="size-4 text-fc-primary"
                                         strokeWidth={1.75}
                                     />
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                                    <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                                         Catatan
                                     </h2>
                                 </div>
@@ -991,20 +1629,20 @@ export default function AssetShow() {
                     </div>
                 </div>
 
-                <section className="mt-4 rounded-xl border border-border bg-card p-5 md:p-6">
+                <section className="mt-4 rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary-muted-border bg-primary-muted">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-fc-border bg-white">
                                 <History
-                                    className="size-4 text-primary"
+                                    className="size-4 text-fc-primary"
                                     strokeWidth={1.75}
                                 />
                             </div>
                             <div>
-                                <h2 className="text-sm font-semibold tracking-tight text-foreground">
+                                <h2 className="font-jakarta text-base font-semibold tracking-tight text-fc-ink">
                                     Riwayat Siklus Hidup
                                 </h2>
-                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                <p className="mt-0.5 text-xs text-fc-ink-muted">
                                     Penambahan, status, dan penempatan aset
                                     tercatat otomatis di sini.
                                 </p>

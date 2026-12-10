@@ -17,6 +17,7 @@ use App\Models\AssetCategory;
 use App\Models\AssetCluster;
 use App\Models\AssetGroup;
 use App\Models\AssetSubCluster;
+use App\Models\AssetTransfer;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Item;
@@ -753,6 +754,101 @@ class AssetController extends Controller
         return response()->json(['asset' => $asset]);
     }
 
+    /**
+     * Pencarian global untuk palette header (Ctrl/Cmd+K): aset (terfilter
+     * department seperti scan lookup), lokasi, departemen, pegawai, dan item.
+     * Master data hanya disertakan bila user memiliki izin view-nya.
+     */
+    public function globalSearch(Request $request): JsonResponse
+    {
+        Gate::authorize('asset.view');
+
+        $empty = [
+            'assets' => [],
+            'locations' => [],
+            'departments' => [],
+            'employees' => [],
+            'items' => [],
+        ];
+
+        $queryText = trim((string) $request->query('q', ''));
+        if (mb_strlen($queryText) < 2) {
+            return response()->json(['query' => $queryText, ...$empty]);
+        }
+
+        $like = "%{$queryText}%";
+
+        $assetQuery = Asset::query()
+            ->where(function ($query) use ($like) {
+                $query->where('kode_asset', 'like', $like)
+                    ->orWhere('serial_number', 'like', $like)
+                    ->orWhere('brand', 'like', $like)
+                    ->orWhere('model', 'like', $like)
+                    ->orWhereHas('item', fn ($item) => $item
+                        ->where('name', 'like', $like)
+                        ->orWhere('code', 'like', $like));
+            })
+            ->with(['item:id,name,code', 'location:id,name'])
+            ->orderBy('kode_asset')
+            ->limit(8);
+
+        $this->applyDepartmentFilter($assetQuery);
+
+        $assets = $assetQuery->get()->map(fn (Asset $asset) => [
+            'id' => $asset->id,
+            'kode_asset' => $asset->kode_asset,
+            'title' => $asset->item?->name ?? 'Aset',
+            'subtitle' => collect([
+                $asset->serial_number ? "SN {$asset->serial_number}" : null,
+                $asset->location?->name,
+            ])->filter()->implode(' · '),
+        ])->values();
+
+        $locations = Gate::allows('asset.location.view')
+            ? Location::query()->where('name', 'like', $like)->orderBy('name')->limit(6)->get(['id', 'name'])
+                ->map(fn (Location $location) => ['id' => $location->id, 'name' => $location->name, 'subtitle' => null])->values()
+            : collect();
+
+        $departments = Gate::allows('department.view')
+            ? Department::query()
+                ->where(fn ($query) => $query->where('nama_department', 'like', $like)->orWhere('kode_department', 'like', $like))
+                ->orderBy('nama_department')->limit(6)->get(['id_department', 'nama_department', 'kode_department'])
+                ->map(fn (Department $department) => [
+                    'id' => $department->id_department,
+                    'name' => $department->nama_department,
+                    'subtitle' => $department->kode_department,
+                ])->values()
+            : collect();
+
+        $employees = Gate::allows('employee.view')
+            ? Employee::query()
+                ->where(fn ($query) => $query->where('nama_employee', 'like', $like)->orWhere('nik_employee', 'like', $like))
+                ->with('department:id_department,nama_department')
+                ->orderBy('nama_employee')->limit(6)->get(['id_employee', 'nama_employee', 'nik_employee', 'id_department'])
+                ->map(fn (Employee $employee) => [
+                    'id' => $employee->id_employee,
+                    'name' => $employee->nama_employee,
+                    'subtitle' => $employee->department?->nama_department ?? $employee->nik_employee,
+                ])->values()
+            : collect();
+
+        $items = Gate::allows('asset.item.view')
+            ? Item::query()
+                ->where(fn ($query) => $query->where('name', 'like', $like)->orWhere('code', 'like', $like))
+                ->orderBy('name')->limit(6)->get(['id', 'name', 'code'])
+                ->map(fn (Item $item) => ['id' => $item->id, 'name' => $item->name, 'subtitle' => $item->code])->values()
+            : collect();
+
+        return response()->json([
+            'query' => $queryText,
+            'assets' => $assets,
+            'locations' => $locations,
+            'departments' => $departments,
+            'employees' => $employees,
+            'items' => $items,
+        ]);
+    }
+
     public function create(): Response
     {
         Gate::authorize('asset.create');
@@ -787,6 +883,12 @@ class AssetController extends Controller
         return Inertia::render('assets/Show', [
             'asset' => $asset,
             'opname' => $this->assetOpnameStatus($asset),
+            'transfers' => AssetTransfer::query()
+                ->where('asset_id', $asset->id)
+                ->with(['fromLocation:id,name', 'toLocation:id,name', 'requester:id,name'])
+                ->latest()
+                ->limit(50)
+                ->get(),
         ]);
     }
 

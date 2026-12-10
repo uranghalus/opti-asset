@@ -63,11 +63,14 @@ class AssetTransferController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
+        $preselectedAssetId = $request->string('asset_id')->trim()->toString() ?: null;
+
         Gate::authorize('asset.transfer.create');
 
         return Inertia::render('asset-transfers/Create', [
+            'preselectedAssetId' => $preselectedAssetId,
             'assets' => Asset::query()
                 ->where('status', '!=', 'DSP')
                 ->orderBy('kode_asset')

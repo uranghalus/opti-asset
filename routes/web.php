@@ -98,6 +98,7 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::get('assets/browse', [AssetController::class, 'browse'])->name('assets.browse');
         Route::get('assets/scan', [AssetController::class, 'scan'])->name('assets.scan');
         Route::get('assets/scan/lookup', [AssetController::class, 'scanLookup'])->name('assets.scan-lookup');
+        Route::get('assets/global-search', [AssetController::class, 'globalSearch'])->name('assets.global-search');
         Route::get('assets/labels', [AssetController::class, 'labels'])->name('assets.labels');
         Route::get('assets/labels-batch', [AssetController::class, 'labelsBatch'])->name('assets.labels-batch');
         Route::get('assets/import/template', [AssetController::class, 'importTemplate'])->name('assets.import-template');

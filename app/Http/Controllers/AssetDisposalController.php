@@ -55,8 +55,10 @@ class AssetDisposalController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
+        $preselectedAssetId = $request->string('asset_id')->trim()->toString() ?: null;
+
         Gate::authorize('asset.disposal.create');
 
         // Hanya aset aktif tanpa pengajuan pending/approved.
@@ -70,6 +72,7 @@ class AssetDisposalController extends Controller
             ->get(['id', 'kode_asset', 'item_id']);
 
         return Inertia::render('asset-disposals/Create', [
+            'preselectedAssetId' => $preselectedAssetId,
             'assets' => $assets,
         ]);
     }

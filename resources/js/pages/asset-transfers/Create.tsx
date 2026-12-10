@@ -52,13 +52,14 @@ type PageProps = {
     locations: Location[];
     departments: Department[];
     employees: Employee[];
+    preselectedAssetId?: string | null;
 };
 
 export default function AssetTransferCreate() {
-    const { assets, locations, departments, employees } = usePage()
-        .props as unknown as PageProps;
+    const { assets, locations, departments, employees, preselectedAssetId } =
+        usePage().props as unknown as PageProps;
     const form = useForm<TransferForm>({
-        asset_id: '',
+        asset_id: preselectedAssetId ?? '',
         to_location_id: '',
         to_department_id: '',
         to_user_id: '',
@@ -406,4 +407,3 @@ AssetTransferCreate.layout = {
         },
     ],
 };
-

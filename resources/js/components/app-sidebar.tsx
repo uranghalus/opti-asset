@@ -1,5 +1,4 @@
 import { Link, usePage } from '@inertiajs/react';
-import { PanelLeft } from 'lucide-react';
 
 import AppLogoIcon from '@/components/app-logo-icon';
 import { NavCollapse } from '@/components/nav-collapse';
@@ -12,7 +11,6 @@ import {
     SidebarFooter,
     SidebarHeader,
     SidebarRail,
-    useSidebar,
 } from '@/components/ui/sidebar';
 
 import { sidebarData } from '@/data/sidebar';
@@ -30,7 +28,6 @@ export function AppSidebar() {
     };
     const tenantCode = page.tenant?.code;
     const homeHref = tenantCode ? dashboard({ tenant: tenantCode }).url : '/';
-    const { toggleSidebar } = useSidebar();
 
     return (
         <Sidebar
@@ -40,7 +37,7 @@ export function AppSidebar() {
         >
             {/* Brand header — frame FigCraft: Aside LEFT SIDEBAR (260px) */}
             <SidebarHeader className="gap-4 p-4 pb-0 group-data-[state=collapsed]:items-center group-data-[state=collapsed]:p-2">
-                <div className="flex w-full items-center justify-between gap-2 group-data-[state=collapsed]:justify-center">
+                <div className="flex w-full items-center gap-2 group-data-[state=collapsed]:justify-center">
                     <Link
                         href={homeHref}
                         prefetch
@@ -57,16 +54,6 @@ export function AppSidebar() {
                             Opti-Asset
                         </span>
                     </Link>
-
-                    <button
-                        type="button"
-                        onClick={toggleSidebar}
-                        aria-label="Ciutkan sidebar"
-                        title="Ciutkan sidebar"
-                        className="hidden size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fc-ink-muted transition-colors duration-150 outline-none group-data-[state=collapsed]:hidden hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 md:flex"
-                    >
-                        <PanelLeft className="size-[18px]" aria-hidden="true" />
-                    </button>
                 </div>
 
                 <TenantSelector />

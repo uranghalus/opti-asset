@@ -1,7 +1,6 @@
 ﻿import { Link, router, usePage } from '@inertiajs/react';
 import { Html5Qrcode } from 'html5-qrcode';
 import {
-    ArrowLeft,
     ArrowLeftRight,
     BadgeCheck,
     Barcode,
@@ -25,7 +24,6 @@ import { assetStatusLabel, StatusBadge } from '@/lib/asset-status';
 import { cn } from '@/lib/utils';
 import { create as transferCreateRoute } from '@/routes/tenant/asset-transfers';
 import {
-    index as indexRoute,
     scanLookup,
     show as showRoute,
     update as updateRoute,
@@ -73,6 +71,13 @@ const CONDITION_CHIP: Record<string, string> = {
 
 const CONDITION_CHIP_FALLBACK = 'bg-fc-track text-fc-ink-muted';
 
+type ScanMode = 'identifikasi' | 'batch';
+
+const SCAN_MODES: { value: ScanMode; label: string }[] = [
+    { value: 'identifikasi', label: 'Identifikasi' },
+    { value: 'batch', label: 'Batch' },
+];
+
 function assetTypeLabel(value: string | null): string {
     if (value === 'fixed_asset') {
         return 'Aktiva Tetap';
@@ -110,6 +115,7 @@ export default function AssetScan() {
     const [notFound, setNotFound] = useState<string | null>(null);
     const [cameraError, setCameraError] = useState<string | null>(null);
     const [updatingCondition, setUpdatingCondition] = useState(false);
+    const [scanMode, setScanMode] = useState<ScanMode>('identifikasi');
 
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const manualInputRef = useRef<HTMLInputElement>(null);
@@ -364,22 +370,11 @@ export default function AssetScan() {
         : false;
 
     return (
-        <div className="relative flex min-h-[100dvh] flex-col bg-fc-canvas p-4 text-fc-ink md:p-6">
-            <div className="mx-auto w-full max-w-[1100px]">
-                <button
-                    type="button"
-                    onClick={() =>
-                        router.visit(indexRoute({ tenant: tenantCode }).url)
-                    }
-                    className="group inline-flex items-center gap-1.5 rounded-lg text-[13px] font-medium text-fc-ink-muted transition-colors hover:text-fc-ink"
-                >
-                    <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-                    Kembali ke Daftar Aset
-                </button>
-
-                <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="min-h-[100dvh] bg-fc-canvas p-4 text-fc-ink md:p-6">
+            <div className="mx-auto w-full max-w-[1280px]">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <h1 className="font-jakarta text-[22px] leading-7 font-semibold tracking-tight text-fc-ink">
+                        <h1 className="font-jakarta text-[22px] leading-7 font-semibold tracking-[-0.5] text-fc-ink">
                             Stasiun Pemindaian Barcode &amp; QR
                         </h1>
                         <p className="mt-1 text-[13px] text-fc-ink-muted">
@@ -387,9 +382,29 @@ export default function AssetScan() {
                             pencatatan sesi opname
                         </p>
                     </div>
-                    <span className="inline-flex h-7 items-center rounded-full bg-fc-primary-tint px-3 text-xs font-semibold text-fc-indigo-ink tabular-nums">
-                        {sessionScans.length} Terpindai
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex h-8 items-center gap-1 rounded-lg bg-fc-track p-1">
+                            {SCAN_MODES.map((mode) => (
+                                <button
+                                    key={mode.value}
+                                    type="button"
+                                    aria-pressed={scanMode === mode.value}
+                                    onClick={() => setScanMode(mode.value)}
+                                    className={cn(
+                                        'rounded-md px-3 text-[12px] font-medium',
+                                        scanMode === mode.value
+                                            ? 'bg-white text-fc-ink shadow-fc'
+                                            : 'text-fc-ink-muted',
+                                    )}
+                                >
+                                    {mode.label}
+                                </button>
+                            ))}
+                        </div>
+                        <span className="inline-flex h-7 items-center rounded-full bg-fc-primary-tint px-3 text-xs font-semibold text-fc-indigo-ink tabular-nums">
+                            {sessionScans.length} Terpindai
+                        </span>
+                    </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -399,75 +414,81 @@ export default function AssetScan() {
                             value: `${sessionScans.length} Unit`,
                             icon: QrCode,
                             cardClass: 'bg-fc-primary-tint',
+                            borderClass: 'border-fc-primary/10',
                             labelClass: 'text-fc-indigo-ink',
-                            iconClass: 'bg-white text-fc-primary',
+                            iconClass: 'text-fc-primary',
                         },
                         {
                             label: 'Cocok & Terverifikasi',
                             value: `${verifiedCount} Unit`,
                             icon: BadgeCheck,
                             cardClass: 'bg-fc-green-tint',
+                            borderClass: 'border-fc-green/10',
                             labelClass: 'text-fc-green-ink',
-                            iconClass: 'bg-white text-fc-green-ink',
+                            iconClass: 'text-fc-green-ink',
                         },
                         {
                             label: 'Butuh Tindak Lanjut',
                             value: `${followUpCount} Unit`,
                             icon: TriangleAlert,
                             cardClass: 'bg-fc-red-tint',
+                            borderClass: 'border-fc-red/10',
                             labelClass: 'text-fc-red-deep',
-                            iconClass: 'bg-white text-fc-red-deep',
+                            iconClass: 'text-fc-red-deep',
                         },
                         {
                             label: 'Lokasi Aktif Sesi',
                             value: lastLocation,
                             icon: MapPin,
                             cardClass: 'bg-fc-teal-tint',
+                            borderClass: 'border-fc-teal/10',
                             labelClass: 'text-fc-teal-ink',
-                            iconClass: 'bg-white text-fc-teal-ink',
+                            iconClass: 'text-fc-teal-ink',
                         },
                     ].map((card) => (
                         <div
                             key={card.label}
                             className={cn(
-                                'flex items-start justify-between gap-3 rounded-[10px] border border-fc-border-soft p-4 shadow-fc',
+                                'flex items-center justify-between gap-3 rounded-[10px] border p-4 shadow-fc',
+                                card.borderClass,
                                 card.cardClass,
                             )}
                         >
                             <div className="min-w-0">
                                 <p
                                     className={cn(
-                                        'truncate text-xs font-medium',
+                                        'truncate text-[12px] leading-4 font-medium',
                                         card.labelClass,
                                     )}
                                 >
                                     {card.label}
                                 </p>
-                                <p className="mt-1 truncate font-jakarta text-xl leading-7 font-semibold text-fc-ink">
+                                <p className="mt-1 truncate font-jakarta text-[22px] leading-7 font-semibold tracking-[-0.5] text-fc-ink">
                                     {card.value}
                                 </p>
                             </div>
                             <span
                                 className={cn(
-                                    'flex size-9 shrink-0 items-center justify-center rounded-lg shadow-fc',
+                                    'flex size-10 shrink-0 items-center justify-center rounded-lg bg-white',
                                     card.iconClass,
                                 )}
                             >
-                                <card.icon className="size-[18px]" />
+                                <card.icon className="size-5" />
                             </span>
                         </div>
                     ))}
                 </div>
 
                 {notFound ? (
-                    <div className="mt-4 flex items-start gap-2 rounded-[10px] border border-fc-red/30 bg-fc-red-tint p-4 text-sm text-fc-red-deep">
+                    <div className="mt-4 flex items-start gap-2 rounded-[10px] border border-fc-red/20 bg-fc-red-tint p-4 text-[13px] text-fc-red-deep">
                         <CircleAlert className="mt-0.5 size-4 shrink-0" />
                         {notFound}
                     </div>
                 ) : null}
 
                 <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-                    <div className="space-y-4">
+                    <div className="space-y-6">
+                        {/* Task 2 lands here */}
                         <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
@@ -668,6 +689,7 @@ export default function AssetScan() {
                     </div>
 
                     <div className="space-y-6">
+                        {/* Task 3 lands here */}
                         <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <h2 className="flex items-center gap-2 font-jakarta text-base font-semibold text-fc-ink">

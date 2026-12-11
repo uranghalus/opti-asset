@@ -176,14 +176,20 @@ export default function AssetScan() {
         };
     }, []);
 
-    const markVerified = useCallback((assetId: string) => {
+    const markVerified = useCallback((assetId: string, code?: string) => {
         setSessionScans((previous) =>
             previous.map((scan) =>
                 scan.asset.id === assetId ? { ...scan, verified: true } : scan,
             ),
         );
         setResult(null);
-        setManualCode('');
+
+        // Jangan hapus kode yang sedang diketik user untuk unit berikutnya
+        // (mis. saat batch auto-verifikasi berlaga dengan input baru).
+        if (!code || manualInputRef.current?.value === code) {
+            setManualCode('');
+        }
+
         manualInputRef.current?.focus();
     }, []);
 
@@ -236,7 +242,7 @@ export default function AssetScan() {
                 });
 
                 if (scanMode === 'batch') {
-                    markVerified(asset.id);
+                    markVerified(asset.id, asset.kode_asset ?? undefined);
                     toast.success(
                         `Unit ${asset.kode_asset} terverifikasi (Batch).`,
                     );
@@ -252,6 +258,14 @@ export default function AssetScan() {
         [tenantCode, markVerified, scanMode],
     );
 
+    // Decode callback kamera selalu memakai lookup terbaru (supaya ganti mode
+    // saat kamera aktif tidak memakai closure lama).
+    const lookupRef = useRef(lookup);
+
+    useEffect(() => {
+        lookupRef.current = lookup;
+    }, [lookup]);
+
     const startCamera = async () => {
         setStartingCamera(true);
         setCameraError(null);
@@ -265,7 +279,7 @@ export default function AssetScan() {
                 { fps: 10, qrbox: { width: 260, height: 160 } },
                 async (decodedText) => {
                     await stopCamera();
-                    await lookup(decodedText.trim());
+                    await lookupRef.current(decodedText.trim());
                 },
                 () => undefined,
             );
@@ -414,7 +428,9 @@ export default function AssetScan() {
         ),
     ].slice(0, 3) as string[];
     const lookupSeconds =
-        lookupMs === null ? null : Math.max(1, Math.round(lookupMs / 100) / 10);
+        lookupMs === null
+            ? null
+            : Math.max(0.1, Math.round(lookupMs / 100) / 10);
     const resultVerified = result
         ? (sessionScans.find((scan) => scan.asset.id === result.id)?.verified ??
           false)
@@ -430,7 +446,7 @@ export default function AssetScan() {
                         </h1>
                         <p className="mt-1 text-[13px] text-fc-ink-muted">
                             Verifikasi fisik unit, pembaruan kondisi cepat, dan
-                            pencatatan sesi opname
+                            pencatatan riwayat pemindaian
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -444,7 +460,7 @@ export default function AssetScan() {
                                     className={cn(
                                         'rounded-md px-3 text-[12px] font-medium',
                                         scanMode === mode.value
-                                            ? 'bg-white text-fc-ink shadow-fc'
+                                            ? 'bg-fc-canvas text-fc-ink shadow-fc'
                                             : 'text-fc-ink-muted',
                                     )}
                                 >
@@ -520,7 +536,7 @@ export default function AssetScan() {
                             </div>
                             <span
                                 className={cn(
-                                    'flex size-10 shrink-0 items-center justify-center rounded-lg bg-white',
+                                    'flex size-10 shrink-0 items-center justify-center rounded-lg bg-fc-canvas',
                                     card.iconClass,
                                 )}
                             >
@@ -613,33 +629,38 @@ export default function AssetScan() {
                                     )}
                                 />
 
-                                <div className="relative z-10 w-full max-w-[320px] rounded-[10px] border border-fc-border-soft bg-white p-3 shadow-fc">
-                                    <div className="flex items-center justify-between gap-3 border-b border-fc-border-soft pb-2">
-                                        <p className="text-[11px] font-semibold tracking-[0.55px] text-fc-indigo-ink uppercase">
-                                            Opti-Asset · Tag Fisik
-                                        </p>
-                                        <p className="font-mono text-[11px] font-semibold text-fc-ink-muted tabular-nums">
-                                            {result?.kode_asset ?? '—'}
-                                        </p>
-                                    </div>
-                                    <div className="mt-3 flex items-center gap-3">
-                                        <span className="flex size-16 shrink-0 items-center justify-center rounded-md border border-fc-border-soft bg-white">
-                                            <QrCode className="size-12 text-fc-ink" />
-                                        </span>
-                                        <div className="min-w-0">
-                                            <p className="truncate text-[13px] font-semibold text-fc-ink">
-                                                {result?.item?.name ??
-                                                    'Tag Fisik Aset'}
+                                {/* Tag simulasi hanya tampil saat kamera mati — saat kamera
+                                    aktif, area tengah stage harus bebas agar
+                                    barcode fisik terlihat jelas. */}
+                                {!cameraActive ? (
+                                    <div className="relative z-10 w-full max-w-[320px] rounded-[10px] border border-fc-border-soft bg-fc-canvas p-3 shadow-fc">
+                                        <div className="flex items-center justify-between gap-3 border-b border-fc-border-soft pb-2">
+                                            <p className="text-[11px] font-semibold tracking-[0.55px] text-fc-indigo-ink uppercase">
+                                                Opti-Asset · Tag Fisik
                                             </p>
-                                            <p className="mt-0.5 truncate text-[11px] font-semibold text-fc-ink-muted">
-                                                {result?.location?.name ??
-                                                    'Arahkan kamera ke barcode'}
+                                            <p className="font-mono text-[11px] font-semibold text-fc-ink-muted tabular-nums">
+                                                {result?.kode_asset ?? '—'}
                                             </p>
                                         </div>
+                                        <div className="mt-3 flex items-center gap-3">
+                                            <span className="flex size-16 shrink-0 items-center justify-center rounded-md border border-fc-border-soft bg-fc-canvas">
+                                                <QrCode className="size-12 text-fc-ink" />
+                                            </span>
+                                            <div className="min-w-0">
+                                                <p className="truncate text-[13px] font-semibold text-fc-ink">
+                                                    {result?.item?.name ??
+                                                        'Tag Fisik Aset'}
+                                                </p>
+                                                <p className="mt-0.5 truncate text-[11px] font-semibold text-fc-ink-muted">
+                                                    {result?.location?.name ??
+                                                        'Arahkan kamera ke barcode'}
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
+                                ) : null}
 
-                                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-fc-border bg-white p-1.5 shadow-fc">
+                                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-fc-border bg-fc-canvas p-1.5 shadow-fc">
                                     {cameraActive ? (
                                         <Button
                                             type="button"
@@ -722,7 +743,7 @@ export default function AssetScan() {
                                             }
                                             placeholder="Arahkan scanner USB atau ketik kode (mis. AST-IT-041)"
                                             autoComplete="off"
-                                            className="h-9 w-full rounded-[13px] border border-fc-border bg-white pr-4 pl-11 font-mono text-[13px] text-fc-ink outline-none placeholder:font-sans placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
+                                            className="h-9 w-full rounded-[13px] border border-fc-border bg-fc-canvas pr-4 pl-11 font-mono text-[13px] text-fc-ink outline-none placeholder:font-sans placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
                                         />
                                     </div>
                                     <Button
@@ -767,8 +788,9 @@ export default function AssetScan() {
                                 ) : null}
                             </form>
                         </section>
+                    </div>
 
-                        {/* Task 3 lands here */}
+                    <div className="space-y-6">
                         <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <h2 className="flex items-center gap-2 font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
@@ -789,7 +811,7 @@ export default function AssetScan() {
 
                             {result ? (
                                 <div className="mt-5">
-                                    <div className="rounded-[10px] border border-fc-border-soft bg-white p-4">
+                                    <div className="rounded-[10px] border border-fc-border-soft bg-fc-canvas p-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex min-w-0 items-center gap-3">
                                                 {result.photo_url?.[0] ? (
@@ -1001,7 +1023,7 @@ export default function AssetScan() {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="mt-5 flex flex-col items-center gap-3 rounded-[10px] border border-dashed border-fc-border bg-white px-6 py-12 text-center">
+                                <div className="mt-5 flex flex-col items-center gap-3 rounded-[10px] border border-dashed border-fc-border bg-fc-canvas px-6 py-12 text-center">
                                     <span className="flex size-12 items-center justify-center rounded-xl bg-fc-track text-fc-ink-muted">
                                         <QrCode className="size-6" />
                                     </span>
@@ -1028,7 +1050,7 @@ export default function AssetScan() {
                             </div>
 
                             {sessionScans.length === 0 ? (
-                                <p className="mt-4 rounded-[10px] border border-dashed border-fc-border bg-white px-4 py-8 text-center text-[13px] text-fc-ink-muted">
+                                <p className="mt-4 rounded-[10px] border border-dashed border-fc-border bg-fc-canvas px-4 py-8 text-center text-[13px] text-fc-ink-muted">
                                     Belum ada pemindaian pada sesi ini.
                                 </p>
                             ) : (
@@ -1037,10 +1059,11 @@ export default function AssetScan() {
                                         <button
                                             key={scan.asset.id}
                                             type="button"
-                                            onClick={() =>
-                                                setResult(scan.asset)
-                                            }
-                                            className="flex w-full items-center gap-3 rounded-lg border border-fc-border-soft bg-white p-3 text-left transition-colors hover:border-fc-primary/40"
+                                            onClick={() => {
+                                                setResult(scan.asset);
+                                                setLookupMs(null);
+                                            }}
+                                            className="flex w-full items-center gap-3 rounded-lg border border-fc-border-soft bg-fc-canvas p-3 text-left transition-colors hover:border-fc-primary/40"
                                         >
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate text-[13px] font-semibold text-fc-ink">

@@ -99,3 +99,16 @@ teal tinggi 34. Baris riwayat: putih radius 8 `border-fc-border-soft` p-3 (kode 
 Implementasi penuh di `resources/js/pages/assets/Scan.tsx` mengikuti spesifikasi di
 atas; verifikasi lint/build; tidak menyentuh file lain kecuali ditemukan kebutuhan
 kecil yang selalu diberitahukan.
+
+## Post-review corrections (2026-12-11, final review fix pass)
+
+The final whole-branch review found defects traceable to this document. All were fixed in code; the text above is historical and these entries supersede it:
+
+- **bg-white surfaces** (cards, inputs, HUD, empty states, mode selector) break dark mode: `--fc-ink` flips light while `bg-white` does not. Fixed: all surfaces now use `bg-fc-canvas` (white in light, #171512 in dark).
+- **"Always visible" simulated tag**: obscures the live camera target. Fixed: tag renders only when `!cameraActive`, as the pre-redesign behavior.
+- **Timing clamp `Math.max(1, ...)`**: hid the designed `0,x dtk` range for sub-second lookups. Fixed: clamp 0.1, one decimal.
+- **Subtitle "pencatatan sesi opname"**: violates the "no opname anywhere" constraint. Fixed: "pencatatan riwayat pemindaian".
+- **Camera decode closure**: the html5-qrcode callback captured a stale `lookup` (mode switch while camera running used the old mode). Fixed: `lookupRef` updated in an effect; callback calls `lookupRef.current`.
+- **Batch input race**: `markVerified` unconditionally cleared the manual input, erasing a newer code typed during a pending lookup. Fixed: clear only when the input still equals the submitted code.
+- **History row timing**: opening a session row kept the previous lookup duration on the chip. Fixed: `setLookupMs(null)` on row click; chip falls back to plain "Cocok".
+- **Desktop two-column grid lost**: left column never closed during Task 2, so the workspace rendered one column. Fixed and verified via SSR DOM check (grid has 2 children: scanner | unit+history).

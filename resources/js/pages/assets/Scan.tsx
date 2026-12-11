@@ -118,6 +118,7 @@ export default function AssetScan() {
     const [updatingCondition, setUpdatingCondition] = useState(false);
     const [scanMode, setScanMode] = useState<ScanMode>('identifikasi');
     const [torchOn, setTorchOn] = useState(false);
+    const [lookupMs, setLookupMs] = useState<number | null>(null);
 
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const manualInputRef = useRef<HTMLInputElement>(null);
@@ -179,6 +180,7 @@ export default function AssetScan() {
         async (code: string) => {
             setSearching(true);
             setNotFound(null);
+            const startedAt = performance.now();
 
             try {
                 const response = await fetch(
@@ -194,6 +196,7 @@ export default function AssetScan() {
                     };
                     setNotFound(error.message ?? 'Aset tidak ditemukan.');
                     setResult(null);
+                    setLookupMs(null);
 
                     return;
                 }
@@ -203,6 +206,7 @@ export default function AssetScan() {
                 };
                 const asset = payload.asset;
                 setResult(asset);
+                setLookupMs(performance.now() - startedAt);
                 setSessionScans((previous) => {
                     const existing = previous.find(
                         (scan) => scan.asset.id === asset.id,
@@ -222,6 +226,7 @@ export default function AssetScan() {
             } catch {
                 setNotFound('Terjadi kesalahan saat mencari aset.');
                 setResult(null);
+                setLookupMs(null);
             } finally {
                 setSearching(false);
             }
@@ -398,6 +403,8 @@ export default function AssetScan() {
             sessionScans.map((scan) => scan.asset.kode_asset).filter(Boolean),
         ),
     ].slice(0, 3) as string[];
+    const lookupSeconds =
+        lookupMs === null ? null : Math.max(1, Math.round(lookupMs / 100) / 10);
     const resultVerified = result
         ? (sessionScans.find((scan) => scan.asset.id === result.id)?.verified ??
           false)
@@ -752,17 +759,20 @@ export default function AssetScan() {
                         </section>
 
                         {/* Task 3 lands here */}
-                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                             <div className="flex flex-wrap items-center justify-between gap-3">
-                                <h2 className="flex items-center gap-2 font-jakarta text-base font-semibold text-fc-ink">
+                                <h2 className="flex items-center gap-2 font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
                                     <BadgeCheck className="size-[18px] text-fc-primary" />
                                     Unit Teridentifikasi
                                 </h2>
                                 {result ? (
-                                    <span className="inline-flex rounded-full bg-fc-green-tint px-2.5 py-1 text-xs font-medium text-fc-green-ink">
+                                    <span className="inline-flex rounded-md bg-fc-green-tint px-2 py-1 text-[11px] font-semibold text-fc-green-ink">
+                                        Cocok
                                         {resultVerified
-                                            ? 'Terverifikasi · sesi ini'
-                                            : 'Teridentifikasi'}
+                                            ? ' · sesi ini'
+                                            : lookupSeconds !== null
+                                              ? ' · ' + lookupSeconds + ' dtk'
+                                              : ''}
                                     </span>
                                 ) : null}
                             </div>
@@ -770,83 +780,79 @@ export default function AssetScan() {
                             {result ? (
                                 <div className="mt-5">
                                     <div className="rounded-[10px] border border-fc-border-soft bg-white p-4">
-                                        <div className="flex items-start gap-3">
-                                            {result.photo_url?.[0] ? (
-                                                <img
-                                                    src={result.photo_url[0]}
-                                                    alt="Foto aset"
-                                                    className="size-11 shrink-0 rounded-lg border border-fc-sky/30 object-cover"
-                                                />
-                                            ) : (
-                                                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-fc-sky/30 bg-fc-sky-tint text-fc-sky">
-                                                    <Boxes className="size-5" />
-                                                </span>
-                                            )}
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                                    <p className="font-mono text-xs font-semibold text-fc-ink tabular-nums">
-                                                        {result.kode_asset ??
-                                                            '-'}
-                                                        <span className="text-fc-ink-muted">
-                                                            {' '}
-                                                            ·{' '}
-                                                            {assetTypeLabel(
-                                                                result.asset_type,
-                                                            )}
-                                                        </span>
-                                                    </p>
-                                                    <span className="flex shrink-0 flex-wrap gap-1.5">
-                                                        <StatusBadge
-                                                            value={
-                                                                result.status
-                                                            }
-                                                            withIcon={false}
-                                                        />
-                                                        <span
-                                                            className={cn(
-                                                                'inline-flex rounded-md px-2 py-1 text-xs font-medium',
-                                                                CONDITION_CHIP[
-                                                                    result.condition ??
-                                                                        ''
-                                                                ] ??
-                                                                    CONDITION_CHIP_FALLBACK,
-                                                            )}
-                                                        >
-                                                            {result.condition ??
-                                                                '-'}
-                                                        </span>
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="flex min-w-0 items-center gap-3">
+                                                {result.photo_url?.[0] ? (
+                                                    <img
+                                                        src={
+                                                            result.photo_url[0]
+                                                        }
+                                                        alt="Foto aset"
+                                                        className="size-11 shrink-0 rounded-lg border border-fc-sky/20 object-cover"
+                                                    />
+                                                ) : (
+                                                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-fc-sky-tint text-fc-sky">
+                                                        <Boxes className="size-5" />
                                                     </span>
+                                                )}
+                                                <div className="min-w-0">
+                                                    <p className="truncate text-[12px] font-medium text-fc-indigo-ink">
+                                                        {result.kode_asset ??
+                                                            '—'}
+                                                        {' · '}
+                                                        {assetTypeLabel(
+                                                            result.asset_type,
+                                                        )}
+                                                    </p>
+                                                    <p className="mt-1 truncate font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
+                                                        {result.item?.name ??
+                                                            'Aset'}
+                                                    </p>
                                                 </div>
-                                                <p className="mt-1.5 truncate font-jakarta text-lg leading-6 font-semibold text-fc-ink">
-                                                    {result.item?.name ??
-                                                        'Aset'}
-                                                </p>
+                                            </div>
+                                            <div className="flex shrink-0 flex-wrap gap-1.5">
+                                                <StatusBadge
+                                                    value={result.status}
+                                                    withIcon={false}
+                                                />
+                                                <span
+                                                    className={cn(
+                                                        'inline-flex rounded-md px-2 py-1 text-[11px] font-semibold',
+                                                        CONDITION_CHIP[
+                                                            result.condition ??
+                                                                ''
+                                                        ] ??
+                                                            CONDITION_CHIP_FALLBACK,
+                                                    )}
+                                                >
+                                                    {result.condition ?? '-'}
+                                                </span>
                                             </div>
                                         </div>
 
                                         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-fc-border-soft pt-4">
                                             <div>
-                                                <dt className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
+                                                <dt className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
                                                     Klasifikasi
                                                 </dt>
-                                                <dd className="mt-1 truncate text-[13px] font-medium text-fc-ink">
+                                                <dd className="mt-1 truncate text-[13px] font-semibold text-fc-ink">
                                                     {chain ||
                                                         result.asset_group
                                                             ?.name ||
-                                                        '-'}
+                                                        '—'}
                                                 </dd>
                                             </div>
                                             <div>
-                                                <dt className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
+                                                <dt className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
                                                     Lokasi Tercatat
                                                 </dt>
-                                                <dd className="mt-1 truncate text-[13px] font-medium text-fc-ink">
+                                                <dd className="mt-1 truncate text-[13px] font-semibold text-fc-ink">
                                                     {result.location?.name ??
-                                                        '-'}
+                                                        '—'}
                                                 </dd>
                                             </div>
                                             <div>
-                                                <dt className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
+                                                <dt className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
                                                     Pemegang (PIC)
                                                 </dt>
                                                 <dd className="mt-1 truncate text-[13px] font-semibold text-fc-indigo-ink">
@@ -855,28 +861,36 @@ export default function AssetScan() {
                                                         ? (
                                                               result.pic ?? []
                                                           ).join(', ')
-                                                        : '-'}
+                                                        : '—'}
                                                 </dd>
                                             </div>
                                             <div>
-                                                <dt className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
+                                                <dt className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
                                                     Nomor Seri
                                                 </dt>
-                                                <dd className="mt-1 truncate font-mono text-[13px] font-medium text-fc-ink tabular-nums">
+                                                <dd className="mt-1 truncate font-mono text-[13px] font-semibold text-fc-ink tabular-nums">
                                                     {result.serial_number ??
-                                                        '-'}
+                                                        '—'}
                                                 </dd>
                                             </div>
                                         </dl>
 
                                         <div className="mt-4 border-t border-fc-border-soft pt-4">
-                                            <p className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
-                                                Perbarui Kondisi
-                                                {!canEdit
-                                                    ? ' (memerlukan izin edit aset)'
-                                                    : ''}
-                                            </p>
-                                            <div className="mt-2 flex flex-wrap gap-2">
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <p className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
+                                                    Perbarui Kondisi
+                                                    {!canEdit
+                                                        ? ' (memerlukan izin edit aset)'
+                                                        : ''}
+                                                </p>
+                                                <p className="text-xs text-fc-ink-muted">
+                                                    Status siklus:{' '}
+                                                    {assetStatusLabel(
+                                                        result.status,
+                                                    )}
+                                                </p>
+                                            </div>
+                                            <div className="mt-2 flex flex-wrap items-center gap-2">
                                                 {CONDITION_OPTIONS.map(
                                                     (condition) => (
                                                         <button
@@ -898,7 +912,7 @@ export default function AssetScan() {
                                                                 condition
                                                             }
                                                             className={cn(
-                                                                'inline-flex h-7 items-center rounded-full px-3 text-xs font-semibold transition-opacity disabled:cursor-not-allowed',
+                                                                'inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-semibold transition-opacity disabled:cursor-not-allowed',
                                                                 CONDITION_CHIP[
                                                                     condition
                                                                 ],
@@ -913,15 +927,9 @@ export default function AssetScan() {
                                                     ),
                                                 )}
                                                 {updatingCondition ? (
-                                                    <Loader2 className="size-4 animate-spin self-center text-fc-ink-muted" />
+                                                    <Loader2 className="size-4 animate-spin text-fc-ink-muted" />
                                                 ) : null}
                                             </div>
-                                            <p className="mt-2 text-xs text-fc-ink-muted">
-                                                Status siklus:{' '}
-                                                {assetStatusLabel(
-                                                    result.status,
-                                                )}
-                                            </p>
                                         </div>
                                     </div>
 
@@ -930,22 +938,32 @@ export default function AssetScan() {
                                             type="button"
                                             onClick={verifyAndContinue}
                                             disabled={resultVerified}
-                                            className="h-11 flex-1 gap-2 rounded-lg bg-fc-teal text-[13px] font-semibold text-white hover:bg-fc-teal-ink disabled:opacity-60 dark:text-fc-canvas"
+                                            className="h-12 flex-1 gap-2 rounded-lg bg-fc-teal-ink text-[13px] font-semibold text-white hover:bg-fc-teal disabled:opacity-60 dark:text-fc-canvas"
                                         >
                                             <ClipboardCheck className="size-4" />
                                             {resultVerified
                                                 ? 'Sudah Terverifikasi'
-                                                : 'Verifikasi & Lanjut'}
+                                                : scanMode === 'batch'
+                                                  ? 'Verifikasi Batch'
+                                                  : 'Verifikasi & Lanjut'}
                                         </Button>
                                         {canTransfer ? (
                                             <Link
-                                                href={`${transferCreateRoute({ tenant: tenantCode }).url}?asset_id=${encodeURIComponent(result.id)}`}
+                                                href={
+                                                    transferCreateRoute({
+                                                        tenant: tenantCode,
+                                                    }).url +
+                                                    '?asset_id=' +
+                                                    encodeURIComponent(
+                                                        result.id,
+                                                    )
+                                                }
                                                 className="inline-flex flex-1"
                                             >
                                                 <Button
                                                     type="button"
                                                     variant="outline"
-                                                    className="h-11 w-full gap-2 rounded-lg border-fc-sky bg-fc-sky-tint text-[13px] font-semibold text-fc-sky-deep hover:bg-fc-sky-tint"
+                                                    className="h-12 w-full gap-2 rounded-lg border-fc-sky/10 bg-fc-sky-tint text-[13px] font-semibold text-fc-sky-deep hover:bg-fc-sky-tint"
                                                 >
                                                     <ArrowLeftRight className="size-4" />
                                                     Catat Mutasi
@@ -964,7 +982,7 @@ export default function AssetScan() {
                                             <Button
                                                 type="button"
                                                 variant="outline"
-                                                className="h-11 w-full gap-2 rounded-lg border-fc-primary/30 bg-fc-primary-tint text-[13px] font-semibold text-fc-indigo-ink hover:bg-fc-primary-tint"
+                                                className="h-12 w-full gap-2 rounded-lg border-fc-primary/10 bg-fc-primary-tint text-[13px] font-semibold text-fc-indigo-ink hover:bg-fc-primary-tint"
                                             >
                                                 <ExternalLink className="size-4" />
                                                 Detail Unit
@@ -989,22 +1007,22 @@ export default function AssetScan() {
                             )}
                         </section>
 
-                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                             <div className="flex items-center justify-between gap-3">
-                                <h2 className="font-jakarta text-base font-semibold text-fc-ink">
+                                <h2 className="font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
                                     Riwayat Scan Sesi Ini
                                 </h2>
-                                <span className="inline-flex rounded-full bg-fc-primary-tint px-2.5 py-1 text-xs font-medium text-fc-indigo-ink tabular-nums">
+                                <span className="inline-flex rounded-md bg-fc-primary-tint px-2 py-1 text-[11px] font-semibold text-fc-indigo-ink tabular-nums">
                                     {sessionScans.length} Unit
                                 </span>
                             </div>
 
                             {sessionScans.length === 0 ? (
-                                <p className="mt-4 rounded-[10px] border border-dashed border-fc-border bg-white px-4 py-8 text-center text-sm text-fc-ink-muted">
+                                <p className="mt-4 rounded-[10px] border border-dashed border-fc-border bg-white px-4 py-8 text-center text-[13px] text-fc-ink-muted">
                                     Belum ada pemindaian pada sesi ini.
                                 </p>
                             ) : (
-                                <div className="mt-4 space-y-3">
+                                <div className="mt-4 space-y-2">
                                     {sessionScans.map((scan) => (
                                         <button
                                             key={scan.asset.id}
@@ -1012,10 +1030,10 @@ export default function AssetScan() {
                                             onClick={() =>
                                                 setResult(scan.asset)
                                             }
-                                            className="flex w-full items-center gap-3 rounded-[10px] border border-fc-border-soft bg-white p-3.5 text-left transition-colors hover:border-fc-primary/40"
+                                            className="flex w-full items-center gap-3 rounded-lg border border-fc-border-soft bg-white p-3 text-left transition-colors hover:border-fc-primary/40"
                                         >
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-semibold text-fc-ink">
+                                                <span className="block truncate text-[13px] font-semibold text-fc-ink">
                                                     <span className="font-mono tabular-nums">
                                                         {scan.asset
                                                             .kode_asset ?? '-'}
@@ -1024,7 +1042,7 @@ export default function AssetScan() {
                                                     {scan.asset.item?.name ??
                                                         'Aset'}
                                                 </span>
-                                                <span className="mt-0.5 block truncate text-xs text-fc-ink-muted tabular-nums">
+                                                <span className="mt-0.5 block truncate text-[11px] font-semibold text-fc-ink-muted tabular-nums">
                                                     {formatScanTime(
                                                         scan.scannedAt,
                                                     )}
@@ -1035,7 +1053,7 @@ export default function AssetScan() {
                                             </span>
                                             <span
                                                 className={cn(
-                                                    'inline-flex shrink-0 rounded-md px-2 py-1 text-xs font-medium',
+                                                    'inline-flex shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold',
                                                     scan.verified
                                                         ? 'bg-fc-green-tint text-fc-green-ink'
                                                         : (CONDITION_CHIP[

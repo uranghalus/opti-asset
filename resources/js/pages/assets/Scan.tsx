@@ -176,6 +176,17 @@ export default function AssetScan() {
         };
     }, []);
 
+    const markVerified = useCallback((assetId: string) => {
+        setSessionScans((previous) =>
+            previous.map((scan) =>
+                scan.asset.id === assetId ? { ...scan, verified: true } : scan,
+            ),
+        );
+        setResult(null);
+        setManualCode('');
+        manualInputRef.current?.focus();
+    }, []);
+
     const lookup = useCallback(
         async (code: string) => {
             setSearching(true);
@@ -223,6 +234,13 @@ export default function AssetScan() {
                         ),
                     ].slice(0, 20);
                 });
+
+                if (scanMode === 'batch') {
+                    markVerified(asset.id);
+                    toast.success(
+                        `Unit ${asset.kode_asset} terverifikasi (Batch).`,
+                    );
+                }
             } catch {
                 setNotFound('Terjadi kesalahan saat mencari aset.');
                 setResult(null);
@@ -231,7 +249,7 @@ export default function AssetScan() {
                 setSearching(false);
             }
         },
-        [tenantCode],
+        [tenantCode, markVerified, scanMode],
     );
 
     const startCamera = async () => {
@@ -366,16 +384,8 @@ export default function AssetScan() {
             return;
         }
 
-        const assetId = result.id;
-        setSessionScans((previous) =>
-            previous.map((scan) =>
-                scan.asset.id === assetId ? { ...scan, verified: true } : scan,
-            ),
-        );
-        setResult(null);
-        setManualCode('');
+        markVerified(result.id);
         toast.success('Unit terverifikasi untuk sesi ini.');
-        manualInputRef.current?.focus();
     };
 
     const chain = result

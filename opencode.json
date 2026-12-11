@@ -19,6 +19,18 @@
       ],
       "enabled": true
     },
+    "figcraft": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
+        "mcp",
+        "--automation-read-root",
+        "D:\\Laravel Project\\opti-asset",
+        "--automation-write-root",
+        "D:\\Laravel Project\\opti-asset"
+      ]
+    },
     "servers": {
       "stitch": {
         "type": "remote",

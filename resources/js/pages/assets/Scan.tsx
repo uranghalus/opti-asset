@@ -10,6 +10,7 @@ import {
     ClipboardCheck,
     ExternalLink,
     Keyboard,
+    Lightbulb,
     Loader2,
     MapPin,
     QrCode,
@@ -116,6 +117,7 @@ export default function AssetScan() {
     const [cameraError, setCameraError] = useState<string | null>(null);
     const [updatingCondition, setUpdatingCondition] = useState(false);
     const [scanMode, setScanMode] = useState<ScanMode>('identifikasi');
+    const [torchOn, setTorchOn] = useState(false);
 
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const manualInputRef = useRef<HTMLInputElement>(null);
@@ -135,7 +137,34 @@ export default function AssetScan() {
         }
 
         setCameraActive(false);
+        setTorchOn(false);
     }, []);
+
+    const toggleTorch = async () => {
+        const video = document.querySelector<HTMLVideoElement>(
+            `#${SCANNER_ID} video`,
+        );
+        const stream =
+            video?.srcObject instanceof MediaStream ? video.srcObject : null;
+        const track = stream?.getVideoTracks()[0];
+
+        if (!track) {
+            toast.error('Kamera tidak aktif.');
+
+            return;
+        }
+
+        const next = !torchOn;
+
+        try {
+            await track.applyConstraints({
+                advanced: [{ torch: next }],
+            } as unknown as MediaTrackConstraints);
+            setTorchOn(next);
+        } catch {
+            toast.error('Lampu kamera tidak didukung di perangkat ini.');
+        }
+    };
 
     useEffect(() => {
         return () => {
@@ -364,6 +393,11 @@ export default function AssetScan() {
             scan.asset.status === 'RPR',
     ).length;
     const lastLocation = sessionScans[0]?.asset.location?.name ?? '—';
+    const quickCodes = [
+        ...new Set(
+            sessionScans.map((scan) => scan.asset.kode_asset).filter(Boolean),
+        ),
+    ].slice(0, 3) as string[];
     const resultVerified = result
         ? (sessionScans.find((scan) => scan.asset.id === result.id)?.verified ??
           false)
@@ -488,25 +522,27 @@ export default function AssetScan() {
 
                 <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
                     <div className="space-y-6">
-                        {/* Task 2 lands here */}
-                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
+                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
-                                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary">
+                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary">
                                         <ScanLine className="size-[18px]" />
                                     </span>
                                     <div>
-                                        <h2 className="font-jakarta text-base font-semibold text-fc-ink">
+                                        <h2 className="font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
                                             Jendela Pemindai Optik
                                         </h2>
-                                        <p className="text-xs font-medium text-fc-primary">
-                                            Mode: Identifikasi Unit
+                                        <p className="text-[12px] font-medium text-fc-primary">
+                                            Mode:{' '}
+                                            {scanMode === 'batch'
+                                                ? 'Batch Cepat'
+                                                : 'Identifikasi Unit'}
                                         </p>
                                     </div>
                                 </div>
                                 <span
                                     className={cn(
-                                        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
+                                        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold',
                                         cameraActive
                                             ? 'bg-fc-green-tint text-fc-green-ink'
                                             : 'bg-fc-track text-fc-ink-muted',
@@ -514,7 +550,7 @@ export default function AssetScan() {
                                 >
                                     <span
                                         className={cn(
-                                            'size-1.5 rounded-full',
+                                            'size-2 rounded-full',
                                             cameraActive
                                                 ? 'bg-fc-green-ink'
                                                 : 'bg-fc-ink-muted',
@@ -524,7 +560,11 @@ export default function AssetScan() {
                                 </span>
                             </div>
 
-                            <div className="relative mt-5 h-[300px] overflow-hidden rounded-xl border border-fc-border-soft bg-fc-track">
+                            <div className="relative mt-5 flex h-[263px] flex-col items-center justify-center overflow-hidden rounded-[10px] border border-fc-border bg-fc-track p-5">
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(37,34,30,0.06),transparent_45%),radial-gradient(circle_at_82%_80%,rgba(37,34,30,0.05),transparent_40%)]"
+                                />
                                 <div
                                     id={SCANNER_ID}
                                     className="absolute inset-0 [&_img]:hidden [&_select]:hidden [&_video]:h-full [&_video]:w-full [&_video]:object-cover"
@@ -532,163 +572,185 @@ export default function AssetScan() {
 
                                 <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute top-4 left-4 z-10 size-10 rounded-tl-xl border-t-[3px] border-l-[3px] border-fc-primary"
+                                    className="pointer-events-none absolute top-5 left-5 z-10 size-6 rounded-tl-lg border-t-[3px] border-l-[3px] border-fc-primary"
                                 />
                                 <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute top-4 right-4 z-10 size-10 rounded-tr-xl border-t-[3px] border-r-[3px] border-fc-primary"
+                                    className="pointer-events-none absolute top-5 right-5 z-10 size-6 rounded-tr-lg border-t-[3px] border-r-[3px] border-fc-primary"
                                 />
                                 <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute bottom-4 left-4 z-10 size-10 rounded-bl-xl border-b-[3px] border-l-[3px] border-fc-primary"
+                                    className="pointer-events-none absolute bottom-5 left-5 z-10 size-6 rounded-bl-lg border-b-[3px] border-l-[3px] border-fc-primary"
                                 />
                                 <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute right-4 bottom-4 z-10 size-10 rounded-br-xl border-r-[3px] border-b-[3px] border-fc-primary"
+                                    className="pointer-events-none absolute right-5 bottom-5 z-10 size-6 rounded-br-lg border-r-[3px] border-b-[3px] border-fc-primary"
                                 />
                                 <span
                                     aria-hidden="true"
                                     className={cn(
-                                        'pointer-events-none absolute right-8 left-8 z-10 h-0.5 bg-fc-red/80',
+                                        'pointer-events-none absolute top-1/2 right-5 left-5 z-10 h-0.5 bg-fc-red',
                                         cameraActive
-                                            ? 'top-1/2 animate-pulse'
-                                            : 'top-1/2 opacity-60',
+                                            ? 'animate-pulse'
+                                            : 'opacity-60',
                                     )}
                                 />
 
-                                {!cameraActive ? (
-                                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-6">
-                                        <div className="w-full max-w-[300px] rounded-[10px] border border-fc-border-soft bg-white p-4 shadow-fc">
-                                            <div className="flex items-center justify-between gap-3">
-                                                <p className="text-[11px] font-bold tracking-wide text-fc-indigo-ink uppercase">
-                                                    Opti-Asset · Tag Fisik
-                                                </p>
-                                                <p className="font-mono text-[11px] font-semibold text-fc-ink-muted tabular-nums">
-                                                    {result?.kode_asset ?? '—'}
-                                                </p>
-                                            </div>
-                                            <div className="mt-3 flex items-center gap-3">
-                                                <span className="flex size-14 shrink-0 items-center justify-center rounded-md border border-fc-border-soft bg-fc-panel">
-                                                    <QrCode className="size-9 text-fc-ink" />
-                                                </span>
-                                                <div className="min-w-0">
-                                                    <p className="truncate text-sm font-semibold text-fc-ink">
-                                                        {result?.item?.name ??
-                                                            'Tag Fisik Aset'}
-                                                    </p>
-                                                    <p className="mt-0.5 truncate text-xs text-fc-ink-muted">
-                                                        {result?.location
-                                                            ?.name ??
-                                                            'Arahkan kamera ke barcode'}
-                                                    </p>
-                                                </div>
-                                            </div>
+                                <div className="relative z-10 w-full max-w-[320px] rounded-[10px] border border-fc-border-soft bg-white p-3 shadow-fc">
+                                    <div className="flex items-center justify-between gap-3 border-b border-fc-border-soft pb-2">
+                                        <p className="text-[11px] font-semibold tracking-[0.55px] text-fc-indigo-ink uppercase">
+                                            Opti-Asset · Tag Fisik
+                                        </p>
+                                        <p className="font-mono text-[11px] font-semibold text-fc-ink-muted tabular-nums">
+                                            {result?.kode_asset ?? '—'}
+                                        </p>
+                                    </div>
+                                    <div className="mt-3 flex items-center gap-3">
+                                        <span className="flex size-16 shrink-0 items-center justify-center rounded-md border border-fc-border-soft bg-white">
+                                            <QrCode className="size-12 text-fc-ink" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="truncate text-[13px] font-semibold text-fc-ink">
+                                                {result?.item?.name ??
+                                                    'Tag Fisik Aset'}
+                                            </p>
+                                            <p className="mt-0.5 truncate text-[11px] font-semibold text-fc-ink-muted">
+                                                {result?.location?.name ??
+                                                    'Arahkan kamera ke barcode'}
+                                            </p>
                                         </div>
                                     </div>
-                                ) : null}
+                                </div>
 
-                                <div className="absolute right-0 bottom-5 left-0 z-20 flex justify-center px-4">
-                                    <div className="flex items-center gap-1 rounded-full bg-white p-1.5 shadow-fc">
-                                        {cameraActive ? (
-                                            <Button
-                                                type="button"
-                                                size="sm"
-                                                variant="outline"
-                                                onClick={() =>
-                                                    void stopCamera()
-                                                }
-                                                className="h-8 gap-1.5 rounded-full border-fc-border px-3 text-xs font-semibold"
-                                            >
-                                                <Camera className="size-4" />
-                                                Berhenti
-                                            </Button>
-                                        ) : (
-                                            <Button
-                                                type="button"
-                                                size="sm"
-                                                onClick={() =>
-                                                    void startCamera()
-                                                }
-                                                disabled={startingCamera}
-                                                className="h-8 gap-1.5 rounded-full bg-fc-primary px-3.5 text-xs font-semibold text-white hover:bg-fc-primary-hover dark:text-fc-canvas"
-                                            >
-                                                {startingCamera ? (
-                                                    <Loader2 className="size-4 animate-spin" />
-                                                ) : (
-                                                    <Camera className="size-4" />
-                                                )}
-                                                Mulai Kamera
-                                            </Button>
-                                        )}
-                                        <button
+                                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-fc-border bg-white p-1.5 shadow-fc">
+                                    {cameraActive ? (
+                                        <Button
                                             type="button"
-                                            onClick={() =>
-                                                manualInputRef.current?.focus()
-                                            }
-                                            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-fc-ink-muted transition-colors hover:bg-fc-track hover:text-fc-ink"
+                                            size="sm"
+                                            variant="outline"
+                                            onClick={() => void stopCamera()}
+                                            className="h-8 gap-1.5 rounded-full border-fc-border px-3.5 text-xs font-semibold"
                                         >
-                                            <Keyboard className="size-4" />
-                                            Ketik Kode
-                                        </button>
-                                    </div>
+                                            <Camera className="size-4" />
+                                            Berhenti
+                                        </Button>
+                                    ) : (
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            onClick={() => void startCamera()}
+                                            disabled={startingCamera}
+                                            className="h-8 gap-1.5 rounded-full bg-fc-primary px-3.5 text-xs font-semibold text-white hover:bg-fc-primary-hover dark:text-fc-canvas"
+                                        >
+                                            {startingCamera ? (
+                                                <Loader2 className="size-4 animate-spin" />
+                                            ) : (
+                                                <Camera className="size-4" />
+                                            )}
+                                            Mulai Kamera
+                                        </Button>
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            manualInputRef.current?.focus()
+                                        }
+                                        className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-fc-ink-muted transition-colors hover:bg-fc-track hover:text-fc-ink"
+                                    >
+                                        <Keyboard className="size-4" />
+                                        Ketik Kode
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={!cameraActive}
+                                        onClick={() => void toggleTorch()}
+                                        className={cn(
+                                            'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+                                            torchOn
+                                                ? 'bg-fc-amber-tint text-fc-amber-deep'
+                                                : 'text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
+                                        )}
+                                    >
+                                        <Lightbulb className="size-4" />
+                                        Lampu
+                                    </button>
                                 </div>
                             </div>
 
                             {cameraError ? (
-                                <div className="mt-4 flex items-start gap-2 rounded-[10px] border border-fc-red/30 bg-fc-red-tint p-3 text-xs text-fc-red-deep">
+                                <div className="mt-4 flex items-start gap-2 rounded-[10px] border border-fc-red/20 bg-fc-red-tint p-3 text-xs text-fc-red-deep">
                                     <CircleAlert className="mt-0.5 size-4 shrink-0" />
                                     {cameraError}
                                 </div>
                             ) : null}
+
+                            <form
+                                onSubmit={handleManualSubmit}
+                                className="mt-5"
+                            >
+                                <p className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
+                                    Input Scanner USB / Kode Manual
+                                </p>
+                                <div className="mt-2 flex gap-2">
+                                    <div className="relative min-w-0 flex-1">
+                                        <Barcode className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-fc-ink-muted" />
+                                        <input
+                                            id="manual-scan-code"
+                                            ref={manualInputRef}
+                                            value={manualCode}
+                                            onChange={(event) =>
+                                                setManualCode(
+                                                    event.target.value,
+                                                )
+                                            }
+                                            placeholder="Arahkan scanner USB atau ketik kode (mis. AST-IT-041)"
+                                            autoComplete="off"
+                                            className="h-9 w-full rounded-[13px] border border-fc-border bg-white pr-4 pl-11 font-mono text-[13px] text-fc-ink outline-none placeholder:font-sans placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
+                                        />
+                                    </div>
+                                    <Button
+                                        type="submit"
+                                        disabled={
+                                            searching || !manualCode.trim()
+                                        }
+                                        className="h-9 shrink-0 gap-2 rounded-lg bg-fc-teal-ink px-5 text-[13px] font-semibold text-white hover:bg-fc-teal dark:text-fc-canvas"
+                                    >
+                                        {searching ? (
+                                            <Loader2 className="size-4 animate-spin" />
+                                        ) : (
+                                            <Barcode className="size-4" />
+                                        )}
+                                        Cek Kode
+                                    </Button>
+                                </div>
+                                <p className="mt-2 text-xs text-fc-ink-muted">
+                                    Scanner USB: arahkan scanner di mana saja di
+                                    halaman ini lalu tekan Enter — kode otomatis
+                                    diperiksa.
+                                </p>
+
+                                {quickCodes.length > 0 ? (
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        <span className="text-[11px] font-semibold text-fc-ink-muted">
+                                            Uji Cepat:
+                                        </span>
+                                        {quickCodes.map((code) => (
+                                            <button
+                                                key={code}
+                                                type="button"
+                                                onClick={() =>
+                                                    void lookup(code)
+                                                }
+                                                className="inline-flex h-[22px] items-center rounded-md bg-fc-primary-tint px-2 text-[11px] font-semibold text-fc-indigo-ink tabular-nums"
+                                            >
+                                                {code}
+                                            </button>
+                                        ))}
+                                    </div>
+                                ) : null}
+                            </form>
                         </section>
 
-                        <form
-                            onSubmit={handleManualSubmit}
-                            className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6"
-                        >
-                            <label
-                                htmlFor="manual-scan-code"
-                                className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase"
-                            >
-                                Input Scanner USB / Kode Manual
-                            </label>
-                            <div className="mt-3 flex gap-2">
-                                <div className="relative min-w-0 flex-1">
-                                    <Barcode className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-fc-ink-muted" />
-                                    <input
-                                        id="manual-scan-code"
-                                        ref={manualInputRef}
-                                        value={manualCode}
-                                        onChange={(event) =>
-                                            setManualCode(event.target.value)
-                                        }
-                                        placeholder="Arahkan scanner USB atau ketik kode (mis. AST-IT-041)"
-                                        autoComplete="off"
-                                        className="h-11 w-full rounded-full border border-fc-border bg-white pr-4 pl-11 font-mono text-[13px] text-fc-ink outline-none placeholder:font-sans placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
-                                    />
-                                </div>
-                                <Button
-                                    type="submit"
-                                    disabled={searching || !manualCode.trim()}
-                                    className="h-11 shrink-0 gap-2 rounded-full bg-fc-teal px-5 text-[13px] font-semibold text-white hover:bg-fc-teal-ink dark:text-fc-canvas"
-                                >
-                                    {searching ? (
-                                        <Loader2 className="size-4 animate-spin" />
-                                    ) : (
-                                        <Barcode className="size-4" />
-                                    )}
-                                    Cek Kode
-                                </Button>
-                            </div>
-                            <p className="mt-3 text-xs text-fc-ink-muted">
-                                Scanner USB: arahkan scanner di mana saja di
-                                halaman ini lalu tekan Enter — kode otomatis
-                                diperiksa.
-                            </p>
-                        </form>
-                    </div>
-
-                    <div className="space-y-6">
                         {/* Task 3 lands here */}
                         <section className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc md:p-6">
                             <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,0 +1,138 @@
+3: use App\Http\Controllers\AssetClassificationController;
+4: use App\Http\Controllers\AssetController;
+5: use App\Http\Controllers\AssetDisposalController;
+6: use App\Http\Controllers\AssetHistoryController;
+7: use App\Http\Controllers\AssetReportController;
+8: use App\Http\Controllers\AssetTransferController;
+13: use App\Http\Controllers\DashboardController;
+14: use App\Http\Controllers\ItemController;
+28: Route::get('/', function () {
+41: return redirect()->route('tenant.dashboard', ['tenant' => $tenant->code]);
+48: Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
+49: Route::prefix('{tenant}')->name('tenant.')->group(function () {
+50: Route::get('dashboard', DashboardController::class)->name('dashboard');
+52: Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+54: Route::get('asset-classification', [AssetClassificationController::class, 'index'])->name('asset-classification.index');
+56: Route::prefix('asset-classification')->name('asset-classification.')->group(function () {
+57: Route::post('reorder', [AssetClassificationController::class, 'reorder'])->name('reorder');
+58: Route::post('bulk-destroy', [AssetClassificationController::class, 'destroyBulk'])->name('bulk-destroy');
+59: Route::post('import', [AssetClassificationController::class, 'import'])->name('import');
+61: Route::post('groups', [AssetClassificationController::class, 'storeGroup'])->name('groups.store');
+62: Route::patch('groups/{group}', [AssetClassificationController::class, 'updateGroup'])->name('groups.update');
+63: Route::delete('groups/{group}', [AssetClassificationController::class, 'destroyGroup'])->name('groups.destroy');
+65: Route::post('categories', [AssetClassificationController::class, 'storeCategory'])->name('categories.store');
+66: Route::patch('categories/{category}', [AssetClassificationController::class, 'updateCategory'])->name('categories.update');
+67: Route::delete('categories/{category}', [AssetClassificationController::class, 'destroyCategory'])->name('categories.destroy');
+69: Route::post('clusters', [AssetClassificationController::class, 'storeCluster'])->name('clusters.store');
+70: Route::patch('clusters/{cluster}', [AssetClassificationController::class, 'updateCluster'])->name('clusters.update');
+71: Route::delete('clusters/{cluster}', [AssetClassificationController::class, 'destroyCluster'])->name('clusters.destroy');
+73: Route::post('sub-clusters', [AssetClassificationController::class, 'storeSubCluster'])->name('sub-clusters.store');
+74: Route::patch('sub-clusters/{subCluster}', [AssetClassificationController::class, 'updateSubCluster'])->name('sub-clusters.update');
+75: Route::delete('sub-clusters/{subCluster}', [AssetClassificationController::class, 'destroySubCluster'])->name('sub-clusters.destroy');
+78: Route::get('locations', [LocationController::class, 'index'])->name('locations.index');
+79: Route::post('locations', [LocationController::class, 'store'])->name('locations.store');
+80: Route::patch('locations/{location}', [LocationController::class, 'update'])->name('locations.update');
+81: Route::delete('locations/{location}', [LocationController::class, 'destroy'])->name('locations.destroy');
+83: Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+84: Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+85: Route::post('categories/generate', [CategoryController::class, 'generate'])->name('categories.generate');
+86: Route::delete('categories/bulk', [CategoryController::class, 'destroyBulk'])->name('categories.destroy-bulk');
+87: Route::patch('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+88: Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+90: Route::get('items', [ItemController::class, 'index'])->name('items.index');
+91: Route::post('items', [ItemController::class, 'store'])->name('items.store');
+92: Route::post('items/batch-category', [ItemController::class, 'assignCategoryBatch'])->name('items.batch-category');
+93: Route::patch('items/{item}', [ItemController::class, 'update'])->name('items.update');
+94: Route::delete('items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+96: Route::get('assets', [AssetController::class, 'index'])->name('assets.index');
+97: Route::get('assets/grouped', [AssetController::class, 'grouped'])->name('assets.grouped');
+98: Route::get('assets/browse', [AssetController::class, 'browse'])->name('assets.browse');
+99: Route::get('assets/scan', [AssetController::class, 'scan'])->name('assets.scan');
+100: Route::get('assets/scan/lookup', [AssetController::class, 'scanLookup'])->name('assets.scan-lookup');
+101: Route::get('assets/global-search', [AssetController::class, 'globalSearch'])->name('assets.global-search');
+102: Route::get('assets/labels', [AssetController::class, 'labels'])->name('assets.labels');
+103: Route::get('assets/labels-batch', [AssetController::class, 'labelsBatch'])->name('assets.labels-batch');
+104: Route::get('assets/import/template', [AssetController::class, 'importTemplate'])->name('assets.import-template');
+105: Route::post('assets/import', [AssetController::class, 'import'])->name('assets.import');
+106: Route::post('assets/upload', [AssetController::class, 'upload'])->name('assets.upload');
+107: Route::delete('assets/bulk', [AssetController::class, 'destroyBulk'])->name('assets.destroy-bulk');
+108: Route::get('assets/create', [AssetController::class, 'create'])->name('assets.create');
+109: Route::get('assets/report', [AssetController::class, 'report'])->name('assets.report');
+110: Route::get('assets/report/export', [AssetController::class, 'exportReport'])->name('assets.report.export');
+111: Route::get('assets/export', [AssetController::class, 'exportBrowse'])->name('assets.export');
+112: Route::post('assets/bulk-transfer', [AssetTransferController::class, 'bulkStore'])->name('assets.bulk-transfer');
+113: Route::get('assets/{asset}', [AssetController::class, 'show'])->name('assets.show');
+114: Route::get('assets/{asset}/history', [AssetHistoryController::class, 'index'])->name('assets.history');
+115: Route::get('assets/{asset}/edit', [AssetController::class, 'edit'])->name('assets.edit');
+116: Route::post('assets', [AssetController::class, 'store'])->name('assets.store');
+117: Route::patch('assets/{asset}', [AssetController::class, 'update'])->name('assets.update');
+118: Route::delete('assets/{asset}', [AssetController::class, 'destroy'])->name('assets.destroy');
+120: Route::get('asset-transfers', [AssetTransferController::class, 'index'])->name('asset-transfers.index');
+121: Route::get('asset-transfers/create', [AssetTransferController::class, 'create'])->name('asset-transfers.create');
+122: Route::post('asset-transfers', [AssetTransferController::class, 'store'])->name('asset-transfers.store');
+123: Route::get('asset-transfers/{assetTransfer}', [AssetTransferController::class, 'show'])->name('asset-transfers.show');
+124: Route::post('asset-transfers/{assetTransfer}/approve', [AssetTransferController::class, 'approve'])->name('asset-transfers.approve');
+125: Route::post('asset-transfers/{assetTransfer}/reject', [AssetTransferController::class, 'reject'])->name('asset-transfers.reject');
+127: Route::get('stock-opnames', [StockOpnameController::class, 'index'])->name('stock-opnames.index');
+128: Route::get('stock-opnames/create', [StockOpnameController::class, 'create'])->name('stock-opnames.create');
+129: Route::post('stock-opnames', [StockOpnameController::class, 'store'])->name('stock-opnames.store');
+130: Route::get('stock-opnames/{stockOpname}', [StockOpnameController::class, 'show'])->name('stock-opnames.show');
+131: Route::post('stock-opnames/{stockOpname}/verify', [StockOpnameController::class, 'verify'])->name('stock-opnames.verify');
+132: Route::post('stock-opnames/{stockOpname}/missing', [StockOpnameController::class, 'markMissing'])->name('stock-opnames.missing');
+133: Route::post('stock-opnames/{stockOpname}/close', [StockOpnameController::class, 'close'])->name('stock-opnames.close');
+135: Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
+136: Route::get('departments/{department}', [DepartmentController::class, 'show'])->name('departments.show');
+137: Route::post('departments/sync', [DepartmentController::class, 'sync'])->name('departments.sync');
+139: Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+140: Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
+141: Route::post('employees/{employee}/roles', [EmployeeController::class, 'assignRoles'])->name('employees.roles.update');
+142: Route::post('employees/sync', [EmployeeController::class, 'sync'])->name('employees.sync');
+144: Route::get('asset-disposals', [AssetDisposalController::class, 'index'])->name('disposals.index');
+145: Route::get('asset-disposals/create', [AssetDisposalController::class, 'create'])->name('disposals.create');
+146: Route::post('asset-disposals', [AssetDisposalController::class, 'store'])->name('disposals.store');
+147: Route::get('asset-disposals/{disposal}', [AssetDisposalController::class, 'show'])->name('disposals.show');
+148: Route::post('asset-disposals/{disposal}/approve', [AssetDisposalController::class, 'approve'])->name('disposals.approve');
+149: Route::post('asset-disposals/{disposal}/reject', [AssetDisposalController::class, 'reject'])->name('disposals.reject');
+150: Route::get('asset-disposals/{disposal}/edit', [AssetDisposalController::class, 'edit'])->name('disposals.edit');
+151: Route::patch('asset-disposals/{disposal}', [AssetDisposalController::class, 'update'])->name('disposals.update');
+152: Route::delete('asset-disposals/{disposal}', [AssetDisposalController::class, 'destroy'])->name('disposals.destroy');
+153: Route::post('asset-disposals/bulk', [AssetDisposalController::class, 'bulk'])->name('disposals.bulk');
+155: Route::get('reports/assets', [AssetReportController::class, 'index'])->name('reports.assets.index');
+156: Route::get('reports/assets/export', [AssetReportController::class, 'export'])->name('reports.assets.export');
+157: Route::get('reports/assets/print', [AssetReportController::class, 'printReport'])->name('reports.assets.print');
+161: Route::prefix('roles')->name('roles.')->group(function () {
+162: Route::get('/', [RoleController::class, 'index'])->name('index');
+163: Route::post('/', [RoleController::class, 'store'])->name('store');
+164: Route::patch('/{role}', [RoleController::class, 'update'])->name('update');
+165: Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy');
+166: Route::put('/{role}/permissions', [RoleController::class, 'syncPermissions'])->name('permissions.sync');
+169: Route::prefix('permissions')->name('permissions.')->group(function () {
+170: Route::get('/', [PermissionController::class, 'index'])->name('index');
+171: Route::post('/', [PermissionController::class, 'store'])->name('store');
+172: Route::patch('/{permission}', [PermissionController::class, 'update'])->name('update');
+173: Route::delete('/{permission}', [PermissionController::class, 'destroy'])->name('destroy');
+177: Route::prefix('tenants')->name('tenants.')->middleware('can:tenant.manage')->group(function () {
+178: Route::get('/', [TenantController::class, 'index'])->name('index');
+179: Route::post('/', [TenantController::class, 'create'])->name('store');
+180: Route::post('sync', [TenantController::class, 'sync'])->name('sync');
+184: Route::prefix('tenant')->name('tenant.')->group(function () {
+185: Route::get('switch/{tenantCode}', [TenantSwitchController::class, 'signed'])->name('switch.signed');
+186: Route::post('switch', [TenantSwitchController::class, 'switch'])->name('switch');
+189: Route::prefix('super-admin')->name('super-admin.')->group(function () {
+190: Route::get('grants', [SuperAdminGrantController::class, 'index'])->name('grants.index');
+191: Route::post('grants', [SuperAdminGrantController::class, 'store'])->name('grants.store');
+192: Route::delete('grants', [SuperAdminGrantController::class, 'destroy'])->name('grants.destroy');
+196: Route::prefix('auth')->group(function () {
+197: Route::get('saml/login', [SamlController::class, 'redirect'])->name('saml.login');
+198: Route::post('saml/opti-saml-acs', [SamlController::class, 'acs'])->name('saml.acs');
+199: Route::get('saml/opti-saml-metadata', [SamlController::class, 'metadata'])->name('saml.metadata');
+200: Route::get('saml/opti-saml-logout', [SamlController::class, 'logout'])->name('saml.logout');
+201: Route::get('saml/denied', function () {
+217: Route::post('login', fn () => abort(404))->name('login.store');
+218: Route::post('passkeys/login', fn () => abort(404))->name('passkeys.login');
+219: Route::post('passkeys/login/options', fn () => abort(404))->name('passkeys.login-options');
+220: Route::post('two-factor-challenge', fn () => abort(404))->name('two-factor.login');
+222: Route::middleware('guest')->group(function () {
+223: Route::get('login', [LoginController::class, 'show'])->name('login');
+224: Route::post('login', [LoginController::class, 'store'])->name('login.store');
+228: Route::get('auth/error', function () {

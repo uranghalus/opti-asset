@@ -1,0 +1,99 @@
+593: <SectionHeader
+595: step={4}
+596: title="Pembelian & Penempatan"
+602: <Label htmlFor="purchase-date">Tanggal Pembelian</Label>
+605: value={form.data.purchase_date}
+609: placeholder="Pilih tanggal pembelian"
+614: <Label htmlFor="purchase-price">Harga Pembelian</Label>
+625: value={form.data.purchase_price}
+632: placeholder="0"
+637: <Label htmlFor="vendor">Vendor</Label>
+641: value={form.data.vendor_name}
+645: placeholder="Nama vendor / pemasok"
+649: <Label htmlFor="location">Lokasi</Label>
+653: value={form.data.location_id}
+662: <SelectValue placeholder="Pilih Lokasi" />
+684: <Label htmlFor="department">Department</Label>
+688: value={form.data.department_id}
+697: <SelectValue placeholder="Pilih Department" />
+722: <SectionHeader
+724: step={5}
+725: title="Tipe Aset & Data Akuntansi"
+731: <Label
+732: htmlFor="asset-type"
+739: value={form.data.asset_type}
+741: form.setData('asset_type', value);
+744: form.setData('acquisition_cost', '');
+745: form.setData('useful_life_years', '');
+746: form.setData('depreciation_method', 'none');
+754: <SelectValue placeholder="Pilih tipe aset" />
+765: <FieldError message={form.errors.asset_type} />
+768: {showAccountingFields && (
+771: <Label htmlFor="acquisition-cost">
+779: id="acquisition-cost"
+784: value={form.data.acquisition_cost}
+787: 'acquisition_cost',
+791: placeholder="0"
+796: <Label htmlFor="useful-life">
+804: value={form.data.useful_life_years}
+807: 'useful_life_years',
+811: placeholder="Contoh: 5"
+815: <Label htmlFor="depreciation-method">
+819: value={form.data.depreciation_method}
+822: 'depreciation_method',
+828: id="depreciation-method"
+831: <SelectValue placeholder="Pilih metode" />
+847: <Label htmlFor="accumulated-depreciation">
+858: id="accumulated-depreciation"
+864: title="Dihitung otomatis dari metode penyusutan, masa manfaat, dan tanggal mulai digunakan"
+866: form.data.accumulated_depreciation
+868: placeholder="Otomatis"
+880: <Label className="flex cursor-pointer items-center gap-2">
+883: checked={!!form.data.type_override_reason}
+889: 'type_override_reason',
+900: {form.data.type_override_reason && (
+904: value={form.data.type_override_reason}
+907: 'type_override_reason',
+911: placeholder="Alasan override (wajib diisi jika dicentang)..."
+919: <SectionHeader
+921: step={6}
+922: title="Garansi & Siklus Hidup"
+928: <Label htmlFor="in-come-date">Tanggal Masuk</Label>
+931: value={form.data.in_come_date}
+935: placeholder="Pilih tanggal masuk"
+940: <Label htmlFor="warranty-expire">
+945: value={form.data.warranty_expire}
+949: placeholder="Pilih tanggal garansi habis"
+954: <Label htmlFor="garansi-exp">
+959: value={form.data.garansi_exp}
+963: placeholder="Pilih tanggal garansi vendor habis"
+968: <Label htmlFor="broken-date">Tanggal Rusak</Label>
+971: value={form.data.broken_date}
+975: placeholder="Pilih tanggal rusak"
+983: <SectionHeader
+985: step={7}
+986: title="Status & Kondisi"
+992: <Label htmlFor="status">Status</Label>
+994: value={form.data.status}
+1000: <SelectValue placeholder="Status" />
+1015: <Label htmlFor="condition">Kondisi</Label>
+1017: value={form.data.condition}
+1026: <SelectValue placeholder="Pilih kondisi" />
+1044: <SectionHeader
+1046: step={8}
+1047: title="Dokumen & Penanggung Jawab"
+1053: <Label htmlFor="no-spb">No. SPB</Label>
+1057: value={form.data.no_spb}
+1061: placeholder="SPB-XXXX"
+1065: <Label htmlFor="document-number">Nomor Dokumen</Label>
+1069: value={form.data.document_number}
+1073: placeholder="DOC-XXXX"
+1077: <Label htmlFor="pic">PIC</Label>
+1084: value={form.data.pic}
+1088: placeholder="Pilih penanggung jawab"
+1108: <SectionHeader
+1110: step={9}
+1111: title="Catatan Tambahan"
+1116: <Label htmlFor="notes">Catatan</Label>
+1120: value={form.data.notes}
+1122: placeholder="Contoh: aset generasi ke-2, unit baru, garansi vendor..."

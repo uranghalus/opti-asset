@@ -1,0 +1,166 @@
+▸ "Opti-Asset — Scan Barcode Desktop (1440px)" 1280x1024 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1024 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x494
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link - ACTIVE: Scan Barcode" 227x38 rgb(79,70,229)
+        » "Scan Barcode"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link" 227x38
+        » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+      » "MASTER & AUDIT"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Link" 227x38
+        » "Klasifikasi & Item"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Laporan & Ekspor"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(235,245,255)
+        ▸ "Link" 123x16
+          » "Panduan Scanner"  (12/Medium) rgb(3,83,136)
+  ▸ "MAIN COLUMN" 1020x1024
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x124 rgb(255,255,255)
+      ▸ "Heading 1" 459x28
+        » "Stasiun Pemindaian Barcode & QR"  (22/Semi Bold) rgb(37,34,30)
+      » "Verifikasi fisik unit, pembaruan kondisi cepat, dan pencatatan sesi opname"  (13/Regular) rgb(107,103,98)
+      ▸ "Scan Mode Selector" 234x32 rgb(242,239,237)
+        ▸ "Button" 88x24 rgb(255,255,255)
+          » "Identifikasi"  (12/Medium) rgb(37,34,30)
+        ▸ "Button" 73x24
+          » "Opname"  (12/Medium) rgb(107,103,98)
+        ▸ "Button" 57x24
+          » "Batch"  (12/Medium) rgb(107,103,98)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x830
+      ▸ "Section - Ringkasan Sesi Pemindaian" 972x82
+        ▸ "Background+Border+Shadow" 231x82 rgb(238,242,255)
+          » "Dipindai Sesi Ini"  (12/Medium) rgb(55,48,163)
+          » "14 Unit"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(237,246,238)
+          » "Cocok & Terverifikasi"  (12/Medium) rgb(46,111,64)
+          » "11 Unit"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(253,240,238)
+          » "Butuh Tindak Lanjut"  (12/Medium) rgb(185,50,38)
+          » "2 Unit"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(230,247,245)
+          » "Lokasi Aktif Sesi"  (12/Medium) rgb(15,107,98)
+          » "Lt. 3 — R. Desain"  (13/Semi Bold) rgb(37,34,30)
+      ▸ "2-COLUMN WORKSPACE" 972x676
+        ▸ "LEFT COLUMN (6 cols): OPTICAL SCANNER STAGE + USB/MANUAL BAR → Section - Area Pemindaian Kamera dan USB" 474x471 rgb(249,247,246)
+          ▸ "Heading 2" 174x22
+            » "Jendela Pemindai Optik"  (16/Semi Bold) rgb(37,34,30)
+          » "Mode: Identifikasi Unit"  (12/Medium) rgb(55,48,163)
+          » "Fokus Otomatis"  (11/Semi Bold) rgb(46,111,64)
+          ▸ "WARM TACTILE OPTICAL STAGE (No empty black void)" 424x263 rgb(242,239,237)
+            ▸ "Subtle grid" 422x261 gradient
+            ▸ "Simulated Physical Asset Tag in Reticle" 312x141
+              ▸ "Reticle Corners" 24x24
+              ▸ "Border" 24x24
+              ▸ "Border" 24x24
+              ▸ "Border" 24x24
+              ▸ "Physical Sticker Target" 288x117 rgb(255,255,255)
+                ▸ "HorizontalBorder" 262x19
+                  » "OPTI-ASSET · TAG FISIK"  (11/Semi Bold) rgb(55,48,163)
+                  » "AST-IT-041"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Background+Border" 64x64 rgb(255,255,255)
+                » "MacBook Pro 14" M3"  (13/Semi Bold) rgb(37,34,30)
+                » "Lt. 3 — R. Desain"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Laser Scan Line" 286x2 rgb(222,72,58)
+            ▸ "Floating Optical HUD Controls" 382x64 rgb(255,255,255)
+              ▸ "Button" 124x24 rgb(79,70,229)
+                » "Simulasi Scan"  (12/Medium) rgb(255,255,255)
+              ▸ "Button" 103x23
+                » "Webcam HD"  (11/Semi Bold) rgb(37,34,30)
+              ▸ "Button" 73x23
+                » "Lampu"  (11/Semi Bold) rgb(37,34,30)
+              » "1.0×"  (11/Semi Bold) rgb(15,107,98)
+          ▸ "Hardware USB/Bluetooth Scanner & Manual Input" 424x88
+            ▸ "Label" 424x14
+              » "INPUT SCANNER USB / KODE MANUAL"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Input" 324x36 rgb(255,255,255)
+              » "Arahkan scanner USB atau ketik kode (mis. AST-IT-041)..."  (13/Regular) rgb(107,103,98)
+            ▸ "Button" 92x34 rgb(15,107,98)
+              » "Cek Kode"  (13/Semi Bold) rgb(255,255,255)
+            ▸ "Quick Test Chips" 424x22
+              » "Uji Cepat:"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Button" 87x22 rgb(238,242,255)
+                » "AST-IT-041"  (11/Semi Bold) rgb(55,48,163)
+              ▸ "Button" 94x22 rgb(253,240,238)
+                » "AST-MS-037"  (11/Semi Bold) rgb(185,50,38)
+              ▸ "Button" 93x22 rgb(243,238,255)
+                » "AST-KD-008"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "RIGHT COLUMN (6 cols): VERIFICATION CARD + QUICK CONDITION + SESSION LOG" 474x698
+          ▸ "Section - Hasil Pemindaian Terkini" 474x400 rgb(249,247,246)
+            ▸ "Heading 2" 136x22
+              » "Unit Teridentifikasi"  (16/Semi Bold) rgb(37,34,30)
+            » "Cocok · 0.2 dtk"  (11/Semi Bold) rgb(46,111,64)
+            ▸ "Background+Border" 424x248 rgb(255,255,255)
+              » "AST-IT-041 · Peralatan"  (12/Medium) rgb(55,48,163)
+              ▸ "Heading 3" 180x22
+                » "MacBook Pro 14" M3 Pro"  (16/Semi Bold) rgb(37,34,30)
+              » "Dipinjam"  (11/Semi Bold) rgb(138,83,0)
+              » "Baik"  (11/Semi Bold) rgb(15,107,98)
+              ▸ "Descriptions" 390x93
+                ▸ "Term" 189x14
+                  » "KLASIFIKASI"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Details" 189x18
+                  » "Elektronik & IT"  (13/Semi Bold) rgb(37,34,30)
+                ▸ "Term" 189x14
+                  » "LOKASI TERCATAT"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Details" 189x18
+                  » "Lt. 3 — R. Desain"  (13/Semi Bold) rgb(37,34,30)
+                ▸ "Term" 189x14
+                  » "PEMEGANG (PIC)"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Details" 189x18
+                  » "Rina Kusuma"  (13/Semi Bold) rgb(55,48,163)
+                ▸ "Term" 189x14
+                  » "OPNAME TERAKHIR"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Details" 189x18
+                  » "02 Des 2026"  (13/Semi Bold) rgb(37,34,30)
+              ▸ "Quick Physical Condition Selector" 390x53
+                » "PERBARUI KONDISI:"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Button" 40x22 rgb(230,247,245)
+                  » "Baik"  (11/Semi Bold) rgb(15,107,98)
+                ▸ "Button" 92x22 rgb(254,246,230)
+                  » "Rusak Ringan"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Button" 83x22 rgb(253,240,238)
+                  » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+            ▸ "Quick Actions on Scanned Unit" 424x48
+              ▸ "Button" 136x48 rgb(15,107,98)
+                » "Verifikasi & / Lanjut"  (12/Medium) rgb(255,255,255)
+              ▸ "Button" 136x48 rgb(235,245,255)
+                » "Catat Mutasi"  (12/Medium) rgb(3,83,136)
+              ▸ "Link" 136x48 rgb(238,242,255)
+                » "Detail Unit"  (12/Medium) rgb(55,48,163)
+          ▸ "Section - Riwayat Scan Sesi Ini" 474x274 rgb(249,247,246)
+            ▸ "Heading 2" 152x22
+              » "Riwayat Scan Sesi Ini"  (16/Semi Bold) rgb(37,34,30)
+            » "3 Terbaru"  (11/Semi Bold) rgb(55,48,163)
+            ▸ "Button" 424x58 rgb(255,255,255)
+              » "AST-IT-041 · MacBook Pro 14""  (13/Semi Bold) rgb(37,34,30)
+              » "21:20 · Lt. 3 — R. Desain"  (11/Semi Bold) rgb(107,103,98)
+              » "Dipinjam"  (11/Semi Bold) rgb(138,83,0)
+            ▸ "Button" 424x58 rgb(255,255,255)
+              » "AST-MS-037 · Kompresor Atlas Copco"  (13/Semi Bold) rgb(37,34,30)
+              » "21:18 · Bengkel Cikarang"  (11/Semi Bold) rgb(107,103,98)
+              » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+            ▸ "Button" 424x58 rgb(255,255,255)
+              » "AST-KD-008 · Toyota Hilux Double Cab"  (13/Semi Bold) rgb(37,34,30)
+              » "21:14 · Pool Operasional"  (11/Semi Bold) rgb(107,103,98)
+              » "Terverifikasi"  (11/Semi Bold) rgb(46,111,64)

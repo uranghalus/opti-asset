@@ -1,0 +1,124 @@
+1: /**
+2:  * Token bersama halaman Data Aset & Detail Aset (frame FigCraft `573`, `1556`,
+3:  * `1955`, `2457`). Semua warna/spacing lewat utility `fc-*` — tanpa hex literal.
+4:  */
+5: 
+6: export const pillBase =
+7:     'rounded-[10px] border p-5 shadow-fc sm:p-5' as const;
+8: 
+9: /** Kartu ringkasan populasi (frame: 4 kartu, radius 10, padding 20/16). */
+10: export const summaryTones = {
+11:     teal: {
+12:         card: 'border-fc-teal/15 bg-fc-teal-tint',
+13:         label: 'text-fc-teal-ink',
+14:         value: 'text-fc-teal-ink',
+15:         meta: 'text-fc-teal-ink',
+16:     },
+17:     indigo: {
+18:         card: 'border-fc-primary/15 bg-fc-primary-tint',
+19:         label: 'text-fc-indigo-ink',
+20:         value: 'text-fc-indigo-ink',
+21:         meta: 'text-fc-indigo-ink',
+22:     },
+23:     sky: {
+24:         card: 'border-fc-sky/15 bg-fc-sky-tint',
+25:         label: 'text-fc-sky-deep',
+26:         value: 'text-fc-sky-deep',
+27:         meta: 'text-fc-sky-deep',
+28:     },
+29:     violet: {
+30:         card: 'border-fc-violet/15 bg-fc-violet-tint',
+31:         label: 'text-fc-violet',
+32:         value: 'text-fc-violet',
+33:         meta: 'text-fc-violet',
+34:     },
+35:     amber: {
+36:         card: 'border-fc-amber/15 bg-fc-amber-tint',
+37:         label: 'text-fc-amber-deep',
+38:         value: 'text-fc-amber-deep',
+39:         meta: 'text-fc-amber-deep',
+40:     },
+41:     red: {
+42:         card: 'border-fc-red/20 bg-fc-red-tint',
+43:         label: 'text-fc-red-deep',
+44:         value: 'text-fc-red-deep',
+45:         meta: 'text-fc-red-deep',
+46:     },
+47:     green: {
+48:         card: 'border-fc-green/20 bg-fc-green-tint',
+49:         label: 'text-fc-green-ink',
+50:         value: 'text-fc-green-ink',
+51:         meta: 'text-fc-green-ink',
+52:     },
+53:     neutral: {
+54:         card: 'border-fc-border bg-fc-track',
+55:         label: 'text-fc-ink-muted',
+56:         value: 'text-fc-ink',
+57:         meta: 'text-fc-ink-muted',
+58:     },
+59: } as const;
+60: 
+61: export type ToneName = keyof typeof summaryTones;
+62: 
+63: /** Input & select gaya frame: 44px, radius 13, putih, border `fc-border`. */
+64: export const fieldControl =
+65:     'h-11 w-full rounded-[13px] border border-fc-border bg-card px-3 text-[13px] text-fc-ink outline-none transition-colors duration-150 placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30' as const;
+66: 
+67: /** Tombol aksi panel (36px, radius 8, padding 8/12). */
+68: export const actionButton =
+69:     'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/40' as const;
+70: 
+71: /** Badge kecil radius 6 (24px) gaya frame. */
+72: export const chip =
+73:     'inline-flex h-6 items-center gap-1 rounded-md px-2 text-[12px] font-medium' as const;
+74: 
+75: /** Status siklus hidup — label + tone dari enum backend. */
+76: export const STATUS_TONES: Record<string, ToneName> = {
+77:     ACT: 'green',
+78:     LOAN: 'sky',
+79:     RPR: 'red',
+80:     MUT: 'sky',
+81:     DSP: 'neutral',
+82: };
+83: 
+84: export const STATUS_LABELS: Record<string, string> = {
+85:     ACT: 'Aktif (ACT)',
+86:     LOAN: 'Dipinjamkan (LOAN)',
+87:     RPR: 'Dalam Perbaikan (RPR)',
+88:     MUT: 'Dimutasi (MUT)',
+89:     DSP: 'Dihapus (DSP)',
+90: };
+91: 
+92: export const CONDITION_TONES: Record<string, ToneName> = {
+93:     Baik: 'green',
+94:     'Rusak Ringan': 'amber',
+95:     'Rusak Berat': 'red',
+96: };
+97: 
+98: export const CONDITION_LABELS: Record<string, string> = {
+99:     Baik: 'Baik',
+100:     'Rusak Ringan': 'Rusak Ringan',
+101:     'Rusak Berat': 'Rusak Berat',
+102: };
+103: 
+104: export const ASSET_TYPE_TONES: Record<string, ToneName> = {
+105:     fixed_asset: 'indigo',
+106:     equipment: 'sky',
+107: };
+108: 
+109: export const ASSET_TYPE_LABELS: Record<string, string> = {
+110:     fixed_asset: 'Aktiva Tetap',
+111:     equipment: 'Peralatan',
+112: };
+113: 
+114: export function numId(value: number): string {
+115:     return value.toLocaleString('id-ID');
+116: }
+117: 
+118: export function pctId(value: number): string {
+119:     return `${value.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%`;
+120: }
+121: 
+122: export function percentOf(part: number, total: number): number {
+123:     return total > 0 ? Math.round((part / total) * 1000) / 10 : 0;
+124: }

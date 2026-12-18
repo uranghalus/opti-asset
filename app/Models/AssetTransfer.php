@@ -78,6 +78,43 @@ class AssetTransfer extends Model
         return $this->belongsTo(Location::class, 'to_location_id');
     }
 
+    /** @return BelongsTo<Department, $this> */
+    public function fromDepartment(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'from_department_id', 'id_department');
+    }
+
+    /** @return BelongsTo<Department, $this> */
+    public function toDepartment(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'to_department_id', 'id_department');
+    }
+
+    /** @return BelongsTo<Employee, $this> */
+    public function fromEmployee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class, 'from_user_id', 'id_employee');
+    }
+
+    /** @return BelongsTo<Employee, $this> */
+    public function toEmployee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class, 'to_user_id', 'id_employee');
+    }
+
+    /**
+     * Jenis alur mutasi yang diturunkan dari data yang ada: perpindahan yang
+     * mengubah departemen dianggap "department", selain itu "division"
+     * (antar unit bisnis / lokasi).
+     */
+    public function flowType(): string
+    {
+        return $this->to_department_id !== null
+            && $this->to_department_id !== $this->from_department_id
+                ? 'department'
+                : 'division';
+    }
+
     /** @return BelongsTo<User, $this> */
     public function requester(): BelongsTo
     {

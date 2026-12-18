@@ -1,0 +1,14 @@
+﻿Pages, node counts, top-level frames, style/variable/image counts
+
+Usage: figcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document to read
+
+Options:
+      --json                         Print JSON
+      --no-system-fonts              Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+      --automation-read-root <DIR>   Confine file access: a folder that may be read (repeatable; it must exist)
+      --automation-write-root <DIR>  Confine file access: a folder that may be read and written (repeatable; it must exist)
+  -h, --help                         Print help
+  -V, --version                      Print version

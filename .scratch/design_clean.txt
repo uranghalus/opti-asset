@@ -1,0 +1,598 @@
+1: ---
+2: name: Opti-Asset
+3: description: "Enterprise asset management UI — FigCraft-led shell and dashboard (indigo/teal, Plus Jakarta Sans) on top of shadcn surfaces."
+4: colors:
+5:   # Brand & accent (Stitch / Cal palette)
+6:   primary: "#292929"            # color-brand — near-black
+7:   primary-hover: "#111827"      # gray-900
+8:   primary-active: "#000000"
+9:   accent-brand: "#ff7a45"       # color-accent — orange CTA & sorotan
+10:   accent-brand-hover: "#f2662d"
+11:   accent-brand-ink: "#292929"
+12:   # Neutral (Stitch neutral palette)
+13:   bg: "#f9fafb"                 # gray-50 paper
+14:   surface: "#ffffff"            # color-bg — card/input/popover
+15:   surface-sunken: "#f3f4f6"     # color-muted-bg
+16:   border: "#e5e7eb"             # gray-200
+17:   border-strong: "#d1d5db"      # gray-300
+18:   ink: "#111827"                # gray-900 headings/body
+19:   ink-body: "#374151"           # gray-700 body
+20:   ink-muted: "#6b7280"          # color-muted — secondary text
+21:   ink-subtle: "#9ca3af"         # gray-400 — placeholder/disabled
+22:   focus: "#292929"
+23:   # Semantic (Stitch)
+24:   success: "#22c55e"
+25:   warning: "#f59e0b"
+26:   error: "#ef4444"
+27:   destructive: "#ef4444"
+28:   destructive-tint: "#fef2f2"
+29:   # Status map (LOCKED — makna tetap; resep warna baru)
+30:   status-act-text: "#15803d"
+31:   status-act-bg: "#f0fdf4"
+32:   status-act-border: "#bbf7d0"
+33:   status-loan-text: "#1d4ed8"
+34:   status-loan-bg: "#eff6ff"
+35:   status-loan-border: "#bfdbfe"
+36:   status-rpr-text: "#b45309"
+37:   status-rpr-bg: "#fffbeb"
+38:   status-rpr-border: "#fde68a"
+39:   status-mut-text: "#6d28d9"
+40:   status-mut-bg: "#f5f3ff"
+41:   status-mut-border: "#ddd6fe"
+42:   status-dsp-text: "#dc2626"
+43:   status-dsp-bg: "#fef2f2"
+44:   status-dsp-border: "#fecaca"
+45:   # Tipe aset
+46:   tipe-aktiva-text: "#292929"
+47:   tipe-aktiva-bg: "#f3f4f6"
+48:   tipe-peralatan-text: "#6b7280"
+49:   tipe-peralatan-bg: "#ffffff"
+50:   # FigCraft — v4.x (dashboard + shell). Lihat "Dashboard — FigCraft (v4.0)".
+51:   # Hanya berlaku untuk pages/dashboard.tsx + components/dashboard/*; halaman lain tetap v3.
+52:   fc-canvas: "#f9f7f6"          # page paper dashboard (light)
+53:   fc-panel: "#ffffff"           # kartu panel dashboard
+54:   fc-track: "#f2efed"           # track progress/segmented bar
+55:   fc-border: "#d8d4d0"
+56:   fc-border-soft: "#e8e5e2"
+57:   fc-ink: "#25221e"
+58:   fc-ink-muted: "#6b6762"
+59:   fc-primary: "#4f46e5"         # indigo-600 — CTA, nav aktif, aksen utama dashboard
+60:   fc-primary-hover: "#4338ca"
+61:   fc-indigo-tint: "#eef2ff"
+62:   fc-teal: "#0d9488"
+63:   fc-teal-ink: "#0f766e"        # teal untuk teks di atas tint
+64:   fc-teal-tint: "#e6f7f5"
+65:   fc-sky: "#0284c7"
+66:   fc-sky-ink: "#0369a1"
+67:   fc-sky-tint: "#ebf5ff"
+68:   fc-amber: "#8a5300"
+69:   fc-amber-tint: "#fef6e6"
+70:   fc-violet: "#7c3aed"
+71:   fc-violet-tint: "#f3eeff"
+72:   fc-red: "#de483a"
+73:   fc-red-ink: "#b42318"
+74:   fc-red-tint: "#fdf0ee"
+75:   fc-green: "#2e6f40"           # status Aktif/Baik
+76:   fc-neutral: "#a8a29e"         # kondisi "Tidak dicatat"
+77:   # Dark theme
+78:   dark-bg: "#111827"
+79:   dark-surface: "#1f2937"
+80:   dark-border: "#374151"
+81:   dark-ink: "#f9fafb"
+82:   dark-ink-muted: "#9ca3af"
+83:   dark-primary: "#f3f4f6"
+84:   dark-primary-ink: "#111827"
+85:   dark-status-act-text: "#4ade80"
+86:   dark-status-act-bg: "#052e16"
+87:   dark-status-loan-text: "#60a5fa"
+88:   dark-status-loan-bg: "#172554"
+89:   dark-status-rpr-text: "#fbbf24"
+90:   dark-status-rpr-bg: "#451a03"
+91:   dark-status-mut-text: "#a78bfa"
+92:   dark-status-mut-bg: "#2e1065"
+93:   dark-status-dsp-text: "#f87171"
+94:   dark-status-dsp-bg: "#450a0a"
+95: typography:
+96:   display:
+97:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+98:     fontSize: "1.875rem"       # 30px
+99:     fontWeight: 700
+100:     lineHeight: 1.2
+101:   headline:
+102:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+103:     fontSize: "1.25rem"        # 20px
+104:     fontWeight: 600
+105:     lineHeight: 1.3
+106:   title:
+107:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+108:     fontSize: "1.125rem"       # 18px
+109:     fontWeight: 600
+110:     lineHeight: 1.4
+111:   body:
+112:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+113:     fontSize: "1rem"           # 16px
+114:     fontWeight: 400
+115:     lineHeight: 1.6
+116:   label:
+117:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+118:     fontSize: "0.875rem"       # 14px
+119:     fontWeight: 500
+120:     lineHeight: 1.5
+121:   caption:
+122:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+123:     fontSize: "0.75rem"        # 12px
+124:     fontWeight: 400
+125:     lineHeight: 1.4
+126:   mono:
+127:     fontFamily: "Noto Sans Mono, ui-monospace, SFMono-Regular, monospace"
+128:     fontSize: "0.875rem"
+129:     fontWeight: 500
+130:     lineHeight: 1.5
+131:   # FigCraft — skala dashboard & shell (lihat "Dashboard — FigCraft (v4.0)").
+132:   # Skala lebih rapat dari v3, tidak menggantikan ramp global di atas.
+133:   fc-display:
+134:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+135:     fontSize: "24px"
+136:     fontWeight: 700
+137:     lineHeight: 1.33
+138:   fc-kpi-value:
+139:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+140:     fontSize: "26px"
+141:     fontWeight: 700
+142:     lineHeight: 1
+143:   fc-kpi-value-lg:
+144:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+145:     fontSize: "32px"
+146:     fontWeight: 700
+147:     lineHeight: 1
+148:   # Nilai KPI Data Aset (frame FigCraft `573`/`1556`) — 26px mobile, 32px sm+,
+149:   # 36px lg+. Angka besar adalah elemen pembaca utama kartu ringkasan.
+150:   fc-value-population:
+151:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+152:     fontSize: "36px"
+153:     fontWeight: 700
+154:     lineHeight: 1
+155:   fc-section-title:
+156:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+157:     fontSize: "15px"
+158:     fontWeight: 700
+159:     lineHeight: 1.35
+160:   fc-card-title:
+161:     fontFamily: "Plus Jakarta Sans, Inter Variable, ui-sans-serif, system-ui, sans-serif"
+162:     fontSize: "13px"
+163:     fontWeight: 700
+164:     lineHeight: 1.3
+165:   fc-label:
+166:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+167:     fontSize: "11px"
+168:     fontWeight: 600
+169:     lineHeight: 1.35
+170:   fc-meta:
+171:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+172:     fontSize: "12px"
+173:     fontWeight: 400
+174:     lineHeight: 1.4
+175:   fc-micro:
+176:     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+177:     fontSize: "10px"
+178:     fontWeight: 600
+179:     lineHeight: 1
+180:     # Inisial avatar 24–28px dan kbd ⌘K. Bukan teks baca — jangan dipakai
+181:     # untuk label atau isi.
+182: rounded:
+183:   sm: "4px"
+184:   md: "8px"
+185:   lg: "12px"
+186:   full: "9999px"
+187: spacing:
+188:   1: "4px"
+189:   2: "8px"
+190:   4: "16px"
+191:   6: "24px"
+192:   8: "32px"
+193: components:
+194:   button-primary:
+195:     backgroundColor: "{colors.primary}"
+196:     textColor: "#FFFFFF"
+197:     rounded: "{rounded.md}"
+198:     padding: "10px 16px"
+199:     height: "40px"
+200:   button-brand:
+201:     backgroundColor: "{colors.accent-brand}"
+202:     textColor: "{colors.accent-brand-ink}"
+203:     rounded: "{rounded.md}"
+204:     padding: "10px 16px"
+205:     height: "40px"
+206:   input:
+207:     backgroundColor: "{colors.surface}"
+208:     textColor: "{colors.ink}"
+209:     rounded: "{rounded.md}"
+210:     padding: "8px 12px"
+211:     height: "40px"
+212:   status-badge-act:
+213:     backgroundColor: "{colors.status-act-bg}"
+214:     textColor: "{colors.status-act-text}"
+215:     rounded: "{rounded.sm}"
+216:     padding: "2px 8px"
+217:     height: "22px"
+218:   sidebar-item-active:
+219:     backgroundColor: "{colors.surface-sunken}"
+220:     textColor: "{colors.primary}"
+221:     rounded: "{rounded.md}"
+222:     padding: "8px 10px"
+223:     height: "36px"
+224:   card:
+225:     backgroundColor: "{colors.surface}"
+226:     textColor: "{colors.ink}"
+227:     rounded: "{rounded.lg}"
+228:     padding: "16px"
+229: ---
+230: 
+231: # Design System: Stitch Enterprise Ops (v3.0)
+232: 
+233: > **Mode:** Operate — task completion over expression.
+234: > **Product:** Opti-Asset — multi-tenant asset classification & management. Indonesian-language UI, corporate OIDC/SSO.
+235: > **Source of truth:** the Stitch "Enterprise Asset Management UI" project (Dashboard Operasional Aset) and the Stitch `design.md` (Cal-style tokens), re-expressed on **shadcn/ui** semantic tokens.
+236: > **This document is normative.** If code and this file disagree, code is wrong.
+237: >
+238: > **Pengecualian tercakup (v4.x):** `resources/js/pages/dashboard.tsx`, `resources/js/components/dashboard/*`, dan shell `resources/js/components/{app-sidebar,app-sidebar-header,app-mobile-header,app-mobile-nav,tenant-selector,nav-collapse,nav-user,search-bar,theme-toggle,app-content}.tsx` mengikuti bagian **"Dashboard — FigCraft (v4.0)"**; aturan v3 di bawah tetap berlaku untuk halaman konten lainnya.
+239: 
+240: ## Overview
+241: 
+242: **Creative North Star: "Stitch Enterprise Ops"** — a clean, trustworthy operations console: near-black ink on white and gray surfaces, one warm orange accent that marks the action that matters, and a neutral gray system that lets data, not chrome, carry the color. Cal.com-style discipline: generous whitespace, crisp 1px borders, 12px cards, 8px controls, no decoration that does not inform.
+243: 
+244: This is an instrument, not a showcase. Users classify, find, and judge the state of thousands of assets; every surface either shortens that judgment or competes with it. Chrome is quiet: white sidebar, white top bar, gray-50 page paper, white cards with 1px borders. Brand color is near-black; the orange accent appears on the single primary CTA and a handful of highlights — never as a status hue.
+245: 
+246: **Key Characteristics:**
+247: 
+248: - Near-black brand `#292929` + orange accent `#FF7A45` on gray neutrals `#F9FAFB / #F3F4F6 / #E5E7EB`.
+249: - Inter Variable for UI; Noto Sans Mono for codes, barcodes, and money (domain lock). `tabular-nums` on every figure.
+250: - Status-first color lock: five asset statuses are semantic (Aktif/Dipinjamkan/Perbaikan/Mutasi/Dihapus), never decorative.
+251: - Opaque surfaces, 1px borders; elevation only on real layers — card `sm`, popover/dropdown `md`→`lg`, toasts.
+252: - Light-first with an equal dark peer (gray-900 ground, gray-800 cards) for desk night sessions; minimum WCAG AA.
+253: - Data density 7/10 desktop lists, 5/10 mobile cards; touch targets ≥ 44×44px.
+254: - Motion 150–200ms, colour/opacity/border transitions only; respect `prefers-reduced-motion`.
+255: 
+256: **Kept from v2.1 (domain rules that still bind):** Operate mode; Indonesian copy and `aria-label`s; the five-status meaning lock; mono codes + `tabular-nums`; honest empty states (no mock data, no dead links); one header system; tenant switcher always visible; light/dark parity; print/PDF light palette; 44px touch targets.
+257: 
+258: **Changed in v3.0:** primary palette indigo→near-black; secondary accent → Stitch orange; UI face Public Sans→Inter; card/paper relationship → white cards on gray-50; shadows re-based on Stitch sm/md/lg; nav items flattened to 36px/radius-md without gradients or hover-lift; dashboard composition → header + KPI cards + charts + queue (hero-metric masthead retired).
+259: 
+260: ---
+261: 
+262: ## Dashboard — FigCraft (v4.x, dashboard + shell)
+263: 
+264: **Scope.** Aturan di bagian ini berlaku untuk `resources/js/pages/dashboard.tsx`, `resources/js/components/dashboard/*`, dan shell FigCraft (`app-sidebar`, `app-sidebar-header`, `app-mobile-header`, `app-mobile-nav`, `tenant-selector`, `nav-collapse`, `nav-user`, `search-bar`, `theme-toggle`, `app-content`). Halaman konten lain tetap memakai sistem v3 di bawah.
+265: 
+266: **Sumber kebenaran.** File `opti-asset.figcraft`, frame `id:2` "Opti-Asset — Dashboard Desktop (1440px)" dan `id:1348` "Opti-Asset — Dashboard Mobile (390px)" (keduanya ready-for-dev) — ringkasannya di `planning/dashboard-figcraft-ready-for-dev.md`. Angka di frame adalah contoh isi; nilai riil selalu dari `DashboardController`.
+267: 
+268: ### Palet & token
+269: 
+270: Semua warna dashboard lewat token `--fc-*` (`resources/css/app.css`) → utility `fc-*` (`bg-fc-panel`, `text-fc-ink`, `border-fc-border`, …). **Tidak ada hex literal di komponen dashboard.**
+271: 
+272: | Peran | Token | Light | Dark | Dipakai untuk |
+273: | --- | --- | --- | --- | --- |
+274: | Paper | `fc-canvas` | `#FFFFFF` | `#171512` | latar halaman & header |
+275: | Panel | `fc-panel` | `#F9F7F6` | `#201D1A` | kartu, sidebar, input pencarian |
+276: | Track | `fc-track` | `#F2EFED` | `#2A2724` | bar tersegmentasi, tab list |
+277: | Border | `fc-border` / `fc-border-soft` | `#D8D4D0` / `#E8E5E2` | `#3A3631` / `#2E2A26` | outline kartu / divider |
+278: | Ink | `fc-ink` / `fc-ink-muted` | `#25221E` / `#6B6762` | `#F2EFEC` / `#A8A29E` | judul & nilai / meta |
+279: | Primary | `fc-primary` (+`-hover`, `-tint`) | `#4F46E5` / `#4338CA` / `#EEF2FF` | `#818CF8` / `#6366F1` / tint gelap | CTA, tautan, aksen KPI |
+280: | Teal | `fc-teal` (+`-ink`, `-tint`) | `#0D9488` / `#0F766E` / `#E6F7F5` | `#2DD4BF` / `#5EEAD4` | populasi & opname |
+281: | Sky | `fc-sky` (+`-ink`, `-tint`) | `#0284C7` / `#0369A1` / `#EBF5FF` | `#38BDF8` / `#7DD3FC` | peralatan & peminjaman |
+282: | Amber | `fc-amber` (+`-tint`) | `#8A5300` / `#FEF6E6` | `#FBBF24` | dipinjam, garansi, rusak ringan |
+283: | Violet | `fc-violet` (+`-tint`) | `#7C3AED` / `#F3EEFF` | `#A78BFA` | langkah audit, status DSP |
+284: | Red | `fc-red` (+`-ink`, `-tint`) | `#DE483A` / `#B42318` / `#FDF0EE` | `#F87171` / `#FCA5A5` | rusak berat, perlu tindak lanjut |
+285: | Green | `fc-green` | `#2E6F40` | `#34D399` | Aktif (ACT), kondisi Baik |
+286: | Neutral | `fc-neutral` | `#A8A29E` | `#78716C` | kondisi "Tidak dicatat" |
+287: 
+288: **Aturan tint.** Kartu KPI dan kartu status memakai tint + border aksen **9–20%**, bukan blok warna penuh. Teks di atas tint wajib memakai varian `-ink` (teal/sky/red) — bukan hue mentah — supaya kontras ≥ 4.5:1 di light maupun dark.
+289: 
+290: **Aturan kontras dark.** `fc-primary` di dark adalah indigo terang; teks di atasnya memakai `text-fc-canvas` (gelap), bukan putih (putih hanya 2.98:1). Sama untuk avatar/tile indigo dan tombol CTA.
+291: 
+292: ### Tipografi
+293: 
+294: - **Judul halaman:** Plus Jakarta Sans 24px/700, tracking −0.6px.
+295: - **Judul kartu:** Plus Jakarta Sans 13px/700 (14px di `sm`+).
+296: - **Nilai KPI:** Plus Jakarta Sans 26px/700 (32px di `sm`+), `tabular-nums`.
+297: - **Label KPI & badge:** Inter 11px/600, boleh 2 baris (`break-words`), jangan `truncate`.
+298: - **Body/meta kartu:** Inter 12–13px; kode aset mono 11px.
+299: - Lantai skala dashboard 11px, khusus micro-label; teks isi tidak pernah di bawah 12px.
+300: 
+301: ### Komposisi
+302: 
+303: Urutan vertikal sama untuk desktop 1440 dan mobile 390 (grid berbeda):
+304: 
+305: 1. **Page intro** — h1 + satu baris deskripsi; aksi kanan: `Tambah Aset` (indigo) + `Lihat Mutasi` (outline). Di mobile aksi turun ke baris sendiri.
+306: 2. **Banner panduan 4 langkah** — badge "4 Langkah Utama", 4 kartu tint (indigo/teal/amber/violet) bernomor. Mobile: hanya langkah 1 + "Lihat 3 langkah lainnya"; dismissal dipersist ke `localStorage` per tenant.
+307: 3. **Strip KPI 2×2 / 4 kolom** — Total Populasi (teal), Aktiva Tetap (indigo), Peralatan (sky), Perlu Tindak Lanjut (red). Setiap kartu: ikon+label, angka besar + unit, satu sub-baris nyata, tombol Info 28px. Kartu "Perlu Tindak Lanjut" menautkan ke daftar aset terfilter `condition=Rusak Berat`.
+308: 4. **Ringkasan populasi 1/2/3 kolom** — Status Siklus Hidup, Kondisi Fisik, Sebaran Klasifikasi. Bar tersegmentasi + legenda dot/label/jumlah/persen. Segmen bernilai 0 tidak dirender.
+309: 5. **Prioritas Hari Ini** (mobile, `< xl`) — aset rusak berat / garansi lewat tempo, tiap baris menuju detail aset.
+310: 6. **Operasional 8+4** — kiri: Tindak Lanjut (tab Persetujuan / Garansi / Dipinjamkan; tabel di `sm`+, kartu bertumpuk di bawah `sm`); kanan: Ringkasan Stock Opname (tint teal, empty state jujur selama modul belum ada).
+311: 
+312: **Aturan data.** Persentase legenda dihitung dengan metode *largest remainder* (`share()` di `register-types.ts`) supaya total selalu 100%, tidak pernah 101/102%. Modul yang belum ada (stock opname) dikirim `null` dan dirender sebagai empty state — tidak ada angka contoh, baris palsu, atau tautan mati.
+313: 
+314: ### Shell (v4.1)
+315: 
+316: Shell memakai bahasa visual yang sama dengan dashboard; frame acuan tetap `id:2` (sidebar 260px + header 72px) dan `id:1348` (header 60px + bottom nav 68px).
+317: 
+318: - **Sidebar** — lebar 260px, latar `fc-canvas`/`bg-sidebar` (`#F9F7F6` light, `#171512` dark), border kanan 1px `fc-border`, padding 16px, tanpa inset/margin ke konten. Brand: tile 32px radius 8 `fc-primary` + wordmark Plus Jakarta Sans 16/600 + tombol ciutkan 28px (desktop saja).
+319: - **Kartu tenant** — tint indigo `fc-primary-tint`, border `fc-primary/10`, radius 10px, padding 12px; label "Organisasi Aktif" 11/600 uppercase `fc-primary`, baris kedua tile 28px + nama 13/600 + chevron. Collapsed: hanya tile 28px.
+320: - **Grup nav** — label 11/600 uppercase berwarna per grup (Utama indigo, Siklus Hidup teal, Master Data violet, Laporan & Audit sky, Pengaturan netral). Item 38px, radius 8px, padding 8/12, gap 12, ikon 19px mengikuti warna grup; item aktif diisi `fc-primary` dengan teks/ikon putih (`text-fc-canvas` di dark). Jarak antar-grup 16px, antar-item 4px.
+321: - **Kartu bawah sidebar** — 42px, radius 10px, border `fc-border-soft`, avatar 24px + nama 12/600. Frame FigCraft memakai kartu "Dokumentasi & Panduan"; karena belum ada rute dokumentasi, slot itu dipakai untuk identitas pengguna (tidak membuat tautan mati).
+322: - **Header desktop** — tinggi 72px, `bg-card`, border bawah `fc-border`, padding 24px; trigger ciutkan 32px; judul halaman Plus Jakarta Sans 15/600 + meta nama tenant 12/400 (fungsi logo terpusat di sidebar, tidak diulang di header); pencarian 36px radius 13px `fc-border`/`fc-panel` (`dark:bg-fc-canvas`); CTA "Scan Aset" indigo 34px radius 8 padding 8/16 ikon 18; theme toggle pill amber 34px dengan dua pilihan lingkaran 24px (frame memakai pil "Dokumentasi" — di aplikasi belum ada rute dokumentasi, slot itu tidak dirender); blok pengguna avatar 32px inisial indigo + nama 13/600 + chevron; tambahan aplikasi yang tidak ada di frame: notifikasi (`NotificationBell`) — fungsionalitas yang wajib dipertahankan. Lebar pencarian 240/260/300px pada `lg`/`xl`/`2xl`; entry ikon pencarian di bawah `lg` dan CTA hanya di `xl`+.
+323: - **Header mobile** — 60px, pill tenant (28px, tint indigo) di kiri; aksi 40px (tema, notifikasi, pengguna) di kanan. Judul halaman ada di konten halaman, bukan di bar.
+324: - **Bottom nav mobile** — 68px, 5 tujuan, ikon 20px + label 11/600 berwarna per tujuan (Beranda indigo, Aset teal, Aktivitas sky, Menu violet); aksi Scan berupa lingkaran indigo 48px di tengah. Tidak ada elevasi/shadow.
+325: - **Responsif** — breadcrumb tenant di header hanya ≥ `2xl`; nama pengguna ≥ `xl`; lebar pencarian 240/260/300px pada `lg`/`xl`/`2xl`; strip KPI dashboard 2 kolom di bawah `1366px` lalu 4 kolom (label "Peralatan / Perlengkapan" harus tetap satu baris).
+326: 
+327: ### Kartu & kontrol
+328: 
+329: - Radius kartu `xl` (12px), border 1px `fc-border`, shadow `0 1px 0 rgba(0,0,0,.04)` — satu-satunya elevasi.
+330: - Header kartu: judul 13px bold + tombol Info (ikon 16px, hit area 28×28) dengan tooltip shadcn.
+331: - Tab: pill `fc-track`, trigger aktif `fc-panel` + shadow, tinggi minimum 36px; daftar tab boleh di-scroll horizontal di mobile tanpa memotong kartu.
+332: - Tombol aksi dashboard minimum 36px; ikon-only minimum 24×24 hit area (44px bila ruang memungkinkan).
+333: - Tabel: header 11px uppercase `fc-ink-muted`, baris 13px, hover `fc-track/60`; di bawah `sm` tabel diganti kartu bertumpuk berisi field keputusan yang sama (kode, nama, lokasi/PIC, status, Detail).
+334: 
+335: ### Yang tidak boleh
+336: 
+337: - Menambah hero metric besar, donut chart, atau kartu dekoratif yang tidak ada di frame FigCraft.
+338: - Memakai oranye `accent-brand` v3, near-black `#292929`, atau Inter-only di area dashboard maupun shell FigCraft.
+339: - Merender angka contoh/persentase statis, atau badge/tab yang menautkan ke route yang tidak ada.
+340: - Menyembunyikan angka nol dengan memalsukan data — sembunyikan **segmen** nol, bukan datanya.
+341: - Membuat kartu "Dokumentasi & Panduan" palsu tanpa halaman tujuan.
+342: 
+343: ---
+344: 
+345: ## Colors
+346: 
+347: All colours are consumed through **semantic Tailwind/shadcn tokens** (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-accent-brand`, …). Hex literals belong in `resources/css/app.css` only.
+348: 
+349: ### Stitch → shadcn token map (light)
+350: 
+351: | Stitch token | Hex | CSS variable | Tailwind utility |
+352: | --- | --- | --- | --- |
+353: | `color-brand` | `#292929` | `--primary` | `bg-primary` / `text-primary` |
+354: | `color-bg` | `#FFFFFF` | `--card`, `--popover` | `bg-card` |
+355: | `color-muted-bg` | `#F3F4F6` | `--muted`, `--accent`, `--secondary` | `bg-muted` / `bg-accent` |
+356: | gray-50 (background tint) | `#F9FAFB` | `--background` | `bg-background` |
+357: | `color-muted` | `#6B7280` | `--muted-foreground` | `text-muted-foreground` |
+358: | gray-900 | `#111827` | `--foreground` | `text-foreground` |
+359: | gray-400 | `#9CA3AF` | placeholder/disabled | `text-muted-foreground/70` |
+360: | gray-200 | `#E5E7EB` | `--border`, `--input` | `border-border` |
+361: | `color-accent` | `#FF7A45` | `--accent-brand` | `bg-accent-brand` / `text-accent-brand` |
+362: | `color-success` | `#22C55E` | `--success` | `text-success` / `bg-success` |
+363: | `color-warning` | `#F59E0B` | `--warning` | `text-warning` / `bg-warning` |
+364: | `color-error` | `#EF4444` | `--error`, `--destructive` | `text-destructive` |
+365: 
+366: ### Primary & accent
+367: - **Primary near-black** (`#292929`): default buttons, active nav, focus ring, brand mark, links, selection tints. 14.7:1 on white.
+368: - **Accent orange** (`#FF7A45`): the single page CTA (`brand` button variant), chart-1, and restrained highlights. Text on orange is `#292929` (5.4:1) — never white (2.6:1, fails AA). ≤ 10% of any screen.
+369: - **Primary muted** (`#F3F4F6`, border `#E5E7EB`): selected rows, active nav item, active filter chips. Selection is a gray tint, never a filled orange/black block.
+370: 
+371: ### Neutral
+372: - **Paper** (`#F9FAFB`): app background. **Surface** (`#FFFFFF`): cards, sheets, inputs, tables, popovers, sidebar.
+373: - **Sunken** (`#F3F4F6`): table header rows, inset panels, KPI icon tiles.
+374: - **Ink** (`#111827`), **body** (`#374151`), **muted** (`#6B7280`), **subtle** (`#9CA3AF`).
+375: - **Border** (`#E5E7EB`) / **Border strong** (`#D1D5DB`): resting dividers and input strokes.
+376: 
+377: ### Semantic actions
+378: - **Destructive/error** (`#EF4444`, tint `#FEF2F2`): Hapus, Tolak, irreversible confirmations only.
+379: - **Success** (`#22C55E`), **Warning** (`#F59E0B`): toasts and callouts — and status badges via the locked recipes below.
+380: 
+381: ### Status (LOCKED — P1)
+382: Badge recipe: `text` on `bg` with 1px `border`; label text always present — color is never the sole channel. Meaning never changes; hex values follow the Stitch neutral/semantic family.
+383: 
+384: | Status | Code | Light text / bg / border | Dark text / bg |
+385: | --- | --- | --- | --- |
+386: | Aktif | ACT | `#15803D` / `#F0FDF4` / `#BBF7D0` | `#4ADE80` / `#052E16` |
+387: | Dipinjamkan | LOAN | `#1D4ED8` / `#EFF6FF` / `#BFDBFE` | `#60A5FA` / `#172554` |
+388: | Dalam Perbaikan | RPR | `#B45309` / `#FFFBEB` / `#FDE68A` | `#FBBF24` / `#451A03` |
+389: | Dimutasi | MUT | `#6D28D9` / `#F5F3FF` / `#DDD6FE` | `#A78BFA` / `#2E1065` |
+390: | Dihapus | DSP | `#DC2626` / `#FEF2F2` / `#FECACA` | `#F87171` / `#450A0A` |
+391: 
+392: **The Status Lock Rule.** These hues are semantic, not free accents. Badge `habis` / `segera habis` memakai resep DSP, bukan destructive merah; setiap badge status disertai teks atau ikon.
+393: 
+394: **The Two Reds Rule.** `destructive` belongs to actions (buttons that delete/reject). Status DSP owns its own red family.
+395: 
+396: ### Tipe Aset
+397: - **Aktiva Tetap**: `#292929` on `#F3F4F6`, 1px `#E5E7EB` border.
+398: - **Peralatan**: `#6B7280` on `#FFFFFF`, 1px `#E5E7EB` border.
+399: Tipe badges are outline-tinted and quieter than status badges.
+400: 
+401: ### Dark theme
+402: - **Background** `#111827`, **surface** `#1F2937`, **border** `#374151`, **ink** `#F9FAFB`, **muted** `#9CA3AF`.
+403: - **Primary** flips to `#F3F4F6` with `#111827` ink so filled buttons stay legible on dark; orange accent stays `#FF7A45` with `#111827` ink.
+404: - Status recipes shift to dark variants; hue meaning never changes. Kontras minimal WCAG AA.
+405: 
+406: **The No-Glass Rule.** No glassmorphism, frosted panels, `backdrop-filter` on chrome, glow, or decorative gradients. Opaque + 1px border is the cheapest way to look trustworthy.
+407: 
+408: ## Typography
+409: 
+410: **Display/Body Font:** Inter Variable (fallback `ui-sans-serif, system-ui, sans-serif`), weights 400/500/600/700 — loaded from `@fontsource-variable/inter` (self-hosted, no CDN).
+411: **Code/Figure Font:** Noto Sans Mono (fallback `ui-monospace, SFMono-Regular, monospace`).
+412: 
+413: **Character:** high x-height, open apertures, unfussy numerals; legible at 12px in dense Indonesian table headers. All figures use `tabular-nums`.
+414: 
+415: ### Type ramp / hierarchy
+416: Minimum 12px, nothing below it.
+417: - **Display** — 30px / 700 / 1.2: page titles (Dashboard header).
+418: - **Headline** — 20px / 600 / 1.3: section headers, dialog titles.
+419: - **Title** — 18px / 600 / 1.4: card titles (dashboard cards use 14px semibold inside compact headers).
+420: - **Body** — 16px / 400 / 1.6; supporting copy 14px.
+421: - **Label** — 14px / 500: field labels, table headers, buttons.
+422: - **Caption** — 12px / 400–500: meta, timestamps, table footnotes, KPI labels.
+423: - **Mono** — 14px / 500: asset codes, barcode, book values — always `tabular-nums`.
+424: 
+425: **The Code Face Rule.** Asset codes, barcode values, and monetary values are always mono with `font-variant-numeric: tabular-nums` — never the UI sans. Money renders Indonesian-formatted (`Rp1.250.000`).
+426: 
+427: ## Shapes
+428: 
+429: Gently rectangular, ledger-like. Radii: `sm` 4px (badges, chips) · `md` 8px (buttons, inputs, menus, nav items, icon tiles) · `lg` 12px (cards, sheets, dialogs) · `full` avatars only. Borders are 1px at rest; focus is a 3px `ring`/`ring-primary` halo (shadcn pattern). Badges are soft rectangles, never capsules. **Pill-shaped CTAs are banned** — pills are for avatars and status dots.
+430: 
+431: ## Elevation & Depth
+432: 
+433: Depth comes from the paper→surface shift (gray-50 → white) + 1px border + a single structural shadow where a layer truly floats.
+434: 
+435: ### Shadow vocabulary (Stitch scale)
+436: - **shadow-card** (`0 1px 2px rgba(0,0,0,0.05)`): resting cards when separation needs a nudge; inputs.
+437: - **shadow-card-hover** (`0 4px 12px rgba(0,0,0,0.08)`): interactive cards/dropdown trigger on hover.
+438: - **shadow-overlay** (`0 8px 24px rgba(0,0,0,0.12)`): dialogs, popovers, dropdown menus.
+439: - **shadow-toast** (`0 4px 16px rgba(0,0,0,0.12)`): toasts.
+440: - **shadow-sticky** (`0 1px 0 rgba(0,0,0,0.06)`): sticky top bar on scroll.
+441: 
+442: **The Structural Shadow Rule.** Shadows mark real elevation. No zero-offset colored halos, no multi-layer decoration, no hover-lift beyond 150–200ms colour/border changes.
+443: 
+444: ## Layout & Navigation
+445: 
+446: Shell desktop: collapsible left sidebar (white surface, 52px icon rail when collapsed, 1px right border) + **one** sticky top bar (h-14, `bg-background`, bottom border, shadow on scroll) + content as white cards on gray-50 paper.
+447: 
+448: - Screen padding: 16px mobile, 24–32px desktop. Form stack gap 16px; section gap 24–32px.
+449: - Breakpoints: `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280.
+450: - Density: 7/10 desktop lists (36–44px rows), 5/10 mobile cards.
+451: - Touch targets ≥ 44×44px everywhere; icon-only buttons keep a 44px hit area even when the glyph is 20px.
+452: - Below `md`, dense tables collapse to card stacks carrying the same decision-relevant fields — responsive is a layout change, never a data downgrade.
+453: - Tenant name is always visible in the top bar; long names truncate with `ellipsis`, never wrap the bar.
+454: 
+455: **Desktop navigation:** sidebar groups with uppercase 12px caption labels; items are 36px rows, radius `md`, icon + 14px label. Active = `primary-muted` row with `primary` text and 1px `primary-muted-border`; hover = `accent` fill, no lift.
+456: 
+457: **Mobile navigation:** below `md`, the shell uses a compact sticky header and a fixed bottom navigation with five destinations: Beranda, Aset, Scan (center indigo action), Aktivitas, and Menu. Menu opens the shadcn `Sheet` drawer containing the full sidebar menu; the sidebar trigger is not shown in the mobile header. Desktop keeps the sidebar + single sticky top bar. Dashboard content re-orders by priority (see Components — Dashboard) rather than shrinking the desktop grid.
+458: 
+459: > **Digantikan (v4.1):** detail header mobile, bottom nav, dan sidebar kini mengikuti bagian **"Shell (v4.1)"** di atas.
+460: 
+461: **Print/PDF:** light palette forced; sidebar/top bar hidden; cards avoid page breaks; interactive-only elements hidden.
+462: 
+463: ## Components
+464: 
+465: ### Shell — Sidebar (`AppSidebar`)
+466: White surface, 1px right border. Header: near-black rounded-md brand mark + app name + exactly one version badge. Nav groups with uppercase 12px caption headings; items are 36px rows, radius `md`, icon + label.
+467: 
+468: - **Active item:** `primary-muted` background, `primary` text/icon, 1px `primary-muted-border` — a selected row, not a filled block.
+469: - **Hover:** `accent` background, no lift, no shadow.
+470: - **Collapsed (icon rail):** tooltip (or sr-only text) carries the item name; group headings use `sr-only` full text, never bare `"..."`.
+471: - **Footer:** secondary nav + real user menu (avatar → dropdown: Profil, Keamanan, Tampilan, Keluar). Dead links are removed, not restyled.
+472: 
+473: ### Shell — Top Bar (`AppSidebarHeader`)
+474: Sticky, h-14, opaque `background`, 1px bottom border, sticky shadow on scroll. Left: sidebar trigger (ghost icon button, 44px hit) + search. Right: tenant switcher, notifications, theme toggle, user menu. Nothing else ships a second header.
+475: 
+476: ### Shell — Mobile Header (`AppMobileHeader`)
+477: Only below `md`. Sticky 56px header: 32px near-black brand mark, page title (16px semibold, truncating), and a compact tenant pill (initial avatar + name + chevron) on the left; theme toggle, notification, and avatar (44px hit areas) on the right. No sidebar trigger and no search field — full-bleed page content owns its search affordance. Safe-area top inset respected.
+478: 
+479: ### Shell — Mobile Bottom Nav (`AppMobileNav`)
+480: Only below `md`. Fixed 72px bar on `card` with 1px top border, safe-area bottom inset. Five 44px+ destinations: Beranda, Aset, Scan, Aktivitas, Lainnya. Scan is the center action: 48px orange `accent-brand` tile with near-black ink and restrained shadow. Active tab uses `primary` text + heavier icon stroke; inactive uses `muted-foreground`. Lainnya opens the sidebar `Sheet`; when no primary tab matches the current URL it is the active tab. Content reserves bottom space equal to the bar height + safe area.
+481: 
+482: ### Search bar
+483: Opaque `card` field on 1px `border`, radius `md`, height 40px. Focus: `ring` halo, background stays opaque. Placeholder in `muted-foreground`. A `⌘K` badge ships only if the shortcut is wired.
+484: 
+485: ### Tenant switcher
+486: Outline button, `md` radius, min-height 44px, tenant name truncating at `max-w` with ellipsis. Dropdown: opaque surface, `overlay` shadow; active tenant marked with a solid `primary` dot + "Aktif" label and a `primary-muted` row tint.
+487: 
+488: ### Buttons
+489: - **Primary (near-black):** default variant — the main action in forms and dialogs. `#FFFFFF` on `primary`, radius `md`, height 40px.
+490: - **Brand (orange):** single page-level CTA only (dashboard "Kelola Aset"). `#292929` on `#FF7A45`, radius `md`; hover darkens to `#F2662D`.
+491: - **Secondary (outline):** 1px `border`, `card` fill; cancel and alternatives.
+492: - **Ghost:** toolbars and icon buttons; 44px hit target, Indonesian `aria-label`.
+493: - **Destructive:** irreversible actions only; bulk requires a confirm dialog.
+494: - Loading: spinner replaces icon, label persists, `aria-busy="true"`, width locked.
+495: 
+496: ### Inputs / Fields
+497: Opaque `card`, 1px `border`, radius `md`, height 40px. Label above, error below in `destructive` with icon, hint in `muted-foreground`. Focus: `ring` halo — never a colored glow. `aria-invalid` + `aria-describedby` wired.
+498: 
+499: ### Badges (Status / Tipe / Version)
+500: Soft rectangle (`sm` 4px), locked recipes, real text content — colour-only or `aria-label`-only badges are banned. One version badge in the sidebar header; version strings do not repeat across chrome.
+501: 
+502: ### Cards / Containers
+503: `card` white, radius `lg` (12px), 1px `border`, no resting shadow by default (border carries the edge; `shadow-card` only where a float must read). Internal padding 16px (density allows 24px on feature panels). Dashboard section headers: 14px semibold title + 12px muted description + a neutral 36px icon tile (`bg-muted`, `text-muted-foreground`).
+504: 
+505: ### Dashboard (`resources/js/pages/dashboard.tsx`)
+506: > **Digantikan (v4.0):** komposisi dashboard kini mengikuti FigCraft — lihat bagian **"Dashboard — FigCraft (v4.0, dashboard-scoped)"** di atas. Poin di bawah hanya berlaku untuk halaman non-dashboard yang memakai pola kartu/aksi v3.
+507: 
+508: - **Header:** 30px/700 "Dashboard" + 14px muted description; actions right — orange `brand` CTA "Kelola Aset" + outline "Mutasi". No hero-metric card.
+509: - **KPI strip:** five cards — Total Aset, Integritas Klasifikasi (with 1.5px progress bar), Mutasi pending, Penghapusan pending, Garansi ≤30 hari. 12px label, 30px bold `tabular-nums` value, 12px sub, 40px neutral icon tile. Mobile: horizontal scroll-snap carousel; sm 2-col; lg 3-col; xl 5-col.
+510: - **Charts row:** status donut (2/5) + "Aset per Klasifikasi" ranked list (3/5); status slices always carry label + count + percent.
+511: - **Activity + warranty:** recent activity feed with Mutasi/Disposal tabs (2/3) + warranty watch (1/3).
+512: - **Approval queue:** pending transfers/disposals with Setujui/Tolak wired to Wayfinder routes and `useCan` permission checks; disabled-with-reason when tenant null or unauthorised.
+513: - **Mobile order:** header → KPI → approval queue → charts → activity/warranty. Desktop order: header → KPI → charts → activity/warranty → approval queue.
+514: 
+515: ### Empty states
+516: Lucide icon + one honest Bahasa Indonesia sentence + a real CTA only when one exists. No mock data to decorate an empty state.
+517: 
+518: ### Toast
+519: Solid surface (no glass), semantic icon tint, `md` radius, `toast` shadow, stacked above the mobile nav, `aria-live="polite"`, max 3 visible.
+520: 
+521: ## Do's and Don'ts
+522: 
+523: ### Do:
+524: - **Do** use `primary` near-black `#292929` for default buttons, active nav, focus rings and the brand mark; **Do** reserve `accent-brand` orange `#FF7A45` for the single page CTA and restrained highlights (≤ 10% of a screen).
+525: - **Do** keep every surface opaque with a 1px `border` (`#E5E7EB` light / `#374151` dark); depth comes from the paper→surface shift + the structural shadow scale.
+526: - **Do** set active sidebar/nav state as `primary-muted` + 1px border with `primary` text; hover is a flat `accent` fill.
+527: - **Do** keep codes, barcodes, and money in Noto Sans Mono with `tabular-nums`; label copy in Bahasa Indonesia.
+528: - **Do** use dark text (`#292929`) on the orange CTA — white fails contrast.
+529: - **Do** keep exactly one header, one version badge, and honest empty states everywhere.
+530: - **Do** verify both themes and a 44px touch target before shipping any chrome element.
+531: 
+532: ### Don't:
+533: - **Don't** use glass, `backdrop-blur`, glow, or decorative gradients on chrome.
+534: - **Don't** hardcode legacy accents (`#2D82B7`, `sky-*`, `slate-*` gradients) or any hex inside components — use semantic tokens; add the token if missing.
+535: - **Don't** use Soft-UI inset shadows, hover-lift/translate, or gradients on nav items and static controls; motion is feedback only, 150–200ms.
+536: - **Don't** fill nav or widgets with mock data or dead links; an honest empty state beats a decorated lie.
+537: - **Don't** reuse status hues for decoration or the primary/accent brand for status.
+538: - **Don't** pill-shape CTAs, use emoji in chrome, or style asset codes in the UI sans.
+539: - **Don't** pair white text with the orange accent (2.6:1) — the accent's ink is near-black.
+540: 
+541: ## Perubahan arah desain (v2.1 → v3.0)
+542: 
+543: Arah visual diselaraskan dengan Stitch "Enterprise Asset Management UI" / `design.md` (Cal-style): dari indigo-violet Strope-tinged/Opname Field Desk ke near-black + orange pada neutral gray, di atas arsitektur shadcn/ui.
+544: 
+545: **Yang berubah:**
+546: - Brand `#635BFF` (indigo) → `#292929` (near-black); aksen baru `#FF7A45` (orange) untuk CTA utama; latar `#F6F9FC` → `#F9FAFB`; surface tetap `#FFFFFF`.
+547: - UI face Public Sans → Inter Variable (self-hosted via `@fontsource-variable/inter`); Noto Sans Mono tetap untuk kode/nilai.
+548: - Status recipes dipetakan ulang ke keluarga warna Stitch (green/blue/amber/violet/red) dengan makna LOCKED yang sama.
+549: - Shadow card/hover/overlay/toast memakai skala Stitch (sm 0 1px 2px, md 0 4px 12px, lg 0 8px 24px).
+550: - Nav sidebar: 36px baris, radius-md, tanpa gradient/glow/hover-lift; item aktif = tint abu + border, bukan blok filled.
+551: - Dashboard: masthead hero-metric diganti header halaman + lima kartu KPI; chart donut 2/5 + peringkat 3/5; urutan mobile/desktop dipertahankan berbasis prioritas.
+552: - Radius token: `sm` 4 / `md` 8 / `lg` 12 / `full` 9999; `--radius` dasar 8px.
+553: 
+554: **Yang dipertahankan:**
+555: - Mode Operate, copy Bahasa Indonesia, resep status LOCKED (makna tidak berubah), mono + `tabular-nums`, empty state jujur, print-safe dashboard.
+556: - Struktur shell (sidebar kiri + satu top bar), token semantik shadcn, konvensi aksesibilitas, tenant switcher, dark mode, permission checks.
+557: - Tidak ada data palsu; `asset_by_type`/`asset_by_location` tidak dirender ulang sebagai ValueLedger (sesuai keputusan v2.1).
+558: 
+559: Alasan: menyelaraskan shell & dashboard dengan sistem desain Stitch yang bersih, terpercaya, dan berlapis — tanpa mengorbankan kejelasan data maupun fungsi yang sudah berjalan.
+560: 
+561: ## Data Aset & Detail Aset — FigCraft (v4.2)
+562: 
+563: **Scope.** `resources/js/pages/assets/Browse.tsx` + `resources/js/pages/assets/components/*` (komponen `figma-tokens.ts`, `asset-population-summary.tsx`, `asset-advanced-filter-panel.tsx`, `asset-classification-explorer.tsx`, `asset-inventory-bar.tsx`, `asset-bento-card.tsx`, `asset-group-heading.tsx`, `asset-pagination-footer.tsx`, `asset-filter-sheet.tsx`, `asset-mobile-inventaris.tsx`, `asset-selection-dialogs.tsx`), ditambah modul Stock Opname (`app/Models/StockOpname*`, `app/Enums/StockOpname*`, `StockOpnameController`, migrasi `create_stock_opnames_table`).
+564: 
+565: Frame acuan: `573` Asset Data Grid & Advanced Filter Desktop (1440), `1556` Data Aset Mobile (390), `1955` Detail Aset Desktop (1280), `2457` Detail Aset Mobile (390) — ringkasannya di `planning/asset-figcraft-ready-for-dev.md`.
+566: 
+567: - **Ringkasan populasi:** 4 kartu (Total Unit Terdaftar teal, Aktiva Tetap indigo, Peralatan Operasional sky, Unit Tersaring violet) — radius 10, nilai 26/32/36px Plus Jakarta Sans, satuan 13px, tombol info 15px dengan tooltip.
+568: - **Panel filter lanjutan:** judul 15/600 + badge "Semua Kriteria"; aksi Reset / Cetak Label Massal / Impor Spreadsheet / Ekspor XLSX & PDF (tombol 36px radius 8 bertinta sesuai warna aksi); grid 8 kontrol 4 kolom (label 13/600 + info 14px + field 44px radius 13).
+569: - **Preset cepat:** chip pill radius penuh 24px — Semua Unit, Rusak Berat / Perbaikan, Sedang Dipinjam, Aktiva Tetap. Angka chip dihitung dengan predikat yang sama dengan hasil filter (`presetCounts` di `AssetController@browse`), jadi tidak ada angka yang menyesatkan.
+570: - **Inventaris bertab:** tab "Tampilan Bento Grid" / "Tampilan Tabel"; kiri penjelajah klasifikasi (label "HIERARKI KLASIFIKASI" 11/600, baris root + grup berikon folder, anak indent, jumlah per node); kanan inventaris dikelompokkan per klasifikasi (judul 16/600 + badge "N Unit (x %)" + meta klaster).
+571: - **Kartu aset:** radius 10, `bg-fc-panel`, border `fc-border`, padding 16; checkbox, kode 13/600 `fc-indigo-ink`, badge tipe, nama, spesifikasi, lokasi + PIC, badge status/kondisi, tombol Detail.
+572: - **Bulk actions:** Cetak Label Terpilih (route label dengan `ids`), Ajukan Mutasi (`POST assets/bulk-transfer` — satu permohonan per aset), Tandai Opname (membuat sesi Stock Opname).
+573: - **Mobile:** judul 18/600 + CTA Tambah 34px, kartu ringkasan 2 kolom, search + tombol Filter (sheet), chip klasifikasi horizontal, tab mode tampilan di track `fc-track`, daftar kartu penuh, footer paginasi.
+574: - **Detail Aset** (frame `1955`/`2457`) belum diimplementasikan pada iterasi ini.
+575: 
+576: ---
+577: 
+578: ## Perubahan arah desain (v3.0 → v4.0/v4.1)
+579: 
+580: Dashboard dan shell dipindahkan ke dunia visual FigCraft (file `opti-asset.figcraft`, frame `id:2` desktop & `id:1348` mobile) karena hasil implementasi v3 tidak lagi cocok dengan desain yang sudah disetujui.
+581: 
+582: **Yang berubah (dashboard):**
+583: - Palet: near-black `#292929` + oranye `#FF7A45` → indigo `#4F46E5` + tint teal/sky/amber/violet/red/green (`--fc-*`).
+584: - Tipografi: Inter 30px display → Plus Jakarta Sans 24px judul, 26/32px nilai KPI, skala meta 11–13px.
+585: - Komposisi: 5 KPI + donut + activity feed → banner 4 langkah, 4 KPI, 3 kartu ringkasan (siklus hidup/kondisi/klasifikasi), tindak lanjut bertab 8+4, prioritas mobile.
+586: - Komponen baru: `kpi-card`, `summary-cards`, `follow-up-card`, `opname-summary`, `priority-list`; 13 komponen dashboard v3 dihapus.
+587: - Persentase legenda memakai *largest remainder*; segmen nol tidak dirender; dark mode memakai varian `-ink` + `text-fc-canvas` di atas indigo terang.
+588: 
+589: **Yang berubah (shell, v4.1):**
+590: - Sidebar 260px: brand tile indigo + wordmark, kartu tenant tint indigo berlabel "Organisasi Aktif", label grup berwarna, item 38px dengan ikon berwarna, kartu bawah 42px.
+591: - Header desktop 72px: logo indigo (bukan near-black), pencarian gaya FigCraft, CTA "Scan Aset" indigo (bukan oranye), theme toggle pill amber.
+592: - Header mobile 60px dengan pill tenant; bottom nav 68px dengan label berwarna dan Scan sebagai lingkaran indigo 48px.
+593: - Konten menempel ke sidebar (inset/margin shadcn dihapus).
+594: 
+595: **Yang dipertahankan:** struktur sidebar + satu top bar, tenant switcher, permission checks, konvensi copy Bahasa Indonesia, status LOCKED, empty state jujur, print-safe, dan dark mode.
+596: 
+597: **Catatan lingkup:** halaman konten non-dashboard (tabel, form, settings) masih memakai komponen v3 (near-black + oranye) sampai halaman tersebut dimigrasikan. Shell dan dashboard sudah konsisten dengan FigCraft.
+598: 

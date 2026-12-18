@@ -748,7 +748,15 @@ class AssetController extends Controller
 
         $asset = $query->first();
         if ($asset === null) {
-            return response()->json(['message' => 'Aset tidak ditemukan.'], 404);
+            // Satu pesan untuk dua sebab (kode benar-benar tak ada vs aset di
+            // departemen lain). Sengaja TIDAK membedakan keduanya: mengonfirmasi
+            // keberadaan aset di luar departemen user akan membocorkan data
+            // antar department. Pesan ini tetap memberi jalan keluar (periksa
+            // tag fisik / hubungi asset-staff) supaya petugas opname tidak
+            // menyimpulkan datanya salah (kritik desain 2026-12-17).
+            return response()->json([
+                'message' => 'Kode tidak cocok dengan aset mana pun yang dapat Anda akses. Periksa kembali kode pada tag fisik, atau hubungi asset-staff bila unit berasal dari departemen lain.',
+            ], 404);
         }
 
         return response()->json(['asset' => $asset]);

@@ -1,0 +1,26 @@
+1. id=4012 | Opti-Asset — Asset Data Grid & Advanced Filter Desktop | 1440x1786 @ (-1025,-3415) | children=2
+2. id=4787 | Opti-Asset — Dashboard Desktop (1440px) | 1440x1287 @ (447,-3415) | children=2
+3. id=5358 | Opti-Asset — Detail Aset & Riwayat Siklus Desktop (1440px) | 1280x1462 @ (1919,-3415) | children=2
+4. id=5860 | Opti-Asset — Scan Barcode Desktop (1440px) | 1280x1024 @ (3231,-3415) | children=2
+5. id=6205 | Opti-Asset — Klasifikasi & Master Item Desktop (1440px) | 1280x1254 @ (4543,-3415) | children=2
+6. id=6633 | Opti-Asset — Master Item Aset Desktop (1440px) | 1280x1037 @ (5855,-3415) | children=2
+7. id=6976 | Opti-Asset — Mutasi Aset Desktop (1440px) | 1280x1024 @ (7167,-3415) | children=2
+8. id=7275 | Opti-Asset — Detail Mutasi Aset Desktop (1440px) | 1280x1311 @ (8479,-3415) | children=2
+9. id=7710 | Opti-Asset — Buat Mutasi Aset Desktop (1440px) | 1280x1380 @ (9791,-3415) | children=2
+10. id=8146 | Opti-Asset — Edit Mutasi Aset Desktop (1440px) | 1280x1500 @ (11103,-3415) | children=2
+11. id=8600 | Opti-Asset — Penghapusan Aset Desktop (1440px) | 1280x1024 @ (12415,-3415) | children=2
+12. id=8848 | Opti-Asset — Detail Penghapusan Aset Desktop (1440px) | 1280x1024 @ (13727,-3415) | children=2
+13. id=9159 | Opti-Asset — Buat Penghapusan Aset Desktop (1440px) | 1280x1024 @ (15039,-3415) | children=2
+14. id=9449 | Opti-Asset — Dashboard Mobile (390px) | 390x1190 @ (-1025,-63) | children=2
+15. id=9657 | Opti-Asset — Data Aset Mobile (390px) | 390x1754 @ (-603,-63) | children=2
+16. id=10056 | Opti-Asset — Detail Aset Mobile (390px) | 390x1958 @ (-181,-63) | children=2
+17. id=10406 | Opti-Asset — Scan Barcode Mobile (390px) | 390x986 @ (241,-63) | children=2
+18. id=10590 | Opti-Asset — Klasifikasi & Master Item Mobile (390px) | 390x1484 @ (663,-63) | children=2
+19. id=10837 | Opti-Asset — Master Item Aset Mobile (390px) | 390x996 @ (1085,-63) | children=2
+20. id=11005 | Opti-Asset — Mutasi Aset Mobile (390px) | 390x1069 @ (1507,-63) | children=2
+21. id=11173 | Opti-Asset — Detail Mutasi Aset Mobile (390px) | 390x1581 @ (1929,-63) | children=2
+22. id=11387 | Opti-Asset — Buat Mutasi Aset Mobile (390px) | 390x1110 @ (2351,-63) | children=2
+23. id=11548 | Opti-Asset — Edit Mutasi Aset Mobile (390px) | 390x1362 @ (2773,-63) | children=2
+24. id=11731 | Opti-Asset — Penghapusan Aset Mobile (390px) | 390x884 @ (3195,-63) | children=2
+25. id=11880 | Opti-Asset — Detail Penghapusan Aset Mobile (390px) | 390x924 @ (3617,-63) | children=2
+26. id=11985 | Opti-Asset — Buat Penghapusan Aset Mobile (390px) | 390x884 @ (4039,-63) | children=2

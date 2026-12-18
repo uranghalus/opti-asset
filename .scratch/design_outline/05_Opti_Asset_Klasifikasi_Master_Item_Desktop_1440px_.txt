@@ -1,0 +1,215 @@
+▸ "Opti-Asset — Klasifikasi & Master Item Desktop (1440px)" 1280x1254 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1254 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x536
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link" 227x38
+        » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+      » "MASTER & AUDIT"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Link - ACTIVE: Klasifikasi & Item" 227x38 rgb(124,58,237)
+        » "Klasifikasi & Item"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Laporan & Ekspor"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Audit Trail"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(235,245,255)
+        ▸ "Link" 138x16
+          » "Panduan Taksonomi"  (12/Medium) rgb(3,83,136)
+  ▸ "MAIN COLUMN" 1020x1254
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x123 rgb(255,255,255)
+      ▸ "Heading 1" 549x28
+        » "Klasifikasi Aset & Master Item"  (22/Semi Bold) rgb(37,34,30)
+      » "Hierarki 4 tingkat (Group › Category › Cluster › Sub-cluster) & manajemen item terhubung"  (13/Regular) rgb(107,103,98)
+      ▸ "Button" 163x34 rgb(124,58,237)
+        » "Tambah Klasifikasi"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button" 126x34 rgb(79,70,229)
+        » "Tambah Item"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x1131
+      ▸ "Section - Ringkasan Taksonomi Klasifikasi" 972x82
+        ▸ "Background+Border+Shadow" 231x82 rgb(243,238,255)
+          » "Group Utama"  (12/Medium) rgb(91,33,182)
+          » "4 Group"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(235,245,255)
+          » "Category & Cluster"  (12/Medium) rgb(3,83,136)
+          » "28 Node"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(230,247,245)
+          » "Master Item (FR-03)"  (12/Medium) rgb(15,107,98)
+          » "64 Item"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(237,246,238)
+          » "Unit Terklasifikasi"  (12/Medium) rgb(46,111,64)
+          » "1.284 (98%)"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "2-COLUMN WORKSPACE: LEFT (4-LEVEL EXPLORER TREE) + RIGHT (SELECTED NODE & MASTER ITEMS)" 972x977
+        ▸ "Section - Pohon Klasifikasi 4 Tingkat" 391x492 rgb(249,247,246)
+          ▸ "Heading 2" 136x22
+            » "Struktur Klasifikasi"  (16/Semi Bold) rgb(37,34,30)
+          » "4 Tingkat"  (11/Semi Bold) rgb(91,33,182)
+          ▸ "Search Classification Tree" 341x36
+            ▸ "Input - Cari klasifikasi" 341x36 rgb(255,255,255)
+              » "Cari Group, Category, Cluster..."  (13/Regular) rgb(107,103,98)
+          ▸ "Explorer Tree Hierarchy" 341x352
+            ▸ "GROUP 1: Elektronik & IT (Expanded)" 341x220
+              ▸ "Button" 341x40 rgb(255,255,255)
+                » "Elektronik & IT"  (13/Semi Bold) rgb(37,34,30)
+                » "GRP"  (11/Semi Bold) rgb(3,83,136)
+                » "512"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "CATEGORY 1.1: Perangkat Komputasi (Expanded):margin" 341x176
+                ▸ "CATEGORY 1.1: Perangkat Komputasi (Expanded)" 329x176
+                  ▸ "Button" 312x32 rgb(255,255,255)
+                    » "Perangkat Komputasi"  (13/Regular) rgb(37,34,30)
+                    » "CAT"  (11/Semi Bold) rgb(55,48,163)
+                    » "320"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "CLUSTER 1.1.1: Laptop & Workstation:margin" 312x104
+                    ▸ "CLUSTER 1.1.1: Laptop & Workstation" 304x104
+                      ▸ "Button" 287x32 rgb(243,238,255)
+                        » "Laptop & Workstation"  (13/Semi Bold) rgb(91,33,182)
+                        » "CLS"  (11/Semi Bold) rgb(91,33,182)
+                        » "186"  (11/Semi Bold) rgb(91,33,182)
+                      ▸ "SUB-CLUSTER 1.1.1.1:margin" 287x68
+                        ▸ "SUB-CLUSTER 1.1.1.1" 279x68
+                          ▸ "Button" 262x32 rgb(255,255,255)
+                            » "Ultrabook Desain"  (12/Medium) rgb(37,34,30)
+                            » "SUB · 94"  (11/Semi Bold) rgb(15,107,98)
+                          ▸ "Button" 262x32 rgb(255,255,255)
+                            » "Server & Rak"  (12/Medium) rgb(37,34,30)
+                            » "SUB · 92"  (11/Semi Bold) rgb(15,107,98)
+                  ▸ "Button - CATEGORY 1.2: Perangkat Presentasi" 312x32 rgb(255,255,255)
+                    » "Perangkat Presentasi"  (13/Regular) rgb(37,34,30)
+                    » "CAT"  (11/Semi Bold) rgb(55,48,163)
+                    » "192"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Button - GROUP 2: Mesin & Utilitas" 341x40 rgb(255,255,255)
+              » "Mesin & Utilitas"  (13/Semi Bold) rgb(37,34,30)
+              » "GRP"  (11/Semi Bold) rgb(15,107,98)
+              » "214"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Button - GROUP 3: Kendaraan" 341x40 rgb(255,255,255)
+              » "Kendaraan Operasional"  (13/Semi Bold) rgb(37,34,30)
+              » "GRP"  (11/Semi Bold) rgb(91,33,182)
+              » "140"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Button - GROUP 4: Furnitur" 341x40 rgb(255,255,255)
+              » "Furnitur & Interior"  (13/Semi Bold) rgb(37,34,30)
+              » "GRP"  (11/Semi Bold) rgb(138,83,0)
+              » "418"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "RIGHT COLUMN (7 cols): SELECTED CLASSIFICATION DETAILS + MASTER ITEM CRUD (FR-03)" 557x977
+          ▸ "Section - Detail Klasifikasi Terpilih" 557x198 rgb(249,247,246)
+            » "Cluster"  (11/Semi Bold) rgb(91,33,182)
+            » "CLS-01-A1"  (11/Semi Bold) rgb(55,48,163)
+            » "186 Unit"  (11/Semi Bold) rgb(46,111,64)
+            ▸ "Heading 2" 447x22
+              » "Elektronik & IT › Perangkat Komputasi › Laptop & Workstation"  (16/Semi Bold) rgb(37,34,30)
+            ▸ "Button" 76x26 rgb(255,255,255)
+              » "Ubah"  (12/Medium) rgb(37,34,30)
+            ▸ "Button" 100x26 rgb(243,238,255)
+              » "Sub-level"  (12/Medium) rgb(91,33,182)
+            ▸ "Button - Hapus Klasifikasi" 33x25 rgb(253,240,238)
+            ▸ "FR-13.1 Independence Callout" 507x50 rgb(235,245,255)
+              » "Sesuai FR-13.1, Tipe Aset (Aktiva Tetap / Peralatan) dikelola independen dari / hierarki klasifikasi ini."  (12/Medium) rgb(3,83,136)
+          ▸ "Section - Daftar Master Item Aset" 557x755 rgb(249,247,246)
+            ▸ "Heading 2" 372x22
+              » "Master Item Aset (FR-03)"  (16/Semi Bold) rgb(37,34,30)
+            » "Katalog standar item & merek/tipe yang terhubung ke klasifikasi"  (12/Medium) rgb(107,103,98)
+            ▸ "Button" 62x22 rgb(255,255,255)
+              » "Semua"  (11/Semi Bold) rgb(37,34,30)
+            ▸ "Button" 94x22
+              » "Aktiva Tetap"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Button" 77x22
+              » "Peralatan"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Background+Border" 507x609 rgb(255,255,255)
+              ▸ "Table" 505x607
+                ▸ "Header → Row" 505x54 rgb(249,247,246)
+                  ▸ "Cell" 105x53
+                    » "KODE ITEM"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Cell" 122x52
+                    » "NAMA ITEM & / MEREK"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Cell" 111x53
+                    » "KLASIFIKASI"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Cell" 89x53
+                    » "POPULASI"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Cell" 77x53
+                    » "AKSI"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Body" 505x555
+                  ▸ "Row" 505x89
+                    ▸ "Data" 105x89
+                      » "ITM-IT-01"  (12/Medium) rgb(55,48,163)
+                    ▸ "Data" 106x64
+                      » "MacBook Pro / 14" M3 Pro"  (13/Semi Bold) rgb(37,34,30)
+                      » "Merek: Apple · / Tipe: Peralatan"  (11/Semi Bold) rgb(107,103,98)
+                    ▸ "Data" 127x89
+                      » "Ultrabook / Desain"  (12/Medium) rgb(37,34,30)
+                    ▸ "Data" 89x89
+                      » "48 Unit"  (13/Semi Bold) rgb(37,34,30)
+                    ▸ "Data" 77x89
+                      ▸ "Button" 45x22 rgb(242,239,237)
+                        » "Ubah"  (11/Semi Bold) rgb(37,34,30)
+                  ▸ "Row" 505x122
+                    ▸ "Data" 105x121
+                      » "ITM-IT-02"  (12/Medium) rgb(55,48,163)
+                    ▸ "Data" 106x96
+                      » "Server Rack / PowerEdge / R750"  (13/Semi Bold) rgb(37,34,30)
+                      » "Merek: Dell · / Tipe: Aktiva / Tetap"  (11/Semi Bold) rgb(107,103,98)
+                    ▸ "Data" 127x121
+                      » "Server & Rak"  (12/Medium) rgb(37,34,30)
+                    ▸ "Data" 89x121
+                      » "16 Unit"  (13/Semi Bold) rgb(37,34,30)
+                    ▸ "Data" 77x121
+                      ▸ "Button" 45x22 rgb(242,239,237)
+                        » "Ubah"  (11/Semi Bold) rgb(37,34,30)
+                  ▸ "Row" 505x122
+                    ▸ "Data" 105x121
+                      » "ITM-MS-01"  (12/Medium) rgb(55,48,163)
+                    ▸ "Data" 106x96
+                      » "Genset / Perkins 150 / kVA"  (13/Semi Bold) rgb(37,34,30)
+                      » "Merek: Perkins / · Tipe: Aktiva / Tetap"  (11/Semi Bold) rgb(107,103,98)
+                    ▸ "Data" 127x121
+                      » "Mesin & / Utilitas"  (12/Medium) rgb(37,34,30)
+                    ▸ "Data" 89x121
+                      » "12 Unit"  (13/Semi Bold) rgb(37,34,30)
+                    ▸ "Data" 77x121
+                      ▸ "Button" 45x22 rgb(242,239,237)
+                        » "Ubah"  (11/Semi Bold) rgb(37,34,30)
+                  ▸ "Row" 505x104
+                    ▸ "Data" 105x103
+                      » "ITM-KD-01"  (12/Medium) rgb(55,48,163)
+                    ▸ "Data" 106x78
+                      » "Toyota Hilux / Double Cab"  (13/Semi Bold) rgb(37,34,30)
+                      » "Merek: Toyota · / Tipe: Aktiva / Tetap"  (11/Semi Bold) rgb(107,103,98)
+                    ▸ "Data" 127x103
+                      » "Kendaraan / Operasional"  (12/Medium) rgb(37,34,30)
+                    ▸ "Data" 89x103
+                      » "24 Unit"  (13/Semi Bold) rgb(37,34,30)
+                    ▸ "Data" 77x103
+                      ▸ "Button" 45x22 rgb(242,239,237)
+                        » "Ubah"  (11/Semi Bold) rgb(37,34,30)
+                  ▸ "Row" 505x122
+                    ▸ "Data" 105x121
+                      » "ITM-FR-01"  (12/Medium) rgb(55,48,163)
+                    ▸ "Data" 106x96
+                      » "Meja Kerja / Ergonomis / Set"  (13/Semi Bold) rgb(37,34,30)
+                      » "Merek: Herman / Miller · Tipe: / Peralatan"  (11/Semi Bold) rgb(107,103,98)
+                    ▸ "Data" 127x121
+                      » "Furnitur & / Interior"  (12/Medium) rgb(37,34,30)
+                    ▸ "Data" 89x121
+                      » "140 Unit"  (13/Semi Bold) rgb(37,34,30)
+                    ▸ "Data" 77x121
+                      ▸ "Button" 45x22 rgb(242,239,237)
+                        » "Ubah"  (11/Semi Bold) rgb(37,34,30)

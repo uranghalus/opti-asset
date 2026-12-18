@@ -1,0 +1,134 @@
+▸ "Opti-Asset — Klasifikasi & Master Item Mobile (390px)" 390x1484 rgb(255,255,255)
+  ▸ "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Button" 162x28 rgb(238,242,255)
+      » "PT Tata Optima"  (13/Semi Bold) rgb(55,48,163)
+    ▸ "Button - Buka Dokumentasi" 32x32 rgb(235,245,255)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+    ▸ "Button - Profil Admin Aset" 32x32 rgb(79,70,229)
+      » "AA"  (12/Medium) rgb(255,255,255)
+  ▸ "Main - SCROLLABLE SINGLE-COLUMN CONTENT" 390x1424
+    ▸ "Page Title & Quick Add Buttons" 358x84
+      ▸ "Heading 1" 358x24
+        » "Klasifikasi & Master Item"  (18/Semi Bold) rgb(37,34,30)
+      » "Hierarki 4 tingkat & katalog item (FR-02 / FR-03)"  (12/Medium) rgb(107,103,98)
+      ▸ "Button" 175x32 rgb(124,58,237)
+        » "+ Klasifikasi"  (12/Medium) rgb(255,255,255)
+      ▸ "Button" 175x32 rgb(79,70,229)
+        » "+ Master Item"  (12/Medium) rgb(255,255,255)
+    ▸ "Section - Ringkasan Taksonomi" 358x164
+      ▸ "Background+Border+Shadow" 175x78 rgb(243,238,255)
+        » "Group Utama"  (12/Medium) rgb(91,33,182)
+        ▸ "Paragraph" 149x32
+          » "4"  (28/Bold) rgb(37,34,30)
+          » "Group"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Background+Border+Shadow" 175x78 rgb(235,245,255)
+        » "Node Klasifikasi"  (12/Medium) rgb(3,83,136)
+        ▸ "Paragraph" 149x32
+          » "28"  (28/Bold) rgb(37,34,30)
+          » "Node"  (11/Semi Bold) rgb(3,83,136)
+      ▸ "Background+Border+Shadow" 175x78 rgb(230,247,245)
+        » "Master Item"  (12/Medium) rgb(15,107,98)
+        ▸ "Paragraph" 149x32
+          » "64"  (28/Bold) rgb(37,34,30)
+          » "Item"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Background+Border+Shadow" 175x78 rgb(237,246,238)
+        » "Terklasifikasi"  (12/Medium) rgb(46,111,64)
+        ▸ "Paragraph" 149x32
+          » "98%"  (28/Bold) rgb(37,34,30)
+          » "1.284 Unit"  (11/Semi Bold) rgb(46,111,64)
+    ▸ "Section - Struktur Klasifikasi 4 Tingkat" 358x348 rgb(249,247,246)
+      ▸ "Heading 2" 136x22
+        » "Struktur Klasifikasi"  (16/Semi Bold) rgb(37,34,30)
+      » "4 Tingkat"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Button - Group 1" 324x40 rgb(255,255,255)
+        » "Elektronik & IT"  (13/Semi Bold) rgb(37,34,30)
+        » "GRP · 512"  (11/Semi Bold) rgb(3,83,136)
+      ▸ "Category 1.1:margin" 324x104
+        ▸ "Category 1.1" 316x104
+          ▸ "Button" 303x32 rgb(255,255,255)
+            » "Perangkat Komputasi"  (13/Regular) rgb(37,34,30)
+            » "CAT · 320"  (11/Semi Bold) rgb(55,48,163)
+          ▸ "Cluster 1.1.1:margin" 303x68
+            ▸ "Cluster 1.1.1" 295x68
+              ▸ "Button" 282x32 rgb(243,238,255)
+                » "Laptop & Workstation"  (13/Semi Bold) rgb(91,33,182)
+                » "CLS · 186"  (11/Semi Bold) rgb(91,33,182)
+              ▸ "Sub-cluster:margin" 282x32
+                ▸ "Sub-cluster" 274x32
+                  ▸ "Button" 261x32 rgb(255,255,255)
+                    » "↳ Ultrabook Desain"  (12/Medium) rgb(37,34,30)
+                    » "SUB · 94"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Button - Other Groups" 324x40 rgb(255,255,255)
+        » "Mesin & Utilitas"  (13/Semi Bold) rgb(37,34,30)
+        » "GRP · 214"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Button" 324x40 rgb(255,255,255)
+        » "Kendaraan Operasional"  (13/Semi Bold) rgb(37,34,30)
+        » "GRP · 140"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Button" 324x40 rgb(255,255,255)
+        » "Furnitur & Interior"  (13/Semi Bold) rgb(37,34,30)
+        » "GRP · 418"  (11/Semi Bold) rgb(138,83,0)
+    ▸ "Section - Detail Klasifikasi Terpilih" 358x206 rgb(249,247,246)
+      » "Cluster"  (11/Semi Bold) rgb(91,33,182)
+      » "CLS-01-A1"  (11/Semi Bold) rgb(55,48,163)
+      » "186 Unit"  (11/Semi Bold) rgb(46,111,64)
+      ▸ "Heading 2" 324x44
+        » "Elektronik & IT › Perangkat Komputasi › / Laptop & Workstation"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 105x24 rgb(255,255,255)
+        » "Ubah"  (11/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 105x24 rgb(243,238,255)
+        » "+ Sub-level"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Button" 105x24 rgb(253,240,238)
+        » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+      ▸ "Background+Border" 324x46 rgb(235,245,255)
+        ▸ "Margin" 16x18
+        » "FR-13.1: Tipe Aset (Aktiva Tetap / Peralatan) / terpisah dari hierarki klasifikasi."  (11/Semi Bold) rgb(3,83,136)
+    ▸ "Section - Master Item Aset" 358x454 rgb(249,247,246)
+      ▸ "Heading 2" 324x22
+        » "Master Item (FR-03)"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 103x22 rgb(255,255,255)
+        » "Semua"  (11/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 103x22
+        » "Aktiva Tetap"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Button" 103x22
+        » "Peralatan"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Article" 324x80 rgb(255,255,255)
+        » "ITM-IT-01 · Peralatan"  (11/Semi Bold) rgb(55,48,163)
+        » "MacBook Pro 14" M3 Pro"  (13/Semi Bold) rgb(37,34,30)
+        » "Apple · Ultrabook Desain"  (11/Semi Bold) rgb(107,103,98)
+        » "48 Unit"  (11/Semi Bold) rgb(15,107,98)
+        ▸ "Button" 29x14
+          » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Article" 324x80 rgb(255,255,255)
+        » "ITM-IT-02 · Aktiva Tetap"  (11/Semi Bold) rgb(55,48,163)
+        » "Server Rack PowerEdge R750"  (13/Semi Bold) rgb(37,34,30)
+        » "Dell · Server & Rak"  (11/Semi Bold) rgb(107,103,98)
+        » "16 Unit"  (11/Semi Bold) rgb(3,83,136)
+        ▸ "Button" 29x14
+          » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Article" 324x80 rgb(255,255,255)
+        » "ITM-MS-01 · Aktiva Tetap"  (11/Semi Bold) rgb(55,48,163)
+        » "Genset Perkins 150 kVA"  (13/Semi Bold) rgb(37,34,30)
+        » "Perkins · Mesin & Utilitas"  (11/Semi Bold) rgb(107,103,98)
+        » "12 Unit"  (11/Semi Bold) rgb(15,107,98)
+        ▸ "Button" 29x14
+          » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Article" 324x80 rgb(255,255,255)
+        » "ITM-KD-01 · Aktiva Tetap"  (11/Semi Bold) rgb(55,48,163)
+        » "Toyota Hilux Double Cab"  (13/Semi Bold) rgb(37,34,30)
+        » "Toyota · Kendaraan"  (11/Semi Bold) rgb(107,103,98)
+        » "24 Unit"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "Button" 29x14
+          » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 47x38
+      » "Opname"  (11/Semi Bold) rgb(46,111,64)
+    ▸ "Link - ACTIVE: Menu (Master & Audit)" 31x38
+      » "Menu"  (11/Semi Bold) rgb(124,58,237)

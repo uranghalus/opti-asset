@@ -1,0 +1,233 @@
+▸ "Opti-Asset — Buat Mutasi Aset Desktop (1440px)" 1280x1380 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1380 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x366
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link - ACTIVE: Mutasi Aset" 227x38 rgb(3,83,136)
+        » "Mutasi Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(235,245,255)
+        ▸ "Link" 179x16
+          » "SOP Mutasi & Serah Terima"  (12/Medium) rgb(3,83,136)
+  ▸ "MAIN COLUMN" 1020x1380
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x124 rgb(255,255,255)
+      ▸ "Link" 66x14
+        » "Mutasi Aset"  (11/Semi Bold) rgb(107,103,98)
+      » "›"  (11/Semi Bold) rgb(107,103,98)
+      » "Buat Pengajuan Baru"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Heading 1" 278x28
+        » "Buat Pengajuan Mutasi Aset"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "Link" 157x36 rgb(249,247,246)
+        » "Kembali ke Daftar"  (13/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE" 1020x1308
+      ▸ "2-COLUMN CREATE FORM WORKSPACE" 972x1260
+        ▸ "LEFT COLUMN (7 cols): FORM SECTIONS" 557x1295
+          ▸ "Section - Informasi Umum Mutasi" 557x470 rgb(249,247,246)
+            ▸ "Heading 2" 372x22
+              » "1. Alur & Informasi Pengajuan"  (16/Semi Bold) rgb(37,34,30)
+            » "Pilih skema perpindahan aset dan lengkapi detail rencana relokasi."  (11/Semi Bold) rgb(107,103,98)
+            » "Draft: MUT-2026-094"  (11/Semi Bold) rgb(55,48,163)
+            ▸ "Flow Selector" 507x98
+              » "Skema Alur Mutasi"  (13/Semi Bold) rgb(37,34,30)
+              ▸ "Button" 248x76 rgb(238,242,255)
+                » "Antar Unit Bisnis"  (13/Semi Bold) rgb(55,48,163)
+                » "Relokasi lintas entitas atau / cabang operasional."  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Button" 248x76 rgb(255,255,255)
+                » "Antar Departemen"  (13/Semi Bold) rgb(37,34,30)
+                » "Perpindahan divisi dalam satu / entitas yang sama."  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Label" 507x18
+              » "Judul Pengajuan Mutasi"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 507x36 rgb(255,255,255)
+              » "Relokasi Armada Operasional ke Cabang Cikarang"  (13/Regular) rgb(37,34,30)
+            ▸ "Label" 161x18
+              » "Sifat Mutasi"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 161x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Relokasi Permanen"  (13/Regular) rgb(37,34,30)
+            ▸ "Label" 161x18
+              » "Target Serah Terima"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 161x36 rgb(255,255,255)
+              ▸ "Paragraph" 83x18
+                » "12"  (13/Regular) rgb(37,34,30)
+                » "/"  (13/Regular) rgb(37,34,30)
+                » "10"  (13/Regular) rgb(37,34,30)
+                » "/"  (13/Regular) rgb(37,34,30)
+                » "2026"  (13/Regular) rgb(37,34,30)
+              ▸ "Button menu" 17x17
+                ▸ "image" 13x12
+            ▸ "Label" 161x18
+              » "Prioritas"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 161x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Operasional Proyek Q1"  (13/Regular) rgb(37,34,30)
+            ▸ "Label" 507x18
+              » "Catatan & Alasan Operasional"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Textarea" 507x54 rgb(255,255,255)
+              » "Relokasi armada operasional beserta perangkat GPS dan tool kit untuk  / mendukung pengiriman proyek logistik cabang Cikarang kuartal pertama."  (13/Regular) rgb(37,34,30)
+          ▸ "Section - Rute Asal dan Tujuan" 557x336 rgb(249,247,246)
+            ▸ "Heading 2" 503x22
+              » "2. Lokasi Asal, Tujuan & PIC Serah Terima"  (16/Semi Bold) rgb(37,34,30)
+            » "Tetapkan entitas, titik lokasi, dan penanggung jawab dari masing-masing pihak (FR-06.8)."  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Origin" 246x230 rgb(255,255,255)
+              » "ASAL (PENYERAH)"  (11/Semi Bold) rgb(3,83,136)
+              ▸ "Label" 212x14
+                » "Unit Bisnis / Entitas Asal"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "PT Tata Optima Property"  (13/Regular) rgb(37,34,30)
+              ▸ "Label" 212x14
+                » "Divisi & Titik Lokasi Asal"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "Operasional Fleet · Pool Pusat Jakarta"  (13/Regular) rgb(37,34,30)
+              ▸ "Label" 212x14
+                » "PIC Penyerah"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "Fajar Nugroho (Koordinator Armada)"  (13/Regular) rgb(37,34,30)
+            ▸ "Destination" 246x230 rgb(255,255,255)
+              » "TUJUAN (PENERIMA)"  (11/Semi Bold) rgb(55,48,163)
+              ▸ "Label" 212x14
+                » "Unit Bisnis / Entitas Tujuan"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "PT Tata Optima Logistik"  (13/Regular) rgb(37,34,30)
+              ▸ "Label" 212x14
+                » "Divisi & Titik Lokasi Tujuan"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "Distribusi Regional · Gudang B Cikarang"  (13/Regular) rgb(37,34,30)
+              ▸ "Label" 212x14
+                » "PIC Penerima"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Options" 212x28 rgb(249,247,246)
+                ▸ "image" 20x20
+                » "Slamet Riyadi (Kepala Gudang Logistik)"  (13/Regular) rgb(37,34,30)
+          ▸ "Section - Pilih Unit Aset" 557x441 rgb(249,247,246)
+            ▸ "Heading 2" 359x22
+              » "3. Daftar Unit Aset Dimutasi"  (16/Semi Bold) rgb(37,34,30)
+            » "Tambahkan unit melalui kode aset atau pemindaian QR/barcode."  (11/Semi Bold) rgb(107,103,98)
+            » "3 Unit Dipilih"  (11/Semi Bold) rgb(15,107,98)
+            ▸ "Input" 375x36 rgb(255,255,255)
+              » "Cari kode aset, nomor seri, atau pindai QR..."  (13/Regular) rgb(107,114,128)
+            ▸ "Button" 124x34 rgb(79,70,229)
+              » "Tambah Unit"  (13/Semi Bold) rgb(255,255,255)
+            ▸ "Table" 555x277
+              ▸ "Header → Row" 555x41 rgb(255,255,255)
+                ▸ "Cell" 240x39
+                  » "KODE & UNIT"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 135x39
+                  » "KLASIFIKASI"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 116x39
+                  » "KONDISI AWAL"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 64x39
+                  » "AKSI"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Body" 555x237
+                ▸ "Row" 555x79
+                  ▸ "Data" 208x54
+                    » "AST-KD-008 · Aktiva Tetap"  (11/Semi Bold) rgb(55,48,163)
+                    » "Toyota Hilux Double Cab 4x4"  (13/Semi Bold) rgb(37,34,30)
+                    » "SN: MROFR22G0012948"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 151x79
+                    » "Kendaraan"  (13/Regular) rgb(37,34,30)
+                    » "Operasional"  (13/Regular) rgb(37,34,30)
+                  ▸ "Data" 116x79
+                    » "Baik (Layak)"  (11/Semi Bold) rgb(15,107,98)
+                  ▸ "Data" 64x79
+                    ▸ "Button - Hapus AST-KD-008" 32x32
+                ▸ "Row" 555x80
+                  ▸ "Data" 208x54
+                    » "AST-IT-104 · Aset Elektronik"  (11/Semi Bold) rgb(55,48,163)
+                    » "GPS Fleet Tracker Garmin Pro"  (13/Semi Bold) rgb(37,34,30)
+                    » "SN: GRM-8821-XK09"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 151x79
+                    » "Perangkat Navigasi"  (13/Regular) rgb(37,34,30)
+                  ▸ "Data" 116x79
+                    » "Baik (Aktif)"  (11/Semi Bold) rgb(15,107,98)
+                  ▸ "Data" 64x79
+                    ▸ "Button - Hapus AST-IT-104" 32x32
+                ▸ "Row" 555x80
+                  ▸ "Data" 208x54
+                    » "AST-PR-022 · Peralatan Kerja"  (11/Semi Bold) rgb(55,48,163)
+                    » "Tool Kit Set Tekiro 48 Pcs"  (13/Semi Bold) rgb(37,34,30)
+                    » "SN: TKR-48-0092"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 151x79
+                    » "Perlengkapan"  (13/Regular) rgb(37,34,30)
+                    » "Armada"  (13/Regular) rgb(37,34,30)
+                  ▸ "Data" 116x79
+                    » "Baik (Lengkap)"  (11/Semi Bold) rgb(15,107,98)
+                  ▸ "Data" 64x79
+                    ▸ "Button - Hapus AST-PR-022" 32x32
+        ▸ "RIGHT COLUMN (5 cols): SUMMARY, CHECKLIST & ATTACHMENTS" 391x871
+          ▸ "Section - Ringkasan dan Pengiriman Pengajuan" 391x435 rgb(249,247,246)
+            ▸ "Heading 2" 157x22
+              » "Ringkasan Pengajuan"  (16/Semi Bold) rgb(37,34,30)
+            » "Antar Unit Bisnis"  (11/Semi Bold) rgb(91,33,182)
+            ▸ "Background+Border" 341x130 rgb(255,255,255)
+              » "Nomor Referensi"  (11/Semi Bold) rgb(107,103,98)
+              » "MUT-2026-094"  (13/Semi Bold) rgb(55,48,163)
+              » "Total Unit Dimutasi"  (11/Semi Bold) rgb(107,103,98)
+              » "3 Unit (3 Kategori)"  (13/Semi Bold) rgb(37,34,30)
+              » "Target Serah Terima"  (11/Semi Bold) rgb(107,103,98)
+              » "10 Des 2026"  (13/Semi Bold) rgb(37,34,30)
+              » "Rute Perpindahan"  (11/Semi Bold) rgb(107,103,98)
+              » "Jakarta → Cikarang"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Approval Routing Preview" 341x90
+              » "ALUR PERSETUJUAN OTOMATIS (FR-06.7)"  (11/Semi Bold) rgb(107,103,98)
+              » "1"  (11/Semi Bold) rgb(55,48,163)
+              » "Konfirmasi PIC Asal (Fajar Nugroho)"  (11/Semi Bold) rgb(37,34,30)
+              » "2"  (11/Semi Bold) rgb(138,83,0)
+              » "Persetujuan Kepala Divisi / Staff Asset"  (11/Semi Bold) rgb(37,34,30)
+              » "3"  (11/Semi Bold) rgb(15,107,98)
+              » "Pembaruan Lokasi & PIC Otomatis (FR-06.5)"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "HorizontalBorder" 341x95
+              ▸ "Button" 341x42 rgb(15,107,98)
+                » "Ajukan Mutasi Aset"  (13/Semi Bold) rgb(255,255,255)
+              ▸ "Button" 341x36 rgb(255,255,255)
+                » "Simpan sebagai Draft"  (13/Semi Bold) rgb(37,34,30)
+          ▸ "Section - Checklist Inspeksi dan Lampiran" 391x412 rgb(249,247,246)
+            ▸ "Heading 2" 341x22
+              » "Checklist & Lampiran Pra-Mutasi"  (16/Semi Bold) rgb(37,34,30)
+            ▸ "Label" 341x18
+              ▸ "Input" 18x18 rgb(15,107,98)
+                ▸ "image" 16x16
+              » "Fisik unit telah diperiksa (3/3)"  (13/Regular) rgb(37,34,30)
+            ▸ "Label" 341x18
+              ▸ "Input" 18x18 rgb(15,107,98)
+                ▸ "image" 16x16
+              » "Label QR / Barcode terbaca (3/3)"  (13/Regular) rgb(37,34,30)
+            ▸ "Label" 341x18
+              ▸ "Input" 18x18 rgb(15,107,98)
+                ▸ "image" 16x16
+              » "Kelengkapan dokumen & kunci lengkap"  (13/Regular) rgb(37,34,30)
+            ▸ "Overlay+Border" 341x98 rgb(238,242,255)
+              » "Unggah Foto Kondisi atau Surat Jalan"  (13/Semi Bold) rgb(55,48,163)
+              » "Format PDF, JPG, PNG · Maksimal 10 MB per berkas"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Background+Border" 341x58 rgb(255,255,255)
+              » "Foto Kondisi Pra-Mutasi (3 Foto)"  (13/Semi Bold) rgb(37,34,30)
+              » "Diunggah 08 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+              » "Siap"  (11/Semi Bold) rgb(46,111,64)
+            ▸ "Background+Border" 341x58 rgb(255,255,255)
+              » "Surat Jalan Logistik SJ-119.pdf"  (13/Semi Bold) rgb(37,34,30)
+              » "180 KB · PDF"  (11/Semi Bold) rgb(107,103,98)
+              » "Siap"  (11/Semi Bold) rgb(46,111,64)

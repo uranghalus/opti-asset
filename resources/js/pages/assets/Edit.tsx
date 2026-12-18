@@ -1,8 +1,8 @@
 ﻿import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowLeft, Boxes } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+
 import { AssetForm } from '@/components/assets/asset-form';
 import type { AssetInitial, AssetOption } from '@/components/assets/asset-form';
-import { Button } from '@/components/ui/button';
 import { assetListUrl } from '@/lib/asset-return';
 import { index as indexRoute } from '@/routes/tenant/assets';
 
@@ -25,38 +25,43 @@ export default function AssetEdit() {
         <>
             <Head title="Edit Aset" />
 
-            <div className="relative flex min-h-[100dvh] flex-col bg-background p-4 text-foreground md:p-8">
-                <div className="mx-auto w-full max-w-3xl">
-                    <Link
-                        href={assetListUrl()}
-                        className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                        <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-                        Kembali ke Daftar Aset
-                    </Link>
-
-                    <header className="mt-5 rounded-xl border border-border bg-card p-5">
-                        <div className="flex items-center gap-3.5">
-                            <div className="flex size-12 items-center justify-center rounded-lg bg-surface-sunken text-muted-foreground">
-                                <Boxes className="size-6" strokeWidth={1.5} />
-                            </div>
+            <div className="relative flex min-h-[100dvh] flex-col bg-fc-canvas p-4 text-fc-ink md:p-8">
+                <div className="mx-auto w-full max-w-6xl">
+                    <header className="flex flex-col gap-4 border-b border-fc-border pb-5 md:flex-row md:items-start md:justify-between">
+                        <div className="flex items-start gap-3">
+                            <Link
+                                href={assetListUrl()}
+                                aria-label="Kembali ke Data Aset"
+                                className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-fc-panel text-fc-ink-muted transition-colors hover:text-fc-ink"
+                            >
+                                <ArrowLeft className="size-4" />
+                            </Link>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-[-0.02em] text-foreground">
-                                    Edit Aset
+                                <h1 className="font-jakarta text-[22px] leading-7 font-semibold tracking-[-0.5px] text-fc-ink">
+                                    Ubah Data Aset
                                 </h1>
-                                <p className="mt-1 font-mono text-[13px] font-semibold text-foreground tabular-nums">
-                                    {props.asset.kode_asset ?? '-'}
+                                <p className="mt-1 text-[12px] leading-[18px] font-medium text-fc-ink-muted">
+                                    <span className="font-mono font-semibold text-fc-ink">{props.asset.kode_asset ?? '-'}</span>
+                                    {' · '}
+                                    Perbarui identitas, klasifikasi, penempatan, serta kondisi fisik aset
                                 </p>
                             </div>
                         </div>
-                        <Button variant="soft-secondary" asChild>
-                            <Link href={indexRoute({ tenant: tenantCode })}>
-                                Kembali ke Daftar
+
+                        <div className="flex shrink-0 items-center gap-1 rounded-lg bg-fc-panel p-1">
+                            <Link
+                                href={indexRoute({ tenant: tenantCode }).url}
+                                className="inline-flex h-8 items-center rounded-md px-3 text-[12px] font-medium text-fc-ink-muted transition-colors hover:text-fc-ink"
+                            >
+                                Mode Tambah
                             </Link>
-                        </Button>
+                            <span className="inline-flex h-8 items-center rounded-md bg-fc-sky-deep px-3 text-[12px] font-medium text-white">
+                                Mode Ubah
+                            </span>
+                        </div>
                     </header>
 
-                    <div className="mt-4 rounded-xl border border-border bg-card p-5 md:p-6">
+                    <div className="mt-5">
                         <AssetForm
                             mode="edit"
                             asset={props.asset}
@@ -72,17 +77,3 @@ export default function AssetEdit() {
         </>
     );
 }
-
-AssetEdit.layout = (props: { tenant?: { code: string | number } | null }) => ({
-    breadcrumbs: [
-        {
-            title: 'Daftar Aset',
-            href: props.tenant?.code
-                ? indexRoute({ tenant: props.tenant.code }).url
-                : '/',
-        },
-        {
-            title: 'Edit Aset',
-        },
-    ],
-});

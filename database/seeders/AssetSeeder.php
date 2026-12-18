@@ -115,7 +115,7 @@ class AssetSeeder extends Seeder
 
         foreach ($tenants as $tenant) {
             // Set tenant context untuk observer ActivityLog
-            Tenant::setCurrent($tenant);
+            $tenant->makeCurrent();
 
             $this->command->info("Membuat {$assetsPerTenant} aset untuk tenant: {$tenant->name}");
 
@@ -169,7 +169,7 @@ class AssetSeeder extends Seeder
                 $depreciationMethod = 'none';
 
                 if ($assetType === 'fixed_asset') {
-                    $acquisitionCost = fake()->numberBetween(5_000_000, 500_000_000);
+                    $acquisitionCost = fake()->numberBetween(5_000_000, 9_000_000);
                     $usefulLifeYears = fake()->numberBetween(3, 10);
                     $depreciationMethod = fake()->randomElement(self::DEPRECIATION_METHODS);
                 }
@@ -201,7 +201,7 @@ class AssetSeeder extends Seeder
                     'brand' => fake()->optional(60)->randomElement(self::BRANDS),
                     'model' => fake()->optional(80)->randomElement(self::MODELS),
                     'part_number' => fake()->optional()->numerify('PN-####-####'),
-                    'serial_number' => fake()->optional()->numerify('SN-XXXXXXXX'),
+                    'serial_number' => 'SN-'.str_pad((string) $this->assetCounter, 8, '0', STR_PAD_LEFT),
                     'no_spb' => fake()->optional(85)->numerify('SPB-####'),
                     'document_number' => fake()->optional()->numerify('DOC-####'),
                     'pic' => fake()->optional()->name(),

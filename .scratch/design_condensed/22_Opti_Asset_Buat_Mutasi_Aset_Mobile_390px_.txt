@@ -1,0 +1,144 @@
+[frame] "Opti-Asset — Buat Mutasi Aset Mobile (390px)" 390x1110 fill=rgba(255,255,255,1.00) layout=vertical
+  [frame] "Background" 390x1110 fill=rgba(255,255,255,1.00) layout=vertical
+    [frame] "Header - CONTEXTUAL TOP MOBILE HEADER (60px)" 390x60 fill=rgba(255,255,255,1.00) layout=horizontal gap=142 pad=[14,16,14,16] align=spaceBetween
+      [frame] "Container" 184x32 layout=horizontal gap=8
+        [frame] "Link - Kembali ke Daftar Mutasi" 32x32 fill=rgba(249,247,246,1.00) layout=horizontal align=center r=9999
+          [frame] "Container" 18x18 layout=vertical
+        [frame] "Container" 144x32 layout=vertical
+          [frame] "Container" 144x14 layout=vertical
+            TXT "Draft MUT-2026-094" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Container" 144x18 layout=vertical
+            TXT "Buat Pengajuan Mutasi" 13px Semi Bold rgba(37,34,30,1.00)
+      [frame] "Button - Ubah tema Terang atau Gelap" 32x32 fill=rgba(254,246,230,1.00) layout=horizontal align=center r=9999
+        [frame] "Container" 17x17 layout=vertical
+    [frame] "Main - SCROLLABLE SINGLE-COLUMN CONTENT" 390x1050 layout=vertical gap=16 pad=[16,16,88,16]
+      [frame] "Section - Alur dan Informasi Pengajuan" 358x238 fill=rgba(249,247,246,1.00) layout=vertical gap=12 pad=[16,16,16,16] r=10
+        [frame] "Heading 1" 324x22 layout=vertical
+          TXT "1. Alur & Informasi Pengajuan" 16px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Container" 324x54 layout=horizontal gap=8
+          [frame] "Button" 158x54 fill=rgba(238,242,255,1.00) layout=vertical gap=4 pad=[8,8,8,8] r=8
+            [frame] "Container" 140x18 layout=vertical
+              TXT "Antar Unit Bisnis" 13px Semi Bold rgba(55,48,163,1.00)
+            [frame] "Container" 140x14 layout=vertical
+              TXT "Lintas entitas" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Button" 158x54 fill=rgba(255,255,255,1.00) layout=vertical gap=4 pad=[8,8,8,8] r=8
+            [frame] "Container" 140x18 layout=vertical
+              TXT "Antar Departemen" 13px Semi Bold rgba(37,34,30,1.00)
+            [frame] "Container" 140x14 layout=vertical
+              TXT "Satu entitas" 11px Semi Bold rgba(107,103,98,1.00)
+        [frame] "Container" 324x46 layout=vertical gap=4
+          [frame] "Label" 324x14 layout=vertical
+            TXT "Judul Pengajuan" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Input" 324x28 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,12,4,12] r=8
+            [frame] "Container" 298x18 layout=vertical
+              TXT "Relokasi Armada Operasional ke Cabang Cikarang" 13px Regular rgba(37,34,30,1.00)
+        [frame] "Container" 324x46 layout=horizontal gap=8 align=center
+          [frame] "Container" 158x46 layout=vertical gap=4
+            [frame] "Label" 158x14 layout=vertical
+              TXT "Sifat Mutasi" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Options" 158x28 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,8,4,8] align=center r=8
+              [frame] "image" 20x20
+              [frame] "Container" 140x18 layout=vertical
+                TXT "Permanen" 13px Regular rgba(37,34,30,1.00)
+          [frame] "Container" 158x46 layout=vertical gap=4
+            [frame] "Label" 158x14 layout=vertical
+              TXT "Target Serah Terima" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Input" 158x28 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,8,4,8] r=8
+              [frame] "Container" 140x18 layout=horizontal
+                [frame] "Container" 123x18 layout=horizontal
+                  [frame] "Paragraph" 83x18 layout=horizontal gap=1 pad=[0,1,0,1]
+                    TXT "12" 13px Regular rgba(37,34,30,1.00)
+                    TXT "/" 13px Regular rgba(37,34,30,1.00)
+                    TXT "10" 13px Regular rgba(37,34,30,1.00)
+                    TXT "/" 13px Regular rgba(37,34,30,1.00)
+                    TXT "2026" 13px Regular rgba(37,34,30,1.00)
+                [frame] "Button menu" 17x17 layout=vertical pad=[2,2,2,2]
+                  [frame] "image" 13x12
+      [frame] "Section - Lokasi dan PIC Serah Terima" 358x320 fill=rgba(249,247,246,1.00) layout=vertical gap=12 pad=[16,16,16,16] r=10
+        [frame] "Heading 2" 324x22 layout=vertical
+          TXT "2. Lokasi & PIC Serah Terima" 16px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Background+Border" 324x120 fill=rgba(255,255,255,1.00) layout=vertical gap=8 pad=[12,12,12,12] r=8
+          [frame] "Background" 121x22 fill=rgba(235,245,255,1.00) layout=vertical pad=[4,8,4,8] r=6
+            TXT "ASAL (PENYERAH)" 11px Semi Bold rgba(3,83,136,1.00)
+          [frame] "Options - Entitas Asal" 298x28 fill=rgba(249,247,246,1.00) layout=vertical pad=[4,8,4,8] align=center r=8
+            [frame] "image" 20x20
+            [frame] "Container" 280x18 layout=vertical
+              TXT "PT Tata Optima Property · Pool Pusat" 13px Regular rgba(37,34,30,1.00)
+          [frame] "Options - PIC Penyerah" 298x28 fill=rgba(249,247,246,1.00) layout=vertical pad=[4,8,4,8] align=center r=8
+            [frame] "image" 20x20
+            [frame] "Container" 280x18 layout=vertical
+              TXT "PIC: Fajar Nugroho (Koord. Armada)" 13px Regular rgba(37,34,30,1.00)
+        [frame] "Background+Border" 324x120 fill=rgba(255,255,255,1.00) layout=vertical gap=8 pad=[12,12,12,12] r=8
+          [frame] "Background" 135x22 fill=rgba(238,242,255,1.00) layout=vertical pad=[4,8,4,8] r=6
+            TXT "TUJUAN (PENERIMA)" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Options - Entitas Tujuan" 298x28 fill=rgba(249,247,246,1.00) layout=vertical pad=[4,8,4,8] align=center r=8
+            [frame] "image" 20x20
+            [frame] "Container" 280x18 layout=vertical
+              TXT "PT Tata Optima Logistik · Cikarang" 13px Regular rgba(37,34,30,1.00)
+          [frame] "Options - PIC Penerima" 298x28 fill=rgba(249,247,246,1.00) layout=vertical pad=[4,8,4,8] align=center r=8
+            [frame] "image" 20x20
+            [frame] "Container" 280x18 layout=vertical
+              TXT "PIC: Slamet Riyadi (Kepala Gudang)" 13px Regular rgba(37,34,30,1.00)
+      [frame] "Section - Unit Aset Dimutasi" 358x254 fill=rgba(249,247,246,1.00) layout=vertical gap=8 pad=[16,16,16,16] r=10
+        [frame] "Container" 324x22 layout=horizontal gap=100 align=spaceBetween
+          [frame] "Heading 2" 107x22 layout=vertical
+            TXT "3. Unit Aset (3)" 16px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Button" 117x22 fill=rgba(79,70,229,1.00) layout=horizontal gap=4 pad=[4,8,4,8] r=6
+            [frame] "Container" 14x14 layout=vertical
+            [frame] "Container" 83x14 layout=vertical
+              TXT "Scan / Tambah" 11px Semi Bold rgba(255,255,255,1.00)
+        [frame] "Background+Border" 324x58 fill=rgba(255,255,255,1.00) layout=horizontal gap=97 pad=[12,12,12,12] align=spaceBetween r=8
+          [frame] "Container" 183x32 layout=vertical
+            [frame] "Container" 183x14 layout=vertical
+              TXT "AST-KD-008 · Baik (Layak)" 11px Semi Bold rgba(55,48,163,1.00)
+            [frame] "Container" 183x18 layout=vertical
+              TXT "Toyota Hilux Double Cab 4x4" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Button - Hapus AST-KD-008" 18x24 layout=vertical pad=[5,0,1,0] align=center
+            [frame] "Container" 18x18 layout=horizontal align=center
+        [frame] "Background+Border" 324x58 fill=rgba(255,255,255,1.00) layout=horizontal gap=95 pad=[12,12,12,12] align=spaceBetween r=8
+          [frame] "Container" 185x32 layout=vertical
+            [frame] "Container" 185x14 layout=vertical
+              TXT "AST-IT-104 · Baik (Aktif)" 11px Semi Bold rgba(55,48,163,1.00)
+            [frame] "Container" 185x18 layout=vertical
+              TXT "GPS Fleet Tracker Garmin Pro" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Button - Hapus AST-IT-104" 18x24 layout=vertical pad=[5,0,1,0] align=center
+            [frame] "Container" 18x18 layout=horizontal align=center
+        [frame] "Background+Border" 324x58 fill=rgba(255,255,255,1.00) layout=horizontal gap=110 pad=[12,12,12,12] align=spaceBetween r=8
+          [frame] "Container" 170x32 layout=vertical
+            [frame] "Container" 170x14 layout=vertical
+              TXT "AST-PR-022 · Baik (Lengkap)" 11px Semi Bold rgba(55,48,163,1.00)
+            [frame] "Container" 170x18 layout=vertical
+              TXT "Tool Kit Set Tekiro 48 Pcs" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Button - Hapus AST-PR-022" 18x24 layout=vertical pad=[5,0,1,0] align=center
+            [frame] "Container" 18x18 layout=horizontal align=center
+      [frame] "Section - Kirim Pengajuan" 358x86 layout=vertical gap=8
+        [frame] "Button" 358x42 fill=rgba(15,107,98,1.00) layout=horizontal gap=4 pad=[12,0,12,0] align=center r=8
+          [frame] "Container" 18x18 layout=vertical
+          [frame] "Container" 122x18 layout=vertical
+            TXT "Ajukan Mutasi Aset" 13px Semi Bold rgba(255,255,255,1.00)
+        [frame] "Button" 358x36 fill=rgba(249,247,246,1.00) layout=vertical pad=[8,0,8,0] align=center r=8
+          TXT "Simpan sebagai Draft" 13px Semi Bold rgba(37,34,30,1.00)
+  [frame] "Navigasi Bawah Mobile" 390x68 fill=rgba(255,255,255,1.00) layout=horizontal gap=33 pad=[0,12,0,12] align=spaceAround
+    [frame] "Link" 61x38 layout=vertical gap=4 align=center
+      [frame] "Container" 20x20 layout=vertical
+      [frame] "Container" 61x14 layout=vertical
+        TXT "Dashboard" 11px Semi Bold rgba(107,103,98,1.00)
+    [frame] "Link" 26x38 layout=vertical gap=4 align=center
+      [frame] "Container" 20x20 layout=vertical
+      [frame] "Container" 26x14 layout=vertical
+        TXT "Aset" 11px Semi Bold rgba(15,107,98,1.00)
+    [frame] "Link - Scan Barcode:margin" 48x50
+      [frame] "Link - Scan Barcode" 48x66 layout=vertical gap=4 align=center
+        [frame] "Background" 48x48 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=9999
+          [rectangle] "Overlay+Shadow" 48x48 fill=rgba(255,255,255,1.00) r=9999
+          [frame] "Container" 22x22 layout=vertical
+        [frame] "Container" 28x14 layout=vertical
+          TXT "Scan" 11px Semi Bold rgba(55,48,163,1.00)
+    [frame] "Link" 38x38 layout=vertical gap=4 align=center
+      [frame] "Container" 20x20 layout=vertical
+      [frame] "Container" 38x14 layout=vertical
+        TXT "Mutasi" 11px Semi Bold rgba(3,83,136,1.00)
+    [frame] "Link" 31x38 layout=vertical gap=4 align=center
+      [frame] "Container" 20x20 layout=vertical
+      [frame] "Container" 31x14 layout=vertical
+        TXT "Menu" 11px Semi Bold rgba(107,103,98,1.00)

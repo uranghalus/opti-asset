@@ -33,32 +33,108 @@ class AssetTransferController extends Controller
 
         $search = $request->string('search')->trim()->toString();
         $status = $request->string('status')->trim()->toString();
+        $flow = $request->string('flow')->trim()->toString();
+
+        if (! in_array($flow, ['department', 'division'], true)) {
+            $flow = '';
+        }
+
+        // Alur "department" = mutasi yang mengubah departemen; sisanya
+        // (pindah lokasi / unit bisnis tanpa ganti departemen) "division".
+        $departmentFlow = fn ($query) => $query
+            ->whereNotNull('to_department_id')
+            ->where(fn ($query) => $query
+                ->whereNull('from_department_id')
+                ->orWhereColumn('to_department_id', '!=', 'from_department_id'));
+
+        $divisionFlow = fn ($query) => $query
+            ->where(fn ($query) => $query
+                ->whereNull('to_department_id')
+                ->orWhere(fn ($query) => $query
+                    ->whereNotNull('from_department_id')
+                    ->whereColumn('to_department_id', '=', 'from_department_id')));
+
+        // Nomor BA diturunkan dari urutan dokumen per tenant (tidak ada kolom
+        // nomor dokumen di skema), sehingga tetap stabil antar halaman/filter.
+        $sequenceByTransfer = AssetTransfer::query()
+            ->selectRaw('id, ROW_NUMBER() OVER (ORDER BY created_at, id) AS sequence')
+            ->get()
+            ->mapWithKeys(fn (AssetTransfer $transfer) => [
+                $transfer->id => (int) $transfer->sequence,
+            ]);
+
+        // Dukung pencarian langsung memakai nomor BA hasil turunan di atas.
+        $documentTransferId = null;
+
+        if (preg_match('/^MUT-(\d{4})-(\d+)$/i', $search, $matches)) {
+            $documentTransferId = AssetTransfer::query()
+                ->whereKey($sequenceByTransfer->search((int) $matches[2]) ?: null)
+                ->whereYear('created_at', (int) $matches[1])
+                ->value('id');
+        }
 
         $transfers = AssetTransfer::query()
             ->with([
-                'asset:id,kode_asset,serial_number',
+                'asset:id,kode_asset,serial_number,brand,model',
                 'fromLocation:id,name',
                 'toLocation:id,name',
+                'fromDepartment:id_department,nama_department',
+                'toDepartment:id_department,nama_department',
+                'fromEmployee:id_employee,nama_employee',
+                'toEmployee:id_employee,nama_employee',
                 'requester:id,name',
                 'approver:id,name',
             ])
-            ->when($search !== '', fn ($query) => $query
+            ->when($documentTransferId !== null, fn ($query) => $query->whereKey($documentTransferId))
+            ->when($documentTransferId === null && $search !== '', fn ($query) => $query
                 ->where(fn ($q) => $q
                     ->whereHas('asset', fn ($q) => $q
                         ->where('kode_asset', 'like', "%{$search}%")
-                        ->orWhere('serial_number', 'like', "%{$search}%")))
-                ->orWhere('notes', 'like', "%{$search}%"))
+                        ->orWhere('serial_number', 'like', "%{$search}%")
+                        ->orWhere('brand', 'like', "%{$search}%")
+                        ->orWhere('model', 'like', "%{$search}%"))
+                    ->orWhereHas('fromDepartment', fn ($q) => $q
+                        ->where('nama_department', 'like', "%{$search}%"))
+                    ->orWhereHas('toDepartment', fn ($q) => $q
+                        ->where('nama_department', 'like', "%{$search}%"))
+                    ->orWhereHas('fromEmployee', fn ($q) => $q
+                        ->where('nama_employee', 'like', "%{$search}%"))
+                    ->orWhereHas('toEmployee', fn ($q) => $q
+                        ->where('nama_employee', 'like', "%{$search}%"))
+                    ->orWhereHas('requester', fn ($q) => $q
+                        ->where('name', 'like', "%{$search}%"))
+                    ->orWhere('notes', 'like', "%{$search}%")))
             ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($flow === 'department', fn ($query) => $departmentFlow($query))
+            ->when($flow === 'division', fn ($query) => $divisionFlow($query))
             ->orderBy('created_at', 'desc')
             ->paginate($perPage)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(function (AssetTransfer $transfer) use ($sequenceByTransfer): AssetTransfer {
+                $transfer->setAttribute('document_number', sprintf(
+                    'MUT-%s-%03d',
+                    $transfer->created_at?->format('Y') ?? now()->format('Y'),
+                    $sequenceByTransfer[$transfer->id] ?? 0,
+                ));
+
+                $transfer->setAttribute('flow_type', $transfer->flowType());
+
+                return $transfer;
+            });
 
         return Inertia::render('asset-transfers/Index', [
             'transfers' => $transfers,
             'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
+            'stats' => [
+                'total' => AssetTransfer::query()->count(),
+                'department' => AssetTransfer::query()->where($departmentFlow)->count(),
+                'division' => AssetTransfer::query()->where($divisionFlow)->count(),
+                'pending' => AssetTransfer::query()->where('status', AssetTransferStatus::Pending->value)->count(),
+            ],
             'filters' => [
                 'search' => $search,
                 'status' => $status,
+                'flow' => $flow,
             ],
         ]);
     }

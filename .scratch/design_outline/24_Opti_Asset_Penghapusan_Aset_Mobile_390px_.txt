@@ -1,0 +1,86 @@
+▸ "Opti-Asset — Penghapusan Aset Mobile (390px)" 390x884 rgb(255,255,255)
+  ▸ "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Button" 162x28 rgb(238,242,255)
+      » "PT Tata Optima"  (13/Semi Bold) rgb(55,48,163)
+    ▸ "Button - Buka Dokumentasi" 32x32 rgb(235,245,255)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+    ▸ "Button - Profil Admin Aset" 32x32 rgb(79,70,229)
+      » "AA"  (12/Medium) rgb(255,255,255)
+  ▸ "Main - SCROLLABLE CONTENT" 390x805
+    ▸ "Page Title + Primary CTA" 358x44
+      ▸ "Heading 1" 252x24
+        » "Penghapusan Aset"  (18/Semi Bold) rgb(37,34,30)
+      » "Disposal & persetujuan Manajemen (FR-07)"  (12/Medium) rgb(107,103,98)
+      ▸ "Link" 88x34 rgb(185,50,38)
+        » "Ajukan"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Section - Ringkasan Penghapusan" 358x164
+      ▸ "Background+Border+Shadow" 175x78 rgb(253,240,238)
+        » "Total Pengajuan"  (12/Medium) rgb(185,50,38)
+        ▸ "Paragraph" 149x32
+          » "18"  (28/Bold) rgb(37,34,30)
+          » "Dokumen"  (11/Semi Bold) rgb(185,50,38)
+      ▸ "Background+Border+Shadow" 175x78 rgb(254,246,230)
+        » "Menunggu"  (12/Medium) rgb(138,83,0)
+        ▸ "Paragraph" 149x32
+          » "3"  (28/Bold) rgb(37,34,30)
+          » "Manajemen"  (11/Semi Bold) rgb(138,83,0)
+      ▸ "Background+Border+Shadow" 175x78 rgb(237,246,238)
+        » "Disposed"  (12/Medium) rgb(46,111,64)
+        ▸ "Paragraph" 149x32
+          » "24"  (28/Bold) rgb(37,34,30)
+          » "Unit"  (11/Semi Bold) rgb(46,111,64)
+      ▸ "Background+Border+Shadow" 175x78 rgb(238,242,255)
+        » "Proteksi"  (12/Medium) rgb(55,48,163)
+        ▸ "Paragraph" 149x32
+          » "100%"  (28/Bold) rgb(37,34,30)
+          » "Terkunci"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "SEARCH" 358x36
+      ▸ "Input - Cari pengajuan disposal" 358x36 rgb(249,247,246)
+        » "Cari No. BA, unit, atau alasan..."  (13/Regular) rgb(107,114,128)
+    ▸ "Section - Daftar Pengajuan Disposal" 358x409
+      ▸ "Article" 358x131 rgb(249,247,246)
+        » "DSP-2026-018"  (11/Semi Bold) rgb(55,48,163)
+        » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+        ▸ "Heading 2" 210x18
+          » "Kompresor Atlas Copco GA15"  (13/Semi Bold) rgb(37,34,30)
+        » "2 Unit · 08 Des 2026 · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+        » "Menunggu"  (11/Semi Bold) rgb(138,83,0)
+        ▸ "HorizontalBorder" 324x27
+          » "Metode: Pemusnahan Fisik"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Article" 358x131 rgb(249,247,246)
+        » "DSP-2026-017"  (11/Semi Bold) rgb(55,48,163)
+        » "Usang"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "Heading 2" 201x18
+          » "Laptop ThinkPad X280 (Batch 1)"  (13/Semi Bold) rgb(37,34,30)
+        » "5 Unit · 02 Des 2026 · Kantor Pusat"  (11/Semi Bold) rgb(107,103,98)
+        » "Disposed"  (11/Semi Bold) rgb(46,111,64)
+        ▸ "HorizontalBorder" 324x27
+          » "Metode: Lelang Internal"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Article" 358x131 rgb(249,247,246)
+        » "DSP-2026-016"  (11/Semi Bold) rgb(55,48,163)
+        » "Hilang (BAP)"  (11/Semi Bold) rgb(138,83,0)
+        ▸ "Heading 2" 181x18
+          » "Laser Distance Meter Bosch"  (13/Semi Bold) rgb(37,34,30)
+        » "1 Unit · 29 Nov 2026 · Cikarang"  (11/Semi Bold) rgb(107,103,98)
+        » "Menunggu"  (11/Semi Bold) rgb(138,83,0)
+        ▸ "HorizontalBorder" 324x27
+          » "Metode: Penghapusan Buku"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 38x38
+      » "Mutasi"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 48x38
+      » "Disposal"  (11/Semi Bold) rgb(185,50,38)

@@ -1,0 +1,90 @@
+▸ "Opti-Asset — Buat Mutasi Aset Mobile (390px)" 390x1110 rgb(255,255,255)
+  ▸ "Header - CONTEXTUAL TOP MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Link - Kembali ke Daftar Mutasi" 32x32 rgb(249,247,246)
+    » "Draft MUT-2026-094"  (11/Semi Bold) rgb(55,48,163)
+    » "Buat Pengajuan Mutasi"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+  ▸ "Main - SCROLLABLE SINGLE-COLUMN CONTENT" 390x1050
+    ▸ "Section - Alur dan Informasi Pengajuan" 358x238 rgb(249,247,246)
+      ▸ "Heading 1" 324x22
+        » "1. Alur & Informasi Pengajuan"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 158x54 rgb(238,242,255)
+        » "Antar Unit Bisnis"  (13/Semi Bold) rgb(55,48,163)
+        » "Lintas entitas"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Button" 158x54 rgb(255,255,255)
+        » "Antar Departemen"  (13/Semi Bold) rgb(37,34,30)
+        » "Satu entitas"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Label" 324x14
+        » "Judul Pengajuan"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Input" 324x28 rgb(255,255,255)
+        » "Relokasi Armada Operasional ke Cabang Cikarang"  (13/Regular) rgb(37,34,30)
+      ▸ "Label" 158x14
+        » "Sifat Mutasi"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Options" 158x28 rgb(255,255,255)
+        ▸ "image" 20x20
+        » "Permanen"  (13/Regular) rgb(37,34,30)
+      ▸ "Label" 158x14
+        » "Target Serah Terima"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Input" 158x28 rgb(255,255,255)
+        ▸ "Paragraph" 83x18
+          » "12"  (13/Regular) rgb(37,34,30)
+          » "/"  (13/Regular) rgb(37,34,30)
+          » "10"  (13/Regular) rgb(37,34,30)
+          » "/"  (13/Regular) rgb(37,34,30)
+          » "2026"  (13/Regular) rgb(37,34,30)
+        ▸ "Button menu" 17x17
+          ▸ "image" 13x12
+    ▸ "Section - Lokasi dan PIC Serah Terima" 358x320 rgb(249,247,246)
+      ▸ "Heading 2" 324x22
+        » "2. Lokasi & PIC Serah Terima"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Background+Border" 324x120 rgb(255,255,255)
+        » "ASAL (PENYERAH)"  (11/Semi Bold) rgb(3,83,136)
+        ▸ "Options - Entitas Asal" 298x28 rgb(249,247,246)
+          ▸ "image" 20x20
+          » "PT Tata Optima Property · Pool Pusat"  (13/Regular) rgb(37,34,30)
+        ▸ "Options - PIC Penyerah" 298x28 rgb(249,247,246)
+          ▸ "image" 20x20
+          » "PIC: Fajar Nugroho (Koord. Armada)"  (13/Regular) rgb(37,34,30)
+      ▸ "Background+Border" 324x120 rgb(255,255,255)
+        » "TUJUAN (PENERIMA)"  (11/Semi Bold) rgb(55,48,163)
+        ▸ "Options - Entitas Tujuan" 298x28 rgb(249,247,246)
+          ▸ "image" 20x20
+          » "PT Tata Optima Logistik · Cikarang"  (13/Regular) rgb(37,34,30)
+        ▸ "Options - PIC Penerima" 298x28 rgb(249,247,246)
+          ▸ "image" 20x20
+          » "PIC: Slamet Riyadi (Kepala Gudang)"  (13/Regular) rgb(37,34,30)
+    ▸ "Section - Unit Aset Dimutasi" 358x254 rgb(249,247,246)
+      ▸ "Heading 2" 107x22
+        » "3. Unit Aset (3)"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 117x22 rgb(79,70,229)
+        » "Scan / Tambah"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Background+Border" 324x58 rgb(255,255,255)
+        » "AST-KD-008 · Baik (Layak)"  (11/Semi Bold) rgb(55,48,163)
+        » "Toyota Hilux Double Cab 4x4"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "Button - Hapus AST-KD-008" 18x24
+      ▸ "Background+Border" 324x58 rgb(255,255,255)
+        » "AST-IT-104 · Baik (Aktif)"  (11/Semi Bold) rgb(55,48,163)
+        » "GPS Fleet Tracker Garmin Pro"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "Button - Hapus AST-IT-104" 18x24
+      ▸ "Background+Border" 324x58 rgb(255,255,255)
+        » "AST-PR-022 · Baik (Lengkap)"  (11/Semi Bold) rgb(55,48,163)
+        » "Tool Kit Set Tekiro 48 Pcs"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "Button - Hapus AST-PR-022" 18x24
+    ▸ "Section - Kirim Pengajuan" 358x86
+      ▸ "Button" 358x42 rgb(15,107,98)
+        » "Ajukan Mutasi Aset"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button" 358x36 rgb(249,247,246)
+        » "Simpan sebagai Draft"  (13/Semi Bold) rgb(37,34,30)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 38x38
+      » "Mutasi"  (11/Semi Bold) rgb(3,83,136)
+    ▸ "Link" 31x38
+      » "Menu"  (11/Semi Bold) rgb(107,103,98)

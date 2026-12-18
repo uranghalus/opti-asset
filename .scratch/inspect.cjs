@@ -1,0 +1,12 @@
+﻿const fs = require('fs');
+const doc = JSON.parse(fs.readFileSync('.scratch/figcraft_extract/document.json','utf8'));
+console.log('keys:', Object.keys(doc));
+console.log('pages isArray:', Array.isArray(doc.pages), 'type:', typeof doc.pages);
+console.log('pages raw:', JSON.stringify(doc.pages).slice(0,300));
+console.log('nodes isArray:', Array.isArray(doc.nodes), 'type:', typeof doc.nodes);
+const nodeKeys = Object.keys(doc.nodes);
+console.log('nodes count:', nodeKeys.length);
+console.log('first node keys:', nodeKeys.slice(0,5));
+console.log('styles type:', typeof doc.styles, 'count:', Object.keys(doc.styles).length);
+console.log('variables type:', typeof doc.variables, 'count:', Object.keys(doc.variables).length);
+console.log('imageIndex:', JSON.stringify(doc.imageIndex).slice(0,300));

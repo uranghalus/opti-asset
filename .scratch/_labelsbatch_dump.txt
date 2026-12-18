@@ -1,0 +1,301 @@
+﻿1: import { router, usePage } from '@inertiajs/react';
+2: import { jsPDF } from 'jspdf';
+3: import {
+4:     ArrowLeft,
+5:     ChevronLeft,
+6:     ChevronRight,
+7:     FileDown,
+8:     Printer,
+9: } from 'lucide-react';
+10: import { useState } from 'react';
+11: import { barcodeDataUrl } from '@/components/assets/barcode';
+12: import {
+13:     assetChainCode,
+14:     assetTitle,
+15:     Sticker,
+16: } from '@/components/assets/label-sticker';
+17: import type { LabelAsset } from '@/components/assets/label-sticker';
+18: import { Button } from '@/components/ui/button';
+19: import {
+20:     Select,
+21:     SelectContent,
+22:     SelectItem,
+23:     SelectTrigger,
+24:     SelectValue,
+25: } from '@/components/ui/select';
+26: import { Spinner } from '@/components/ui/spinner';
+27: import { index as indexRoute } from '@/routes/tenant/assets';
+28: 
+29: type PageProps = {
+30:     assets: LabelAsset[];
+31: };
+32: 
+33: const BATCH_SIZES = [6, 12, 24, 50, 100];
+34: 
+35: function chunk<T>(items: T[], size: number): T[][] {
+36:     const result: T[][] = [];
+37: 
+38:     for (let index = 0; index < items.length; index += size) {
+39:         result.push(items.slice(index, index + size));
+40:     }
+41: 
+42:     return result;
+43: }
+44: 
+45: export default function AssetLabelsBatch() {
+46:     const { tenant } = usePage().props as unknown as {
+47:         tenant?: { code: string | number } | null;
+48:     };
+49:     const tenantCode = tenant?.code as string | number;
+50:     const { assets } = usePage().props as unknown as PageProps;
+51:     const [batchSize, setBatchSize] = useState(12);
+52:     const [batchIndex, setBatchIndex] = useState(0);
+53:     const [exporting, setExporting] = useState(false);
+54: 
+55:     const batches = chunk(assets, batchSize);
+56:     const currentBatch = batches[batchIndex] ?? [];
+57: 
+58:     const changeBatchSize = (value: string) => {
+59:         setBatchSize(Number(value));
+60:         setBatchIndex(0);
+61:     };
+62: 
+63:     const printLabels = (items: LabelAsset[]) => {
+64:         if (items.length === 0) {
+65:             return;
+66:         }
+67: 
+68:         window.print();
+69:     };
+70: 
+71:     const exportPdf = async (items: LabelAsset[]) => {
+72:         if (items.length === 0) {
+73:             return;
+74:         }
+75: 
+76:         setExporting(true);
+77: 
+78:         try {
+79:             const pdf = new jsPDF({
+80:                 orientation: 'portrait',
+81:                 unit: 'mm',
+82:                 format: 'a4',
+83:             });
+84:             const pageHeight = 297;
+85:             const margin = 8;
+86:             const labelWidth = 62;
+87:             const labelHeight = 38;
+88:             const cols = 3;
+89:             const rowsPerPage = Math.floor(
+90:                 (pageHeight - margin * 2) / labelHeight,
+91:             );
+92: 
+93:             for (let index = 0; index < items.length; index++) {
+94:                 const asset = items[index];
+95:                 const code = asset.kode_asset ?? asset.id;
+96:                 const chain = assetChainCode(asset);
+97: 
+98:                 const dataUrl = await barcodeDataUrl(code);
+99: 
+100:                 const col = index % cols;
+101:                 const rowInPage = Math.floor(index / cols) % rowsPerPage;
+102: 
+103:                 if (index > 0 && rowInPage === 0 && col === 0) {
+104:                     pdf.addPage();
+105:                 }
+106: 
+107:                 const x = margin + col * (labelWidth + 4);
+108:                 const y = margin + rowInPage * labelHeight;
+109: 
+110:                 pdf.setDrawColor(148, 163, 184);
+111:                 pdf.setLineWidth(0.3);
+112:                 pdf.setLineDashPattern([2, 2], 0);
+113:                 pdf.rect(x, y, labelWidth, labelHeight);
+114: 
+115:                 pdf.setLineDashPattern([], 0);
+116:                 pdf.setFontSize(8);
+117:                 pdf.setFont('helvetica', 'bold');
+118:                 pdf.text(assetTitle(asset).slice(0, 60), x + 3, y + 5, {
+119:                     maxWidth: labelWidth - 6,
+120:                 });
+121: 
+122:                 pdf.setFontSize(6);
+123:                 pdf.setFont('helvetica', 'normal');
+124: 
+125:                 if (chain) {
+126:                     pdf.text(chain, x + 3, y + 9);
+127:                 }
+128: 
+129:                 pdf.addImage(
+130:                     dataUrl,
+131:                     'PNG',
+132:                     x + 3,
+133:                     y + 9,
+134:                     Math.min(labelWidth - 6, 52),
+135:                     18,
+136:                 );
+137: 
+138:                 pdf.setFontSize(7);
+139:                 pdf.setFont('helvetica', 'bold');
+140:                 pdf.text(code, x + 3, y + 31);
+141: 
+142:                 const meta = [
+143:                     asset.serial_number ? `SN: ${asset.serial_number}` : null,
+144:                     [asset.brand, asset.model].filter(Boolean).join(' Â· ') ||
+145:                         null,
+146:                 ]
+147:                     .filter(Boolean)
+148:                     .join(' Â· ');
+149: 
+150:                 if (meta) {
+151:                     pdf.setFontSize(5.5);
+152:                     pdf.setFont('helvetica', 'normal');
+153:                     pdf.text(meta.slice(0, 70), x + 3, y + 35, {
+154:                         maxWidth: labelWidth - 6,
+155:                     });
+156:                 }
+157:             }
+158: 
+159:             pdf.save('label-barcode-aset.pdf');
+160:         } finally {
+161:             setExporting(false);
+162:         }
+163:     };
+164: 
+165:     return (
+166:         <div className="min-h-[100dvh] bg-white p-4 text-slate-900 md:p-8 print:bg-white print:p-0">
+167:             <div className="mx-auto max-w-4xl print:hidden">
+168:                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+169:                     <div className="flex min-w-0 flex-wrap items-center gap-2">
+170:                         <button
+171:                             type="button"
+172:                             onClick={() =>
+173:                                 router.visit(
+174:                                     indexRoute({ tenant: tenantCode }).url,
+175:                                 )
+176:                             }
+177:                             className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+178:                         >
+179:                             <ArrowLeft className="size-4" />
+180:                             Kembali
+181:                         </button>
+182:                         <span aria-hidden className="text-slate-300">
+183:                             /
+184:                         </span>
+185:                         <h1 className="text-lg font-bold tracking-tight text-slate-900">
+186:                             Label Massal
+187:                         </h1>
+188:                         <span className="rounded-md bg-primary px-2 py-0.5 font-mono text-[13px] font-bold text-primary-foreground tabular-nums">
+189:                             {assets.length}
+190:                         </span>
+191:                     </div>
+192:                     <div className="flex shrink-0 items-center gap-2">
+193:                         <Button
+194:                             variant="outline"
+195:                             onClick={() => printLabels(currentBatch)}
+196:                             disabled={currentBatch.length === 0}
+197:                             className="gap-2 rounded-md bg-white"
+198:                         >
+199:                             <Printer className="size-4" />
+200:                             Cetak Batch
+201:                         </Button>
+202:                         <Button
+203:                             onClick={() => exportPdf(currentBatch)}
+204:                             disabled={exporting || currentBatch.length === 0}
+205:                             className="gap-2 rounded-md"
+206:                         >
+207:                             {exporting ? (
+208:                                 <Spinner className="size-4" />
+209:                             ) : (
+210:                                 <FileDown className="size-4" />
+211:                             )}
+212:                             {exporting ? 'Menyiapkan PDF...' : 'Export PDF'}
+213:                         </Button>
+214:                     </div>
+215:                 </div>
+216: 
+217:                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+218:                     {' '}
+219:                     <div className="flex items-center gap-3">
+220:                         <label className="text-sm font-medium text-slate-600">
+221:                             Ukuran batch
+222:                         </label>
+223:                         <Select
+224:                             value={String(batchSize)}
+225:                             onValueChange={changeBatchSize}
+226:                         >
+227:                             <SelectTrigger className="h-9 w-24 rounded-md bg-white">
+228:                                 <SelectValue />
+229:                             </SelectTrigger>
+230:                             <SelectContent>
+231:                                 {BATCH_SIZES.map((size) => (
+232:                                     <SelectItem key={size} value={String(size)}>
+233:                                         {size}
+234:                                     </SelectItem>
+235:                                 ))}
+236:                             </SelectContent>
+237:                         </Select>
+238:                     </div>
+239:                     <p className="text-sm text-slate-500">
+240:                         {assets.length} total Â· {batches.length} batch
+241:                     </p>
+242:                 </div>
+243: 
+244:                 {batches.length > 1 && (
+245:                     <div className="mt-3 flex items-center justify-between gap-3">
+246:                         <Button
+247:                             variant="outline"
+248:                             size="sm"
+249:                             className="h-9 gap-1 rounded-md"
+250:                             disabled={batchIndex === 0}
+251:                             onClick={() =>
+252:                                 setBatchIndex((index) => Math.max(0, index - 1))
+253:                             }
+254:                         >
+255:                             <ChevronLeft className="size-4" />
+256:                             Sebelumnya
+257:                         </Button>
+258:                         <p className="text-sm font-medium text-slate-600">
+259:                             Batch {batchIndex + 1} dari {batches.length}
+260:                         </p>
+261:                         <Button
+262:                             variant="outline"
+263:                             size="sm"
+264:                             className="h-9 gap-1 rounded-md"
+265:                             disabled={batchIndex >= batches.length - 1}
+266:                             onClick={() =>
+267:                                 setBatchIndex((index) =>
+268:                                     Math.min(batches.length - 1, index + 1),
+269:                                 )
+270:                             }
+271:                         >
+272:                             Berikutnya
+273:                             <ChevronRight className="size-4" />
+274:                         </Button>
+275:                     </div>
+276:                 )}
+277:             </div>
+278: 
+279:             <div className="mx-auto mt-6 max-w-4xl md:mt-8 print:mt-0 print:max-w-none">
+280:                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2">
+281:                     {currentBatch.map((asset) => (
+282:                         <Sticker key={asset.id} asset={asset} />
+283:                     ))}
+284:                 </div>
+285: 
+286:                 {batches.length > 1 && (
+287:                     <div className="mt-6 flex justify-center print:hidden">
+288:                         <Button
+289:                             variant="outline"
+290:                             onClick={() => printLabels(assets)}
+291:                             className="gap-2 rounded-md bg-white"
+292:                         >
+293:                             <Printer className="size-4" />
+294:                             Cetak Semua ({assets.length} label)
+295:                         </Button>
+296:                     </div>
+297:                 )}
+298:             </div>
+299:         </div>
+300:     );
+301: }

@@ -9,6 +9,7 @@ import {
     CircleAlert,
     ClipboardCheck,
     ExternalLink,
+    Info,
     Keyboard,
     Lightbulb,
     Loader2,
@@ -20,8 +21,17 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { useCan } from '@/hooks/use-can';
-import { assetStatusLabel, StatusBadge } from '@/lib/asset-status';
+import {
+    assetStatusLabel,
+    ASSET_STATUSES,
+    StatusBadge,
+} from '@/lib/asset-status';
 import { cn } from '@/lib/utils';
 import { create as transferCreateRoute } from '@/routes/tenant/asset-transfers';
 import {
@@ -62,6 +72,18 @@ type SessionScan = {
 
 const SCANNER_ID = 'asset-scanner-region';
 
+/**
+ * Jumlah pemindaian terakhir yang ditampilkan pada riwayat sesi. Batas ini
+ * hanya membatasi tampilan — metrik "Dipindai Sesi Ini" dihitung terpisah
+ * (`scannedTotal`) supaya sesi opname 40-80 unit tidak terlihat berhenti di 50.
+ */
+const HISTORY_LIMIT = 50;
+
+/** Jeda minimum antar-lookup untuk kode yang sama saat kamera terus menyala
+ *  (mode Batch). html5-qrcode menembakkan callback pada setiap frame yang
+ *  berhasil decode, jadi tanpa debounce satu barcode akan dicari berulang. */
+const DECODE_COOLDOWN_MS = 1500;
+
 const CONDITION_OPTIONS = ['Baik', 'Rusak Ringan', 'Rusak Berat'] as const;
 
 const CONDITION_CHIP: Record<string, string> = {
@@ -71,6 +93,69 @@ const CONDITION_CHIP: Record<string, string> = {
 };
 
 const CONDITION_CHIP_FALLBACK = 'bg-fc-track text-fc-ink-muted';
+
+/**
+ * Copy tooltip halaman ini — satu kalimat Bahasa Indonesia yang menjelaskan
+ * makna metrik sesi dan akibat setiap aksi (kritik desain 2026-12-17:
+ * heuristik #10 "Bantuan & Dokumentasi" = 1 kartu tanpa penjelasan).
+ */
+const SCAN_TOOLTIPS = {
+    scannedSession:
+        'Jumlah unit unik yang dipindai sejak halaman ini dibuka. Riwayat di bawah hanya menampilkan 50 pemindaian terakhir.',
+    verifiedSession:
+        'Unit yang sudah ditandai dicek fisik pada sesi ini — verifikasi hanya di sesi ini, belum tersimpan ke data aset.',
+    followUp:
+        'Unit dengan kondisi selain Baik atau berstatus Dalam Perbaikan (RPR).',
+    lastLocation: 'Lokasi unit yang paling baru dipindai pada sesi ini.',
+    modeIdentify:
+        'Satu unit ditinjau dan diverifikasi satu per satu sebelum lanjut.',
+    modeBatch:
+        'Setiap pindai langsung terverifikasi otomatis untuk opname cepat.',
+    torch: 'Nyalakan lampu kamera saat pencahayaan redup; tidak semua perangkat mendukung.',
+    quickCodes: 'Kode yang baru Anda pindai, untuk menguji ulang tanpa scan.',
+    conditionRecorded: 'Kondisi fisik terakhir yang tercatat untuk unit ini.',
+    matchLatency:
+        'Kode cocok dengan data aset; angka menunjukkan waktu pencarian dalam detik.',
+    verify:
+        'Tandai unit sudah dicek fisik pada sesi ini, lalu lanjut ke unit berikutnya.',
+    verifyVerified: 'Unit ini sudah terverifikasi pada sesi ini.',
+    transfer: 'Ajukan pemindahan unit ini ke lokasi atau pemegang lain.',
+    detail: 'Buka halaman detail lengkap aset ini.',
+    historyRow:
+        'Klik untuk menampilkan kembali unit ini pada panel Unit Teridentifikasi.',
+} as const;
+
+/** Peringkat kondisi — menaikkan kondisi selalu aman, menurunkannya dikonfirmasi. */
+const CONDITION_RANK: Record<string, number> = {
+    Baik: 0,
+    'Rusak Ringan': 1,
+    'Rusak Berat': 2,
+};
+
+const TOOLTIP_CONTENT_CLASS = 'max-w-64 text-xs leading-relaxed';
+
+function quickCodeTooltip(code: string): string {
+    return `Pindai ulang kode ${code}.`;
+}
+
+function conditionTooltip(condition: string): string {
+    if (condition === 'Rusak Berat') {
+        return 'Tandai unit rusak berat; perubahan langsung tersimpan dan unit masuk Butuh Tindak Lanjut.';
+    }
+
+    return `Tandai kondisi unit sebagai ${condition}; perubahan langsung tersimpan ke data aset.`;
+}
+
+function assetStatusDescription(value: string | null | undefined): string {
+    if (!value) {
+        return 'Status siklus hidup aset ini belum tercatat.';
+    }
+
+    return (
+        ASSET_STATUSES.find((status) => status.value === value)?.description ??
+        `Status aset: ${value}.`
+    );
+}
 
 type ScanMode = 'identifikasi' | 'batch';
 
@@ -113,17 +198,30 @@ export default function AssetScan() {
     const [searching, setSearching] = useState(false);
     const [result, setResult] = useState<ScannedAsset | null>(null);
     const [sessionScans, setSessionScans] = useState<SessionScan[]>([]);
+    const [scannedTotal, setScannedTotal] = useState(0);
     const [notFound, setNotFound] = useState<string | null>(null);
     const [cameraError, setCameraError] = useState<string | null>(null);
     const [updatingCondition, setUpdatingCondition] = useState(false);
     const [scanMode, setScanMode] = useState<ScanMode>('identifikasi');
     const [torchOn, setTorchOn] = useState(false);
     const [lookupMs, setLookupMs] = useState<number | null>(null);
+    const [pendingCondition, setPendingCondition] = useState<string | null>(
+        null,
+    );
 
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const manualInputRef = useRef<HTMLInputElement>(null);
     const wedgeBufferRef = useRef('');
     const wedgeLastKeyRef = useRef(0);
+    const scannedIdsRef = useRef<Set<string>>(new Set());
+    const lastDecodeRef = useRef<{ code: string; at: number } | null>(null);
+    /** Mode dipindai lewat ref supaya callback kamera yang sudah berjalan
+     *  tidak memakai closure lama saat user mengganti mode. */
+    const scanModeRef = useRef(scanMode);
+
+    useEffect(() => {
+        scanModeRef.current = scanMode;
+    }, [scanMode]);
 
     const stopCamera = useCallback(async () => {
         if (scannerRef.current) {
@@ -224,6 +322,14 @@ export default function AssetScan() {
                 const asset = payload.asset;
                 setResult(asset);
                 setLookupMs(performance.now() - startedAt);
+
+                // Hitungan unit unik dipegang terpisah dari daftar tampilan
+                // supaya KPI tetap jujur setelah riwayat dipotong HISTORY_LIMIT.
+                if (!scannedIdsRef.current.has(asset.id)) {
+                    scannedIdsRef.current.add(asset.id);
+                    setScannedTotal(scannedIdsRef.current.size);
+                }
+
                 setSessionScans((previous) => {
                     const existing = previous.find(
                         (scan) => scan.asset.id === asset.id,
@@ -238,7 +344,7 @@ export default function AssetScan() {
                         ...previous.filter(
                             (scan) => scan.asset.id !== asset.id,
                         ),
-                    ].slice(0, 20);
+                    ].slice(0, HISTORY_LIMIT);
                 });
 
                 if (scanMode === 'batch') {
@@ -278,8 +384,38 @@ export default function AssetScan() {
                 { facingMode: 'environment' },
                 { fps: 10, qrbox: { width: 260, height: 160 } },
                 async (decodedText) => {
+                    const code = decodedText.trim();
+
+                    if (!code) {
+                        return;
+                    }
+
+                    // Mode Batch: kamera TIDAK dihentikan setiap decode — klaim
+                    // "Batch Cepat" hanya benar kalau petugas tidak menekan
+                    // "Mulai Kamera" ulang untuk tiap unit. Debounce menjaga
+                    // agar barcode yang sama tidak dicari berulang pada frame
+                    // berikutnya. Mode Identifikasi tetap berhenti per unit
+                    // supaya petugas bisa memeriksa hasil sebelum lanjut.
+                    if (scanModeRef.current === 'batch') {
+                        const previous = lastDecodeRef.current;
+
+                        if (
+                            previous &&
+                            previous.code === code &&
+                            Date.now() - previous.at < DECODE_COOLDOWN_MS
+                        ) {
+                            return;
+                        }
+
+                        lastDecodeRef.current = { code, at: Date.now() };
+
+                        await lookupRef.current(code);
+
+                        return;
+                    }
+
                     await stopCamera();
-                    await lookupRef.current(decodedText.trim());
+                    await lookupRef.current(code);
                 },
                 () => undefined,
             );
@@ -359,6 +495,7 @@ export default function AssetScan() {
 
         const assetId = result.id;
         setUpdatingCondition(true);
+        setPendingCondition(null);
 
         router.patch(
             updateRoute({ tenant: tenantCode, asset: assetId }).url,
@@ -391,6 +528,29 @@ export default function AssetScan() {
                 },
             },
         );
+    };
+
+    /**
+     * Menaikkan kondisi (Rusak → Baik) langsung diterapkan; menurunkannya
+     * (Baik → Rusak Ringan/Berat) minta konfirmasi dulu karena perubahan
+     * langsung tersimpan ke data aset dan tidak bisa dibatalkan.
+     */
+    const requestConditionChange = (condition: string) => {
+        if (!result || updatingCondition || result.condition === condition) {
+            return;
+        }
+
+        const isDowngrade =
+            (CONDITION_RANK[condition] ?? 0) >
+            (CONDITION_RANK[result.condition ?? ''] ?? 0);
+
+        if (isDowngrade) {
+            setPendingCondition(condition);
+
+            return;
+        }
+
+        updateCondition(condition);
     };
 
     const verifyAndContinue = () => {
@@ -436,12 +596,22 @@ export default function AssetScan() {
           false)
         : false;
 
+    /** Pesan live region — mode Identifikasi tidak punya toast, jadi hasil
+     *  lookup harus tetap diumumkan kepada screen reader. */
+    const statusMessage = searching
+        ? 'Mencari aset…'
+        : notFound
+          ? notFound
+          : result
+            ? `Aset ditemukan: ${result.kode_asset ?? '-'} — ${result.item?.name ?? 'Aset'}.`
+            : '';
+
     return (
         <div className="min-h-[100dvh] bg-fc-canvas p-4 text-fc-ink md:p-6">
             <div className="mx-auto w-full max-w-[1280px]">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <h1 className="font-jakarta text-[22px] leading-7 font-semibold tracking-[-0.5] text-fc-ink">
+                        <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6] text-fc-ink">
                             Stasiun Pemindaian Barcode &amp; QR
                         </h1>
                         <p className="mt-1 text-[13px] text-fc-ink-muted">
@@ -450,40 +620,60 @@ export default function AssetScan() {
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                        <div className="flex h-8 items-center gap-1 rounded-lg bg-fc-track p-1">
+                        <div
+                            role="group"
+                            aria-label="Mode pemindaian"
+                            className="flex h-11 items-center gap-1 rounded-lg bg-fc-track p-1"
+                        >
                             {SCAN_MODES.map((mode) => (
-                                <button
-                                    key={mode.value}
-                                    type="button"
-                                    aria-pressed={scanMode === mode.value}
-                                    onClick={() => setScanMode(mode.value)}
-                                    className={cn(
-                                        'rounded-md px-3 text-[12px] font-medium',
-                                        scanMode === mode.value
-                                            ? 'bg-fc-canvas text-fc-ink shadow-fc'
-                                            : 'text-fc-ink-muted',
-                                    )}
-                                >
-                                    {mode.label}
-                                </button>
+                                <Tooltip key={mode.value}>
+                                    <TooltipTrigger asChild>
+                                        <button
+                                            type="button"
+                                            aria-pressed={
+                                                scanMode === mode.value
+                                            }
+                                            onClick={() =>
+                                                setScanMode(mode.value)
+                                            }
+                                            className={cn(
+                                                'h-9 rounded-md px-3 text-[12px] font-medium transition-colors duration-150',
+                                                scanMode === mode.value
+                                                    ? 'bg-fc-canvas text-fc-ink shadow-fc'
+                                                    : 'text-fc-ink-muted hover:text-fc-ink',
+                                            )}
+                                        >
+                                            {mode.label}
+                                        </button>
+                                    </TooltipTrigger>
+                                    <TooltipContent
+                                        className={TOOLTIP_CONTENT_CLASS}
+                                    >
+                                        {mode.value === 'batch'
+                                            ? SCAN_TOOLTIPS.modeBatch
+                                            : SCAN_TOOLTIPS.modeIdentify}
+                                    </TooltipContent>
+                                </Tooltip>
                             ))}
                         </div>
-                        <span className="inline-flex h-7 items-center rounded-full bg-fc-primary-tint px-3 text-xs font-semibold text-fc-indigo-ink tabular-nums">
-                            {sessionScans.length} Terpindai
-                        </span>
                     </div>
                 </div>
+
+                <p aria-live="polite" className="sr-only">
+                    {statusMessage}
+                </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
                     {[
                         {
                             label: 'Dipindai Sesi Ini',
-                            value: `${sessionScans.length} Unit`,
+                            value: `${scannedTotal} Unit`,
                             icon: QrCode,
                             cardClass: 'bg-fc-primary-tint',
                             borderClass: 'border-fc-primary/10',
                             labelClass: 'text-fc-indigo-ink',
                             iconClass: 'text-fc-primary',
+                            tooltip: SCAN_TOOLTIPS.scannedSession,
                         },
                         {
                             label: 'Cocok & Terverifikasi',
@@ -493,6 +683,7 @@ export default function AssetScan() {
                             borderClass: 'border-fc-green/10',
                             labelClass: 'text-fc-green-ink',
                             iconClass: 'text-fc-green-ink',
+                            tooltip: SCAN_TOOLTIPS.verifiedSession,
                         },
                         {
                             label: 'Butuh Tindak Lanjut',
@@ -502,15 +693,17 @@ export default function AssetScan() {
                             borderClass: 'border-fc-red/10',
                             labelClass: 'text-fc-red-deep',
                             iconClass: 'text-fc-red-deep',
+                            tooltip: SCAN_TOOLTIPS.followUp,
                         },
                         {
-                            label: 'Lokasi Aktif Sesi',
+                            label: 'Lokasi Terakhir Dipindai',
                             value: lastLocation,
                             icon: MapPin,
                             cardClass: 'bg-fc-teal-tint',
                             borderClass: 'border-fc-teal/10',
                             labelClass: 'text-fc-teal-ink',
                             iconClass: 'text-fc-teal-ink',
+                            tooltip: SCAN_TOOLTIPS.lastLocation,
                         },
                     ].map((card) => (
                         <div
@@ -522,15 +715,37 @@ export default function AssetScan() {
                             )}
                         >
                             <div className="min-w-0">
-                                <p
-                                    className={cn(
-                                        'truncate text-[12px] leading-4 font-medium',
-                                        card.labelClass,
-                                    )}
-                                >
-                                    {card.label}
-                                </p>
-                                <p className="mt-1 truncate font-jakarta text-[22px] leading-7 font-semibold tracking-[-0.5] text-fc-ink">
+                                <div className="flex items-start gap-1.5">
+                                    <p
+                                        className={cn(
+                                            'min-w-0 text-[12px] leading-4 font-medium break-words',
+                                            card.labelClass,
+                                        )}
+                                    >
+                                        {card.label}
+                                    </p>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <button
+                                                type="button"
+                                                aria-label={`Info: ${card.label}`}
+                                                className="-m-1 shrink-0 rounded-full p-1 transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-2 focus-visible:ring-fc-primary/50"
+                                            >
+                                                <Info
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                    strokeWidth={1.75}
+                                                />
+                                            </button>
+                                        </TooltipTrigger>
+                                        <TooltipContent
+                                            className={TOOLTIP_CONTENT_CLASS}
+                                        >
+                                            {card.tooltip}
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </div>
+                                <p className="mt-1 truncate font-jakarta text-[26px] leading-8 font-bold tracking-[-0.6] text-fc-ink tabular-nums">
                                     {card.value}
                                 </p>
                             </div>
@@ -540,7 +755,10 @@ export default function AssetScan() {
                                     card.iconClass,
                                 )}
                             >
-                                <card.icon className="size-5" />
+                                <card.icon
+                                    aria-hidden="true"
+                                    className="size-5"
+                                />
                             </span>
                         </div>
                     ))}
@@ -589,7 +807,7 @@ export default function AssetScan() {
                                                 : 'bg-fc-ink-muted',
                                         )}
                                     />
-                                    {cameraActive ? 'Fokus Otomatis' : 'Siaga'}
+                                    {cameraActive ? 'Kamera Aktif' : 'Kamera Mati'}
                                 </span>
                             </div>
 
@@ -660,16 +878,19 @@ export default function AssetScan() {
                                     </div>
                                 ) : null}
 
-                                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-fc-border bg-fc-canvas p-1.5 shadow-fc">
+                                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-fc-border bg-fc-canvas p-1 shadow-fc">
                                     {cameraActive ? (
                                         <Button
                                             type="button"
                                             size="sm"
                                             variant="outline"
                                             onClick={() => void stopCamera()}
-                                            className="h-8 gap-1.5 rounded-full border-fc-border px-3.5 text-xs font-semibold"
+                                            className="h-9 gap-1.5 rounded-full border-fc-border px-3.5 text-xs font-semibold"
                                         >
-                                            <Camera className="size-4" />
+                                            <Camera
+                                                aria-hidden="true"
+                                                className="size-4"
+                                            />
                                             Berhenti
                                         </Button>
                                     ) : (
@@ -678,12 +899,18 @@ export default function AssetScan() {
                                             size="sm"
                                             onClick={() => void startCamera()}
                                             disabled={startingCamera}
-                                            className="h-8 gap-1.5 rounded-full bg-fc-primary px-3.5 text-xs font-semibold text-white hover:bg-fc-primary-hover dark:text-fc-canvas"
+                                            className="h-9 gap-1.5 rounded-full bg-fc-primary px-3.5 text-xs font-semibold text-white hover:bg-fc-primary-hover dark:text-fc-canvas"
                                         >
                                             {startingCamera ? (
-                                                <Loader2 className="size-4 animate-spin" />
+                                                <Loader2
+                                                    aria-hidden="true"
+                                                    className="size-4 animate-spin"
+                                                />
                                             ) : (
-                                                <Camera className="size-4" />
+                                                <Camera
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                />
                                             )}
                                             Mulai Kamera
                                         </Button>
@@ -693,25 +920,42 @@ export default function AssetScan() {
                                         onClick={() =>
                                             manualInputRef.current?.focus()
                                         }
-                                        className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-fc-ink-muted transition-colors hover:bg-fc-track hover:text-fc-ink"
+                                        className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-fc-ink-muted transition-colors hover:bg-fc-track hover:text-fc-ink"
                                     >
-                                        <Keyboard className="size-4" />
+                                        <Keyboard
+                                            aria-hidden="true"
+                                            className="size-4"
+                                        />
                                         Ketik Kode
                                     </button>
-                                    <button
-                                        type="button"
-                                        disabled={!cameraActive}
-                                        onClick={() => void toggleTorch()}
-                                        className={cn(
-                                            'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-                                            torchOn
-                                                ? 'bg-fc-amber-tint text-fc-amber-deep'
-                                                : 'text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
-                                        )}
-                                    >
-                                        <Lightbulb className="size-4" />
-                                        Lampu
-                                    </button>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <button
+                                                type="button"
+                                                disabled={!cameraActive}
+                                                aria-pressed={torchOn}
+                                                aria-label="Lampu kamera"
+                                                onClick={() => void toggleTorch()}
+                                                className={cn(
+                                                    'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+                                                    torchOn
+                                                        ? 'bg-fc-amber-tint text-fc-amber-deep'
+                                                        : 'text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
+                                                )}
+                                            >
+                                                <Lightbulb
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                />
+                                                Lampu
+                                            </button>
+                                        </TooltipTrigger>
+                                        <TooltipContent
+                                            className={TOOLTIP_CONTENT_CLASS}
+                                        >
+                                            {SCAN_TOOLTIPS.torch}
+                                        </TooltipContent>
+                                    </Tooltip>
                                 </div>
                             </div>
 
@@ -726,12 +970,15 @@ export default function AssetScan() {
                                 onSubmit={handleManualSubmit}
                                 className="mt-5"
                             >
-                                <p className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
+                                <label
+                                    htmlFor="manual-scan-code"
+                                    className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase"
+                                >
                                     Input Scanner USB / Kode Manual
-                                </p>
+                                </label>
                                 <div className="mt-2 flex gap-2">
                                     <div className="relative min-w-0 flex-1">
-                                        <Barcode className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-fc-ink-muted" />
+                                        <Barcode aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-fc-ink-muted" />
                                         <input
                                             id="manual-scan-code"
                                             ref={manualInputRef}
@@ -769,20 +1016,39 @@ export default function AssetScan() {
 
                                 {quickCodes.length > 0 ? (
                                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                                        <span className="text-[11px] font-semibold text-fc-ink-muted">
-                                            Uji Cepat:
-                                        </span>
-                                        {quickCodes.map((code) => (
-                                            <button
-                                                key={code}
-                                                type="button"
-                                                onClick={() =>
-                                                    void lookup(code)
-                                                }
-                                                className="inline-flex h-[22px] items-center rounded-md bg-fc-primary-tint px-2 text-[11px] font-semibold text-fc-indigo-ink tabular-nums"
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
+                                                <span className="text-[11px] font-semibold text-fc-ink-muted">
+                                                    Kode Terbaru:
+                                                </span>
+                                            </TooltipTrigger>
+                                            <TooltipContent
+                                                className={TOOLTIP_CONTENT_CLASS}
                                             >
-                                                {code}
-                                            </button>
+                                                {SCAN_TOOLTIPS.quickCodes}
+                                            </TooltipContent>
+                                        </Tooltip>
+                                        {quickCodes.map((code) => (
+                                            <Tooltip key={code}>
+                                                <TooltipTrigger asChild>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            void lookup(code)
+                                                        }
+                                                        className="inline-flex h-9 items-center rounded-md bg-fc-primary-tint px-2.5 text-[11px] font-semibold text-fc-indigo-ink tabular-nums"
+                                                    >
+                                                        {code}
+                                                    </button>
+                                                </TooltipTrigger>
+                                                <TooltipContent
+                                                    className={
+                                                        TOOLTIP_CONTENT_CLASS
+                                                    }
+                                                >
+                                                    {quickCodeTooltip(code)}
+                                                </TooltipContent>
+                                            </Tooltip>
                                         ))}
                                     </div>
                                 ) : null}
@@ -798,14 +1064,25 @@ export default function AssetScan() {
                                     Unit Teridentifikasi
                                 </h2>
                                 {result ? (
-                                    <span className="inline-flex rounded-md bg-fc-green-tint px-2 py-1 text-[11px] font-semibold text-fc-green-ink">
-                                        Cocok
-                                        {resultVerified
-                                            ? ' · sesi ini'
-                                            : lookupSeconds !== null
-                                              ? ' · ' + lookupSeconds + ' dtk'
-                                              : ''}
-                                    </span>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <span className="inline-flex rounded-md bg-fc-green-tint px-2 py-1 text-[11px] font-semibold text-fc-green-ink">
+                                                Cocok
+                                                {resultVerified
+                                                    ? ' · sesi ini'
+                                                    : lookupSeconds !== null
+                                                      ? ' · ' +
+                                                        lookupSeconds +
+                                                        ' dtk'
+                                                      : ''}
+                                            </span>
+                                        </TooltipTrigger>
+                                        <TooltipContent
+                                            className={TOOLTIP_CONTENT_CLASS}
+                                        >
+                                            {SCAN_TOOLTIPS.matchLatency}
+                                        </TooltipContent>
+                                    </Tooltip>
                                 ) : null}
                             </div>
 
@@ -842,23 +1119,57 @@ export default function AssetScan() {
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div className="flex shrink-0 flex-wrap gap-1.5">
-                                                <StatusBadge
-                                                    value={result.status}
-                                                    withIcon={false}
-                                                />
-                                                <span
-                                                    className={cn(
-                                                        'inline-flex rounded-md px-2 py-1 text-[11px] font-semibold',
-                                                        CONDITION_CHIP[
-                                                            result.condition ??
-                                                                ''
-                                                        ] ??
-                                                            CONDITION_CHIP_FALLBACK,
-                                                    )}
-                                                >
-                                                    {result.condition ?? '-'}
-                                                </span>
+                                            <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <button
+                                                            type="button"
+                                                            className="inline-flex rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/50"
+                                                        >
+                                                            <StatusBadge
+                                                                value={
+                                                                    result.status
+                                                                }
+                                                            />
+                                                        </button>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent
+                                                        className={
+                                                            TOOLTIP_CONTENT_CLASS
+                                                        }
+                                                    >
+                                                        {assetStatusDescription(
+                                                            result.status,
+                                                        )}
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <button
+                                                            type="button"
+                                                            className={cn(
+                                                                'inline-flex rounded-md px-2 py-1 text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/50',
+                                                                CONDITION_CHIP[
+                                                                    result.condition ??
+                                                                        ''
+                                                                ] ??
+                                                                    CONDITION_CHIP_FALLBACK,
+                                                            )}
+                                                        >
+                                                            {result.condition ??
+                                                                '-'}
+                                                        </button>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent
+                                                        className={
+                                                            TOOLTIP_CONTENT_CLASS
+                                                        }
+                                                    >
+                                                        {
+                                                            SCAN_TOOLTIPS.conditionRecorded
+                                                        }
+                                                    </TooltipContent>
+                                                </Tooltip>
                                             </div>
                                         </div>
 
@@ -908,118 +1219,193 @@ export default function AssetScan() {
                                         </dl>
 
                                         <div className="mt-4 border-t border-fc-border-soft pt-4">
-                                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                                <p className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
-                                                    Perbarui Kondisi
-                                                    {!canEdit
-                                                        ? ' (memerlukan izin edit aset)'
-                                                        : ''}
-                                                </p>
-                                                <p className="text-xs text-fc-ink-muted">
-                                                    Status siklus:{' '}
-                                                    {assetStatusLabel(
-                                                        result.status,
-                                                    )}
-                                                </p>
-                                            </div>
-                                            <div className="mt-2 flex flex-wrap items-center gap-2">
+                                            <p className="text-[11px] font-semibold tracking-[0.3px] text-fc-ink-muted uppercase">
+                                                Perbarui Kondisi
+                                                {!canEdit
+                                                    ? ' (memerlukan izin edit aset)'
+                                                    : ''}
+                                            </p>
+<div className="mt-2 flex flex-wrap items-center gap-2">
                                                 {CONDITION_OPTIONS.map(
                                                     (condition) => (
-                                                        <button
-                                                            key={condition}
-                                                            type="button"
-                                                            disabled={
-                                                                !canEdit ||
-                                                                updatingCondition ||
-                                                                result.condition ===
-                                                                    condition
-                                                            }
-                                                            onClick={() =>
-                                                                updateCondition(
+                                                        <Tooltip key={condition}>
+                                                            <TooltipTrigger asChild>
+                                                                <button
+                                                                    type="button"
+                                                                    disabled={
+                                                                        !canEdit ||
+                                                                        updatingCondition ||
+                                                                        result.condition ===
+                                                                            condition
+                                                                    }
+                                                                    onClick={() =>
+                                                                        requestConditionChange(
+                                                                            condition,
+                                                                        )
+                                                                    }
+                                                                    aria-pressed={
+                                                                        result.condition ===
+                                                                            condition
+                                                                    }
+                                                                    className={cn(
+                                                                        'inline-flex h-9 items-center rounded-md px-3 text-[11px] font-semibold transition-opacity disabled:cursor-not-allowed',
+                                                                        CONDITION_CHIP[
+                                                                            condition
+                                                                        ],
+                                                                        result.condition ===
+                                                                            condition
+                                                                            ? 'ring-2 ring-fc-ink/20'
+                                                                            : 'opacity-80 hover:opacity-100 disabled:opacity-50',
+                                                                    )}
+                                                                >
+                                                                    {condition}
+                                                                </button>
+                                                            </TooltipTrigger>
+                                                            <TooltipContent
+                                                                className={
+                                                                    TOOLTIP_CONTENT_CLASS
+                                                                }
+                                                            >
+                                                                {conditionTooltip(
                                                                     condition,
-                                                                )
-                                                            }
-                                                            aria-pressed={
-                                                                result.condition ===
-                                                                condition
-                                                            }
-                                                            className={cn(
-                                                                'inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-semibold transition-opacity disabled:cursor-not-allowed',
-                                                                CONDITION_CHIP[
-                                                                    condition
-                                                                ],
-                                                                result.condition ===
-                                                                    condition
-                                                                    ? 'ring-2 ring-fc-ink/20'
-                                                                    : 'opacity-80 hover:opacity-100 disabled:opacity-50',
-                                                            )}
-                                                        >
-                                                            {condition}
-                                                        </button>
+                                                                )}
+                                                            </TooltipContent>
+                                                        </Tooltip>
                                                     ),
                                                 )}
                                                 {updatingCondition ? (
                                                     <Loader2 className="size-4 animate-spin text-fc-ink-muted" />
                                                 ) : null}
                                             </div>
+
+                                            {pendingCondition ? (
+                                                <div
+                                                    role="alertdialog"
+                                                    aria-label="Konfirmasi perubahan kondisi"
+                                                    className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-fc-amber/20 bg-fc-amber-tint p-3"
+                                                >
+                                                    <p className="min-w-0 flex-1 text-[12px] leading-4 text-fc-amber-deep">
+                                                        Ubah kondisi unit ini menjadi{' '}
+                                                        <span className="font-bold">
+                                                            {pendingCondition}
+                                                        </span>
+                                                        ? Perubahan langsung tersimpan ke data aset dan tidak bisa dibatalkan.
+                                                    </p>
+                                                    <Button
+                                                        type="button"
+                                                        size="sm"
+                                                        disabled={updatingCondition}
+                                                        onClick={() =>
+                                                            updateCondition(
+                                                                pendingCondition,
+                                                            )
+                                                        }
+                                                        className="h-9 shrink-0 rounded-md bg-fc-amber-deep px-3 text-xs font-semibold text-white hover:bg-fc-amber-deep/90 dark:text-fc-canvas"
+                                                    >
+                                                        Ya, perbarui
+                                                    </Button>
+                                                    <Button
+                                                        type="button"
+                                                        size="sm"
+                                                        variant="outline"
+                                                        onClick={() =>
+                                                            setPendingCondition(
+                                                                null,
+                                                            )
+                                                        }
+                                                        className="h-9 shrink-0 rounded-md px-3 text-xs font-semibold"
+                                                    >
+                                                        Batal
+                                                    </Button>
+                                                </div>
+                                            ) : null}
                                         </div>
                                     </div>
 
-                                    <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                                        <Button
-                                            type="button"
-                                            onClick={verifyAndContinue}
-                                            disabled={resultVerified}
-                                            className="h-12 flex-1 gap-2 rounded-lg bg-fc-teal-ink text-[13px] font-semibold text-white hover:bg-fc-teal disabled:opacity-60 dark:text-fc-canvas"
-                                        >
-                                            <ClipboardCheck className="size-4" />
-                                            {resultVerified
-                                                ? 'Sudah Terverifikasi'
-                                                : scanMode === 'batch'
-                                                  ? 'Verifikasi Batch'
-                                                  : 'Verifikasi & Lanjut'}
-                                        </Button>
-                                        {canTransfer ? (
-                                            <Link
-                                                href={
-                                                    transferCreateRoute({
-                                                        tenant: tenantCode,
-                                                    }).url +
-                                                    '?asset_id=' +
-                                                    encodeURIComponent(
-                                                        result.id,
-                                                    )
-                                                }
-                                                className="inline-flex flex-1"
-                                            >
+<div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
                                                 <Button
                                                     type="button"
-                                                    variant="outline"
-                                                    className="h-12 w-full gap-2 rounded-lg border-fc-sky/10 bg-fc-sky-tint text-[13px] font-semibold text-fc-sky-deep hover:bg-fc-sky-tint"
+                                                    onClick={verifyAndContinue}
+                                                    disabled={resultVerified}
+                                                    className="h-12 flex-1 gap-2 rounded-lg bg-fc-teal-ink text-[13px] font-semibold text-white hover:bg-fc-teal disabled:opacity-60 dark:text-fc-canvas"
                                                 >
-                                                    <ArrowLeftRight className="size-4" />
-                                                    Catat Mutasi
+                                                    <ClipboardCheck aria-hidden="true" className="size-4" />
+                                                    {resultVerified
+                                                        ? 'Sudah Terverifikasi'
+                                                        : scanMode === 'batch'
+                                                          ? 'Verifikasi Batch'
+                                                          : 'Verifikasi & Lanjut'}
                                                 </Button>
-                                            </Link>
-                                        ) : null}
-                                        <Link
-                                            href={
-                                                showRoute({
-                                                    tenant: tenantCode,
-                                                    asset: result.id,
-                                                }).url
-                                            }
-                                            className="inline-flex flex-1"
-                                        >
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                className="h-12 w-full gap-2 rounded-lg border-fc-primary/10 bg-fc-primary-tint text-[13px] font-semibold text-fc-indigo-ink hover:bg-fc-primary-tint"
+                                            </TooltipTrigger>
+                                            <TooltipContent
+                                                className={TOOLTIP_CONTENT_CLASS}
                                             >
-                                                <ExternalLink className="size-4" />
-                                                Detail Unit
-                                            </Button>
-                                        </Link>
+                                                {resultVerified
+                                                    ? SCAN_TOOLTIPS.verifyVerified
+                                                    : SCAN_TOOLTIPS.verify}
+                                            </TooltipContent>
+                                        </Tooltip>
+                                        {canTransfer ? (
+                                            <Tooltip>
+                                                <TooltipTrigger asChild>
+                                                    <Button
+                                                        asChild
+                                                        variant="outline"
+                                                        className="h-12 w-full flex-1 gap-2 rounded-lg border-fc-sky/10 bg-fc-sky-tint text-[13px] font-semibold text-fc-sky-deep hover:bg-fc-sky-tint"
+                                                    >
+                                                        <Link
+                                                            href={
+                                                                transferCreateRoute(
+                                                                    {
+                                                                        tenant: tenantCode,
+                                                                    },
+                                                                ).url +
+                                                                '?asset_id=' +
+                                                                encodeURIComponent(
+                                                                    result.id,
+                                                                )
+                                                            }
+                                                        >
+                                                            <ArrowLeftRight aria-hidden="true" className="size-4" />
+                                                            Catat Mutasi
+                                                        </Link>
+                                                    </Button>
+                                                </TooltipTrigger>
+                                                <TooltipContent
+                                                    className={TOOLTIP_CONTENT_CLASS}
+                                                >
+                                                    {SCAN_TOOLTIPS.transfer}
+                                                </TooltipContent>
+                                            </Tooltip>
+                                        ) : null}
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                    className="h-12 w-full flex-1 gap-2 rounded-lg border-fc-primary/10 bg-fc-primary-tint text-[13px] font-semibold text-fc-indigo-ink hover:bg-fc-primary-tint"
+                                                >
+                                                    <Link
+                                                        href={
+                                                            showRoute({
+                                                                tenant: tenantCode,
+                                                                asset: result.id,
+                                                            }).url
+                                                        }
+                                                    >
+                                                        <ExternalLink aria-hidden="true" className="size-4" />
+                                                        Detail Unit
+                                                    </Link>
+                                                </Button>
+                                            </TooltipTrigger>
+                                            <TooltipContent
+                                                className={TOOLTIP_CONTENT_CLASS}
+                                            >
+                                                {SCAN_TOOLTIPS.detail}
+                                            </TooltipContent>
+                                        </Tooltip>
                                     </div>
                                 </div>
                             ) : (
@@ -1039,14 +1425,11 @@ export default function AssetScan() {
                             )}
                         </section>
 
-                        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
+<section className="rounded-[10px] border border-fc-border bg-fc-panel p-6 shadow-fc">
                             <div className="flex items-center justify-between gap-3">
                                 <h2 className="font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3] text-fc-ink">
                                     Riwayat Scan Sesi Ini
                                 </h2>
-                                <span className="inline-flex rounded-md bg-fc-primary-tint px-2 py-1 text-[11px] font-semibold text-fc-indigo-ink tabular-nums">
-                                    {sessionScans.length} Unit
-                                </span>
                             </div>
 
                             {sessionScans.length === 0 ? (
@@ -1054,59 +1437,76 @@ export default function AssetScan() {
                                     Belum ada pemindaian pada sesi ini.
                                 </p>
                             ) : (
-                                <div className="mt-4 space-y-2">
-                                    {sessionScans.map((scan) => (
-                                        <button
-                                            key={scan.asset.id}
-                                            type="button"
-                                            onClick={() => {
-                                                setResult(scan.asset);
-                                                setLookupMs(null);
-                                            }}
-                                            className="flex w-full items-center gap-3 rounded-lg border border-fc-border-soft bg-fc-canvas p-3 text-left transition-colors hover:border-fc-primary/40"
-                                        >
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-[13px] font-semibold text-fc-ink">
-                                                    <span className="font-mono tabular-nums">
-                                                        {scan.asset
-                                                            .kode_asset ?? '-'}
-                                                    </span>
-                                                    {' · '}
-                                                    {scan.asset.item?.name ??
-                                                        'Aset'}
-                                                </span>
-                                                <span className="mt-0.5 block truncate text-[11px] font-semibold text-fc-ink-muted tabular-nums">
-                                                    {formatScanTime(
-                                                        scan.scannedAt,
-                                                    )}
-                                                    {' · '}
-                                                    {scan.asset.location
-                                                        ?.name ?? '-'}
-                                                </span>
-                                            </span>
-                                            <span
-                                                className={cn(
-                                                    'inline-flex shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold',
-                                                    scan.verified
-                                                        ? 'bg-fc-green-tint text-fc-green-ink'
-                                                        : (CONDITION_CHIP[
-                                                              scan.asset
-                                                                  .condition ??
-                                                                  ''
-                                                          ] ??
-                                                              CONDITION_CHIP_FALLBACK),
-                                                )}
-                                            >
-                                                {scan.verified
-                                                    ? 'Terverifikasi'
-                                                    : (scan.asset.condition ??
-                                                      assetStatusLabel(
-                                                          scan.asset.status,
-                                                      ))}
-                                            </span>
-                                        </button>
-                                    ))}
-                                </div>
+                                <>
+                                    <div className="mt-4 space-y-2">
+                                        {sessionScans.map((scan) => (
+                                            <Tooltip key={scan.asset.id}>
+                                                <TooltipTrigger asChild>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setResult(scan.asset);
+                                                            setLookupMs(null);
+                                                        }}
+                                                        className="flex w-full items-center gap-3 rounded-lg border border-fc-border-soft bg-fc-canvas p-3 text-left transition-colors hover:border-fc-primary/40"
+                                                    >
+                                                        <span className="min-w-0 flex-1">
+                                                            <span className="block truncate text-[13px] font-semibold text-fc-ink">
+                                                                <span className="font-mono tabular-nums">
+                                                                    {scan.asset.kode_asset ??
+                                                                        '-'}
+                                                                </span>
+                                                                {' · '}
+                                                                {scan.asset.item?.name ??
+                                                                    'Aset'}
+                                                            </span>
+                                                            <span className="mt-0.5 block truncate text-[11px] font-semibold text-fc-ink-muted tabular-nums">
+                                                                {formatScanTime(
+                                                                    scan.scannedAt,
+                                                                )}
+                                                                {' · '}
+                                                                {scan.asset.location
+                                                                    ?.name ?? '-'}
+                                                            </span>
+                                                        </span>
+                                                        <span
+                                                            className={cn(
+                                                                'inline-flex shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold',
+                                                                scan.verified
+                                                                    ? 'bg-fc-green-tint text-fc-green-ink'
+                                                                    : (CONDITION_CHIP[
+                                                                          scan.asset
+                                                                              .condition ??
+                                                                          ''
+                                                                      ] ??
+                                                                          CONDITION_CHIP_FALLBACK),
+                                                            )}
+                                                        >
+                                                            {scan.verified
+                                                                ? 'Terverifikasi'
+                                                                : (scan.asset.condition ??
+                                                                  assetStatusLabel(
+                                                                      scan.asset.status,
+                                                                  ))}
+                                                        </span>
+                                                    </button>
+                                                </TooltipTrigger>
+                                                <TooltipContent
+                                                    className={TOOLTIP_CONTENT_CLASS}
+                                                >
+                                                    {SCAN_TOOLTIPS.historyRow}
+                                                </TooltipContent>
+                                            </Tooltip>
+                                        ))}
+                                    </div>
+                                {scannedTotal > sessionScans.length ? (
+                                    <p className="mt-3 text-center text-[11px] leading-4 text-fc-ink-muted">
+                                        Menampilkan {sessionScans.length} dari{' '}
+                                        {scannedTotal} unit yang dipindai pada
+                                        sesi ini.
+                                    </p>
+                                ) : null}
+                            </>
                             )}
                         </section>
                     </div>

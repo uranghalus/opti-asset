@@ -1,0 +1,444 @@
+[frame] "Opti-Asset — Master Item Aset Desktop (1440px)" 1280x1037 fill=rgba(255,255,255,1.00) layout=horizontal
+  [frame] "Aside - LEFT SIDEBAR (260px)" 260x1037 fill=rgba(249,247,246,1.00) layout=vertical gap=282 pad=[16,16,16,16]
+    [frame] "Container" 227x676 layout=vertical gap=16
+      [frame] "Brand Header" 227x36 layout=horizontal gap=67.19000244140625 pad=[4,4,0,4]
+        [frame] "Container" 124x32 layout=horizontal gap=8
+          [frame] "Background" 32x32 fill=rgba(79,70,229,1.00) layout=horizontal
+            [frame] "SVG" 18x18
+              [vector] "Vector" 6x6 fill=rgba(255,255,255,1.00)
+              [vector] "Vector" 6x6
+              [vector] "Vector" 6x6
+              [vector] "Vector" 6x6 fill=rgba(222,72,58,1.00)
+          [frame] "Container" 84x22 layout=vertical
+            [text] 84x22 fill=rgba(37,34,30,1.00)
+              » "Opti-Asset" 16px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Button - Ciutkan sidebar" 28x28 layout=horizontal
+          [frame] "Container" 18x18 layout=vertical
+            [vector] "Icon" 18x18 fill=rgba(107,103,98,1.00)
+      [frame] "Tenant Switcher Card" 227x72 fill=rgba(238,242,255,1.00) layout=vertical gap=4 pad=[12,12,12,12]
+        [frame] "Container" 201x14 layout=horizontal
+          [frame] "Container" 201x14 layout=vertical
+            [text] 201x14 fill=rgba(55,48,163,1.00)
+              » "ORGANISASI AKTIF" 11px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Button" 201x28 layout=horizontal gap=8
+          [frame] "Container" 175x28 layout=horizontal gap=8
+            [frame] "Background" 28x28 fill=rgba(79,70,229,1.00) layout=horizontal
+              [frame] "Container" 16x16 layout=vertical
+                [vector] "Icon" 16x16 fill=rgba(255,255,255,1.00)
+            [frame] "Container" 139x17 layout=vertical pad=[0,6.110000133514404,0,0]
+              [text] 133x17 fill=rgba(37,34,30,1.00)
+                » "PT Tata Optima Property" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 18x18 layout=vertical
+            [vector] "Icon" 18x18 fill=rgba(55,48,163,1.00)
+      [frame] "Navigasi Utama" 227x536 layout=vertical gap=16
+        [frame] "Container" 227x154 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            [text] 211x14 fill=rgba(55,48,163,1.00)
+              » "UTAMA" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(79,70,229,1.00)
+            [frame] "Container" 81x22 layout=vertical
+              [text] 81x22 fill=rgba(37,34,30,1.00)
+                » "Dashboard" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(13,148,136,1.00)
+            [frame] "Container" 103x22 layout=vertical
+              [text] 103x22 fill=rgba(37,34,30,1.00)
+                » "Scan Barcode" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(2,132,199,1.00)
+            [frame] "Container" 72x22 layout=vertical
+              [text] 72x22 fill=rgba(37,34,30,1.00)
+                » "Data Aset" 15.5px Medium rgba(37,34,30,1.00)
+        [frame] "Container" 227x196 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            [text] 211x14 fill=rgba(15,107,98,1.00)
+              » "SIKLUS HIDUP" 11px Semi Bold rgba(15,107,98,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(2,132,199,1.00)
+            [frame] "Container" 88x22 layout=vertical
+              [text] 88x22 fill=rgba(37,34,30,1.00)
+                » "Mutasi Aset" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(138,83,0,1.00)
+            [frame] "Container" 91x22 layout=vertical
+              [text] 91x22 fill=rgba(37,34,30,1.00)
+                » "Peminjaman" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(222,72,58,1.00)
+            [frame] "Container" 166x22 layout=vertical
+              [text] 166x22 fill=rgba(37,34,30,1.00)
+                » "Pemeliharaan & Servis" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(46,111,64,1.00)
+            [frame] "Container" 109x22 layout=vertical
+              [text] 109x22 fill=rgba(37,34,30,1.00)
+                » "Stock Opname" 15.5px Medium rgba(37,34,30,1.00)
+        [frame] "Container" 227x154 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            [text] 211x14 fill=rgba(91,33,182,1.00)
+              » "MASTER & AUDIT" 11px Semi Bold rgba(91,33,182,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(124,58,237,1.00)
+            [frame] "Container" 113x22 layout=vertical
+              [text] 113x22 fill=rgba(37,34,30,1.00)
+                » "Klasifikasi Aset" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link - ACTIVE: Master Item" 227x38 fill=rgba(15,107,98,1.00) layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(255,255,255,1.00)
+            [frame] "Container" 88x22 layout=vertical
+              [text] 88x22 fill=rgba(255,255,255,1.00)
+                » "Master Item" 15.5px Medium rgba(255,255,255,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12]
+            [frame] "Container" 19x19 layout=vertical
+              [vector] "Icon" 19x19 fill=rgba(13,148,136,1.00)
+            [frame] "Container" 130x22 layout=vertical
+              [text] 130x22 fill=rgba(37,34,30,1.00)
+                » "Laporan & Ekspor" 15.5px Medium rgba(37,34,30,1.00)
+    [frame] "Bottom Sidebar Card" 227x47 layout=vertical pad=[12,0,0,0]
+      [frame] "Background+Border" 227x34 fill=rgba(235,245,255,1.00) layout=horizontal pad=[8,8,8,8]
+        [frame] "Link" 144x16 layout=horizontal gap=4
+          [frame] "Container" 16x16 layout=vertical
+            [vector] "Icon" 16x16 fill=rgba(2,132,199,1.00)
+          [frame] "Container" 124x16 layout=vertical
+            [text] 124x16 fill=rgba(3,83,136,1.00)
+              » "Panduan Master Item" 12px Medium rgba(3,83,136,1.00)
+  [frame] "MAIN COLUMN" 1020x1037 layout=vertical
+    [frame] "Header - STICKY TOP HEADER (72px)" 1020x72 fill=rgba(255,255,255,1.00) layout=horizontal gap=190.1199951171875 pad=[12.5,24,12.5,24]
+      [frame] "Container" 492x46 layout=vertical
+        [frame] "Heading 1" 492x28 layout=vertical
+          [text] 376x28 fill=rgba(37,34,30,1.00)
+            » "Manajemen Master Item Aset (FR-03)" 22px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Container" 492x18 layout=vertical
+          [text] 492x18 fill=rgba(107,103,98,1.00)
+            » "Standar katalog item, merek/tipe, umur ekonomis, dan keterhubungan klasifikasi" 13px Regular rgba(107,103,98,1.00)
+      [frame] "Container" 290x36 layout=horizontal gap=12
+        [frame] "Button" 168x34 fill=rgba(79,70,229,1.00) layout=horizontal gap=4 pad=[8,16,8,16]
+          [frame] "Container" 18x18 layout=vertical
+            [vector] "Icon" 18x18 fill=rgba(255,255,255,1.00)
+          [frame] "Container" 114x18 layout=vertical
+            [text] 114x18 fill=rgba(255,255,255,1.00)
+              » "Tambah Item Baru" 13px Semi Bold rgba(255,255,255,1.00)
+        [frame] "Button - Ubah tema tampilan Terang / Gelap" 62x34 fill=rgba(254,246,230,1.00) layout=horizontal gap=4 pad=[4,4,4,4]
+          [frame] "Background" 24x24 fill=rgba(255,255,255,1.00) layout=horizontal
+            [frame] "Container" 15x15 layout=vertical
+              [vector] "Icon" 15x15 fill=rgba(138,83,0,1.00)
+          [frame] "Container" 24x24 layout=horizontal
+            [frame] "Container" 15x15 layout=vertical
+              [vector] "Icon" 15x15 fill=rgba(107,103,98,1.00)
+        [frame] "Background" 36x36 fill=rgba(79,70,229,1.00) layout=horizontal
+          [text] 19x18 fill=rgba(255,255,255,1.00)
+            » "AA" 13px Semi Bold rgba(255,255,255,1.00)
+    [frame] "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x965 layout=vertical gap=24 pad=[24,24,24,24]
+      [frame] "Section - Ringkasan Master Item" 972x82 layout=horizontal gap=16
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(230,247,245,1.00) layout=horizontal gap=55.77000045776367 pad=[16,16,16,16]
+          [frame] "Container" 101x48 layout=vertical gap=4
+            [frame] "Container" 101x16 layout=vertical
+              [text] 101x16 fill=rgba(15,107,98,1.00)
+                » "Total Master Item" 12px Medium rgba(15,107,98,1.00)
+            [frame] "Container" 101x28 layout=vertical
+              [text] 75x28 fill=rgba(37,34,30,1.00)
+                » "64 Item" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal
+            [frame] "Container" 20x20 layout=vertical
+              [vector] "Icon" 20x20 fill=rgba(13,148,136,1.00)
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(238,242,255,1.00) layout=horizontal gap=31 pad=[16,16,16,16]
+          [frame] "Container" 126x48 layout=vertical gap=4
+            [frame] "Container" 126x16 layout=vertical
+              [text] 126x16 fill=rgba(55,48,163,1.00)
+                » "Klasifikasi Terhubung" 12px Medium rgba(55,48,163,1.00)
+            [frame] "Container" 126x28 layout=vertical
+              [text] 86x28 fill=rgba(37,34,30,1.00)
+                » "28 Node" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal
+            [frame] "Container" 20x20 layout=vertical
+              [vector] "Icon" 20x20 fill=rgba(79,70,229,1.00)
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(235,245,255,1.00) layout=horizontal gap=54.86000061035156 pad=[16,16,16,16]
+          [frame] "Container" 102x48 layout=vertical gap=4
+            [frame] "Container" 102x16 layout=vertical
+              [text] 98x16 fill=rgba(3,83,136,1.00)
+                » "Unit Aktif Terkait" 12px Medium rgba(3,83,136,1.00)
+            [frame] "Container" 102x28 layout=vertical
+              [text] 102x28 fill=rgba(37,34,30,1.00)
+                » "1.284 Unit" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal
+            [frame] "Container" 20x20 layout=vertical
+              [vector] "Icon" 20x20 fill=rgba(2,132,199,1.00)
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(254,246,230,1.00) layout=horizontal gap=45.27000045776367 pad=[16,16,16,16]
+          [frame] "Container" 112x48 layout=vertical gap=4
+            [frame] "Container" 112x16 layout=vertical
+              [text] 112x16 fill=rgba(138,83,0,1.00)
+                » "Item Belum Dipakai" 12px Medium rgba(138,83,0,1.00)
+            [frame] "Container" 112x28 layout=vertical
+              [text] 62x28 fill=rgba(37,34,30,1.00)
+                » "3 Item" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal
+            [frame] "Container" 20x20 layout=vertical
+              [vector] "Icon" 20x20 fill=rgba(138,83,0,1.00)
+      [frame] "2-COLUMN WORKSPACE: LEFT (ITEM CATALOG TABLE) + RIGHT (CRUD EDITOR FR-03.1/03.3/03.5)" 972x811 layout=grid gap=24
+        [frame] "Section - Daftar Master Item Aset" 640x811 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24]
+          [frame] "Container" 590x36 layout=horizontal gap=12
+            [frame] "Container" 402x36 layout=vertical
+              [frame] "Input - Cari master item" 402x36 fill=rgba(255,255,255,1.00) layout=horizontal pad=[9,12,9,40]
+                [frame] "Container" 348x16 layout=vertical
+                  [text] 348x16 fill=rgba(107,103,98,1.00)
+                    » "Cari kode item, nama, merek, atau klasifikasi..." 13px Regular rgba(107,103,98,1.00)
+              [frame] "Container" 18x18 layout=vertical
+                [vector] "Icon" 18x18 fill=rgba(107,103,98,1.00)
+            [frame] "Options - Filter Group Klasifikasi" 176x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+              [frame] "image" 20x20
+                [vector] "Vector" 8x4
+              [frame] "Container" 150x18 layout=vertical pad=[0,0.9700000286102295,0,0]
+                [text] 149x18 fill=rgba(37,34,30,1.00)
+                  » "Semua Group Klasifikasi" 13px Regular rgba(37,34,30,1.00)
+          [frame] "Background+Border" 591x709 fill=rgba(255,255,255,1.00) layout=vertical
+            [frame] "Table" 633x707 layout=vertical gap=-1
+              [frame] "Header → Row" 633x68 fill=rgba(249,247,246,1.00) layout=horizontal
+                [frame] "Cell" 105x67 layout=vertical pad=[26,16,26.5,16]
+                  [text] 32x14 fill=rgba(107,103,98,1.00)
+                    » "KODE" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Cell" 104x66 layout=vertical pad=[12,16,12,16]
+                  [text] 70x42 fill=rgba(107,103,98,1.00)
+                    » "NAMA ITEM\n&\nMEREK/TIPE" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Cell" 104x67 layout=vertical pad=[19,16,19.5,16]
+                  [text] 72x28 fill=rgba(107,103,98,1.00)
+                    » "KLASIFIKASI\nTERHUBUNG" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Cell" 94x67 layout=vertical pad=[19,16,19.5,16]
+                  [text] 62x28 fill=rgba(107,103,98,1.00)
+                    » "UMUR\nEKONOMIS" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Cell" 89x67 layout=vertical pad=[26,16,26.5,16]
+                  [text] 57x14 fill=rgba(107,103,98,1.00)
+                    » "POPULASI" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Cell" 138x67 layout=vertical pad=[26,16,26.5,16]
+                  [text] 27x14 fill=rgba(107,103,98,1.00)
+                    » "AKSI" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Body" 633x641 layout=vertical gap=-1
+                [frame] "Row" 633x121 layout=horizontal
+                  [frame] "Data" 105x121 layout=vertical pad=[52,16,53,16]
+                    [text] 65x16 fill=rgba(55,48,163,1.00)
+                      » "ITM-IT-01" 12px Medium rgba(55,48,163,1.00)
+                  [frame] "Data" 88x96 layout=vertical pad=[0,0,0,16]
+                    [frame] "Container" 72x54 layout=vertical
+                      [text] 72x54 fill=rgba(37,34,30,1.00)
+                        » "MacBook\nPro 14" M3\nPro" 13px Semi Bold rgba(37,34,30,1.00)
+                    [frame] "Container" 72x42 layout=vertical
+                      [text] 72x42 fill=rgba(107,103,98,1.00)
+                        » "Merek:\nApple ·\n18GB/512GB" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Data" 120x121 layout=vertical pad=[27.5,16,23.5,31.989999771118164]
+                    [frame] "Paragraph+Background" 64x70 fill=rgba(235,245,255,1.00)
+                      [text] 56x14 fill=rgba(3,83,136,1.00)
+                        » "Elektronik" 11px Semi Bold rgba(3,83,136,1.00)
+                      [text] 30x14 fill=rgba(3,83,136,1.00)
+                        » "& IT ›" 11px Semi Bold rgba(3,83,136,1.00)
+                      [text] 55x14 fill=rgba(3,83,136,1.00)
+                        » "Ultrabook" 11px Semi Bold rgba(3,83,136,1.00)
+                  [frame] "Data" 94x121 layout=vertical pad=[52,16,53,16]
+                    [text] 47x16 fill=rgba(37,34,30,1.00)
+                      » "4 Tahun" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Data" 89x121 layout=vertical pad=[51.5,16,51.5,16]
+                    [text] 46x18 fill=rgba(37,34,30,1.00)
+                      » "48 Unit" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Data" 138x121 layout=horizontal gap=8.5 pad=[51,16,48,16]
+                    [frame] "Button" 45x22 fill=rgba(238,242,255,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 29x14 fill=rgba(55,48,163,1.00)
+                        » "Ubah" 11px Semi Bold rgba(55,48,163,1.00)
+                    [frame] "Button" 52x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 36x14 fill=rgba(185,50,38,1.00)
+                        » "Hapus" 11px Semi Bold rgba(185,50,38,1.00)
+                [frame] "Row" 633x126 layout=horizontal
+                  [frame] "Data" 105x125 layout=vertical pad=[54,16,55,16]
+                    [text] 65x16 fill=rgba(55,48,163,1.00)
+                      » "ITM-IT-02" 12px Medium rgba(55,48,163,1.00)
+                  [frame] "Data" 88x100 layout=vertical pad=[0,0,0,16]
+                    [frame] "Container" 72x72 layout=vertical
+                      [text] 72x72 fill=rgba(37,34,30,1.00)
+                        » "Server\nRack\nPowerEdge\nR750" 13px Semi Bold rgba(37,34,30,1.00)
+                    [frame] "Container" 72x28 layout=vertical
+                      [text] 72x28 fill=rgba(107,103,98,1.00)
+                        » "Merek: Dell ·\nDual Xeon" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Data" 120x125 layout=vertical pad=[29.5,16,25.5,31.989999771118164]
+                    [frame] "Paragraph+Background" 64x70 fill=rgba(235,245,255,1.00)
+                      [text] 56x14 fill=rgba(3,83,136,1.00)
+                        » "Elektronik" 11px Semi Bold rgba(3,83,136,1.00)
+                      [text] 30x14 fill=rgba(3,83,136,1.00)
+                        » "& IT ›" 11px Semi Bold rgba(3,83,136,1.00)
+                      [text] 37x14 fill=rgba(3,83,136,1.00)
+                        » "Server" 11px Semi Bold rgba(3,83,136,1.00)
+                  [frame] "Data" 94x125 layout=vertical pad=[54,16,55,16]
+                    [text] 47x16 fill=rgba(37,34,30,1.00)
+                      » "8 Tahun" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Data" 89x125 layout=vertical pad=[53.5,16,53.5,16]
+                    [text] 46x18 fill=rgba(37,34,30,1.00)
+                      » "16 Unit" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Data" 138x125 layout=horizontal gap=8.5 pad=[53,16,50,16]
+                    [frame] "Button" 45x22 fill=rgba(238,242,255,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 29x14 fill=rgba(55,48,163,1.00)
+                        » "Ubah" 11px Semi Bold rgba(55,48,163,1.00)
+                    [frame] "Button" 52x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 36x14 fill=rgba(185,50,38,1.00)
+                        » "Hapus" 11px Semi Bold rgba(185,50,38,1.00)
+                [frame] "Row" 633x122 layout=horizontal
+                  [frame] "Data" 105x121 layout=vertical pad=[52,16,53,16]
+                    [text] 73x16 fill=rgba(55,48,163,1.00)
+                      » "ITM-MS-01" 12px Medium rgba(55,48,163,1.00)
+                  [frame] "Data" 88x96 layout=vertical pad=[0,0,0,16]
+                    [frame] "Container" 72x54 layout=vertical
+                      [text] 72x54 fill=rgba(37,34,30,1.00)
+                        » "Genset\nPerkins\n150 kVA" 13px Semi Bold rgba(37,34,30,1.00)
+                    [frame] "Container" 72x42 layout=vertical
+                      [text] 72x42 fill=rgba(107,103,98,1.00)
+                        » "Merek:\nPerkins ·\nSilent Type" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Data" 120x121 layout=vertical pad=[27.5,16,23.5,31.989999771118164]
+                    [frame] "Paragraph+Background" 64x70 fill=rgba(230,247,245,1.00)
+                      [text] 44x14 fill=rgba(15,107,98,1.00)
+                        » "Mesin &" 11px Semi Bold rgba(15,107,98,1.00)
+                      [text] 47x14 fill=rgba(15,107,98,1.00)
+                        » "Utilitas ›" 11px Semi Bold rgba(15,107,98,1.00)
+                      [text] 56x14 fill=rgba(15,107,98,1.00)
+                        » "Generator" 11px Semi Bold rgba(15,107,98,1.00)
+                  [frame] "Data" 94x121 layout=vertical pad=[52,16,53,16]
+                    [text] 55x16 fill=rgba(37,34,30,1.00)
+                      » "10 Tahun" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Data" 89x121 layout=vertical pad=[51.5,16,51.5,16]
+                    [text] 46x18 fill=rgba(37,34,30,1.00)
+                      » "12 Unit" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Data" 138x121 layout=horizontal gap=8.5 pad=[51,16,48,16]
+                    [frame] "Button" 45x22 fill=rgba(238,242,255,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 29x14 fill=rgba(55,48,163,1.00)
+                        » "Ubah" 11px Semi Bold rgba(55,48,163,1.00)
+                    [frame] "Button" 52x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 36x14 fill=rgba(185,50,38,1.00)
+                        » "Hapus" 11px Semi Bold rgba(185,50,38,1.00)
+                [frame] "Row" 633x140 layout=horizontal
+                  [frame] "Data" 105x139 layout=vertical pad=[61,16,62,16]
+                    [text] 71x16 fill=rgba(55,48,163,1.00)
+                      » "ITM-KD-01" 12px Medium rgba(55,48,163,1.00)
+                  [frame] "Data" 88x114 layout=vertical pad=[0,0,0,16]
+                    [frame] "Container" 72x72 layout=vertical
+                      [text] 72x72 fill=rgba(37,34,30,1.00)
+                        » "Toyota\nHilux\nDouble\nCab" 13px Semi Bold rgba(37,34,30,1.00)
+                    [frame] "Container" 72x42 layout=vertical
+                      [text] 72x42 fill=rgba(107,103,98,1.00)
+                        » "Merek:\nToyota · 4x4\nDiesel" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Data" 120x139 layout=vertical pad=[36.5,16,32.5,31.989999771118164]
+                    [frame] "Paragraph+Background" 68x70 fill=rgba(243,238,255,1.00)
+                      [text] 60x14 fill=rgba(91,33,182,1.00)
+                        » "Kendaraan" 11px Semi Bold rgba(91,33,182,1.00)
+                      [text] 40x14 fill=rgba(91,33,182,1.00)
+                        » "› Niaga" 11px Semi Bold rgba(91,33,182,1.00)
+                      [text] 55x14 fill=rgba(91,33,182,1.00)
+                        » "Lapangan" 11px Semi Bold rgba(91,33,182,1.00)
+                  [frame] "Data" 94x139 layout=vertical pad=[61,16,62,16]
+                    [text] 47x16 fill=rgba(37,34,30,1.00)
+                      » "8 Tahun" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Data" 89x139 layout=vertical pad=[60.5,16,60.5,16]
+                    [text] 46x18 fill=rgba(37,34,30,1.00)
+                      » "24 Unit" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Data" 138x139 layout=horizontal gap=8.5 pad=[60,16,57,16]
+                    [frame] "Button" 45x22 fill=rgba(238,242,255,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 29x14 fill=rgba(55,48,163,1.00)
+                        » "Ubah" 11px Semi Bold rgba(55,48,163,1.00)
+                    [frame] "Button" 52x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 36x14 fill=rgba(185,50,38,1.00)
+                        » "Hapus" 11px Semi Bold rgba(185,50,38,1.00)
+                [frame] "Row" 633x136 layout=horizontal
+                  [frame] "Data" 105x135 layout=vertical pad=[59,16,59.5,16]
+                    [text] 69x16 fill=rgba(55,48,163,1.00)
+                      » "ITM-FR-01" 12px Medium rgba(55,48,163,1.00)
+                  [frame] "Data" 88x110 layout=vertical pad=[0,0,0,16]
+                    [frame] "Container" 72x54 layout=vertical
+                      [text] 72x54 fill=rgba(37,34,30,1.00)
+                        » "Meja Kerja\nErgonomis\nSet" 13px Semi Bold rgba(37,34,30,1.00)
+                    [frame] "Container" 72x56 layout=vertical
+                      [text] 72x56 fill=rgba(107,103,98,1.00)
+                        » "Merek:\nHerman\nMiller ·\nAdjustable" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Data" 120x135 layout=vertical pad=[34.5,16,30,31.989999771118164]
+                    [frame] "Paragraph+Background" 60x70 fill=rgba(254,246,230,1.00)
+                      [text] 52x14 fill=rgba(138,83,0,1.00)
+                        » "Furnitur ›" 11px Semi Bold rgba(138,83,0,1.00)
+                      [text] 35x14 fill=rgba(138,83,0,1.00)
+                        » "Ruang" 11px Semi Bold rgba(138,83,0,1.00)
+                      [text] 29x14 fill=rgba(138,83,0,1.00)
+                        » "Kerja" 11px Semi Bold rgba(138,83,0,1.00)
+                  [frame] "Data" 94x135 layout=vertical pad=[59,16,59.5,16]
+                    [text] 47x16 fill=rgba(37,34,30,1.00)
+                      » "5 Tahun" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Data" 89x135 layout=vertical pad=[58.5,16,58,16]
+                    [text] 54x18 fill=rgba(37,34,30,1.00)
+                      » "140 Unit" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Data" 138x135 layout=horizontal gap=8.5 pad=[58,16,54.5,16]
+                    [frame] "Button" 45x22 fill=rgba(238,242,255,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 29x14 fill=rgba(55,48,163,1.00)
+                        » "Ubah" 11px Semi Bold rgba(55,48,163,1.00)
+                    [frame] "Button" 52x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8]
+                      [text] 36x14 fill=rgba(185,50,38,1.00)
+                        » "Hapus" 11px Semi Bold rgba(185,50,38,1.00)
+        [frame] "Section - Formulir Master Item" 308x462 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24]
+          [frame] "Container" 258x22 layout=horizontal gap=47
+            [frame] "Container" 160x22 layout=horizontal gap=4
+              [frame] "Container" 20x20 layout=vertical
+                [vector] "Icon" 20x20 fill=rgba(13,148,136,1.00)
+              [frame] "Heading 2" 136x22 layout=vertical
+                [text] 136x22 fill=rgba(37,34,30,1.00)
+                  » "Detail & Ubah Item" 16px Semi Bold rgba(37,34,30,1.00)
+            [frame] "Background" 51x22 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 35x14 fill=rgba(15,107,98,1.00)
+                » "FR-03" 11px Semi Bold rgba(15,107,98,1.00)
+          [frame] "Container" 258x374 layout=vertical gap=12
+            [frame] "Container" 258x54 layout=vertical gap=4
+              [frame] "Label" 258x14 layout=vertical
+                [text] 258x14 fill=rgba(107,103,98,1.00)
+                  » "KODE ITEM UNIK" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Input" 258x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+                [frame] "Container" 232x18 layout=vertical
+                  [text] 232x18 fill=rgba(37,34,30,1.00)
+                    » "ITM-IT-01" 13px Regular rgba(37,34,30,1.00)
+            [frame] "Container" 258x54 layout=vertical gap=4
+              [frame] "Label" 258x14 layout=vertical
+                [text] 258x14 fill=rgba(107,103,98,1.00)
+                  » "NAMA ITEM ASET" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Input" 258x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+                [frame] "Container" 232x18 layout=vertical
+                  [text] 232x18 fill=rgba(37,34,30,1.00)
+                    » "MacBook Pro 14" M3 Pro" 13px Regular rgba(37,34,30,1.00)
+            [frame] "Container" 258x54 layout=vertical gap=4
+              [frame] "Label" 258x14 layout=vertical
+                [text] 258x14 fill=rgba(107,103,98,1.00)
+                  » "MEREK / TIPE STANDAR" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Input" 258x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+                [frame] "Container" 232x18 layout=vertical
+                  [text] 232x18 fill=rgba(37,34,30,1.00)
+                    » "Apple · 18GB/512GB" 13px Regular rgba(37,34,30,1.00)
+            [frame] "Container" 258x54 layout=vertical gap=4
+              [frame] "Label" 258x14 layout=vertical
+                [text] 258x14 fill=rgba(107,103,98,1.00)
+                  » "KLASIFIKASI TERHUBUNG (FR-03.5)" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Options" 258x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+                [frame] "image" 20x20
+                  [vector] "Vector" 8x4
+                [frame] "Container" 232x18 layout=vertical
+                  [text] 350x18 fill=rgba(37,34,30,1.00)
+                    » "Elektronik & IT › Laptop & Workstation › Ultrabook Desain" 13px Regular rgba(37,34,30,1.00)
+            [frame] "Container" 258x54 layout=vertical gap=4
+              [frame] "Label" 258x14 layout=vertical
+                [text] 258x14 fill=rgba(107,103,98,1.00)
+                  » "UMUR EKONOMIS STANDAR" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Input" 258x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,12,8,12]
+                [frame] "Container" 232x18 layout=vertical
+                  [text] 232x18 fill=rgba(37,34,30,1.00)
+                    » "4 Tahun" 13px Regular rgba(37,34,30,1.00)
+            [frame] "Container" 258x44 layout=horizontal gap=8 pad=[8,0,0,0]
+              [frame] "Button" 125x36 fill=rgba(15,107,98,1.00) layout=vertical pad=[9,23.440000534057617,9,23.420000076293945]
+                [text] 78x18 fill=rgba(255,255,255,1.00)
+                  » "Simpan Item" 13px Semi Bold rgba(255,255,255,1.00)
+              [frame] "Button" 125x36 fill=rgba(255,255,255,1.00) layout=vertical pad=[8,43.79999923706055,8,43.779998779296875]
+                [text] 35x18 fill=rgba(37,34,30,1.00)
+                  » "Reset" 13px Semi Bold rgba(37,34,30,1.00)

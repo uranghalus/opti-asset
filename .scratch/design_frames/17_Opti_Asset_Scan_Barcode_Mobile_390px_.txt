@@ -1,0 +1,229 @@
+[frame] "Opti-Asset — Scan Barcode Mobile (390px)" 390x986 fill=rgba(255,255,255,1.00) layout=vertical
+  [frame] "Background" 390x986 fill=rgba(255,255,255,1.00) layout=vertical
+    [frame] "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 fill=rgba(255,255,255,1.00) layout=horizontal gap=84 pad=[13.5,16,13.5,16]
+      [frame] "Button" 162x28 fill=rgba(238,242,255,1.00) layout=horizontal gap=4 pad=[4,12,4,12]
+        [frame] "Container" 16x16 layout=vertical
+          [vector] "Icon" 16x16 fill=rgba(79,70,229,1.00)
+        [frame] "Container" 96x18 layout=vertical
+          [text] 96x18 fill=rgba(55,48,163,1.00)
+            » "PT Tata Optima" 13px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Container" 16x16 layout=vertical
+          [vector] "Icon" 16x16 fill=rgba(55,48,163,1.00)
+      [frame] "Container" 112x32 layout=horizontal gap=8
+        [frame] "Button - Buka Dokumentasi" 32x32 fill=rgba(235,245,255,1.00) layout=horizontal
+          [frame] "Container" 17x17 layout=vertical
+            [vector] "Icon" 17x17 fill=rgba(3,83,136,1.00)
+        [frame] "Button - Ubah tema Terang atau Gelap" 32x32 fill=rgba(254,246,230,1.00) layout=horizontal
+          [frame] "Container" 17x17 layout=vertical
+            [vector] "Icon" 17x17 fill=rgba(138,83,0,1.00)
+        [frame] "Button - Profil Admin Aset" 32x32 fill=rgba(79,70,229,1.00) layout=horizontal pad=[7.5,0,8.5,0]
+          [text] 17x16 fill=rgba(255,255,255,1.00)
+            » "AA" 12px Medium rgba(255,255,255,1.00)
+    [frame] "Main - SCROLLABLE SINGLE-COLUMN CONTENT" 390x926 layout=vertical gap=16 pad=[16,16,88,16]
+      [frame] "Page Title + Session Counter" 358x44 layout=horizontal gap=37.150001525878906
+        [frame] "Container" 234x44 layout=vertical gap=4
+          [frame] "Heading 1" 234x24 layout=vertical
+            [text] 227x24 fill=rgba(37,34,30,1.00)
+              » "Stasiun Scan QR & Barcode" 18px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 234x16 layout=vertical
+            [text] 234x16 fill=rgba(107,103,98,1.00)
+              » "Verifikasi fisik & kondisi unit di lapangan" 12px Medium rgba(107,103,98,1.00)
+        [frame] "Background" 87x22 fill=rgba(238,242,255,1.00) layout=vertical pad=[4,8,4,8]
+          [text] 71x14 fill=rgba(55,48,163,1.00)
+            » "14 Terpindai" 11px Semi Bold rgba(55,48,163,1.00)
+      [frame] "Mode Selector Tabs" 358x30 fill=rgba(242,239,237,1.00) layout=horizontal gap=4 pad=[4,4,4,4]
+        [frame] "Button" 114x22 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,25.889999389648438,4,25.8799991607666]
+          [text] 62x14 fill=rgba(37,34,30,1.00)
+            » "Identifikasi" 11px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Button" 114x22 layout=vertical pad=[4,33.720001220703125,4,33.70000076293945]
+          [text] 47x14 fill=rgba(107,103,98,1.00)
+            » "Opname" 11px Semi Bold rgba(107,103,98,1.00)
+        [frame] "Button" 114x22 layout=vertical pad=[4,41,4,41]
+          [text] 32x14 fill=rgba(107,103,98,1.00)
+            » "Batch" 11px Semi Bold rgba(107,103,98,1.00)
+      [frame] "Section - Kamera Pemindai Mobile" 358x204 fill=rgba(242,239,237,1.00) layout=vertical gap=12 pad=[16,16,16,16]
+        [frame] "Top Overlay Controls" 324x32 layout=horizontal gap=137.47999572753906
+          [frame] "Background+Border" 119x24 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,8,4,8]
+            [text] 101x14 fill=rgba(55,48,163,1.00)
+              » "Mode: Identifikasi" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Container" 68x32 layout=horizontal gap=4
+            [frame] "Button - Nyalakan Lampu Flash" 32x32 fill=rgba(255,255,255,1.00) layout=horizontal
+              [frame] "Container" 16x16 layout=vertical
+                [vector] "Icon" 16x16 fill=rgba(37,34,30,1.00)
+            [frame] "Button - Ganti Kamera" 32x32 fill=rgba(255,255,255,1.00) layout=horizontal
+              [frame] "Container" 16x16 layout=vertical
+                [vector] "Icon" 16x16 fill=rgba(37,34,30,1.00)
+        [frame] "Reticle + Physical Tag Target" 256x90 layout=vertical pad=[8,8,8,8]
+          [rectangle] "Border" 20x20
+          [rectangle] "Border" 20x20
+          [rectangle] "Border" 20x20
+          [rectangle] "Border" 20x20
+          [frame] "Background+Border+Shadow" 240x74 fill=rgba(255,255,255,1.00) layout=horizontal gap=8 pad=[8,8,8,8]
+            [frame] "Background+Border" 56x56 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,4,4,4]
+              [frame] "SVG" 46x46
+                [vector] "Vector" 15x15 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 15x15 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 15x15 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 4x4 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 2x7 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 7x4 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 7x4 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 7x7 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 7x4 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 4x4 fill=rgba(37,34,30,1.00)
+                [vector] "Vector" 7x7 fill=rgba(37,34,30,1.00)
+              [rectangle] "Horizontal Divider" 54x2 fill=rgba(222,72,58,1.00)
+            [frame] "Container" 131x46 layout=vertical
+              [frame] "Container" 131x14 layout=vertical
+                [text] 71x14 fill=rgba(55,48,163,1.00)
+                  » "AST-IT-041" 11px Semi Bold rgba(55,48,163,1.00)
+              [frame] "Container" 131x18 layout=vertical
+                [text] 131x18 fill=rgba(37,34,30,1.00)
+                  » "MacBook Pro 14" M3" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "Container" 131x14 layout=vertical
+                [text] 94x14 fill=rgba(107,103,98,1.00)
+                  » "Lt. 3 — R. Desain" 11px Semi Bold rgba(107,103,98,1.00)
+        [frame] "Button" 198x24 fill=rgba(79,70,229,1.00) layout=horizontal gap=4 pad=[4,16,4,16]
+          [frame] "Container" 15x15 layout=vertical
+            [vector] "Icon" 15x15 fill=rgba(255,255,255,1.00)
+          [frame] "Container" 147x16 layout=vertical
+            [text] 147x16 fill=rgba(255,255,255,1.00)
+              » "Simulasi Scan Berikutnya" 12px Medium rgba(255,255,255,1.00)
+      [frame] "MANUAL / BLUETOOTH INPUT" 358x36 layout=horizontal gap=8
+        [frame] "Container" 301x36 layout=vertical
+          [frame] "Input - Ketik kode aset" 301x36 fill=rgba(249,247,246,1.00) layout=horizontal pad=[9,12,9,36]
+            [frame] "Container" 251x16 layout=vertical
+              [text] 251x16 fill=rgba(107,103,98,1.00)
+                » "Ketik kode AST-..." 13px Regular rgba(107,103,98,1.00)
+          [frame] "Container" 17x17 layout=vertical
+            [vector] "Icon" 17x17 fill=rgba(107,103,98,1.00)
+        [frame] "Button" 49x34 fill=rgba(15,107,98,1.00) layout=vertical pad=[8,12,8,12]
+          [text] 25x18 fill=rgba(255,255,255,1.00)
+            » "Cek" 13px Semi Bold rgba(255,255,255,1.00)
+      [frame] "Section - Hasil Pemindaian Terkini" 358x260 fill=rgba(249,247,246,1.00) layout=vertical gap=12 pad=[16,16,16,16]
+        [frame] "Container" 324x22 layout=horizontal gap=94.72000122070312
+          [frame] "Container" 128x14 layout=vertical
+            [text] 128x14 fill=rgba(55,48,163,1.00)
+              » "UNIT TERIDENTIFIKASI" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Background" 101x22 fill=rgba(237,246,238,1.00) layout=vertical pad=[4,8,4,8]
+            [text] 85x14 fill=rgba(46,111,64,1.00)
+              » "Cocok · 0.2 dtk" 11px Semi Bold rgba(46,111,64,1.00)
+        [frame] "Container" 324x48 layout=horizontal gap=79.68000030517578
+          [frame] "Container" 180x42 layout=vertical gap=4
+            [frame] "Container" 180x16 layout=vertical
+              [text] 140x16 fill=rgba(55,48,163,1.00)
+                » "AST-IT-041 · Peralatan" 12px Medium rgba(55,48,163,1.00)
+            [frame] "Heading 2" 180x22 layout=vertical
+              [text] 180x22 fill=rgba(37,34,30,1.00)
+                » "MacBook Pro 14" M3 Pro" 16px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 65x48 layout=vertical gap=4
+            [frame] "Background" 65x22 fill=rgba(254,246,230,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 49x14 fill=rgba(138,83,0,1.00)
+                » "Dipinjam" 11px Semi Bold rgba(138,83,0,1.00)
+            [frame] "Background" 40x22 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 24x14 fill=rgba(15,107,98,1.00)
+                » "Baik" 11px Semi Bold rgba(15,107,98,1.00)
+        [frame] "HorizontalBorder" 324x41 layout=horizontal gap=8 pad=[8,0,0,0]
+          [frame] "Container" 158x32 layout=vertical
+            [frame] "Container" 158x14 layout=vertical
+              [text] 158x14 fill=rgba(107,103,98,1.00)
+                » "LOKASI" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Container" 158x18 layout=vertical
+              [text] 158x18 fill=rgba(37,34,30,1.00)
+                » "Lt. 3 — R. Desain" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 158x32 layout=vertical
+            [frame] "Container" 158x14 layout=vertical
+              [text] 158x14 fill=rgba(107,103,98,1.00)
+                » "PIC" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Container" 158x18 layout=vertical
+              [text] 158x18 fill=rgba(55,48,163,1.00)
+                » "Rina Kusuma" 13px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Quick Physical Condition Pills" 324x31 layout=horizontal gap=130.52000427246094 pad=[8,0,0,0]
+          [frame] "Container" 45x14 layout=vertical
+            [text] 45x14 fill=rgba(107,103,98,1.00)
+              » "Kondisi:" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Container" 148x22 layout=horizontal gap=4
+            [frame] "Button" 40x22 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 24x14 fill=rgba(15,107,98,1.00)
+                » "Baik" 11px Semi Bold rgba(15,107,98,1.00)
+            [frame] "Button" 55x22 fill=rgba(254,246,230,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 39x14 fill=rgba(138,83,0,1.00)
+                » "Ringan" 11px Semi Bold rgba(138,83,0,1.00)
+            [frame] "Button" 46x22 fill=rgba(253,240,238,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 30x14 fill=rgba(185,50,38,1.00)
+                » "Berat" 11px Semi Bold rgba(185,50,38,1.00)
+        [frame] "Container" 324x36 layout=horizontal gap=4 pad=[4,0,0,0]
+          [frame] "Button" 105x32 fill=rgba(15,107,98,1.00) layout=horizontal pad=[9,26.219999313354492,9,26.200000762939453]
+            [text] 53x14 fill=rgba(255,255,255,1.00)
+              » "Verifikasi" 11px Semi Bold rgba(255,255,255,1.00)
+          [frame] "Button" 105x32 fill=rgba(235,245,255,1.00) layout=horizontal pad=[8,32.7400016784668,8,32.72999954223633]
+            [text] 38x14 fill=rgba(3,83,136,1.00)
+              » "Mutasi" 11px Semi Bold rgba(3,83,136,1.00)
+          [frame] "Link" 105x32 fill=rgba(238,242,255,1.00) layout=horizontal pad=[8,4,8,4]
+            [text] 32x14 fill=rgba(55,48,163,1.00)
+              » "Detail" 11px Semi Bold rgba(55,48,163,1.00)
+      [frame] "Section - Riwayat Scan Sesi Ini" 358x168 fill=rgba(249,247,246,1.00) layout=vertical gap=8 pad=[16,16,16,16]
+        [frame] "Container" 324x22 layout=horizontal gap=141.80999755859375
+          [frame] "Heading 2" 133x22 layout=vertical
+            [text] 133x22 fill=rgba(37,34,30,1.00)
+              » "Riwayat Scan Sesi" 16px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 49x22 fill=rgba(238,242,255,1.00) layout=vertical pad=[4,8,4,8]
+            [text] 33x14 fill=rgba(55,48,163,1.00)
+              » "3 Unit" 11px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Container" 324x104 layout=vertical gap=4
+          [frame] "Button" 324x50 fill=rgba(255,255,255,1.00) layout=horizontal gap=51.650001525878906 pad=[8,8,8,8]
+            [frame] "Container" 190x32 layout=vertical
+              [frame] "Container" 190x18 layout=vertical
+                [text] 190x18 fill=rgba(37,34,30,1.00)
+                  » "AST-IT-041 · MacBook Pro 14"" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "Container" 190x14 layout=vertical
+                [text] 123x14 fill=rgba(107,103,98,1.00)
+                  » "21:20 · Lt. 3 R. Desain" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Background" 65x22 fill=rgba(254,246,230,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 49x14 fill=rgba(138,83,0,1.00)
+                » "Dipinjam" 11px Semi Bold rgba(138,83,0,1.00)
+          [frame] "Button" 324x50 fill=rgba(255,255,255,1.00) layout=horizontal gap=25.899999618530273 pad=[8,8,8,8]
+            [frame] "Container" 197x32 layout=vertical
+              [frame] "Container" 197x18 layout=vertical
+                [text] 197x18 fill=rgba(37,34,30,1.00)
+                  » "AST-MS-037 · Kompresor Atlas" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "Container" 197x14 layout=vertical
+                [text] 142x14 fill=rgba(107,103,98,1.00)
+                  » "21:18 · Bengkel Cikarang" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Background" 83x22 fill=rgba(253,240,238,1.00) layout=vertical pad=[4,8,4,8]
+              [text] 67x14 fill=rgba(185,50,38,1.00)
+                » "Rusak Berat" 11px Semi Bold rgba(185,50,38,1.00)
+  [frame] "Navigasi Bawah Mobile" 390x68 fill=rgba(255,255,255,1.00) layout=horizontal gap=30.799999237060547 pad=[0,12,0,12]
+    [frame] "Link" 61x38 layout=vertical gap=4
+      [frame] "Container" 20x20 layout=vertical
+        [vector] "Icon" 20x20 fill=rgba(107,103,98,1.00)
+      [frame] "Container" 61x14 layout=vertical
+        [text] 61x14 fill=rgba(107,103,98,1.00)
+          » "Dashboard" 11px Semi Bold rgba(107,103,98,1.00)
+    [frame] "Link" 26x38 layout=vertical gap=4
+      [frame] "Container" 20x20 layout=vertical
+        [vector] "Icon" 20x20 fill=rgba(15,107,98,1.00)
+      [frame] "Container" 26x14 layout=vertical
+        [text] 26x14 fill=rgba(15,107,98,1.00)
+          » "Aset" 11px Semi Bold rgba(15,107,98,1.00)
+    [frame] "Link - Scan Barcode:margin" 48x50
+      [frame] "Link - Scan Barcode" 48x66 layout=vertical gap=4
+        [frame] "Background" 48x48 fill=rgba(79,70,229,1.00) layout=horizontal
+          [rectangle] "Overlay+Shadow" 48x48 fill=rgba(255,255,255,1.00)
+          [frame] "Container" 22x22 layout=vertical
+            [vector] "Icon" 22x22 fill=rgba(255,255,255,1.00)
+        [frame] "Container" 28x14 layout=vertical
+          [text] 28x14 fill=rgba(79,70,229,1.00)
+            » "Scan" 11px Semi Bold rgba(79,70,229,1.00)
+    [frame] "Link" 47x38 layout=vertical gap=4
+      [frame] "Container" 20x20 layout=vertical
+        [vector] "Icon" 20x20 fill=rgba(46,111,64,1.00)
+      [frame] "Container" 47x14 layout=vertical
+        [text] 47x14 fill=rgba(46,111,64,1.00)
+          » "Opname" 11px Semi Bold rgba(46,111,64,1.00)
+    [frame] "Link" 31x38 layout=vertical gap=4
+      [frame] "Container" 20x20 layout=vertical
+        [vector] "Icon" 20x20 fill=rgba(91,33,182,1.00)
+      [frame] "Container" 31x14 layout=vertical
+        [text] 31x14 fill=rgba(91,33,182,1.00)
+          » "Menu" 11px Semi Bold rgba(91,33,182,1.00)

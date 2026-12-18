@@ -1,0 +1,162 @@
+▸ "Opti-Asset — Detail Aset Mobile (390px)" 390x1958 rgb(255,255,255)
+  ▸ "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Left: Compact Tenant Switcher Dropdown Pill" 181x28
+      ▸ "Button" 162x28 rgb(238,242,255)
+        » "PT Tata Optima"  (13/Semi Bold) rgb(55,48,163)
+      ▸ "Button - Info Organisasi Aktif" 15x15
+    ▸ "Right: Docs (?), Dark Mode Toggle, Avatar" 112x32
+      ▸ "Button - Buka Dokumentasi" 32x32 rgb(235,245,255)
+      ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+      ▸ "Button - Profil Admin Aset" 32x32 rgb(79,70,229)
+        » "AA"  (12/Medium) rgb(255,255,255)
+  ▸ "Main - SCROLLABLE SINGLE-COLUMN CONTENT (16px padding, 16px gaps, 88px bottom padding)" 390x1898
+    ▸ "Breadcrumb & Back Bar" 358x22
+      ▸ "Link" 153x18
+        » "Kembali ke Data Aset"  (13/Semi Bold) rgb(55,48,163)
+      » "AST-IT-041"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Section - Identitas Unit Aset" 358x221 rgb(249,247,246)
+      ▸ "Background+Border" 44x44 rgb(235,245,255)
+      » "Dipinjam"  (11/Semi Bold) rgb(138,83,0)
+      » "Baik"  (11/Semi Bold) rgb(15,107,98)
+      » "Terverifikasi"  (11/Semi Bold) rgb(46,111,64)
+      ▸ "Heading 1" 268x48
+        » "MacBook Pro 14" M3 Pro — Unit / Desain"  (18/Semi Bold) rgb(37,34,30)
+      » "Elektronik & IT · SN-MBP-2025-0419"  (12/Medium) rgb(107,103,98)
+      ▸ "2x2 Quick Lifecycle Actions" 324x81
+        ▸ "Button" 158x34 rgb(235,245,255)
+          » "Catat Mutasi"  (12/Medium) rgb(3,83,136)
+        ▸ "Button" 158x34 rgb(254,246,230)
+          » "Pengembalian"  (12/Medium) rgb(138,83,0)
+        ▸ "Button" 158x34 rgb(253,240,238)
+          » "Jadwal Servis"  (12/Medium) rgb(185,50,38)
+        ▸ "Button" 158x34 rgb(79,70,229)
+          » "Cetak QR"  (12/Medium) rgb(255,255,255)
+    ▸ "Section - Ringkasan Siklus Hidup Unit" 358x164
+      ▸ "Background+Border+Shadow" 175x78 rgb(235,245,255)
+        » "Total Mutasi"  (12/Medium) rgb(3,83,136)
+        ▸ "Paragraph" 149x32
+          » "3"  (28/Bold) rgb(37,34,30)
+          » "Kali"  (11/Semi Bold) rgb(3,83,136)
+      ▸ "Background+Border+Shadow" 175x78 rgb(254,246,230)
+        » "Peminjaman"  (12/Medium) rgb(138,83,0)
+        ▸ "Paragraph" 149x32
+          » "5"  (28/Bold) rgb(37,34,30)
+          » "Kali"  (11/Semi Bold) rgb(138,83,0)
+      ▸ "Background+Border+Shadow" 175x78 rgb(253,240,238)
+        » "Riwayat Servis"  (12/Medium) rgb(185,50,38)
+        ▸ "Paragraph" 149x32
+          » "2"  (28/Bold) rgb(37,34,30)
+          » "Kali"  (11/Semi Bold) rgb(185,50,38)
+      ▸ "Background+Border+Shadow" 175x78 rgb(237,246,238)
+        » "Uptime Fisik"  (12/Medium) rgb(46,111,64)
+        ▸ "Paragraph" 149x32
+          » "96%"  (28/Bold) rgb(37,34,30)
+          » "Aktif"  (11/Semi Bold) rgb(46,111,64)
+    ▸ "Section - Pratinjau Label QR dan Barcode" 358x264 rgb(249,247,246)
+      ▸ "Heading 2" 135x22
+        » "Pratinjau Label QR"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 53x22 rgb(255,255,255)
+        » "50×30"  (11/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 53x22
+        » "70×40"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Printable Physical Sticker Preview" 324x188 rgb(255,255,255)
+        ▸ "HorizontalBorder" 298x19
+          » "OPTI-ASSET · PT TATA OPTIMA"  (11/Semi Bold) rgb(55,48,163)
+          » "50 × 30 mm"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "Background+Border" 80x80 rgb(255,255,255)
+          ▸ "SVG - QR Code AST-IT-041" 70x70
+        » "AST-IT-041"  (16/Semi Bold) rgb(37,34,30)
+        » "MacBook Pro 14" M3"  (13/Semi Bold) rgb(37,34,30)
+        » "Lt. 3 — R. Desain"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "HorizontalBorder" 298x47
+          » "*AST-IT-041*"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Section - Spesifikasi dan Lokasi Unit" 358x265 rgb(249,247,246)
+      ▸ "Heading 2" 178x22
+        » "Spesifikasi & Lokasi Unit"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Descriptions" 324x197
+        ▸ "Term" 80x16
+          » "Lokasi Terkini"  (12/Medium) rgb(107,103,98)
+        ▸ "Details" 105x18
+          » "Lt. 3 — R. Desain"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Term" 95x16
+            » "Pemegang (PIC)"  (12/Medium) rgb(107,103,98)
+          ▸ "Details" 82x18
+            » "Rina Kusuma"  (13/Semi Bold) rgb(55,48,163)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Term" 95x16
+            » "Tipe Pencatatan"  (12/Medium) rgb(107,103,98)
+          ▸ "Details" 59x18
+            » "Peralatan"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Term" 108x16
+            » "Tanggal Perolehan"  (12/Medium) rgb(107,103,98)
+          ▸ "Details" 80x18
+            » "14 Feb 2025"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Term" 99x16
+            » "Garansi Pabrikan"  (12/Medium) rgb(107,103,98)
+          ▸ "Details" 138x18
+            » "Aktif s/d 14 Feb 2027"  (13/Semi Bold) rgb(46,111,64)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Term" 100x16
+            » "Opname Terakhir"  (12/Medium) rgb(107,103,98)
+          ▸ "Details" 136x18
+            » "02 Des 2026 (Cocok)"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Section - Log Mutasi dan Peminjaman" 358x500 rgb(249,247,246)
+      ▸ "Heading 2" 147x22
+        » "Log Mutasi & Pinjam"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Filter Pills" 324x30 rgb(242,239,237)
+        ▸ "Button" 103x22 rgb(255,255,255)
+          » "Semua"  (11/Semi Bold) rgb(37,34,30)
+        ▸ "Button" 103x22
+          » "Peminjaman"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "Button" 103x22
+          » "Mutasi"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "01 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Dipinjam"  (11/Semi Bold) rgb(138,83,0)
+        » "Peminjaman Unit — Rina Kusuma"  (13/Semi Bold) rgb(37,34,30)
+        » "Gudang IT Lt. 1 → Lt. 3 R. Desain"  (12/Medium) rgb(107,103,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "18 Okt 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Selesai"  (11/Semi Bold) rgb(46,111,64)
+        » "Pengembalian — Dimas Aditya"  (13/Semi Bold) rgb(37,34,30)
+        » "Lt. 2 Pemasaran → Gudang IT Lt. 1"  (12/Medium) rgb(107,103,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "05 Sep 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Mutasi"  (11/Semi Bold) rgb(3,83,136)
+        » "Mutasi Antar Cabang (MUT-2026-089)"  (13/Semi Bold) rgb(37,34,30)
+        » "Cabang Bandung → Gedung Pusat Lt. 1"  (12/Medium) rgb(107,103,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "12 Jun 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Selesai"  (11/Semi Bold) rgb(46,111,64)
+        » "Peminjaman Unit — Dimas Aditya"  (13/Semi Bold) rgb(37,34,30)
+        » "Cabang Bandung → Tim Pemasaran"  (12/Medium) rgb(107,103,98)
+    ▸ "Section - Riwayat Servis dan Pemeliharaan" 358x262 rgb(249,247,246)
+      ▸ "Heading 2" 107x22
+        » "Riwayat Servis"  (16/Semi Bold) rgb(37,34,30)
+      » "Next: 15 Jan 2027"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "20 Nov 2026 · SRV-2026-114"  (11/Semi Bold) rgb(107,103,98)
+        » "Selesai"  (11/Semi Bold) rgb(46,111,64)
+        » "Pemeliharaan Berkala & Termal"  (13/Semi Bold) rgb(37,34,30)
+        » "Teknisi: Hendra Wijaya · Uji baterai 97%."  (12/Medium) rgb(107,103,98)
+      ▸ "Article" 324x90 rgb(255,255,255)
+        » "04 Apr 2026 · SRV-2026-038"  (11/Semi Bold) rgb(107,103,98)
+        » "Klaim Garansi"  (11/Semi Bold) rgb(15,107,98)
+        » "Perbaikan Port USB-C & Kalibrasi"  (13/Semi Bold) rgb(37,34,30)
+        » "Vendor: Apple Service Center · 3 hari kerja."  (12/Medium) rgb(107,103,98)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link - ACTIVE: Aset" 26x38
+      » "Aset"  (11/Semi Bold) rgb(79,70,229)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 47x38
+      » "Opname"  (11/Semi Bold) rgb(46,111,64)
+    ▸ "Link" 31x38
+      » "Menu"  (11/Semi Bold) rgb(91,33,182)

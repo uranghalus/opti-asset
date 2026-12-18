@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
     Sheet,
     SheetContent,
@@ -8,6 +8,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { numId } from '@/pages/assets/components/figma-tokens';
 import type { ClassificationNode } from '@/types/classification';
 
 type ClassificationContextPickerProps = {
@@ -27,19 +28,12 @@ function matchesSelf(node: ClassificationNode, q: string): boolean {
     );
 }
 
-/* Node cocok bila dirinya sendiri atau keturunan mana pun cocok —
-   seperti pencarian desktop, leluhur hasil cocok dipertahankan
-   supaya tetap bisa dinavigasi menuju hasil. */
 function subtreeMatches(node: ClassificationNode, q: string): boolean {
     if (matchesSelf(node, q)) {
         return true;
     }
 
     return (node.children ?? []).some((child) => subtreeMatches(child, q));
-}
-
-function formatCount(value: number): string {
-    return value.toLocaleString('id-ID');
 }
 
 function PickerRow({
@@ -57,10 +51,10 @@ function PickerRow({
             aria-pressed={isSelected}
             onClick={onClick}
             className={cn(
-                'flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors duration-150',
+                'flex w-full items-center gap-2 rounded-[10px] border px-3 py-2.5 text-left transition-colors duration-150',
                 isSelected
-                    ? 'border-accent-brand/40 bg-accent-brand/10'
-                    : 'border-transparent hover:border-border hover:bg-muted/60',
+                    ? 'border-fc-primary/30 bg-fc-primary-tint'
+                    : 'border-transparent hover:border-fc-border-soft hover:bg-fc-track',
             )}
         >
             <span className="min-w-0 flex-1">
@@ -70,26 +64,32 @@ function PickerRow({
                             className={cn(
                                 'shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold',
                                 isSelected
-                                    ? 'bg-accent-brand text-accent-brand-ink'
-                                    : 'bg-muted text-muted-foreground',
+                                    ? 'bg-fc-primary text-white dark:text-fc-canvas'
+                                    : 'bg-fc-track text-fc-ink-muted',
                             )}
                         >
                             {node.code}
                         </span>
                     )}
-                    <span className="truncate text-sm font-semibold text-foreground">
+                    <span
+                        className={cn(
+                            'truncate text-[13px] font-semibold',
+                            isSelected ? 'text-fc-indigo-ink' : 'text-fc-ink',
+                        )}
+                    >
                         {node.name}
                     </span>
                 </span>
-                <span className="mt-1 block text-sm text-muted-foreground tabular-nums">
-                    {formatCount(node.asset_count)} unit
+                <span className="mt-1 block text-[12px] text-fc-ink-muted tabular-nums">
+                    {numId(node.asset_count)} unit
                 </span>
             </span>
             <ChevronRight
                 className={cn(
                     'size-[18px] shrink-0',
-                    isSelected ? 'text-accent-brand' : 'text-muted-foreground',
+                    isSelected ? 'text-fc-primary' : 'text-fc-ink-muted',
                 )}
+                aria-hidden="true"
             />
         </button>
     );
@@ -106,19 +106,14 @@ export function ClassificationContextPicker({
 }: ClassificationContextPickerProps) {
     const [pickedGroupId, setPickedGroupId] = useState<string | null>(null);
 
-    /* Setiap kali picker dibuka, mulai lagi dari tahap Group. */
-    useEffect(() => {
-        if (open) {
+    const handleOpenChange = (nextOpen: boolean) => {
+        if (!nextOpen) {
             setPickedGroupId(null);
         }
-    }, [open]);
 
-    /* Hanya Group efektif-aktif yang ditawarkan (flag sendiri aktif;
-       leluhur tidak ada untuk root). Category efektif-aktif berarti
-       group induknya aktif dan flag category sendiri aktif. Kata kunci
-       diperlakukan sebagai filter jalur: leluhur dari hasil yang cocok
-       tetap tampil. Bila group yang diketuk sendiri yang cocok, semua
-       category efektif-aktifnya ditawarkan. */
+        onOpenChange(nextOpen);
+    };
+
     const q = query.trim().toLowerCase();
     const activeGroups = groups.filter(
         (node) => node.is_active && (!q || subtreeMatches(node, q)),
@@ -138,45 +133,48 @@ export function ClassificationContextPicker({
             subtreeMatches(node, q),
     );
 
-    const handleSelectCategory = (categoryId: string) => {
+    const handleSelectCategory = (nextCategoryId: string) => {
         if (pickedGroupId === null) {
             return;
         }
 
-        onSelect(pickedGroupId, categoryId);
+        setPickedGroupId(null);
+        onSelect(pickedGroupId, nextCategoryId);
         onOpenChange(false);
     };
 
     return (
-        <Sheet open={open} onOpenChange={onOpenChange}>
+        <Sheet open={open} onOpenChange={handleOpenChange}>
             <SheetContent
                 side="bottom"
-                className="max-h-[85dvh] rounded-t-lg pb-[max(1rem,env(safe-area-inset-bottom))]"
+                className="max-h-[85dvh] rounded-t-xl border-fc-border bg-fc-canvas pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
-                <SheetHeader>
-                    <SheetTitle>Pilih Klasifikasi</SheetTitle>
-                    <SheetDescription>
+                <SheetHeader className="border-b border-fc-border-soft bg-fc-panel px-5 py-4 text-left">
+                    <SheetTitle className="font-jakarta text-[16px] font-bold text-fc-ink">
+                        Pilih Konteks Klasifikasi
+                    </SheetTitle>
+                    <SheetDescription className="text-[13px] text-fc-ink-muted">
                         {pickedGroup
                             ? `${pickedGroup.code ? `${pickedGroup.code} • ` : ''}${pickedGroup.name}`
-                            : 'Pilih group, lalu category.'}
+                            : 'Pilih group terlebih dahulu, lalu category.'}
                     </SheetDescription>
                 </SheetHeader>
 
                 {pickedGroup && (
-                    <div className="px-5.5">
+                    <div className="px-4 pt-2">
                         <button
                             type="button"
                             onClick={() => setPickedGroupId(null)}
                             aria-label="Kembali ke daftar group"
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold text-fc-primary transition-colors duration-150 hover:bg-fc-primary-tint"
                         >
-                            <ArrowLeft className="size-4" />
+                            <ArrowLeft className="size-4" aria-hidden="true" />
                             Semua Group
                         </button>
                     </div>
                 )}
 
-                <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 pb-3">
+                <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
                     {pickedGroup ? (
                         activeCategories.length > 0 ? (
                             activeCategories.map((node) => (
@@ -190,7 +188,7 @@ export function ClassificationContextPicker({
                                 />
                             ))
                         ) : (
-                            <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+                            <p className="px-3 py-8 text-center text-[13px] text-fc-ink-muted">
                                 Belum ada category aktif pada group ini.
                             </p>
                         )
@@ -204,7 +202,7 @@ export function ClassificationContextPicker({
                             />
                         ))
                     ) : (
-                        <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+                        <p className="px-3 py-8 text-center text-[13px] text-fc-ink-muted">
                             Tidak ada group yang sesuai.
                         </p>
                     )}

@@ -1,0 +1,16 @@
+﻿Render the whole page with its background as png, jpg or webp
+
+Usage: figcraft-cli render [OPTIONS] --out <OUT.png> <FILE>
+
+Arguments:
+  <FILE>  The document to read
+
+Options:
+      --no-system-fonts              Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+  -o, --out <OUT.png>                The image to write
+      --scale <N>                    Raster scale, in (0, 64]: 2 or 2x [default: 1]
+      --page <NAME>                  The page to render (default the first non-divider page)
+      --automation-read-root <DIR>   Confine file access: a folder that may be read (repeatable; it must exist)
+      --automation-write-root <DIR>  Confine file access: a folder that may be read and written (repeatable; it must exist)
+  -h, --help                         Print help
+  -V, --version                      Print version

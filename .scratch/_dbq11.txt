@@ -1,0 +1,13 @@
+msgs after 624: 183
+1525 write D:\Laravel Project\opti-asset\.scratch\_dbq.py -> import sqlite3  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') cur = con.cursor() cur.execute(
+1561 write D:\Laravel Project\opti-asset\.scratch\_dbq2.py -> import sqlite3, json  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_factory = sqlite3
+1579 write D:\Laravel Project\opti-asset\.scratch\_dbq3.py -> import sqlite3, json, datetime  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_factory
+1597 write D:\Laravel Project\opti-asset\.scratch\_dbq4.py -> import sqlite3, json, datetime  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_factory
+1643 write D:\Laravel Project\opti-asset\.scratch\_dbq4.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+1689 write D:\Laravel Project\opti-asset\.scratch\_dbq5.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+1717 write D:\Laravel Project\opti-asset\.scratch\_dbq6.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+1737 write D:\Laravel Project\opti-asset\.scratch\_dbq7.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+1787 write D:\Laravel Project\opti-asset\.scratch\_dbq8.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+2345 write D:\Laravel Project\opti-asset\.scratch\_dbq9.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+2385 write D:\Laravel Project\opti-asset\.scratch\_dbq10.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac
+2445 write D:\Laravel Project\opti-asset\.scratch\_dbq11.py -> import sqlite3, json, datetime, io  con = sqlite3.connect(r'C:\Users\IT5\.local\share\opencode\opencode.db') con.row_fac

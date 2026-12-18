@@ -1,0 +1,76 @@
+1: # Laporan Pekerjaan — 10 Desember 2026
+2: 
+3: **Project:** opti-asset
+4: **Branch:** `development`
+5: **Commit terkait:** `c84f781` — *Redesign Detail Aset, header pencarian global, dan Scan Barcode sesuai FigCraft* (sudah di-push ke `origin/development`)
+6: 
+7: ## Ringkasan
+8: 
+9: Hari ini fokus pada tiga halaman sesuai frame FigCraft `opti-asset.figcraft`: Detail Aset (desktop `1955` + mobile `2457`), header aplikasi + pencarian global, dan Scan Barcode (desktop `2807` + mobile `3152`). Semua tampilan disamakan dengan frame, tetapi seluruh angka dan aksi tetap berasal dari data asli aplikasi — tidak ada data dummy.
+10: 
+11: ## 1. Redesign Detail Aset
+12: 
+13: File: `resources/js/pages/assets/Show.tsx`, `app/Http/Controllers/AssetController.php`
+14: 
+15: - Header identitas sebagai panel FigCraft: tile foto/ikon, badge kode aset, status, kondisi, dan badge opname; judul Jakarta Sans dengan subjudul klasifikasi › nomor seri › tipe.
+16: - Aksi lifecycle sesuai frame: **Catat Mutasi** (membuka form mutasi dengan aset terpreselect), **Cetak Label QR**, Edit, Hapus.
+17: - Workspace dua kolom sesuai frame:
+18:   - Kiri: **Pratinjau Label QR** dengan stiker putih dan selector ukuran 50×30 / 70×40 mm, serta **Spesifikasi & Lokasi Unit** (lokasi terkini, PIC, tipe pencatatan, tanggal perolehan, garansi pabrikan, opname terakhir).
+19:   - Kanan: strip KPI siklus hidup (Total Mutasi, Peminjaman, Riwayat Servis, Servis Terakhir), **Log Mutasi & Peminjaman** (tabel desktop, kartu mobile, filter Semua/Peminjaman/Mutasi Lokasi), dan **Riwayat Servis & Pemeliharaan**.
+20: - Seluruh seksi lama tetap dipertahankan dan dirapikan ke token FigCraft (`fc-*`): foto, informasi produk, pembelian & penempatan, tipe aset/akuntansi + nilai buku, garansi, status & kondisi, dokumen, PIC, catatan, dan riwayat siklus hidup.
+21: - Backend `AssetController@show` kini mengirim `transfers` milik aset untuk Log Mutasi. Controller mutasi/penghapusan mendukung `?asset_id=` sebagai aset terpilih awal.
+22: - Catatan: proyek belum memiliki generator QR, sehingga kode yang dapat dipindai pada pratinjau label tetap **barcode Code‑128** yang sudah ada; tata letak stiker mengikuti frame.
+23: 
+24: ## 2. Header satu baris + pencarian global
+25: 
+26: File: `resources/js/components/app-sidebar-header.tsx`, `resources/js/components/global-search.tsx` (baru), `app/Http/Controllers/AssetController.php`, `routes/web.php`, `tests/Feature/GlobalSearchTest.php`
+27: 
+28: - Header dikembalikan menjadi satu baris `72px` yang rapi: toggle sidebar menempel ke judul satu baris, kontrol rata kanan (search, CTA Scan, tema, notifikasi, profil). Versi dua baris sebelumnya yang tampak berantakan sudah dibuang.
+29: - Search diganti **palette pencarian global** (`Ctrl/Cmd+K`):
+30:   - Trigger berbentuk input 36px radius 13 di `lg` ke atas, tombol ikon di bawahnya.
+31:   - Mencari **halaman** dari navigasi sidebar yang diizinkan, **aksi cepat** Tambah Aset, **aset** dari server (klik langsung ke Detail Aset), serta **Lokasi, Departemen, Pegawai, Item** (klik membuka halaman index dengan `?search=` yang sudah diterapkan).
+32:   - Navigasi keyboard ↑↓/Enter/Esc dan indikator loading.
+33: - Endpoint baru `GET /{tenant}/assets/global-search?q=…` (`tenant.assets.global-search`): minimal 2 karakter; aset difilter department sama seperti scan lookup; master data hanya disertakan bila user memiliki izin view-nya.
+34: - Komponen search lama (`search-bar.tsx`, `search-dialog.tsx`, `search-modal.tsx`) dihapus dan digantikan `global-search.tsx`.
+35: 
+36: ## 3. Tombol collapse sidebar
+37: 
+38: File: `resources/js/components/app-sidebar.tsx`
+39: 
+40: - Tombol collapse `PanelLeft` di brand sidebar dihapus karena hilang saat mode ikon.
+41: - Sidebar tetap dapat dibuka/ditutup dari **tombol toggle di header** (di luar sidebar sehingga tidak pernah tersembunyi), klik rail tepi sidebar, atau shortcut `Ctrl/Cmd+B`.
+42: 
+43: ## 4. Redesign halaman Scan Barcode
+44: 
+45: File: `resources/js/pages/assets/Scan.tsx`
+46: 
+47: - Mengikuti frame `2807`/`3152`: judul **Stasiun Pemindaian Barcode & QR**, chip jumlah terpindai, dan strip KPI sesi (Dipindai Sesi Ini, Cocok & Terverifikasi, Butuh Tindak Lanjut, Lokasi Aktif Sesi) yang dihitung dari sesi pemindaian nyata.
+48: - **Jendela Pemindai Optik**: viewport kamera dengan braket sudut indigo, garis scan merah, kartu tag fisik saat siaga, chip status *Fokus Otomatis/Siaga*, serta kontrol nyata **Mulai Kamera/Berhenti** dan **Ketik Kode**.
+49: - **Input Scanner USB / Kode Manual** berbentuk pill dengan tombol **Cek Kode**, ditambah dukungan scanner USB wedge (ketukan cepat diakhiri Enter otomatis diperiksa).
+50: - **Unit Teridentifikasi** tampil inline (menggantikan dialog lama): kode · tipe, badge status/kondisi, klasifikasi, lokasi tercatat, PIC, nomor seri, chips **Perbarui Kondisi** yang berfungsi nyata via `PATCH assets.update` (hanya bila berizin `asset.edit`), serta tombol **Verifikasi & Lanjut**, **Catat Mutasi** (aset terpreselect), dan **Detail Unit**.
+51: - **Riwayat Scan Sesi Ini**: daftar pemindaian sesi dengan waktu, lokasi, dan pill kondisi/terverifikasi; klik item memuatnya kembali ke panel identifikasi.
+52: - Tab *Opname/Batch* dan tombol *Simulasi Scan* dari frame tidak dibuat karena belum ada mode backend-nya — tidak ada kontrol mati.
+53: 
+54: ## 5. Verifikasi
+55: 
+56: - `php -l` controller yang diubah: bersih; Pint dijalankan dan lolos.
+57: - ESLint file yang diubah: bersih; Prettier diterapkan.
+58: - `npm.cmd run build`: sukses.
+59: - Test baru `tests/Feature/GlobalSearchTest.php`: **3 passed** (hasil aset + master data, forbidden tanpa `asset.view`, query pendek menghasilkan kosong).
+60: - Test terkait detail aset sebelumnya: 41 passed, 2 error lama di `AssetControllerGateTest` upload karena ekstensi GD/`imagejpeg` tidak tersedia di environment — tidak terkait perubahan hari ini.
+61: - Typecheck menunjukkan tidak ada error baru pada file yang diubah; repo masih memiliki error lama di file lain (route helper Wayfinder pada beberapa modul).
+62: - `graphify update .` belum bisa dijalankan karena CLI `graphify` tidak terpasang di PATH mesin ini.
+63: 
+64: ## 6. Catatan tindak lanjut
+65: 
+66: - Judul header kini mengikuti frame; halaman yang masih merender H1 sendiri di konten (mis. Dashboard) akan menampilkan judul ganda — perlu sesi lanjutan untuk menghapus H1 tingkat halaman secara bertahap.
+67: - Generator QR asli belum ada; pratinjau label masih memakai barcode Code‑128.
+68: - Perubahan di working tree yang **tidak** termasuk commit hari ini (dan dibiarkan apa adanya): penghapusan folder `skills/` dan `.agents/skills/`, modifikasi `opencode.json`, serta file `opti-asset.figcraft` yang belum ter-track.
+69: 
+70: ## Daftar file dalam commit `c84f781`
+71: 
+72: - Backend: `app/Http/Controllers/AssetController.php`, `AssetTransferController.php`, `AssetDisposalController.php`, `routes/web.php`
+73: - Detail & Scan: `resources/js/pages/assets/Show.tsx`, `Scan.tsx`, `asset-transfers/Create.tsx`, `asset-disposals/Create.tsx`
+74: - Header & search: `resources/js/components/app-sidebar-header.tsx`, `app-sidebar.tsx`, `global-search.tsx` (baru); dihapus: `search-bar.tsx`, `search-dialog.tsx`, `search-modal.tsx`
+75: - Test: `tests/Feature/GlobalSearchTest.php` (baru)
+76: 

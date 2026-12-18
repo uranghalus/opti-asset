@@ -222,6 +222,30 @@ class AssetControllerGateTest extends TestCase
             ->assertJsonPath('asset.kode_asset', 'AST-GATE-001');
     }
 
+    public function test_scan_lookup_does_not_reveal_asset_outside_user_department(): void
+    {
+        $otherDepartment = Department::create([
+            'id_department' => 'dept-lain',
+            'tenant_id' => $this->tenant->id,
+            'kode_department' => 'LAIN',
+            'nama_department' => 'Departemen Lain',
+        ]);
+
+        Asset::factory()->create([
+            'kode_asset' => 'AST-GATE-002',
+            'department_id' => $otherDepartment->id_department,
+        ]);
+
+        // Aset ADA di tenant ini, tetapi user tak boleh mengetahui bahwa ia ada:
+        // pesan 404 harus identik dengan aset yang benar-benar tak ada.
+        $this->actingAs($this->user)
+            ->getJson(route('tenant.assets.scan-lookup', array_merge(['tenant' => $this->tenant->code], ['code' => 'AST-GATE-002'])))
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Kode tidak cocok dengan aset mana pun yang dapat Anda akses. Periksa kembali kode pada tag fisik, atau hubungi asset-staff bila unit berasal dari departemen lain.')
+            ->assertJsonMissingPath('asset.id')
+            ->assertJsonMissingPath('asset.kode_asset');
+    }
+
     public function test_labels_ok_with_asset_view(): void
     {
         $asset = Asset::factory()->create([

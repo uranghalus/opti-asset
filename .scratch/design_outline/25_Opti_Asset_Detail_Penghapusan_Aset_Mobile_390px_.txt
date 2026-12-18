@@ -1,0 +1,54 @@
+▸ "Opti-Asset — Detail Penghapusan Aset Mobile (390px)" 390x924 rgb(255,255,255)
+  ▸ "Header - CONTEXTUAL TOP MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Link - Kembali ke Daftar Disposal" 32x32 rgb(249,247,246)
+    » "DSP-2026-018"  (11/Semi Bold) rgb(55,48,163)
+    » "Detail Penghapusan"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+  ▸ "Main - SCROLLABLE CONTENT" 390x864
+    ▸ "Section - Ringkasan Disposal" 358x220 rgb(249,247,246)
+      » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+      » "Pemusnahan Fisik"  (11/Semi Bold) rgb(91,33,182)
+      » "Menunggu Manajemen"  (11/Semi Bold) rgb(138,83,0)
+      ▸ "Heading 1" 324x48
+        » "Penghapusan Kompresor Industri / Rusak Berat"  (18/Semi Bold) rgb(37,34,30)
+      » "08 Des 2026 · Staff Asset (SA) · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Button" 158x36 rgb(15,107,98)
+        » "Setujui (DSP)"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button" 158x36 rgb(253,240,238)
+        » "Tolak"  (13/Semi Bold) rgb(185,50,38)
+    ▸ "Section - Justifikasi Teknis" 358x160 rgb(249,247,246)
+      ▸ "Heading 2" 324x22
+        » "Justifikasi Teknis (FR-07.2)"  (16/Semi Bold) rgb(37,34,30)
+      » "Motor penggerak utama mengalami korsleting berat / dan blok silinder retak akibat pemakaian intensif / sejak 2018. Unit tidak layak perbaikan."  (13/Regular) rgb(37,34,30)
+      ▸ "Overlay+Border" 324x34 rgb(254,246,230)
+        » "Aset terkunci dari transaksi aktif (FR-07.6)."  (11/Semi Bold) rgb(37,34,30)
+    ▸ "Section - Unit Dihapus" 358x232 rgb(249,247,246)
+      ▸ "Heading 2" 119x22
+        » "Unit Diajukan (2)"  (16/Semi Bold) rgb(37,34,30)
+      » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+      ▸ "Background+Border" 324x80 rgb(255,255,255)
+        » "AST-MS-004 · Aktiva Tetap · 8 Tahun"  (11/Semi Bold) rgb(55,48,163)
+        » "Kompresor Atlas Copco GA15"  (13/Semi Bold) rgb(37,34,30)
+        » "SN: AC-GA15-201809 · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Background+Border" 324x80 rgb(255,255,255)
+        » "AST-MS-009 · Peralatan · 7 Tahun"  (11/Semi Bold) rgb(55,48,163)
+        » "Air Dryer Refrigerant SMC"  (13/Semi Bold) rgb(37,34,30)
+        » "SN: SMC-IDFA-4410 · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Section - Lampiran Disposal" 358x100 rgb(249,247,246)
+      ▸ "Heading 2" 324x22
+        » "Lampiran & Bukti (2)"  (16/Semi Bold) rgb(37,34,30)
+      » "• BAP-Kerusakan-GA15.pdf (312 KB)"  (11/Semi Bold) rgb(55,48,163)
+      » "• Foto Kerusakan Fisik (4 Foto)"  (11/Semi Bold) rgb(37,34,30)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 38x38
+      » "Mutasi"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 48x38
+      » "Disposal"  (11/Semi Bold) rgb(185,50,38)

@@ -1,0 +1,398 @@
+[frame] "Opti-Asset — Detail Aset & Riwayat Siklus Desktop (1440px)" 1280x1462 fill=rgba(255,255,255,1.00) layout=horizontal
+  [frame] "Aside - LEFT SIDEBAR (260px)" 260x1462 fill=rgba(249,247,246,1.00) layout=vertical gap=605 pad=[16,16,16,16] align=spaceBetween
+    [frame] "Container" 227x770 layout=vertical gap=16
+      [frame] "Brand Header" 227x36 layout=horizontal gap=67 pad=[4,4,0,4] align=spaceBetween
+        [frame] "Container" 124x32 layout=horizontal gap=8
+          [frame] "Background" 32x32 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=8
+            [frame] "SVG" 18x18
+          [frame] "Container" 84x22 layout=vertical
+            TXT "Opti-Asset" 16px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Container" 28x28 layout=vertical
+          [frame] "Button - Ciutkan sidebar" 28x28 layout=horizontal align=center r=8
+            [frame] "Container" 18x18 layout=vertical
+      [frame] "Tenant Switcher Card" 227x82 fill=rgba(238,242,255,1.00) layout=vertical gap=4 pad=[12,12,12,12] r=10
+        [frame] "Container" 201x24 layout=horizontal gap=74 align=spaceBetween
+          [frame] "Container" 112x14 layout=vertical
+            TXT "ORGANISASI AKTIF" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Container" 15x24 layout=vertical pad=[3,0,6,0]
+            [frame] "Button - Info Organisasi Aktif" 15x15 layout=vertical
+        [frame] "Button" 201x28 layout=horizontal gap=8 align=spaceBetween
+          [frame] "Container" 175x28 layout=horizontal gap=8
+            [frame] "Background" 28x28 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=6
+              [frame] "Container" 16x16 layout=vertical
+            [frame] "Container" 139x15 layout=vertical pad=[0,7,0,0]
+              TXT "PT Tata Optima Property" 12px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 18x18 layout=vertical
+      [frame] "Navigasi Utama" 227x620 layout=vertical gap=16
+        [frame] "UTAMA" 227x154 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            TXT "UTAMA" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 81x22 layout=vertical
+              TXT "Dashboard" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 103x22 layout=vertical
+              TXT "Scan Barcode" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 fill=rgba(79,70,229,1.00) layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 72x22 layout=vertical
+              TXT "Data Aset" 15.5px Medium rgba(255,255,255,1.00)
+        [frame] "SIKLUS HIDUP" 227x238 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            TXT "SIKLUS HIDUP" 11px Semi Bold rgba(15,107,98,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 88x22 layout=vertical
+              TXT "Mutasi Aset" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 91x22 layout=vertical
+              TXT "Peminjaman" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 166x22 layout=vertical
+              TXT "Pemeliharaan & Servis" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 109x22 layout=vertical
+              TXT "Stock Opname" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 110x22 layout=vertical
+              TXT "Asset Disposal" 15.5px Medium rgba(37,34,30,1.00)
+        [frame] "MASTER & AUDIT" 227x196 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            TXT "MASTER & AUDIT" 11px Semi Bold rgba(91,33,182,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 126x22 layout=vertical
+              TXT "Klasifikasi & Item" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 130x22 layout=vertical
+              TXT "Laporan & Ekspor" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 75x22 layout=vertical
+              TXT "Audit Trail" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 85x22 layout=vertical
+              TXT "Pengaturan" 15.5px Medium rgba(37,34,30,1.00)
+    [frame] "Bottom Sidebar Card" 227x55 layout=vertical pad=[12,0,0,0]
+      [frame] "Background+Border" 227x42 fill=rgba(235,245,255,1.00) layout=horizontal gap=31 pad=[8,8,8,8] align=spaceBetween r=10
+        [frame] "Link" 163x16 layout=horizontal gap=4
+          [frame] "Container" 16x16 layout=vertical
+          [frame] "Container" 143x16 layout=vertical
+            TXT "Dokumentasi & Panduan" 12px Semi Bold rgba(3,83,136,1.00)
+        [frame] "Container" 15x24 layout=vertical pad=[3,0,6,0]
+          [frame] "Button - Info Dokumentasi" 15x15 layout=vertical
+  [frame] "MAIN COLUMN" 1020x1462 layout=vertical
+    [frame] "Header - STICKY TOP HEADER (72px)" 1020x124 fill=rgba(255,255,255,1.00) layout=horizontal gap=418 pad=[15,24,15,24] align=spaceBetween
+      [frame] "Container" 275x42 layout=vertical
+        [frame] "Container" 275x14 layout=horizontal gap=4
+          [frame] "Link" 54x14 layout=vertical
+            TXT "Data Aset" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Container" 5x14 layout=vertical
+            TXT "›" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Container" 81x14 layout=vertical
+            TXT "Elektronik & IT" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Container" 5x14 layout=vertical
+            TXT "›" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Container" 71x14 layout=vertical
+            TXT "AST-IT-041" 11px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Heading 1" 275x28 layout=vertical
+          TXT "Detail Aset & Riwayat Siklus" 22px Semi Bold rgba(37,34,30,1.00)
+      [frame] "Container" 279x36 layout=horizontal gap=12
+        [frame] "Link" 157x36 fill=rgba(249,247,246,1.00) layout=horizontal gap=4 pad=[8,12,8,12] r=8
+          [frame] "Container" 16x16 layout=vertical
+          [frame] "Container" 111x18 layout=vertical
+            TXT "Kembali ke Daftar" 13px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Button - Ubah tema tampilan Terang / Gelap" 62x34 fill=rgba(254,246,230,1.00) layout=horizontal gap=4 pad=[4,4,4,4] r=9999
+          [frame] "Background" 24x24 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=9999
+            [frame] "Container" 15x15 layout=vertical
+          [frame] "Container" 24x24 layout=horizontal align=center r=9999
+            [frame] "Container" 15x15 layout=vertical
+        [frame] "User Avatar" 36x36 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=9999
+          TXT "AA" 13px Semi Bold rgba(255,255,255,1.00)
+    [frame] "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x1390 layout=vertical gap=24 pad=[24,24,24,24]
+      [frame] "Section - Identitas Unit Aset" 972x180 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24] align=center r=10
+        [frame] "Container" 611x78 layout=horizontal gap=16
+          [frame] "Background+Border" 56x56 fill=rgba(235,245,255,1.00) layout=horizontal align=center r=10
+            [frame] "Container" 28x28 layout=vertical
+          [frame] "Container" 539x78 layout=vertical gap=4
+            [frame] "Container" 539x24 layout=horizontal gap=8
+              [frame] "Background" 91x24 fill=rgba(238,242,255,1.00) layout=vertical pad=[4,8,4,8] r=6
+                TXT "AST-IT-041" 12px Medium rgba(55,48,163,1.00)
+              [frame] "Background" 67x24 fill=rgba(254,246,230,1.00) layout=vertical pad=[4,8,4,8] r=6
+                TXT "Dipinjam" 12px Medium rgba(138,83,0,1.00)
+              [frame] "Background" 91x24 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,8,4,8] r=6
+                TXT "Kondisi: Baik" 12px Medium rgba(15,107,98,1.00)
+              [frame] "Background" 140x24 fill=rgba(237,246,238,1.00) layout=vertical pad=[4,8,4,8] r=6
+                TXT "Opname Terverifikasi" 12px Medium rgba(46,111,64,1.00)
+            [frame] "Heading 2" 539x28 layout=vertical
+              TXT "MacBook Pro 14" M3 Pro — Unit Desain" 22px Semi Bold rgba(37,34,30,1.00)
+            [frame] "Container" 539x18 layout=vertical
+              TXT "Elektronik & IT › Laptop & Workstation · No. Seri: SN-MBP-2025-0419 · Tipe: Peralatan" 13px Regular rgba(107,103,98,1.00)
+        [frame] "Quick Lifecycle Action Buttons" 594x36 layout=horizontal gap=8
+          [frame] "Button" 127x36 fill=rgba(235,245,255,1.00) layout=horizontal gap=4 pad=[8,12,8,12] r=8
+            [frame] "Container" 17x17 layout=vertical
+            [frame] "Container" 80x18 layout=vertical
+              TXT "Catat Mutasi" 13px Semi Bold rgba(3,83,136,1.00)
+          [frame] "Button" 136x36 fill=rgba(254,246,230,1.00) layout=horizontal gap=4 pad=[8,12,8,12] r=8
+            [frame] "Container" 17x17 layout=vertical
+            [frame] "Container" 89x18 layout=vertical
+              TXT "Pengembalian" 13px Semi Bold rgba(138,83,0,1.00)
+          [frame] "Button" 158x36 fill=rgba(253,240,238,1.00) layout=horizontal gap=4 pad=[8,12,8,12] r=8
+            [frame] "Container" 17x17 layout=vertical
+            [frame] "Container" 111x18 layout=vertical
+              TXT "Jadwalkan Servis" 13px Semi Bold rgba(185,50,38,1.00)
+          [frame] "Button" 149x34 fill=rgba(79,70,229,1.00) layout=horizontal gap=4 pad=[8,16,8,16] r=8
+            [frame] "Container" 17x17 layout=vertical
+            [frame] "Container" 96x18 layout=vertical
+              TXT "Cetak Label QR" 13px Semi Bold rgba(255,255,255,1.00)
+      [frame] "2-COLUMN WORKSPACE: LEFT (QR & SPECS) + RIGHT (LIFECYCLE LOGS)" 972x1138 layout=grid gap=24
+        [frame] "LEFT COLUMN (4 cols): QR BARCODE PREVIEW + UNIT SPECIFICATIONS" 308x797 layout=vertical gap=24
+          [frame] "Section - Pratinjau Label QR dan Barcode" 308x398 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24] r=10
+            [frame] "Container" 258x24 layout=horizontal gap=86 align=spaceBetween
+              [frame] "Container" 157x22 layout=horizontal gap=4
+                [frame] "Container" 18x18 layout=vertical
+                [frame] "Heading 3" 135x22 layout=vertical
+                  TXT "Pratinjau Label QR" 16px Semi Bold rgba(37,34,30,1.00)
+              [frame] "Container" 15x24 layout=vertical pad=[3,0,6,0]
+                [frame] "Button - Info Label QR" 15x15 layout=vertical
+                [frame] "Tooltip" 224x64 fill=rgba(37,34,30,1.00) layout=vertical pad=[8,12,8,12] r=8
+                  [rectangle] "Tooltip:shadow" 224x64 fill=rgba(255,255,255,1.00) r=8
+                  TXT "Label fisik memuat QR unik &\nCode-128 untuk scan opname\ncepat." 12px Medium rgba(255,255,255,1.00)
+            [frame] "Printable Physical Sticker Preview" 258x262 fill=rgba(255,255,255,1.00) layout=vertical gap=12 pad=[16,16,16,16] r=10
+              [frame] "HorizontalBorder" 224x37 layout=horizontal gap=0 pad=[0,0,8,0] align=spaceBetween
+                [frame] "Container" 164x28 layout=vertical pad=[0,32,0,0]
+                  TXT "OPTI-ASSET · PT TATA\nOPTIMA" 11px Semi Bold rgba(55,48,163,1.00)
+                [frame] "Container" 60x28 layout=vertical pad=[0,17,0,0]
+                  TXT "50 × 30\nmm" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Container" 224x112 layout=horizontal gap=12
+                [frame] "Crisp Inline SVG QR Matrix" 96x96 fill=rgba(255,255,255,1.00) layout=horizontal pad=[4,4,4,4] align=center r=6
+                  [frame] "SVG - QR Code AST-IT-041" 86x86
+                [frame] "Container" 116x112 layout=vertical gap=4
+                  [frame] "Container" 116x22 layout=vertical
+                    TXT "AST-IT-041" 16px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 116x36 layout=vertical
+                    TXT "MacBook Pro 14"\nM3" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 116x14 layout=vertical
+                    TXT "Lt. 3 — R. Desain" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Container" 116x28 layout=vertical
+                    TXT "SN-MBP-2025-\n0419" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Code-128 Barcode Strip" 224x55 layout=vertical gap=4 pad=[8,0,0,0]
+                [frame] "SVG" 224x28
+                [frame] "Container" 96x14 layout=vertical
+                  TXT "*AST-IT-041*" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Label Size Selector" 258x30 layout=horizontal gap=10 align=spaceBetween
+              [frame] "Container" 83x16 layout=vertical
+                TXT "Ukuran Stiker:" 12px Medium rgba(107,103,98,1.00)
+              [frame] "Background" 165x30 fill=rgba(242,239,237,1.00) layout=horizontal gap=4 pad=[4,4,4,4] r=8
+                [frame] "Button" 77x22 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,8,4,8] align=center r=6
+                  TXT "50×30 mm" 11px Semi Bold rgba(37,34,30,1.00)
+                [frame] "Button" 76x22 layout=vertical pad=[4,8,4,8] align=center r=6
+                  TXT "70×40 mm" 11px Semi Bold rgba(107,103,98,1.00)
+          [frame] "Section - Spesifikasi dan Kepemilikan Unit" 308x375 fill=rgba(249,247,246,1.00) layout=vertical gap=12 pad=[24,24,24,24] r=10
+            [frame] "Container" 258x22 layout=horizontal gap=62 align=spaceBetween
+              [frame] "Heading 3" 178x22 layout=vertical
+                TXT "Spesifikasi & Lokasi Unit" 16px Semi Bold rgba(37,34,30,1.00)
+              [frame] "Container" 18x18 layout=vertical
+            [frame] "Descriptions" 258x291 layout=vertical gap=12
+              [frame] "Container" 258x40 layout=horizontal gap=0 pad=[4,0,0,0] align=spaceBetween
+                [frame] "Term" 76x36 layout=vertical pad=[0,35,0,0]
+                  TXT "Lokasi\nTerkini" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 182x36 layout=vertical pad=[0,0,0,27]
+                  TXT "Gedung Pusat, Lt. 3 — R.\nDesain" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "HorizontalBorder" 258x49 layout=horizontal gap=0 pad=[12,0,0,0] align=spaceBetween
+                [frame] "Term" 98x36 layout=vertical pad=[0,32,0,0]
+                  TXT "Pemegang\n(PIC)" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 160x36 layout=vertical pad=[0,0,0,47]
+                  TXT "Rina Kusuma (Tim\nKreatif)" 13px Semi Bold rgba(55,48,163,1.00)
+              [frame] "HorizontalBorder" 258x49 layout=horizontal gap=0 pad=[12,0,0,0] align=spaceBetween
+                [frame] "Term" 93x36 layout=vertical pad=[0,24,0,0]
+                  TXT "Tipe\nPencatatan" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 165x36 layout=vertical pad=[0,0,0,65]
+                  TXT "Peralatan (Non-\nKapitalisasi)" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "HorizontalBorder" 258x31 layout=horizontal gap=63 pad=[12,0,0,0] align=spaceBetween
+                [frame] "Term" 114x18 layout=vertical
+                  TXT "Tanggal Perolehan" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 80x18 layout=vertical
+                  TXT "14 Feb 2025" 13px Semi Bold rgba(37,34,30,1.00)
+              [frame] "HorizontalBorder" 258x31 layout=horizontal gap=16 pad=[12,0,0,0] align=spaceBetween
+                [frame] "Term" 104x18 layout=vertical
+                  TXT "Garansi Pabrikan" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 138x18 layout=vertical
+                  TXT "Aktif s/d 14 Feb 2027" 13px Semi Bold rgba(46,111,64,1.00)
+              [frame] "HorizontalBorder" 258x31 layout=horizontal gap=17 pad=[12,0,0,0] align=spaceBetween
+                [frame] "Term" 106x18 layout=vertical
+                  TXT "Opname Terakhir" 13px Regular rgba(107,103,98,1.00)
+                [frame] "Details" 136x18 layout=vertical
+                  TXT "02 Des 2026 (Cocok)" 13px Semi Bold rgba(37,34,30,1.00)
+        [frame] "RIGHT COLUMN (8 cols): LIFECYCLE KPI STRIP + MUTATION/BORROWING LOG + SERVICE HISTORY" 640x1138 layout=vertical gap=24
+          [frame] "Section - Ringkasan Siklus Hidup Unit" 640x82 layout=horizontal gap=16 align=center
+            [frame] "Background+Border+Shadow" 148x82 fill=rgba(235,245,255,1.00) layout=vertical gap=4 pad=[16,16,16,16] r=10
+              [frame] "Container" 114x16 layout=vertical
+                TXT "Total Mutasi" 12px Medium rgba(3,83,136,1.00)
+              [frame] "Paragraph" 114x28 layout=horizontal gap=4
+                TXT "3" 22px Semi Bold rgba(37,34,30,1.00)
+                TXT "Kali" 11px Semi Bold rgba(3,83,136,1.00)
+            [frame] "Background+Border+Shadow" 148x82 fill=rgba(254,246,230,1.00) layout=vertical gap=4 pad=[16,16,16,16] r=10
+              [frame] "Container" 114x16 layout=vertical
+                TXT "Peminjaman" 12px Medium rgba(138,83,0,1.00)
+              [frame] "Paragraph" 114x28 layout=horizontal gap=4
+                TXT "5" 22px Semi Bold rgba(37,34,30,1.00)
+                TXT "Kali" 11px Semi Bold rgba(138,83,0,1.00)
+            [frame] "Background+Border+Shadow" 148x82 fill=rgba(253,240,238,1.00) layout=vertical gap=4 pad=[16,16,16,16] r=10
+              [frame] "Container" 114x16 layout=vertical
+                TXT "Riwayat Servis" 12px Medium rgba(185,50,38,1.00)
+              [frame] "Paragraph" 114x28 layout=horizontal gap=4
+                TXT "2" 22px Semi Bold rgba(37,34,30,1.00)
+                TXT "Kali" 11px Semi Bold rgba(185,50,38,1.00)
+            [frame] "Background+Border+Shadow" 148x82 fill=rgba(237,246,238,1.00) layout=vertical gap=4 pad=[16,16,16,16] r=10
+              [frame] "Container" 114x16 layout=vertical
+                TXT "Uptime Fisik" 12px Medium rgba(46,111,64,1.00)
+              [frame] "Paragraph" 114x28 layout=horizontal gap=4
+                TXT "96%" 22px Semi Bold rgba(37,34,30,1.00)
+                TXT "Aktif" 11px Semi Bold rgba(46,111,64,1.00)
+          [frame] "Section - Log Mutasi dan Peminjaman" 640x572 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24] r=10
+            [frame] "Container" 590x82 layout=vertical gap=12 align=center
+              [frame] "Container" 416x38 layout=horizontal gap=8
+                [frame] "Background" 32x32 fill=rgba(235,245,255,1.00) layout=horizontal align=center r=8
+                  [frame] "Container" 18x18 layout=vertical
+                [frame] "Container" 376x38 layout=vertical
+                  [frame] "Heading 3" 376x22 layout=vertical
+                    TXT "Log Mutasi & Peminjaman" 16px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 376x16 layout=vertical
+                    TXT "Jejak perpindahan lokasi antar cabang dan peminjaman oleh PIC" 12px Medium rgba(107,103,98,1.00)
+              [frame] "Filter Pills" 279x32 fill=rgba(242,239,237,1.00) layout=horizontal gap=4 pad=[4,4,4,4] r=8
+                [frame] "Button" 64x24 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,12,4,12] align=center r=6
+                  TXT "Semua" 12px Medium rgba(37,34,30,1.00)
+                [frame] "Button" 95x24 layout=vertical pad=[4,12,4,12] align=center r=6
+                  TXT "Peminjaman" 12px Medium rgba(107,103,98,1.00)
+                [frame] "Button" 104x24 layout=vertical pad=[4,12,4,12] align=center r=6
+                  TXT "Mutasi Lokasi" 12px Medium rgba(107,103,98,1.00)
+            [frame] "Background+Border" 590x424 fill=rgba(255,255,255,1.00) layout=vertical r=8
+              [frame] "Table" 588x422 layout=vertical gap=-1
+                [frame] "Header → Row" 588x54 fill=rgba(249,247,246,1.00) layout=horizontal align=center
+                  [frame] "Cell" 108x53 layout=vertical pad=[19,16,20,16]
+                    TXT "TANGGAL" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Cell" 135x53 layout=vertical pad=[19,16,20,16]
+                    TXT "AKTIVITAS" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Cell" 143x52 layout=vertical pad=[12,16,12,16]
+                    TXT "PERPINDAHAN\nLOKASI" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Cell" 104x52 layout=vertical pad=[12,16,12,16]
+                    TXT "PIC /\nPENGGUNA" 11px Semi Bold rgba(107,103,98,1.00)
+                  [frame] "Cell" 97x53 layout=vertical pad=[19,16,20,16]
+                    TXT "STATUS" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Body" 588x370 layout=vertical gap=-1
+                  [frame] "Row" 588x89 layout=horizontal align=center
+                    [frame] "Data" 108x89 layout=vertical pad=[36,16,37,16]
+                      TXT "01 Des 2026" 12px Medium rgba(107,103,98,1.00)
+                    [frame] "Data" 119x64 layout=vertical pad=[0,0,0,16]
+                      [frame] "Container" 103x36 layout=vertical
+                        TXT "Peminjaman\nUnit" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Container" 103x28 layout=vertical
+                        TXT "Jatuh tempo: 15\nDes 2026" 11px Semi Bold rgba(107,103,98,1.00)
+                    [frame] "Data" 159x89 layout=vertical pad=[27,16,27,32]
+                      TXT "Gudang IT Lt. 1 →\nLt. 3 R. Desain" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 104x89 layout=vertical pad=[27,16,27,16]
+                      TXT "Rina\nKusuma" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 97x89 layout=vertical pad=[36,16,32,16]
+                      [frame] "Background" 65x22 fill=rgba(254,246,230,1.00) layout=horizontal pad=[4,8,4,8] align=max r=6
+                        TXT "Dipinjam" 11px Semi Bold rgba(138,83,0,1.00)
+                  [frame] "Row" 588x90 layout=horizontal align=center
+                    [frame] "Data" 108x89 layout=vertical pad=[36,16,37,16]
+                      TXT "18 Okt 2026" 12px Medium rgba(107,103,98,1.00)
+                    [frame] "Data" 119x64 layout=vertical pad=[0,0,0,16]
+                      [frame] "Container" 103x36 layout=vertical
+                        TXT "Pengembalian\nUnit" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Container" 103x28 layout=vertical
+                        TXT "Kondisi cek fisik:\nBaik" 11px Semi Bold rgba(107,103,98,1.00)
+                    [frame] "Data" 159x89 layout=vertical pad=[27,16,27,32]
+                      TXT "Lt. 2 Pemasaran\n→ Gudang IT Lt. 1" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 104x89 layout=vertical pad=[27,16,27,16]
+                      TXT "Dimas\nAditya" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 97x89 layout=vertical pad=[36,16,32,16]
+                      [frame] "Background" 56x22 fill=rgba(237,246,238,1.00) layout=horizontal pad=[4,8,4,8] align=max r=6
+                        TXT "Selesai" 11px Semi Bold rgba(46,111,64,1.00)
+                  [frame] "Row" 588x90 layout=horizontal align=center
+                    [frame] "Data" 108x89 layout=vertical pad=[36,16,37,16]
+                      TXT "05 Sep 2026" 12px Medium rgba(107,103,98,1.00)
+                    [frame] "Data" 119x64 layout=vertical pad=[0,0,0,16]
+                      [frame] "Container" 103x36 layout=vertical
+                        TXT "Mutasi Antar\nCabang" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Container" 103x28 layout=vertical
+                        TXT "No. BA: MUT-\n2026-089" 11px Semi Bold rgba(107,103,98,1.00)
+                    [frame] "Data" 159x89 layout=vertical pad=[18,16,18,32]
+                      TXT "Cabang Bandung\n→ Gedung Pusat\nLt. 1" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 104x89 layout=vertical pad=[27,16,27,16]
+                      TXT "Admin Aset\n(AA)" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 97x89 layout=vertical pad=[36,16,32,16]
+                      [frame] "Background" 54x22 fill=rgba(235,245,255,1.00) layout=horizontal pad=[4,8,4,8] align=max r=6
+                        TXT "Mutasi" 11px Semi Bold rgba(3,83,136,1.00)
+                  [frame] "Row" 588x104 layout=horizontal align=center
+                    [frame] "Data" 108x103 layout=vertical pad=[43,16,44,16]
+                      TXT "12 Jun 2026" 12px Medium rgba(107,103,98,1.00)
+                    [frame] "Data" 119x78 layout=vertical pad=[0,0,0,16]
+                      [frame] "Container" 103x36 layout=vertical
+                        TXT "Peminjaman\nUnit" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Container" 103x42 layout=vertical
+                        TXT "Kampanye\npeluncuran\nproduk" 11px Semi Bold rgba(107,103,98,1.00)
+                    [frame] "Data" 159x103 layout=vertical pad=[25,16,24,32]
+                      TXT "Cabang Bandung\n→ Tim\nPemasaran" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 104x103 layout=vertical pad=[34,16,33,16]
+                      TXT "Dimas\nAditya" 13px Regular rgba(37,34,30,1.00)
+                    [frame] "Data" 97x103 layout=vertical pad=[43,16,38,16]
+                      [frame] "Background" 56x22 fill=rgba(237,246,238,1.00) layout=horizontal pad=[4,8,4,8] align=max r=6
+                        TXT "Selesai" 11px Semi Bold rgba(46,111,64,1.00)
+          [frame] "Section - Riwayat Servis dan Pemeliharaan" 640x436 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24] r=10
+            [frame] "Container" 590x74 layout=vertical gap=12 align=center
+              [frame] "Container" 421x38 layout=horizontal gap=8
+                [frame] "Background" 32x32 fill=rgba(253,240,238,1.00) layout=horizontal align=center r=8
+                  [frame] "Container" 18x18 layout=vertical
+                [frame] "Container" 381x38 layout=vertical
+                  [frame] "Heading 3" 381x22 layout=vertical
+                    TXT "Riwayat Servis & Pemeliharaan" 16px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 381x16 layout=vertical
+                    TXT "Catatan kalibrasi, pembersihan berkala, dan perbaikan teknis unit" 12px Medium rgba(107,103,98,1.00)
+              [frame] "Background" 213x24 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,12,4,12] r=9999
+                TXT "Jadwal Berikutnya: 15 Jan 2027" 12px Medium rgba(15,107,98,1.00)
+            [frame] "Container" 590x296 layout=vertical gap=12
+              [frame] "Article - Service Item 1" 590x142 fill=rgba(255,255,255,1.00) layout=vertical gap=12 pad=[16,16,16,16] r=8
+                [frame] "Container" 556x62 layout=horizontal gap=12
+                  [frame] "Background" 32x32 fill=rgba(237,246,238,1.00) layout=horizontal align=center r=9999
+                    [frame] "Container" 17x17 layout=vertical
+                  [frame] "Container" 512x62 layout=vertical gap=4
+                    [frame] "Container" 512x22 layout=horizontal gap=8
+                      [frame] "Container" 280x18 layout=vertical
+                        TXT "Pemeliharaan Berkala & Pembersihan Termal" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Background" 56x22 fill=rgba(237,246,238,1.00) layout=vertical pad=[4,8,4,8] r=6
+                        TXT "Selesai" 11px Semi Bold rgba(46,111,64,1.00)
+                    [frame] "Container" 512x36 layout=vertical
+                      TXT "Teknisi: Hendra Wijaya (IT Support Internal) · Penggantian thermal paste & uji\ndiagnostik baterai (Kesehatan 97%)." 13px Regular rgba(107,103,98,1.00)
+                [frame] "Container" 124x34 layout=vertical gap=4
+                  [frame] "Container" 77x16 layout=vertical
+                    TXT "20 Nov 2026" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Container" 124x14 layout=vertical
+                    TXT "Tiket: SRV-2026-114" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Article - Service Item 2" 590x142 fill=rgba(255,255,255,1.00) layout=vertical gap=12 pad=[16,16,16,16] r=8
+                [frame] "Container" 556x62 layout=horizontal gap=12
+                  [frame] "Background" 32x32 fill=rgba(230,247,245,1.00) layout=horizontal align=center r=9999
+                    [frame] "Container" 17x17 layout=vertical
+                  [frame] "Container" 512x62 layout=vertical gap=4
+                    [frame] "Container" 512x22 layout=horizontal gap=8
+                      [frame] "Container" 246x18 layout=vertical
+                        TXT "Perbaikan Port USB-C & Kalibrasi Layar" 13px Semi Bold rgba(37,34,30,1.00)
+                      [frame] "Background" 93x22 fill=rgba(230,247,245,1.00) layout=vertical pad=[4,8,4,8] r=6
+                        TXT "Klaim Garansi" 11px Semi Bold rgba(15,107,98,1.00)
+                    [frame] "Container" 512x36 layout=vertical
+                      TXT "Vendor: Mitra Resmi Apple Service Center · Durasi pengerjaan: 3 hari kerja · Unit\nkembali berstatus Baik." 13px Regular rgba(107,103,98,1.00)
+                [frame] "Container" 124x34 layout=vertical gap=4
+                  [frame] "Container" 75x16 layout=vertical
+                    TXT "04 Apr 2026" 12px Medium rgba(37,34,30,1.00)
+                  [frame] "Container" 124x14 layout=vertical
+                    TXT "Tiket: SRV-2026-038" 11px Semi Bold rgba(107,103,98,1.00)

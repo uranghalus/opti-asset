@@ -1,0 +1,26 @@
+﻿D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Asset Data Grid & Advanced Filter Desktop.png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Dashboard Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Aset & Riwayat Siklus Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Scan Barcode Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Klasifikasi & Master Item Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Master Item Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Mutasi Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Mutasi Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Buat Mutasi Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Edit Mutasi Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Penghapusan Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Penghapusan Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Buat Penghapusan Aset Desktop (1440px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Dashboard Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Data Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Scan Barcode Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Klasifikasi & Master Item Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Master Item Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Mutasi Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Mutasi Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Buat Mutasi Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Edit Mutasi Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Penghapusan Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Detail Penghapusan Aset Mobile (390px).png
+D:\Laravel Project\opti-asset\.scratch\fig_images\Opti-Asset ΓÇö Buat Penghapusan Aset Mobile (390px).png

@@ -1,0 +1,28 @@
+﻿D:\Laravel Project\opti-asset\opti-asset.figcraft ΓÇö opti-asset (6061 nodes, 0 styles, 0 variables, 0 images)
+page 1 "Page 1": 6060 nodes, 26 top-level
+  12111 FRAME "Opti-Asset ΓÇö Dashboard Desktop (1440px)" 1440.0├ù1287.0
+  12682 FRAME "Modul 02 ΓÇö Dashboard Operasional" 2600.0├ù115.58999633789062
+  12690 FRAME "Opti-Asset ΓÇö Pusat Notifikasi & Pengingat Desktop (1440px)" 1280.0├ù1024.0
+  12899 FRAME "Modul 03 ΓÇö Data Aset & Impor" 2600.0├ù115.58999633789062
+  12907 FRAME "Opti-Asset ΓÇö Dashboard Mobile (390px)" 390.0├ù1190.0
+  13115 FRAME "Opti-Asset ΓÇö Asset Data Grid & Advanced Filter Desktop" 1440.0├ù1786.0
+  13890 FRAME "Opti-Asset ΓÇö Tambah & Ubah Data Aset Desktop (1440px)" 1280.0├ù1048.0
+  14143 FRAME "Opti-Asset ΓÇö Impor Data Aset Spreadsheet Desktop (1440px)" 1280.0├ù1024.0
+  14349 FRAME "Opti-Asset ΓÇö Pusat Notifikasi & Pengingat Mobile (390px)" 390.0├ù884.0
+  14448 FRAME "Opti-Asset ΓÇö Detail Aset & Riwayat Siklus Desktop (1440px)" 1280.0├ù1462.0
+  14950 FRAME "Opti-Asset ΓÇö Data Aset Mobile (390px)" 390.0├ù1754.0
+  15349 FRAME "Opti-Asset ΓÇö Tambah & Ubah Data Aset Mobile (390px)" 390.0├ù919.0
+  15465 FRAME "Opti-Asset ΓÇö Impor Data Aset Spreadsheet Mobile (390px)" 390.0├ù884.0
+  15536 FRAME "Opti-Asset ΓÇö Detail Aset Mobile (390px)" 390.0├ù1958.0
+  15886 FRAME "Opti-Asset ΓÇö Scan Barcode Desktop (1440px)" 1280.0├ù1024.0
+  16231 FRAME "Modul 04 ΓÇö Scan & Cetak Label Barcode" 2600.0├ù115.58999633789062
+  16239 FRAME "Opti-Asset ΓÇö Scan Barcode Mobile (390px)" 390.0├ù986.0
+  16423 FRAME "Opti-Asset ΓÇö Klasifikasi & Master Item Desktop (1440px)" 1280.0├ù1254.0
+  16851 FRAME "Opti-Asset ΓÇö Master Item Aset Desktop (1440px)" 1280.0├ù1037.0
+  17194 FRAME "Opti-Asset ΓÇö Cetak Label Barcode Satuan & Batch Desktop (1440px)" 1280.0├ù1024.0
+  17398 FRAME "Opti-Asset ΓÇö Master Lokasi & Unit Kerja Desktop (1440px)" 1280.0├ù1024.0
+  17574 FRAME "Modul 05 ΓÇö Master Data (Klasifikasi, Item & Lokasi)" 2600.0├ù115.58999633789062
+  17582 FRAME "Opti-Asset ΓÇö Klasifikasi & Master Item Mobile (390px)" 390.0├ù1484.0
+  17829 FRAME "Opti-Asset ΓÇö Master Item Aset Mobile (390px)" 390.0├ù996.0
+  17997 FRAME "Opti-Asset ΓÇö Cetak Label Barcode Satuan & Batch Mobile (390px)" 390.0├ù884.0
+  18065 FRAME "Opti-Asset ΓÇö Master Lokasi & Unit Kerja Mobile (390px)" 390.0├ù884.0

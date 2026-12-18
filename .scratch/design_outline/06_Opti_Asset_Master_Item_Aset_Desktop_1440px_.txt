@@ -1,0 +1,212 @@
+▸ "Opti-Asset — Master Item Aset Desktop (1440px)" 1280x1037 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1037 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x536
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link" 227x38
+        » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+      » "MASTER & AUDIT"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Link" 227x38
+        » "Klasifikasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link - ACTIVE: Master Item" 227x38 rgb(15,107,98)
+        » "Master Item"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Laporan & Ekspor"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(235,245,255)
+        ▸ "Link" 144x16
+          » "Panduan Master Item"  (12/Medium) rgb(3,83,136)
+  ▸ "MAIN COLUMN" 1020x1037
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x72 rgb(255,255,255)
+      ▸ "Heading 1" 492x28
+        » "Manajemen Master Item Aset (FR-03)"  (22/Semi Bold) rgb(37,34,30)
+      » "Standar katalog item, merek/tipe, umur ekonomis, dan keterhubungan klasifikasi"  (13/Regular) rgb(107,103,98)
+      ▸ "Button" 168x34 rgb(79,70,229)
+        » "Tambah Item Baru"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x965
+      ▸ "Section - Ringkasan Master Item" 972x82
+        ▸ "Background+Border+Shadow" 231x82 rgb(230,247,245)
+          » "Total Master Item"  (12/Medium) rgb(15,107,98)
+          » "64 Item"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(238,242,255)
+          » "Klasifikasi Terhubung"  (12/Medium) rgb(55,48,163)
+          » "28 Node"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(235,245,255)
+          » "Unit Aktif Terkait"  (12/Medium) rgb(3,83,136)
+          » "1.284 Unit"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(254,246,230)
+          » "Item Belum Dipakai"  (12/Medium) rgb(138,83,0)
+          » "3 Item"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "2-COLUMN WORKSPACE: LEFT (ITEM CATALOG TABLE) + RIGHT (CRUD EDITOR FR-03.1/03.3/03.5)" 972x811
+        ▸ "Section - Daftar Master Item Aset" 640x811 rgb(249,247,246)
+          ▸ "Input - Cari master item" 402x36 rgb(255,255,255)
+            » "Cari kode item, nama, merek, atau klasifikasi..."  (13/Regular) rgb(107,103,98)
+          ▸ "Options - Filter Group Klasifikasi" 176x36 rgb(255,255,255)
+            ▸ "image" 20x20
+            » "Semua Group Klasifikasi"  (13/Regular) rgb(37,34,30)
+          ▸ "Background+Border" 591x709 rgb(255,255,255)
+            ▸ "Table" 633x707
+              ▸ "Header → Row" 633x68 rgb(249,247,246)
+                ▸ "Cell" 105x67
+                  » "KODE"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 104x66
+                  » "NAMA ITEM / & / MEREK/TIPE"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 104x67
+                  » "KLASIFIKASI / TERHUBUNG"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 94x67
+                  » "UMUR / EKONOMIS"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 89x67
+                  » "POPULASI"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 138x67
+                  » "AKSI"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Body" 633x641
+                ▸ "Row" 633x121
+                  ▸ "Data" 105x121
+                    » "ITM-IT-01"  (12/Medium) rgb(55,48,163)
+                  ▸ "Data" 88x96
+                    » "MacBook / Pro 14" M3 / Pro"  (13/Semi Bold) rgb(37,34,30)
+                    » "Merek: / Apple · / 18GB/512GB"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 120x121
+                    ▸ "Paragraph+Background" 64x70 rgb(235,245,255)
+                      » "Elektronik"  (11/Semi Bold) rgb(3,83,136)
+                      » "& IT ›"  (11/Semi Bold) rgb(3,83,136)
+                      » "Ultrabook"  (11/Semi Bold) rgb(3,83,136)
+                  ▸ "Data" 94x121
+                    » "4 Tahun"  (12/Medium) rgb(37,34,30)
+                  ▸ "Data" 89x121
+                    » "48 Unit"  (13/Semi Bold) rgb(37,34,30)
+                  ▸ "Data" 138x121
+                    ▸ "Button" 45x22 rgb(238,242,255)
+                      » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+                    ▸ "Button" 52x22 rgb(253,240,238)
+                      » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Row" 633x126
+                  ▸ "Data" 105x125
+                    » "ITM-IT-02"  (12/Medium) rgb(55,48,163)
+                  ▸ "Data" 88x100
+                    » "Server / Rack / PowerEdge / R750"  (13/Semi Bold) rgb(37,34,30)
+                    » "Merek: Dell · / Dual Xeon"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 120x125
+                    ▸ "Paragraph+Background" 64x70 rgb(235,245,255)
+                      » "Elektronik"  (11/Semi Bold) rgb(3,83,136)
+                      » "& IT ›"  (11/Semi Bold) rgb(3,83,136)
+                      » "Server"  (11/Semi Bold) rgb(3,83,136)
+                  ▸ "Data" 94x125
+                    » "8 Tahun"  (12/Medium) rgb(37,34,30)
+                  ▸ "Data" 89x125
+                    » "16 Unit"  (13/Semi Bold) rgb(37,34,30)
+                  ▸ "Data" 138x125
+                    ▸ "Button" 45x22 rgb(238,242,255)
+                      » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+                    ▸ "Button" 52x22 rgb(253,240,238)
+                      » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Row" 633x122
+                  ▸ "Data" 105x121
+                    » "ITM-MS-01"  (12/Medium) rgb(55,48,163)
+                  ▸ "Data" 88x96
+                    » "Genset / Perkins / 150 kVA"  (13/Semi Bold) rgb(37,34,30)
+                    » "Merek: / Perkins · / Silent Type"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 120x121
+                    ▸ "Paragraph+Background" 64x70 rgb(230,247,245)
+                      » "Mesin &"  (11/Semi Bold) rgb(15,107,98)
+                      » "Utilitas ›"  (11/Semi Bold) rgb(15,107,98)
+                      » "Generator"  (11/Semi Bold) rgb(15,107,98)
+                  ▸ "Data" 94x121
+                    » "10 Tahun"  (12/Medium) rgb(37,34,30)
+                  ▸ "Data" 89x121
+                    » "12 Unit"  (13/Semi Bold) rgb(37,34,30)
+                  ▸ "Data" 138x121
+                    ▸ "Button" 45x22 rgb(238,242,255)
+                      » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+                    ▸ "Button" 52x22 rgb(253,240,238)
+                      » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Row" 633x140
+                  ▸ "Data" 105x139
+                    » "ITM-KD-01"  (12/Medium) rgb(55,48,163)
+                  ▸ "Data" 88x114
+                    » "Toyota / Hilux / Double / Cab"  (13/Semi Bold) rgb(37,34,30)
+                    » "Merek: / Toyota · 4x4 / Diesel"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 120x139
+                    ▸ "Paragraph+Background" 68x70 rgb(243,238,255)
+                      » "Kendaraan"  (11/Semi Bold) rgb(91,33,182)
+                      » "› Niaga"  (11/Semi Bold) rgb(91,33,182)
+                      » "Lapangan"  (11/Semi Bold) rgb(91,33,182)
+                  ▸ "Data" 94x139
+                    » "8 Tahun"  (12/Medium) rgb(37,34,30)
+                  ▸ "Data" 89x139
+                    » "24 Unit"  (13/Semi Bold) rgb(37,34,30)
+                  ▸ "Data" 138x139
+                    ▸ "Button" 45x22 rgb(238,242,255)
+                      » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+                    ▸ "Button" 52x22 rgb(253,240,238)
+                      » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Row" 633x136
+                  ▸ "Data" 105x135
+                    » "ITM-FR-01"  (12/Medium) rgb(55,48,163)
+                  ▸ "Data" 88x110
+                    » "Meja Kerja / Ergonomis / Set"  (13/Semi Bold) rgb(37,34,30)
+                    » "Merek: / Herman / Miller · / Adjustable"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 120x135
+                    ▸ "Paragraph+Background" 60x70 rgb(254,246,230)
+                      » "Furnitur ›"  (11/Semi Bold) rgb(138,83,0)
+                      » "Ruang"  (11/Semi Bold) rgb(138,83,0)
+                      » "Kerja"  (11/Semi Bold) rgb(138,83,0)
+                  ▸ "Data" 94x135
+                    » "5 Tahun"  (12/Medium) rgb(37,34,30)
+                  ▸ "Data" 89x135
+                    » "140 Unit"  (13/Semi Bold) rgb(37,34,30)
+                  ▸ "Data" 138x135
+                    ▸ "Button" 45x22 rgb(238,242,255)
+                      » "Ubah"  (11/Semi Bold) rgb(55,48,163)
+                    ▸ "Button" 52x22 rgb(253,240,238)
+                      » "Hapus"  (11/Semi Bold) rgb(185,50,38)
+        ▸ "Section - Formulir Master Item" 308x462 rgb(249,247,246)
+          ▸ "Heading 2" 136x22
+            » "Detail & Ubah Item"  (16/Semi Bold) rgb(37,34,30)
+          » "FR-03"  (11/Semi Bold) rgb(15,107,98)
+          ▸ "Label" 258x14
+            » "KODE ITEM UNIK"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Input" 258x36 rgb(255,255,255)
+            » "ITM-IT-01"  (13/Regular) rgb(37,34,30)
+          ▸ "Label" 258x14
+            » "NAMA ITEM ASET"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Input" 258x36 rgb(255,255,255)
+            » "MacBook Pro 14" M3 Pro"  (13/Regular) rgb(37,34,30)
+          ▸ "Label" 258x14
+            » "MEREK / TIPE STANDAR"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Input" 258x36 rgb(255,255,255)
+            » "Apple · 18GB/512GB"  (13/Regular) rgb(37,34,30)
+          ▸ "Label" 258x14
+            » "KLASIFIKASI TERHUBUNG (FR-03.5)"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Options" 258x36 rgb(255,255,255)
+            ▸ "image" 20x20
+            » "Elektronik & IT › Laptop & Workstation › Ultrabook Desain"  (13/Regular) rgb(37,34,30)
+          ▸ "Label" 258x14
+            » "UMUR EKONOMIS STANDAR"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Input" 258x36 rgb(255,255,255)
+            » "4 Tahun"  (13/Regular) rgb(37,34,30)
+          ▸ "Button" 125x36 rgb(15,107,98)
+            » "Simpan Item"  (13/Semi Bold) rgb(255,255,255)
+          ▸ "Button" 125x36 rgb(255,255,255)
+            » "Reset"  (13/Semi Bold) rgb(37,34,30)

@@ -1,0 +1,41 @@
+            <aside className="flex flex-col gap-4 xl:sticky xl:top-6">
+              <div className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
+                <h2 className="font-jakarta text-[15px] leading-[22px] font-semibold text-fc-ink">Pratinjau Label Barcode</h2>
+                <div className="mt-4 rounded-lg border border-fc-border bg-white p-4">
+                  {previewCode ? (
+                    <>
+                      <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em] text-fc-ink-muted">
+                        <span>Opti-Asset</span>
+                        <span>{form.data.asset_type === 'fixed_asset' ? 'Aktiva Tetap' : 'Peralatan'}</span>
+                      </div>
+                      <div className="mt-2 font-mono text-[15px] font-bold text-fc-ink">{previewCode}</div>
+                      <p className="mt-0.5 truncate text-[12px] text-fc-ink-muted">{selectedItem?.name ?? 'Pilih item untuk label'}</p>
+                      <div className="mt-3">
+                        <Barcode value={previewCode} />
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-[10px] text-fc-ink-muted">
+                        <span className="font-mono">{form.data.serial_number || 'SN—'}</span>
+                        <span>CODE-128</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex h-[128px] flex-col items-center justify-center gap-2 text-center text-[12px] text-fc-ink-muted">
+                      <Package className="size-6" aria-hidden="true" />
+                      Pilih item &amp; klasifikasi untuk melihat pratinjau label barcode.
+                    </div>
+                  )}
+                </div>
+                <p className="mt-3 text-[11px] leading-[16px] text-fc-ink-muted">Label dicetak CODE-128. Kode aset dibuat otomatis dari kategori item.</p>
+              </div>
+
+              <div className="rounded-[10px] border border-fc-border bg-fc-panel p-5 shadow-fc">
+                <div className="flex flex-col gap-2">
+                  <Button type="submit" className="h-10 w-full gap-2 bg-fc-primary font-semibold text-white shadow-fc hover:bg-fc-primary-hover" disabled={form.processing || mediaBusy}>
+                    {form.processing && <Spinner className="size-4" />}
+                    {mediaBusy && !form.processing ? 'Mengunggah file...' : mode === 'edit' ? 'Simpan Perubahan' : 'Tambah Aset'}
+                  </Button>
+                  <Button type="button" variant="outline" className="h-10 w-full" onClick={() => history.back()}>Batal</Button>
+                </div>
+                <p className="mt-3 text-[11px] leading-[16px] text-fc-ink-muted">Data tersimpan ke basis data tenant aktif. Tidak ada data dummy.</p>
+              </div>
+            </aside>

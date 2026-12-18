@@ -1,0 +1,133 @@
+▸ "Opti-Asset — Penghapusan Aset Desktop (1440px)" 1280x1024 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1024 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x408
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link" 227x38
+        » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link - ACTIVE: Penghapusan Aset" 227x38 rgb(3,83,136)
+        » "Penghapusan Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(253,240,238)
+        ▸ "Link" 143x16
+          » "SOP Disposal & Audit"  (12/Medium) rgb(185,50,38)
+  ▸ "MAIN COLUMN" 1020x1024
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x72 rgb(255,255,255)
+      ▸ "Heading 1" 459x28
+        » "Penghapusan Aset (Disposal)"  (22/Semi Bold) rgb(37,34,30)
+      » "Pengajuan write-off, pemusnahan, lelang, dan persetujuan Manajemen (FR-07)"  (12/Medium) rgb(107,103,98)
+      ▸ "Link" 187x34 rgb(185,50,38)
+        » "Ajukan Penghapusan"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE" 1020x515
+      ▸ "Section - Ringkasan Penghapusan Aset" 972x82
+        ▸ "Background+Border+Shadow" 231x82 rgb(253,240,238)
+          » "Total Pengajuan"  (12/Medium) rgb(185,50,38)
+          » "18 Dokumen"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(254,246,230)
+          » "Menunggu Manajemen"  (12/Medium) rgb(138,83,0)
+          » "3 Pengajuan"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(237,246,238)
+          » "Berstatus Disposed"  (12/Medium) rgb(46,111,64)
+          » "24 Unit"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(238,242,255)
+          » "Terkunci Transaksi"  (12/Medium) rgb(55,48,163)
+          » "100% Aman"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "Section - Daftar Pengajuan Penghapusan Aset" 972x361 rgb(249,247,246)
+        ▸ "Button" 89x24 rgb(255,255,255)
+          » "Semua (18)"  (12/Medium) rgb(37,34,30)
+        ▸ "Button" 119x24
+          » "Rusak Berat (10)"  (12/Medium) rgb(107,103,98)
+        ▸ "Button" 131x24
+          » "Usang / Lelang (6)"  (12/Medium) rgb(107,103,98)
+        ▸ "Button" 81x24
+          » "Hilang (2)"  (12/Medium) rgb(107,103,98)
+        ▸ "Input - Cari pengajuan penghapusan" 256x28 rgb(255,255,255)
+          » "Cari No. BA, unit, atau alasan..."  (13/Regular) rgb(107,103,98)
+        ▸ "Options - Filter Status Disposal" 160x26 rgb(255,255,255)
+          ▸ "image" 18x18
+          » "Semua Status"  (12/Medium) rgb(37,34,30)
+        ▸ "Table" 922x223 rgb(255,255,255)
+          ▸ "Table" 920x221
+            ▸ "Header → Row" 920x39 rgb(249,247,246)
+              ▸ "Cell" 142x38
+                » "NO. BA & TANGGAL"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 228x38
+                » "UNIT ASET"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 147x38
+                » "ALASAN (FR-07.2)"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 144x38
+                » "METODE"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 169x38
+                » "STATUS"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 89x38
+                » "AKSI"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Body" 920x183
+              ▸ "Row" 920x61
+                ▸ "Data" 110x36
+                  » "DSP-2026-018"  (13/Semi Bold) rgb(55,48,163)
+                  » "08 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 232x36
+                  » "Kompresor Atlas Copco GA15"  (13/Semi Bold) rgb(37,34,30)
+                  » "2 Unit · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 159x61
+                  » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Data" 144x61
+                  » "Pemusnahan Fisik"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 169x61
+                  » "Menunggu Manajemen"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Data" 89x61
+                  ▸ "Link" 56x22 rgb(3,83,136)
+                    » "Detail"  (11/Semi Bold) rgb(255,255,255)
+              ▸ "Row" 920x62
+                ▸ "Data" 110x36
+                  » "DSP-2026-017"  (13/Semi Bold) rgb(55,48,163)
+                  » "02 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 232x36
+                  » "Laptop ThinkPad X280 (Batch 1)"  (13/Semi Bold) rgb(37,34,30)
+                  » "5 Unit · Kantor Pusat"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 159x61
+                  » "Usang / End of Life"  (11/Semi Bold) rgb(91,33,182)
+                ▸ "Data" 144x61
+                  » "Lelang Internal"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 169x61
+                  » "Disposed (DSP)"  (11/Semi Bold) rgb(46,111,64)
+                ▸ "Data" 89x61
+                  ▸ "Link" 56x22 rgb(3,83,136)
+                    » "Detail"  (11/Semi Bold) rgb(255,255,255)
+              ▸ "Row" 920x62
+                ▸ "Data" 110x36
+                  » "DSP-2026-016"  (13/Semi Bold) rgb(55,48,163)
+                  » "29 Nov 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 232x36
+                  » "Laser Distance Meter Bosch"  (13/Semi Bold) rgb(37,34,30)
+                  » "1 Unit · Proyek Cikarang"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 159x61
+                  » "Hilang (BAP)"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Data" 144x61
+                  » "Penghapusan Buku"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 169x61
+                  » "Menunggu Manajemen"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Data" 89x61
+                  ▸ "Link" 56x22 rgb(3,83,136)
+                    » "Detail"  (11/Semi Bold) rgb(255,255,255)

@@ -1,0 +1,100 @@
+▸ "Opti-Asset — Mutasi Aset Mobile (390px)" 390x1069 rgb(255,255,255)
+  ▸ "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Button" 162x28 rgb(238,242,255)
+      » "PT Tata Optima"  (13/Semi Bold) rgb(55,48,163)
+    ▸ "Button - Buka Dokumentasi" 32x32 rgb(235,245,255)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+    ▸ "Button - Profil Admin Aset" 32x32 rgb(79,70,229)
+      » "AA"  (12/Medium) rgb(255,255,255)
+  ▸ "Main - SCROLLABLE SINGLE-COLUMN CONTENT" 390x1009
+    ▸ "Page Title + Primary CTA" 358x60
+      ▸ "Heading 1" 262x24
+        » "Mutasi Aset"  (18/Semi Bold) rgb(37,34,30)
+      » "Perpindahan departemen & unit bisnis (FR- / 06)"  (12/Medium) rgb(107,103,98)
+      ▸ "Link" 88x34 rgb(79,70,229)
+        » "Ajukan"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Section - Ringkasan Mutasi Aset" 358x164
+      ▸ "Background+Border+Shadow" 175x78 rgb(235,245,255)
+        » "Total Mutasi"  (12/Medium) rgb(3,83,136)
+        ▸ "Paragraph" 149x32
+          » "42"  (28/Bold) rgb(37,34,30)
+          » "Dokumen"  (11/Semi Bold) rgb(3,83,136)
+      ▸ "Background+Border+Shadow" 175x78 rgb(238,242,255)
+        » "Antar Departemen"  (12/Medium) rgb(55,48,163)
+        ▸ "Paragraph" 149x32
+          » "27"  (28/Bold) rgb(37,34,30)
+          » "Dokumen"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Background+Border+Shadow" 175x78 rgb(243,238,255)
+        » "Antar Unit Bisnis"  (12/Medium) rgb(91,33,182)
+        ▸ "Paragraph" 149x32
+          » "15"  (28/Bold) rgb(37,34,30)
+          » "Dokumen"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Background+Border+Shadow" 175x78 rgb(254,246,230)
+        » "Menunggu"  (12/Medium) rgb(138,83,0)
+        ▸ "Paragraph" 149x32
+          » "4"  (28/Bold) rgb(37,34,30)
+          » "Pengajuan"  (11/Semi Bold) rgb(138,83,0)
+    ▸ "FLOW TABS & SEARCH" 358x74
+      ▸ "Button" 114x22 rgb(255,255,255)
+        » "Semua (42)"  (11/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 114x22
+        » "Departemen (27)"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Button" 114x22
+        » "Unit Bisnis (15)"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Input - Cari pengajuan mutasi" 358x36 rgb(249,247,246)
+        » "Cari No. BA, unit, atau PIC..."  (13/Regular) rgb(107,103,98)
+    ▸ "Section - Daftar Pengajuan Mutasi" 358x559
+      ▸ "Article - Card 1: MUT-2026-094" 358x181 rgb(249,247,246)
+        » "MUT-2026-094"  (11/Semi Bold) rgb(55,48,163)
+        » "Unit Bisnis"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "Heading 2" 183x18
+          » "Relokasi Armada ke Cikarang"  (13/Semi Bold) rgb(37,34,30)
+        » "3 Unit · 08 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Menunggu"  (11/Semi Bold) rgb(138,83,0)
+        ▸ "Background+Border" 324x42 rgb(255,255,255)
+          » "Pool Pusat Jakarta → Gudang B Cikarang"  (11/Semi Bold) rgb(37,34,30)
+          » "PIC: Fajar Nugroho → Slamet Riyadi"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Link" 46x22 rgb(238,242,255)
+            » "Edit"  (11/Semi Bold) rgb(55,48,163)
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Article - Card 2: MUT-2026-093" 358x181 rgb(249,247,246)
+        » "MUT-2026-093"  (11/Semi Bold) rgb(55,48,163)
+        » "Departemen"  (11/Semi Bold) rgb(3,83,136)
+        ▸ "Heading 2" 182x18
+          » "MacBook Pro 14" M3 Pro"  (13/Semi Bold) rgb(37,34,30)
+        » "2 Unit · 06 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Disetujui"  (11/Semi Bold) rgb(46,111,64)
+        ▸ "Background+Border" 324x42 rgb(255,255,255)
+          » "Divisi IT Support → Studio Desain Produk"  (11/Semi Bold) rgb(37,34,30)
+          » "PIC: Andi Wijaya → Ratna Sari"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Article - Card 3: MUT-2026-091" 358x181 rgb(249,247,246)
+        » "MUT-2026-091"  (11/Semi Bold) rgb(55,48,163)
+        » "Unit Bisnis"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "Heading 2" 173x18
+          » "Genset Perkins 150 kVA"  (13/Semi Bold) rgb(37,34,30)
+        » "1 Unit · 04 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+        » "Disetujui"  (11/Semi Bold) rgb(46,111,64)
+        ▸ "Background+Border" 324x42 rgb(255,255,255)
+          » "Gudang Tangerang → Cabang Surabaya"  (11/Semi Bold) rgb(37,34,30)
+          » "PIC: Hendra Kusuma → Budi Santoso"  (11/Semi Bold) rgb(107,103,98)
+        ▸ "HorizontalBorder" 324x27
+          ▸ "Link" 87x22 rgb(3,83,136)
+            » "Lihat Detail"  (11/Semi Bold) rgb(255,255,255)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link - ACTIVE: Mutasi" 38x38
+      » "Mutasi"  (11/Semi Bold) rgb(3,83,136)
+    ▸ "Link" 31x38
+      » "Menu"  (11/Semi Bold) rgb(107,103,98)

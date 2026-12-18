@@ -128,13 +128,13 @@ export function AssetAdvancedFilterPanel({
 
     return (
         <section className="rounded-[10px] border border-fc-border bg-fc-panel p-4 shadow-fc sm:p-5">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
                 <div className="flex min-w-0 items-center gap-2">
                     <Filter
                         className="size-[18px] shrink-0 text-fc-primary"
                         aria-hidden="true"
                     />
-                    <h2 className="truncate font-jakarta text-[15px] leading-[22px] font-semibold text-fc-ink">
+                    <h2 className="font-jakarta text-[15px] leading-[22px] font-semibold text-fc-ink">
                         Filter Lanjutan & Pencarian Terstruktur
                     </h2>
                     <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-fc-primary-tint px-2 text-[12px] font-medium text-fc-indigo-ink">

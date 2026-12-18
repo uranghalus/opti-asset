@@ -1,0 +1,146 @@
+▸ "Opti-Asset — Detail Penghapusan Aset Desktop (1440px)" 1280x1024 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1024 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x408
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link" 227x38
+        » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link - ACTIVE: Penghapusan Aset" 227x38 rgb(3,83,136)
+        » "Penghapusan Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(253,240,238)
+        ▸ "Link" 143x16
+          » "SOP Disposal & Audit"  (12/Medium) rgb(185,50,38)
+  ▸ "MAIN COLUMN" 1020x1024
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x72 rgb(255,255,255)
+      ▸ "Link" 105x14
+        » "Penghapusan Aset"  (11/Semi Bold) rgb(107,103,98)
+      » "›"  (11/Semi Bold) rgb(107,103,98)
+      » "DSP-2026-018"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Heading 1" 362x28
+        » "Detail Pengajuan Penghapusan Aset"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "Link" 157x36 rgb(249,247,246)
+        » "Kembali ke Daftar"  (13/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE" 1020x873
+      ▸ "Section - Ringkasan Pengajuan Disposal" 972x160 rgb(249,247,246)
+        » "DSP-2026-018"  (12/Medium) rgb(55,48,163)
+        » "Rusak Berat"  (12/Medium) rgb(185,50,38)
+        » "Pemusnahan Fisik"  (12/Medium) rgb(91,33,182)
+        » "Menunggu Persetujuan Manajemen"  (12/Medium) rgb(138,83,0)
+        ▸ "Heading 2" 565x28
+          » "Penghapusan Kompresor Industri Rusak Berat"  (22/Semi Bold) rgb(37,34,30)
+        » "Tanggal Pengajuan: 08 Des 2026 · Pemohon: Staff Asset (SA) · Lokasi: Gudang Bekasi"  (13/Regular) rgb(107,103,98)
+        ▸ "Button" 225x34 rgb(15,107,98)
+          » "Setujui & Ubah ke Disposed"  (13/Semi Bold) rgb(255,255,255)
+        ▸ "Button" 81x36 rgb(253,240,238)
+          » "Tolak"  (13/Semi Bold) rgb(185,50,38)
+      ▸ "Section - Ringkasan Data Disposal" 972x84
+        ▸ "Background+Border+Shadow" 231x84 rgb(249,247,246)
+          » "Nomor Berita Acara"  (11/Semi Bold) rgb(107,103,98)
+          » "BA-DSP-018"  (16/Semi Bold) rgb(37,34,30)
+          » "FR-07.3 · 08 Des 2026"  (11/Semi Bold) rgb(55,48,163)
+        ▸ "Background+Border+Shadow" 231x84 rgb(249,247,246)
+          » "Alasan Penghapusan"  (11/Semi Bold) rgb(107,103,98)
+          » "Rusak Berat"  (16/Semi Bold) rgb(37,34,30)
+          » "Tidak Layak Perbaikan"  (11/Semi Bold) rgb(185,50,38)
+        ▸ "Background+Border+Shadow" 231x84 rgb(249,247,246)
+          » "Total Unit Dihapus"  (11/Semi Bold) rgb(107,103,98)
+          » "2 Unit"  (16/Semi Bold) rgb(37,34,30)
+          » "Mesin & Utilitas"  (11/Semi Bold) rgb(15,107,98)
+        ▸ "Background+Border+Shadow" 231x84 rgb(249,247,246)
+          » "Proteksi Transaksi"  (11/Semi Bold) rgb(107,103,98)
+          » "Terkunci"  (16/Semi Bold) rgb(37,34,30)
+          » "FR-07.6 Aktif"  (11/Semi Bold) rgb(138,83,0)
+      ▸ "2-COLUMN WORKSPACE" 972x533
+        ▸ "LEFT COLUMN (7 cols): DISPOSAL UNITS & TECHNICAL ASSESSMENT" 557x534
+          ▸ "Section - Justifikasi dan Metode Penghapusan" 557x216 rgb(249,247,246)
+            ▸ "Heading 3" 507x22
+              » "Justifikasi Teknis & Metode Eksekusi (FR-07.2)"  (16/Semi Bold) rgb(37,34,30)
+            » "Motor penggerak utama mengalami korsleting berat dan blok silinder retak akibat / pemakaian intensif sejak 2018. Hasil inspeksi teknisi menyatakan biaya perbaikan / tidak sebanding dengan usia pakai tersisa."  (13/Regular) rgb(37,34,30)
+            ▸ "Background+Border" 248x62 rgb(255,255,255)
+              » "METODE PENGHAPUSAN"  (11/Semi Bold) rgb(107,103,98)
+              » "Pemusnahan Fisik & BAST"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Background+Border" 248x62 rgb(255,255,255)
+              » "DAMPAK STATUS (FR-07.4 / FR-07.6)"  (11/Semi Bold) rgb(107,103,98)
+              » "Status → Disposed (DSP)"  (13/Semi Bold) rgb(185,50,38)
+          ▸ "Section - Daftar Unit Dihapus" 557x294 rgb(249,247,246)
+            ▸ "Heading 3" 446x22
+              » "Unit Aset Diajukan untuk Dihapus"  (16/Semi Bold) rgb(37,34,30)
+            » "Unit otomatis diblokir dari mutasi & peminjaman aktif setelah disetujui (FR- / 07.6)."  (11/Semi Bold) rgb(107,103,98)
+            » "2 / Unit"  (11/Semi Bold) rgb(185,50,38)
+            ▸ "Table" 555x198
+              ▸ "Header → Row" 555x41 rgb(255,255,255)
+                ▸ "Cell" 234x39
+                  » "KODE & UNIT"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 121x39
+                  » "LOKASI TERAKHIR"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 83x39
+                  » "USIA PAKAI"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Cell" 117x39
+                  » "KONDISI"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Body" 555x158
+                ▸ "Row" 555x79
+                  ▸ "Data" 202x54
+                    » "AST-MS-004 · Aktiva Tetap"  (11/Semi Bold) rgb(55,48,163)
+                    » "Kompresor Atlas Copco GA15"  (13/Semi Bold) rgb(37,34,30)
+                    » "SN: AC-GA15-201809"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 137x79
+                    » "Gudang Bekasi"  (13/Regular) rgb(37,34,30)
+                  ▸ "Data" 83x79
+                    » "8 Tahun"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 117x79
+                    » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+                ▸ "Row" 555x80
+                  ▸ "Data" 202x54
+                    » "AST-MS-009 · Peralatan"  (11/Semi Bold) rgb(55,48,163)
+                    » "Air Dryer Refrigerant SMC"  (13/Semi Bold) rgb(37,34,30)
+                    » "SN: SMC-IDFA-4410"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 137x79
+                    » "Gudang Bekasi"  (13/Regular) rgb(37,34,30)
+                  ▸ "Data" 83x79
+                    » "7 Tahun"  (11/Semi Bold) rgb(107,103,98)
+                  ▸ "Data" 117x79
+                    » "Rusak Berat"  (11/Semi Bold) rgb(185,50,38)
+        ▸ "RIGHT COLUMN (5 cols): APPROVAL & DOCUMENTS" 391x468
+          ▸ "Section - Alur Persetujuan Manajemen" 391x236 rgb(249,247,246)
+            ▸ "Heading 3" 341x22
+              » "Persetujuan Manajemen (FR-07.7)"  (16/Semi Bold) rgb(37,34,30)
+            » "Inspeksi & Pengajuan Disposal"  (13/Semi Bold) rgb(37,34,30)
+            » "08 Des 2026 · 11:20 · Staff Asset (SA)"  (11/Semi Bold) rgb(107,103,98)
+            » "Menunggu Persetujuan Manajemen"  (13/Semi Bold) rgb(37,34,30)
+            » "Wajib disetujui Manajemen sebelum status berubah / ke Disposed (FR-07.7)."  (11/Semi Bold) rgb(107,103,98)
+            » "Status Final: Disposed (DSP)"  (13/Semi Bold) rgb(107,103,98)
+            » "Riwayat tersimpan permanen & aset dikunci dari / transaksi aktif (FR-07.5 / FR-07.6)."  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Section - Lampiran Berita Acara Disposal" 391x208 rgb(249,247,246)
+            ▸ "Heading 3" 182x22
+              » "Lampiran & Bukti Kondisi"  (16/Semi Bold) rgb(37,34,30)
+            » "2 Berkas"  (11/Semi Bold) rgb(55,48,163)
+            ▸ "Background+Border" 341x58 rgb(255,255,255)
+              » "BAP-Kerusakan-GA15.pdf"  (13/Semi Bold) rgb(37,34,30)
+              » "312 KB · Laporan Teknisi"  (11/Semi Bold) rgb(107,103,98)
+              » "Valid"  (11/Semi Bold) rgb(46,111,64)
+            ▸ "Background+Border" 341x58 rgb(255,255,255)
+              » "Foto Kerusakan Fisik (4 Foto)"  (13/Semi Bold) rgb(37,34,30)
+              » "08 Des 2026 · Gudang Bekasi"  (11/Semi Bold) rgb(107,103,98)
+              » "Valid"  (11/Semi Bold) rgb(46,111,64)

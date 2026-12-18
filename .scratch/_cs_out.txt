@@ -1,0 +1,2 @@
+﻿usage: impeccable critique-storage <slug|write|latest|trend|close> [args]
+

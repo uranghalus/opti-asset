@@ -1,0 +1,147 @@
+▸ "Opti-Asset — Tambah & Ubah Data Aset Desktop (1440px)" 1280x1048 rgb(255,255,255) layout=horizontal
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1048 rgb(249,247,246) layout=vertical
+    » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+    ▸ "Background+Border" 227x72 rgb(238,242,255) r=10 layout=vertical
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x196 layout=vertical
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38 r=8 layout=horizontal
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38 rgb(3,83,136) r=8 layout=horizontal
+        » "Data Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38 r=8 layout=horizontal
+        » "Klasifikasi"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38 r=8 layout=horizontal
+        » "Laporan Aset"  (15.5/Medium) rgb(37,34,30)
+  ▸ "MAIN COLUMN" 1020x1048 layout=vertical
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x121 rgb(255,255,255) layout=vertical
+      ▸ "Link - Kembali ke Data Aset" 36x36 rgb(249,247,246) r=8 layout=horizontal
+      ▸ "Heading 1" 534x28 layout=vertical
+        » "Tambah Data Aset Baru"  (22/Semi Bold) rgb(37,34,30)
+      » "Pendataan identitas, klasifikasi, tipe kapitalisasi otomatis (FR-13), serta lokasi & kondisi fisik"  (12/Medium) rgb(107,103,98)
+      ▸ "MODE SWITCHER" 290x34 rgb(249,247,246) r=8 layout=horizontal
+        ▸ "Button" 107x24 rgb(3,83,136) r=6 layout=vertical
+          » "Mode Tambah"  (12/Medium) rgb(255,255,255)
+        ▸ "Button" 169x24 r=6 layout=vertical
+          » "Mode Ubah (AST-IT-012)"  (12/Medium) rgb(107,103,98)
+      ▸ "Button - Ubah tema" 36x36 rgb(254,246,230) r=9999 layout=horizontal
+      » "RS"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE" 1020x927 layout=vertical
+      ▸ "Form" 972x879 layout=grid
+        ▸ "LEFT COLUMN (8 cols)" 643x880 layout=vertical
+          ▸ "Section - SECTION 1: IDENTITAS & KLASIFIKASI" 643x292 rgb(249,247,246) r=10 layout=vertical
+            ▸ "Heading 2" 207x22 layout=vertical
+              » "1. Identitas & Klasifikasi Aset"  (16/Semi Bold) rgb(37,34,30)
+            » "FR-01.6 · FR-01.7"  (11/Semi Bold) rgb(55,48,163)
+            ▸ "Label" 292x18 layout=vertical
+              » "Kode Aset (Unik Otomatis)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "AST-IT-089"  (14/Regular) rgb(107,103,98)
+            ▸ "Label" 292x18 layout=vertical
+              » "Nama Aset"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "MacBook Pro 14 M3 Pro"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Klasifikasi (Group / Category)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 292x38 rgb(255,255,255) r=8 layout=vertical
+              ▸ "image" 21x21
+              » "IT & Komputasi / Laptop"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Master Item"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 292x38 rgb(255,255,255) r=8 layout=vertical
+              ▸ "image" 21x21
+              » "ITM-LPT-01 · Laptop Kerja"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Merek / Tipe"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "Apple / MacBook Pro 14 (2025)"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Nomor Seri (Serial Number)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "SN-APL-99421-ID"  (14/Regular) rgb(37,34,30)
+          ▸ "Section - SECTION 2: TIPE ASET & AKUNTANSI (FR-13)" 643x340 rgb(249,247,246) r=10 layout=vertical
+            ▸ "Heading 2" 486x22 layout=vertical
+              » "2. Tipe Aset & Data Akuntansi (FR-13)"  (16/Semi Bold) rgb(37,34,30)
+            » "Ambang batas kapitalisasi aktif: 5.000.000. Tipe ditentukan otomatis dari nilai / perolehan."  (12/Medium) rgb(107,103,98)
+            » "Aktiva Tetap"  (13/Semi Bold) rgb(3,83,136)
+            ▸ "Label" 292x18 layout=vertical
+              » "Nilai Perolehan"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "24500000"  (14/Regular) rgb(37,34,30)
+              ▸ "Rectangle:align-stretch" 15x20 layout=horizontal
+                ▸ "Rectangle" 15x20
+            ▸ "Label" 292x18 layout=vertical
+              » "Tanggal Perolehan"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x39 rgb(255,255,255) r=8 layout=vertical
+              ▸ "Paragraph" 89x21 layout=horizontal
+                » "12"  (14/Regular) rgb(37,34,30)
+                » "/"  (14/Regular) rgb(37,34,30)
+                » "01"  (14/Regular) rgb(37,34,30)
+                » "/"  (14/Regular) rgb(37,34,30)
+                » "2026"  (14/Regular) rgb(37,34,30)
+              ▸ "Button menu" 18x18 layout=vertical
+                ▸ "image" 14x13
+            ▸ "OVERRIDE MANUAL (FR-13.9)" 601x62 rgb(255,255,255) r=8 layout=vertical
+              » "Override Manual Tipe Aset (FR-13.9)"  (13/Semi Bold) rgb(37,34,30)
+              » "Aktifkan hanya jika kebijakan internal memerlukan tipe berbeda dari ambang batas"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Input - Aktifkan override manual" 16x16 rgb(255,255,255) r=6
+            ▸ "ACCOUNTING FIELDS (VISIBLE FOR AKTIVA TETAP ONLY)" 601x69 layout=horizontal
+              ▸ "Label" 190x18 layout=vertical
+                » "Masa Manfaat (Tahun)"  (13/Semi Bold) rgb(37,34,30)
+              ▸ "Input" 190x38 rgb(255,255,255) r=8 layout=vertical
+                » "4"  (14/Regular) rgb(37,34,30)
+                ▸ "Rectangle:align-stretch" 15x20 layout=horizontal
+                  ▸ "Rectangle" 15x20
+              ▸ "Label" 190x18 layout=vertical
+                » "Metode Penyusutan"  (13/Semi Bold) rgb(37,34,30)
+              ▸ "Options" 190x38 rgb(255,255,255) r=8 layout=vertical
+                ▸ "image" 21x21
+                » "Garis Lurus"  (14/Regular) rgb(37,34,30)
+              ▸ "Label" 190x18 layout=vertical
+                » "Estimasi Nilai Buku"  (13/Semi Bold) rgb(37,34,30)
+              ▸ "Input" 190x38 rgb(255,255,255) r=8 layout=vertical
+                » "24.500.000"  (14/Regular) rgb(107,103,98)
+          ▸ "Section - SECTION 3: LOKASI, PIC, STATUS & KONDISI FISIK" 643x216 rgb(249,247,246) r=10 layout=vertical
+            ▸ "Heading 2" 601x22 layout=vertical
+              » "3. Penempatan, PIC, Status & Kondisi Fisik"  (16/Semi Bold) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Lokasi Penempatan"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 292x38 rgb(255,255,255) r=8 layout=vertical
+              ▸ "image" 21x21
+              » "Kantor Pusat · Lt. 3 Ruang IT"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Penanggung Jawab (PIC)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Input" 292x38 rgb(255,255,255) r=8 layout=vertical
+              » "Dimas Pratama (IT Ops)"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Status Operasional (FR-09)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 292x38 rgb(255,255,255) r=8 layout=vertical
+              ▸ "image" 21x21
+              » "Aktif (ACT)"  (14/Regular) rgb(37,34,30)
+            ▸ "Label" 292x18 layout=vertical
+              » "Kondisi Fisik (FR-15)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Options" 292x38 rgb(255,255,255) r=8 layout=vertical
+              ▸ "image" 21x21
+              » "Baik"  (14/Regular) rgb(37,34,30)
+        ▸ "Aside - RIGHT COLUMN (4 cols): BARCODE PREVIEW & SUBMIT" 313x454 layout=vertical
+          ▸ "Background+Border+Shadow" 313x236 rgb(249,247,246) r=10 layout=vertical
+            ▸ "Heading 2" 271x22 layout=vertical
+              » "Pratinjau Label Barcode"  (16/Semi Bold) rgb(37,34,30)
+            ▸ "Background+Border" 271x160 rgb(255,255,255) r=8 layout=vertical
+              » "PT Tata Optima Property"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Background+Border" 237x56 rgb(255,255,255) r=6 layout=horizontal
+                ▸ "Vertical Divider" 2x36 rgb(37,34,30)
+                ▸ "Vertical Divider" 2x36 rgb(37,34,30)
+                ▸ "Vertical Divider" 2x36 rgb(37,34,30)
+                ▸ "Vertical Divider" 2x36 rgb(37,34,30)
+              » "AST-IT-089"  (13/Semi Bold) rgb(37,34,30)
+              » "MacBook Pro 14 M3 Pro"  (11/Semi Bold) rgb(107,103,98)
+          ▸ "Background+Border+Shadow" 313x202 rgb(249,247,246) r=10 layout=vertical
+            ▸ "Heading 2" 271x22 layout=vertical
+              » "Simpan Perubahan"  (16/Semi Bold) rgb(37,34,30)
+            » "Seluruh penambahan dan perubahan data / aset otomatis tercatat ke dalam Audit Trail."  (12/Medium) rgb(107,103,98)
+            ▸ "Button" 271x34 rgb(3,83,136) r=8 layout=horizontal
+              » "Simpan Aset Baru"  (13/Semi Bold) rgb(255,255,255)
+            ▸ "Link" 271x36 r=8 layout=vertical
+              » "Batal & Kembali"  (13/Semi Bold) rgb(37,34,30)

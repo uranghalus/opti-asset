@@ -1,0 +1,223 @@
+[frame] "Opti-Asset — Penghapusan Aset Desktop (1440px)" 1280x1024 fill=rgba(255,255,255,1.00) layout=horizontal
+  [frame] "Aside - LEFT SIDEBAR (260px)" 260x1024 fill=rgba(249,247,246,1.00) layout=vertical gap=397 pad=[16,16,16,16] align=spaceBetween
+    [frame] "Container" 227x548 layout=vertical gap=16
+      [frame] "Brand Header" 227x36 layout=horizontal gap=67 pad=[4,4,0,4] align=spaceBetween
+        [frame] "Container" 124x32 layout=horizontal gap=8
+          [frame] "Background" 32x32 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=8
+            [frame] "SVG" 18x18
+          [frame] "Container" 84x22 layout=vertical
+            TXT "Opti-Asset" 16px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Button - Ciutkan sidebar" 28x28 layout=horizontal align=center r=8
+          [frame] "Container" 18x18 layout=vertical
+      [frame] "Tenant Switcher Card" 227x72 fill=rgba(238,242,255,1.00) layout=vertical gap=4 pad=[12,12,12,12] r=10
+        [frame] "Container" 201x14 layout=horizontal
+          [frame] "Container" 201x14 layout=vertical
+            TXT "ORGANISASI AKTIF" 11px Semi Bold rgba(55,48,163,1.00)
+        [frame] "Button" 201x28 layout=horizontal gap=8 align=spaceBetween
+          [frame] "Container" 175x28 layout=horizontal gap=8
+            [frame] "Background" 28x28 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=6
+              [frame] "Container" 16x16 layout=vertical
+            [frame] "Container" 139x17 layout=vertical pad=[0,6,0,0]
+              TXT "PT Tata Optima Property" 13px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Container" 18x18 layout=vertical
+      [frame] "Navigasi Utama" 227x408 layout=vertical gap=16
+        [frame] "Container" 227x154 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            TXT "UTAMA" 11px Semi Bold rgba(55,48,163,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 81x22 layout=vertical
+              TXT "Dashboard" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 103x22 layout=vertical
+              TXT "Scan Barcode" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 72x22 layout=vertical
+              TXT "Data Aset" 15.5px Medium rgba(37,34,30,1.00)
+        [frame] "Container" 227x238 layout=vertical gap=4
+          [frame] "Container" 227x28 layout=vertical pad=[7,8,7,8]
+            TXT "SIKLUS HIDUP" 11px Semi Bold rgba(15,107,98,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 88x22 layout=vertical
+              TXT "Mutasi Aset" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 91x22 layout=vertical
+              TXT "Peminjaman" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 166x22 layout=vertical
+              TXT "Pemeliharaan & Servis" 15.5px Medium rgba(37,34,30,1.00)
+          [frame] "Link - ACTIVE: Penghapusan Aset" 227x38 fill=rgba(3,83,136,1.00) layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 139x22 layout=vertical
+              TXT "Penghapusan Aset" 15.5px Medium rgba(255,255,255,1.00)
+          [frame] "Link" 227x38 layout=horizontal gap=12 pad=[8,12,8,12] r=8
+            [frame] "Container" 19x19 layout=vertical
+            [frame] "Container" 109x22 layout=vertical
+              TXT "Stock Opname" 15.5px Medium rgba(37,34,30,1.00)
+    [frame] "Bottom Sidebar Card" 227x47 layout=vertical pad=[12,0,0,0]
+      [frame] "Background+Border" 227x34 fill=rgba(253,240,238,1.00) layout=horizontal pad=[8,8,8,8] r=10
+        [frame] "Link" 143x16 layout=horizontal gap=4
+          [frame] "Container" 16x16 layout=vertical
+          [frame] "Container" 123x16 layout=vertical
+            TXT "SOP Disposal & Audit" 12px Medium rgba(185,50,38,1.00)
+  [frame] "MAIN COLUMN" 1020x1024 layout=vertical
+    [frame] "Header - STICKY TOP HEADER (72px)" 1020x72 fill=rgba(255,255,255,1.00) layout=horizontal gap=204 pad=[14,24,14,24] align=spaceBetween
+      [frame] "Container" 459x44 layout=vertical
+        [frame] "Heading 1" 459x28 layout=vertical
+          TXT "Penghapusan Aset (Disposal)" 22px Semi Bold rgba(37,34,30,1.00)
+        [frame] "Container" 459x16 layout=vertical
+          TXT "Pengajuan write-off, pemusnahan, lelang, dan persetujuan Manajemen (FR-07)" 12px Medium rgba(107,103,98,1.00)
+      [frame] "Container" 309x36 layout=horizontal gap=12
+        [frame] "Link" 187x34 fill=rgba(185,50,38,1.00) layout=horizontal gap=4 pad=[8,16,8,16] r=8
+          [frame] "Container" 18x18 layout=vertical
+          [frame] "Container" 133x18 layout=vertical
+            TXT "Ajukan Penghapusan" 13px Semi Bold rgba(255,255,255,1.00)
+        [frame] "Button - Ubah tema tampilan Terang / Gelap" 62x34 fill=rgba(254,246,230,1.00) layout=horizontal gap=4 pad=[4,4,4,4] r=9999
+          [frame] "Background" 24x24 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=9999
+            [frame] "Container" 15x15 layout=vertical
+          [frame] "Container" 24x24 layout=horizontal align=center r=9999
+            [frame] "Container" 15x15 layout=vertical
+        [frame] "Background" 36x36 fill=rgba(79,70,229,1.00) layout=horizontal align=center r=9999
+          TXT "AA" 13px Semi Bold rgba(255,255,255,1.00)
+    [frame] "Main - MAIN WORKSPACE" 1020x515 layout=vertical gap=24 pad=[24,24,24,24]
+      [frame] "Section - Ringkasan Penghapusan Aset" 972x82 layout=horizontal gap=16 align=center
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(253,240,238,1.00) layout=horizontal gap=29 pad=[16,16,16,16] align=spaceBetween r=10
+          [frame] "Container" 128x48 layout=vertical gap=4
+            [frame] "Container" 128x16 layout=vertical
+              TXT "Total Pengajuan" 12px Medium rgba(185,50,38,1.00)
+            [frame] "Container" 128x28 layout=vertical
+              TXT "18 Dokumen" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=8
+            [frame] "Container" 20x20 layout=vertical
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(254,246,230,1.00) layout=horizontal gap=23 pad=[16,16,16,16] align=spaceBetween r=10
+          [frame] "Container" 134x48 layout=vertical gap=4
+            [frame] "Container" 134x16 layout=vertical
+              TXT "Menunggu Manajemen" 12px Medium rgba(138,83,0,1.00)
+            [frame] "Container" 134x28 layout=vertical
+              TXT "3 Pengajuan" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=8
+            [frame] "Container" 20x20 layout=vertical
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(237,246,238,1.00) layout=horizontal gap=44 pad=[16,16,16,16] align=spaceBetween r=10
+          [frame] "Container" 114x48 layout=vertical gap=4
+            [frame] "Container" 114x16 layout=vertical
+              TXT "Berstatus Disposed" 12px Medium rgba(46,111,64,1.00)
+            [frame] "Container" 114x28 layout=vertical
+              TXT "24 Unit" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=8
+            [frame] "Container" 20x20 layout=vertical
+        [frame] "Background+Border+Shadow" 231x82 fill=rgba(238,242,255,1.00) layout=horizontal gap=35 pad=[16,16,16,16] align=spaceBetween r=10
+          [frame] "Container" 123x48 layout=vertical gap=4
+            [frame] "Container" 123x16 layout=vertical
+              TXT "Terkunci Transaksi" 12px Medium rgba(55,48,163,1.00)
+            [frame] "Container" 123x28 layout=vertical
+              TXT "100% Aman" 22px Semi Bold rgba(37,34,30,1.00)
+          [frame] "Background" 40x40 fill=rgba(255,255,255,1.00) layout=horizontal align=center r=8
+            [frame] "Container" 20x20 layout=vertical
+      [frame] "Section - Daftar Pengajuan Penghapusan Aset" 972x361 fill=rgba(249,247,246,1.00) layout=vertical gap=16 pad=[24,24,24,24] r=10
+        [frame] "Container" 922x72 layout=horizontal gap=58 align=spaceBetween
+          [frame] "Background" 440x32 fill=rgba(242,239,237,1.00) layout=horizontal gap=4 pad=[4,4,4,4] r=8
+            [frame] "Button" 89x24 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,12,4,12] align=center r=6
+              TXT "Semua (18)" 12px Medium rgba(37,34,30,1.00)
+            [frame] "Button" 119x24 layout=vertical pad=[4,12,4,12] align=center r=6
+              TXT "Rusak Berat (10)" 12px Medium rgba(107,103,98,1.00)
+            [frame] "Button" 131x24 layout=vertical pad=[4,12,4,12] align=center r=6
+              TXT "Usang / Lelang (6)" 12px Medium rgba(107,103,98,1.00)
+            [frame] "Button" 81x24 layout=vertical pad=[4,12,4,12] align=center r=6
+              TXT "Hilang (2)" 12px Medium rgba(107,103,98,1.00)
+          [frame] "Container" 424x28 layout=horizontal gap=8
+            [frame] "Container" 256x28 layout=vertical
+              [frame] "Input - Cari pengajuan penghapusan" 256x28 fill=rgba(255,255,255,1.00) layout=horizontal pad=[5,12,5,36] align=center r=13
+                [frame] "Container" 206x16 layout=vertical
+                  TXT "Cari No. BA, unit, atau alasan..." 13px Regular rgba(107,103,98,1.00)
+              [frame] "Container" 17x17 layout=vertical
+            [frame] "Options - Filter Status Disposal" 160x26 fill=rgba(255,255,255,1.00) layout=vertical pad=[4,12,4,12] align=center r=8
+              [frame] "image" 18x18
+              [frame] "Container" 134x16 layout=vertical pad=[0,54,0,0]
+                TXT "Semua Status" 12px Medium rgba(37,34,30,1.00)
+        [frame] "Table" 922x223 fill=rgba(255,255,255,1.00) layout=vertical r=8
+          [frame] "Table" 920x221 layout=vertical gap=-1
+            [frame] "Header → Row" 920x39 fill=rgba(249,247,246,1.00) layout=horizontal align=center
+              [frame] "Cell" 142x38 layout=vertical pad=[12,16,12,16]
+                TXT "NO. BA & TANGGAL" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Cell" 228x38 layout=vertical pad=[12,12,12,12]
+                TXT "UNIT ASET" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Cell" 147x38 layout=vertical pad=[12,12,12,12]
+                TXT "ALASAN (FR-07.2)" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Cell" 144x38 layout=vertical pad=[12,12,12,12]
+                TXT "METODE" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Cell" 169x38 layout=vertical pad=[12,12,12,12]
+                TXT "STATUS" 11px Semi Bold rgba(107,103,98,1.00)
+              [frame] "Cell" 89x38 layout=vertical pad=[12,16,12,16]
+                TXT "AKSI" 11px Semi Bold rgba(107,103,98,1.00)
+            [frame] "Body" 920x183 layout=vertical gap=-1
+              [frame] "Row" 920x61 layout=horizontal pad=[0,0,0,16] align=center
+                [frame] "Data" 110x36 layout=vertical gap=4
+                  [frame] "Container" 110x18 layout=vertical
+                    TXT "DSP-2026-018" 13px Semi Bold rgba(55,48,163,1.00)
+                  [frame] "Container" 110x14 layout=vertical
+                    TXT "08 Des 2026" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 232x36 layout=vertical gap=4 pad=[0,0,0,28]
+                  [frame] "Container" 204x18 layout=vertical
+                    TXT "Kompresor Atlas Copco GA15" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 204x14 layout=vertical
+                    TXT "2 Unit · Gudang Bekasi" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 159x61 layout=vertical pad=[16,12,24,24]
+                  [frame] "Background" 83x22 fill=rgba(253,240,238,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Rusak Berat" 11px Semi Bold rgba(185,50,38,1.00)
+                [frame] "Data" 144x61 layout=vertical pad=[17,12,27,12]
+                  TXT "Pemusnahan Fisik" 13px Regular rgba(37,34,30,1.00)
+                [frame] "Data" 169x61 layout=vertical pad=[16,12,24,12]
+                  [frame] "Background" 144x22 fill=rgba(254,246,230,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Menunggu Manajemen" 11px Semi Bold rgba(138,83,0,1.00)
+                [frame] "Data" 89x61 layout=vertical pad=[16,16,24,16]
+                  [frame] "Link" 56x22 fill=rgba(3,83,136,1.00) layout=vertical pad=[4,12,4,12] r=6
+                    TXT "Detail" 11px Semi Bold rgba(255,255,255,1.00)
+              [frame] "Row" 920x62 layout=horizontal pad=[0,0,0,16] align=center
+                [frame] "Data" 110x36 layout=vertical gap=4
+                  [frame] "Container" 110x18 layout=vertical
+                    TXT "DSP-2026-017" 13px Semi Bold rgba(55,48,163,1.00)
+                  [frame] "Container" 110x14 layout=vertical
+                    TXT "02 Des 2026" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 232x36 layout=vertical gap=4 pad=[0,0,0,28]
+                  [frame] "Container" 204x18 layout=vertical
+                    TXT "Laptop ThinkPad X280 (Batch 1)" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 204x14 layout=vertical
+                    TXT "5 Unit · Kantor Pusat" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 159x61 layout=vertical pad=[16,12,24,24]
+                  [frame] "Background" 122x22 fill=rgba(243,238,255,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Usang / End of Life" 11px Semi Bold rgba(91,33,182,1.00)
+                [frame] "Data" 144x61 layout=vertical pad=[17,12,27,12]
+                  TXT "Lelang Internal" 13px Regular rgba(37,34,30,1.00)
+                [frame] "Data" 169x61 layout=vertical pad=[16,12,24,12]
+                  [frame] "Background" 103x22 fill=rgba(237,246,238,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Disposed (DSP)" 11px Semi Bold rgba(46,111,64,1.00)
+                [frame] "Data" 89x61 layout=vertical pad=[16,16,24,16]
+                  [frame] "Link" 56x22 fill=rgba(3,83,136,1.00) layout=vertical pad=[4,12,4,12] r=6
+                    TXT "Detail" 11px Semi Bold rgba(255,255,255,1.00)
+              [frame] "Row" 920x62 layout=horizontal pad=[0,0,0,16] align=center
+                [frame] "Data" 110x36 layout=vertical gap=4
+                  [frame] "Container" 110x18 layout=vertical
+                    TXT "DSP-2026-016" 13px Semi Bold rgba(55,48,163,1.00)
+                  [frame] "Container" 110x14 layout=vertical
+                    TXT "29 Nov 2026" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 232x36 layout=vertical gap=4 pad=[0,0,0,28]
+                  [frame] "Container" 204x18 layout=vertical
+                    TXT "Laser Distance Meter Bosch" 13px Semi Bold rgba(37,34,30,1.00)
+                  [frame] "Container" 204x14 layout=vertical
+                    TXT "1 Unit · Proyek Cikarang" 11px Semi Bold rgba(107,103,98,1.00)
+                [frame] "Data" 159x61 layout=vertical pad=[16,12,23,24]
+                  [frame] "Background" 87x22 fill=rgba(254,246,230,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Hilang (BAP)" 11px Semi Bold rgba(138,83,0,1.00)
+                [frame] "Data" 144x61 layout=vertical pad=[17,12,26,12]
+                  TXT "Penghapusan Buku" 13px Regular rgba(37,34,30,1.00)
+                [frame] "Data" 169x61 layout=vertical pad=[16,12,23,12]
+                  [frame] "Background" 144x22 fill=rgba(254,246,230,1.00) layout=horizontal pad=[4,8,4,8] r=6
+                    TXT "Menunggu Manajemen" 11px Semi Bold rgba(138,83,0,1.00)
+                [frame] "Data" 89x61 layout=vertical pad=[16,16,23,16]
+                  [frame] "Link" 56x22 fill=rgba(3,83,136,1.00) layout=vertical pad=[4,12,4,12] r=6
+                    TXT "Detail" 11px Semi Bold rgba(255,255,255,1.00)

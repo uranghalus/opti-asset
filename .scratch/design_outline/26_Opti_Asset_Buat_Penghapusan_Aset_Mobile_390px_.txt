@@ -1,0 +1,70 @@
+▸ "Opti-Asset — Buat Penghapusan Aset Mobile (390px)" 390x884 rgb(255,255,255)
+  ▸ "Header - CONTEXTUAL TOP MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Link - Kembali ke Daftar Disposal" 32x32 rgb(249,247,246)
+    » "Draft DSP-2026-018"  (11/Semi Bold) rgb(55,48,163)
+    » "Ajukan Penghapusan"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+  ▸ "Main - SCROLLABLE CONTENT" 390x716
+    ▸ "Section - Alasan dan Metode" 358x306 rgb(249,247,246)
+      ▸ "Heading 1" 324x22
+        » "1. Alasan & Metode (FR-07.2)"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Label" 324x14
+        » "Judul Pengajuan"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Input" 324x28 rgb(255,255,255)
+        » "Penghapusan Kompresor Industri Rusak Berat"  (13/Regular) rgb(37,34,30)
+      ▸ "Label" 158x14
+        » "Alasan"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Options" 158x28 rgb(255,255,255)
+        ▸ "image" 20x20
+        » "Rusak Berat"  (13/Regular) rgb(37,34,30)
+      ▸ "Label" 158x14
+        » "Tanggal"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Input" 158x28 rgb(255,255,255)
+        ▸ "Paragraph" 83x18
+          » "12"  (13/Regular) rgb(37,34,30)
+          » "/"  (13/Regular) rgb(37,34,30)
+          » "08"  (13/Regular) rgb(37,34,30)
+          » "/"  (13/Regular) rgb(37,34,30)
+          » "2026"  (13/Regular) rgb(37,34,30)
+        ▸ "Button menu" 17x17
+          ▸ "image" 13x12
+      ▸ "Label" 324x14
+        » "Metode Eksekusi"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Options" 324x28 rgb(255,255,255)
+        ▸ "image" 20x20
+        » "Pemusnahan Fisik & BAST"  (13/Regular) rgb(37,34,30)
+      ▸ "Label" 324x14
+        » "Justifikasi Teknis"  (11/Semi Bold) rgb(107,103,98)
+      ▸ "Textarea" 324x46 rgb(255,255,255)
+        » "Motor penggerak korsleting berat & blok silinder  / retak sejak pemakaian 2018."  (13/Regular) rgb(37,34,30)
+    ▸ "Section - Unit Diajukan" 358x188 rgb(249,247,246)
+      ▸ "Heading 2" 106x22
+        » "2. Unit Aset (2)"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button" 117x22 rgb(79,70,229)
+        » "Scan / Tambah"  (11/Semi Bold) rgb(255,255,255)
+      ▸ "Background+Border" 324x58 rgb(255,255,255)
+        » "AST-MS-004 · Rusak Berat"  (11/Semi Bold) rgb(55,48,163)
+        » "Kompresor Atlas Copco GA15"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "Button - Hapus AST-MS-004" 18x24
+      ▸ "Background+Border" 324x58 rgb(255,255,255)
+        » "AST-MS-009 · Rusak Berat"  (11/Semi Bold) rgb(55,48,163)
+        » "Air Dryer Refrigerant SMC"  (13/Semi Bold) rgb(37,34,30)
+        ▸ "Button - Hapus AST-MS-009" 18x24
+    ▸ "Section - Kirim Pengajuan" 358x86
+      ▸ "Button" 358x42 rgb(185,50,38)
+        » "Ajukan ke Manajemen"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button" 358x36 rgb(249,247,246)
+        » "Simpan sebagai Draft"  (13/Semi Bold) rgb(37,34,30)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 38x38
+      » "Mutasi"  (11/Semi Bold) rgb(107,103,98)
+    ▸ "Link" 48x38
+      » "Disposal"  (11/Semi Bold) rgb(185,50,38)

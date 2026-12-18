@@ -1,0 +1,69 @@
+﻿Export frames, a layer or the whole file
+
+<OUT> is a folder: one file per top-level frame of the page. An <OUT> with an image extension, or --node, writes one file. `fig` (or an <OUT> ending in .fig) writes the whole file as .fig, experimental: other apps may not open every file. `penpot` (or an <OUT> ending in .penpot) writes the whole file as a Penpot 2.x archive. The format comes from --format, else <OUT>'s extension, else png.
+
+Usage: figcraft-cli export [OPTIONS] --out <OUT> <FILE>
+
+Arguments:
+  <FILE>
+          The document to read
+
+Options:
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+  -o, --out <OUT>
+          The folder or file to write
+
+      --format <FORMAT>
+          png, jpg, svg, webp, pdf, xml (Android Vector Drawable), fig or penpot
+
+      --scale <N>
+          Raster scale, in (0, 64]: 2 or 2x
+          
+          [default: 1]
+
+      --page <NAME>
+          The page to export (default the first non-divider page)
+
+      --node <ID|NAME>
+          The layer to export, by id (12 or 0:12) or name
+
+      --bleed <LENGTH>
+          PDF: grow each page by this bleed, in points or a length like 3mm or 0.125in (up to 2in)
+          
+          [default: 0]
+
+      --crop-marks
+          PDF: draw crop marks outside the bleed
+
+      --bleed-marks
+          PDF: draw bleed marks outside the bleed
+
+      --cmyk
+          PDF: write CMYK colour
+
+      --vd-compat <bestEffort|exact|ignore>
+          Android Vector Drawable: what the format can't draw is approximated (bestEffort), left out (exact) or dropped without notes (ignore)
+          
+          [default: bestEffort]
+
+      --strict
+          Write nothing and fail (exit 1, listing why) when the export would leave out or change content. For fig, penpot and xml, the formats that report what they can't hold
+
+      --layout <flat|flutter|ios|android>
+          Write PNGs in the folders an app project reads, at the scales it wants: flat (one file per layer, the default), flutter (name.png, 2.0x/ and 3.0x/), ios (name.imageset/ with its Contents.json) or android (drawable-mdpi/ to drawable-xxxhdpi/). <OUT> is a folder
+
+      --automation-read-root <DIR>
+          Confine file access: a folder that may be read (repeatable; it must exist)
+
+      --automation-write-root <DIR>
+          Confine file access: a folder that may be read and written (repeatable; it must exist)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

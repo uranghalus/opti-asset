@@ -1,0 +1,163 @@
+▸ "Opti-Asset — Mutasi Aset Desktop (1440px)" 1280x1024 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1024 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x72 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x536
+      » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Link" 227x38
+        » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Data Aset"  (15.5/Medium) rgb(37,34,30)
+      » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+      ▸ "Link - ACTIVE: Mutasi Aset" 227x38 rgb(3,83,136)
+        » "Mutasi Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "Link" 227x38
+        » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+      » "MASTER & AUDIT"  (11/Semi Bold) rgb(91,33,182)
+      ▸ "Link" 227x38
+        » "Klasifikasi Aset"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Master Item"  (15.5/Medium) rgb(37,34,30)
+      ▸ "Link" 227x38
+        » "Laporan & Ekspor"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x47
+      ▸ "Background+Border" 227x34 rgb(235,245,255)
+        ▸ "Link" 179x16
+          » "SOP Mutasi & Serah Terima"  (12/Medium) rgb(3,83,136)
+  ▸ "MAIN COLUMN" 1020x1024
+    ▸ "Header - STICKY TOP HEADER (72px)" 1020x124 rgb(255,255,255)
+      ▸ "Heading 1" 558x28
+        » "Mutasi & Pemindahan Aset (FR-06)"  (22/Semi Bold) rgb(37,34,30)
+      » "Daftar pengajuan mutasi antar departemen dan antar unit bisnis beserta status persetujuan"  (13/Regular) rgb(107,103,98)
+      ▸ "Button" 128x34 rgb(79,70,229)
+        » "Buat Mutasi"  (13/Semi Bold) rgb(255,255,255)
+      ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+      » "AA"  (13/Semi Bold) rgb(255,255,255)
+    ▸ "Main - MAIN WORKSPACE (24px padding, 24px gaps)" 1020x680
+      ▸ "Section - Ringkasan Mutasi Aset" 972x82
+        ▸ "Background+Border+Shadow" 231x82 rgb(235,245,255)
+          » "Total Mutasi"  (12/Medium) rgb(3,83,136)
+          » "42 Dokumen"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(238,242,255)
+          » "Antar Departemen"  (12/Medium) rgb(55,48,163)
+          » "27 Dokumen"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(243,238,255)
+          » "Antar Unit Bisnis"  (12/Medium) rgb(91,33,182)
+          » "15 Dokumen"  (22/Semi Bold) rgb(37,34,30)
+        ▸ "Background+Border+Shadow" 231x82 rgb(254,246,230)
+          » "Menunggu Persetujuan"  (12/Medium) rgb(138,83,0)
+          » "4 Pengajuan"  (22/Semi Bold) rgb(37,34,30)
+      ▸ "Section - Daftar Pengajuan Mutasi" 972x526 rgb(249,247,246)
+        ▸ "Flow Tabs" 438x32 rgb(242,239,237)
+          ▸ "Button" 119x24 rgb(255,255,255)
+            » "Semua Alur (42)"  (12/Medium) rgb(37,34,30)
+          ▸ "Button" 158x24
+            » "Antar Departemen (27)"  (12/Medium) rgb(107,103,98)
+          ▸ "Button" 145x24
+            » "Antar Unit Bisnis (15)"  (12/Medium) rgb(107,103,98)
+        ▸ "Input - Cari mutasi" 256x28 rgb(255,255,255)
+          » "Cari No. BA, unit, atau PIC..."  (13/Regular) rgb(107,103,98)
+        ▸ "Options - Filter Status Mutasi" 162x26 rgb(255,255,255)
+          ▸ "image" 18x18
+          » "Semua Status"  (12/Medium) rgb(37,34,30)
+        ▸ "Full-Width Table" 922x388 rgb(255,255,255)
+          ▸ "Table" 920x386
+            ▸ "Header → Row" 920x54 rgb(249,247,246)
+              ▸ "Cell" 138x52
+                » "NO. BA & / TANGGAL"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 151x53
+                » "ALUR MUTASI"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 109x53
+                » "UNIT ASET"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 178x53
+                » "ASAL → TUJUAN"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 99x52
+                » "SERAH / TERIMA PIC"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 108x53
+                » "STATUS"  (11/Semi Bold) rgb(107,103,98)
+              ▸ "Cell" 137x53
+                » "AKSI"  (11/Semi Bold) rgb(107,103,98)
+            ▸ "Body" 920x334
+              ▸ "Row" 920x89
+                ▸ "Data" 106x32
+                  » "MUT-2026-094"  (13/Semi Bold) rgb(55,48,163)
+                  » "08 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 167x89
+                  » "Antar Unit Bisnis"  (11/Semi Bold) rgb(91,33,182)
+                ▸ "Data" 93x64
+                  » "AST-KD- / 008"  (13/Semi Bold) rgb(37,34,30)
+                  » "Toyota Hilux / Double Cab"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 194x89
+                  » "PT Tata Optima / Property → PT Tata / Optima Logistik"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 99x89
+                  » "Fajar N. → / Slamet R."  (12/Medium) rgb(107,103,98)
+                ▸ "Data" 108x89
+                  » "Menunggu"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Data" 137x89
+                  ▸ "Link" 105x22 rgb(238,242,255)
+                    » "Lihat Detail"  (11/Semi Bold) rgb(55,48,163)
+              ▸ "Row" 920x72
+                ▸ "Data" 106x32
+                  » "MUT-2026-093"  (13/Semi Bold) rgb(55,48,163)
+                  » "07 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 167x71
+                  » "Antar Departemen"  (11/Semi Bold) rgb(55,48,163)
+                ▸ "Data" 93x46
+                  » "AST-IT-041"  (13/Semi Bold) rgb(37,34,30)
+                  » "MacBook Pro / 14" M3 Pro"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 194x71
+                  » "Divisi Desain Kreatif → / Divisi Pemasaran"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 99x71
+                  » "Rina K. → / Dimas A."  (12/Medium) rgb(107,103,98)
+                ▸ "Data" 108x71
+                  » "Menunggu"  (11/Semi Bold) rgb(138,83,0)
+                ▸ "Data" 137x71
+                  ▸ "Link" 105x22 rgb(238,242,255)
+                    » "Lihat Detail"  (11/Semi Bold) rgb(55,48,163)
+              ▸ "Row" 920x72
+                ▸ "Data" 106x32
+                  » "MUT-2026-092"  (13/Semi Bold) rgb(55,48,163)
+                  » "03 Des 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 167x71
+                  » "Antar Departemen"  (11/Semi Bold) rgb(55,48,163)
+                ▸ "Data" 93x46
+                  » "AST-IT-089"  (13/Semi Bold) rgb(37,34,30)
+                  » "Server Rack / Dell R750"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 194x71
+                  » "Divisi Infrastruktur → / Divisi Keamanan TI"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 99x71
+                  » "Budi S. → / Hendra W."  (12/Medium) rgb(107,103,98)
+                ▸ "Data" 108x71
+                  » "Disetujui"  (11/Semi Bold) rgb(46,111,64)
+                ▸ "Data" 137x71
+                  ▸ "Link" 105x22 rgb(238,242,255)
+                    » "Lihat Detail"  (11/Semi Bold) rgb(55,48,163)
+              ▸ "Row" 920x104
+                ▸ "Data" 106x32
+                  » "MUT-2026-091"  (13/Semi Bold) rgb(55,48,163)
+                  » "28 Nov 2026"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 167x103
+                  » "Antar Unit Bisnis"  (11/Semi Bold) rgb(91,33,182)
+                ▸ "Data" 93x78
+                  » "AST-MS- / 014"  (13/Semi Bold) rgb(37,34,30)
+                  » "Genset / Perkins 150 / kVA"  (11/Semi Bold) rgb(107,103,98)
+                ▸ "Data" 194x103
+                  » "PT Tata Optima / Property → PT Tata / Optima Energi"  (13/Regular) rgb(37,34,30)
+                ▸ "Data" 99x103
+                  » "Hendra W. / → Agus P."  (12/Medium) rgb(107,103,98)
+                ▸ "Data" 108x103
+                  » "Disetujui"  (11/Semi Bold) rgb(46,111,64)
+                ▸ "Data" 137x103
+                  ▸ "Link" 105x22 rgb(238,242,255)
+                    » "Lihat Detail"  (11/Semi Bold) rgb(55,48,163)

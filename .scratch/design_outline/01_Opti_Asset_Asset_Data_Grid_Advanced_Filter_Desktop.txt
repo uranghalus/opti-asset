@@ -1,0 +1,389 @@
+▸ "Opti-Asset — Asset Data Grid & Advanced Filter Desktop" 1440x1786 rgb(255,255,255)
+  ▸ "Aside - LEFT SIDEBAR (260px)" 260x1786 rgb(249,247,246)
+    ▸ "Brand Header" 227x36
+      » "Opti-Asset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Ciutkan sidebar" 28x28
+    ▸ "Tenant Switcher Card" 227x82 rgb(238,242,255)
+      » "ORGANISASI AKTIF"  (11/Semi Bold) rgb(55,48,163)
+      ▸ "Button - Info Organisasi Aktif" 15x15
+      ▸ "Button" 201x28
+        » "PT Tata Optima Property"  (12/Semi Bold) rgb(37,34,30)
+    ▸ "Navigasi Utama" 227x620
+      ▸ "UTAMA" 227x154
+        » "UTAMA"  (11/Semi Bold) rgb(55,48,163)
+        ▸ "Link" 227x38
+          » "Dashboard"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Scan Barcode"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38 rgb(79,70,229)
+          » "Data Aset"  (15.5/Medium) rgb(255,255,255)
+      ▸ "SIKLUS HIDUP" 227x238
+        » "SIKLUS HIDUP"  (11/Semi Bold) rgb(15,107,98)
+        ▸ "Link" 227x38
+          » "Mutasi Aset"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Peminjaman"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Pemeliharaan & Servis"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Stock Opname"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Asset Disposal"  (15.5/Medium) rgb(37,34,30)
+      ▸ "MASTER & AUDIT" 227x196
+        » "MASTER & AUDIT"  (11/Semi Bold) rgb(91,33,182)
+        ▸ "Link" 227x38
+          » "Klasifikasi & Item"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Laporan & Ekspor"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Audit Trail"  (15.5/Medium) rgb(37,34,30)
+        ▸ "Link" 227x38
+          » "Pengaturan"  (15.5/Medium) rgb(37,34,30)
+    ▸ "Bottom Sidebar Card" 227x55
+      ▸ "Background+Border" 227x42 rgb(235,245,255)
+        ▸ "Link" 163x16
+          » "Dokumentasi & Panduan"  (12/Semi Bold) rgb(3,83,136)
+        ▸ "Button - Info Dokumentasi" 15x15
+  ▸ "MAIN COLUMN" 1180x1786
+    ▸ "Header - STICKY TOP HEADER (72px)" 1180x123 rgb(255,255,255)
+      ▸ "Heading 1" 529x28
+        » "Data Aset & Filter Lanjutan"  (22/Semi Bold) rgb(37,34,30)
+      » "Inventaris lengkap unit aset, klasifikasi bertingkat, status siklus hidup, dan kondisi fisik"  (13/Regular) rgb(107,103,98)
+      ▸ "Global Search Input" 303x36
+        ▸ "Input - Cari kode aset, nama, atau scan barcode" 300x36 rgb(249,247,246)
+          » "Cari kode aset, nama, atau scan barcode... (⌘K)"  (13/Regular) rgb(107,103,98)
+          ▸ "Margin" 13x9
+        ▸ "Margin" 3x24
+          ▸ "Button - Info Pencarian Global" 15x15
+      ▸ "Primary CTA Button" 156x34
+        ▸ "Button" 137x34 rgb(79,70,229)
+          » "Tambah Aset"  (13/Semi Bold) rgb(255,255,255)
+        ▸ "Button - Info Tambah Aset" 15x15
+      ▸ "Documentation Pill Link" 148x36
+        ▸ "Link" 129x36 rgb(235,245,255)
+          » "Dokumentasi"  (13/Semi Bold) rgb(3,83,136)
+        ▸ "Button - Info Dokumentasi Header" 15x15
+      ▸ "Dark Mode Toggle Switch" 81x34
+        ▸ "Button - Ubah tema tampilan Terang / Gelap" 62x34 rgb(254,246,230)
+        ▸ "Button - Info Tema" 15x15
+      ▸ "User Role Badge & Avatar" 141x32
+        » "AA"  (13/Semi Bold) rgb(255,255,255)
+        » "Admin Aset"  (13/Semi Bold) rgb(37,34,30)
+    ▸ "Main - MAIN CONTENT CANVAS (24px padding)" 1180x1699
+      ▸ "Section - Ringkasan Populasi Data Aset" 1132x114
+        ▸ "Article - Pill Card 1: Total Unit Terdaftar" 271x114 rgb(230,247,245)
+          » "Total Unit Terdaftar"  (13/Semi Bold) rgb(15,107,98)
+          ▸ "Button - Info Total Unit Terdaftar" 15x15
+          ▸ "Paragraph" 229x40
+            » "1.284"  (36/Bold) rgb(15,107,98)
+            » "Unit"  (13/Regular) rgb(15,107,98)
+        ▸ "Article - Pill Card 2: Aktiva Tetap + VISIBLE EXAMPLE TOOLTIP #1" 271x114 rgb(238,242,255)
+          » "Aktiva Tetap (Tipe Aset)"  (13/Semi Bold) rgb(55,48,163)
+          ▸ "Button - Info Aktiva Tetap" 15x15
+          ▸ "Visible Crisp Example Tooltip #1: Tipe Aset" 256x48 rgb(37,34,30)
+            ▸ "Visible Crisp Example Tooltip #1: Tipe Aset:shadow" 256x48 rgb(255,255,255)
+            » "65,6% populasi unit masuk Tipe Aset / kapitalisasi organisasi."  (12/Medium) rgb(255,255,255)
+          ▸ "Paragraph" 229x40
+            » "842"  (36/Bold) rgb(55,48,163)
+            » "Unit (65,6%)"  (13/Regular) rgb(55,48,163)
+        ▸ "Article - Pill Card 3: Peralatan" 271x114 rgb(235,245,255)
+          » "Peralatan Operasional"  (13/Semi Bold) rgb(3,83,136)
+          ▸ "Button - Info Peralatan Operasional" 15x15
+          ▸ "Paragraph" 229x40
+            » "442"  (36/Bold) rgb(3,83,136)
+            » "Unit (34,4%)"  (13/Regular) rgb(3,83,136)
+        ▸ "Article - Pill Card 4: Hasil Filter Aktif" 271x114 rgb(243,238,255)
+          » "Unit Tersaring"  (13/Semi Bold) rgb(91,33,182)
+          ▸ "Button - Info Unit Tersaring" 15x15
+          ▸ "Paragraph" 229x40
+            » "8"  (36/Bold) rgb(91,33,182)
+            » "ditampilkan"  (13/Regular) rgb(91,33,182)
+      ▸ "Section - Filter Lanjutan Data Aset" 1132x329 rgb(249,247,246)
+        ▸ "Panel Header" 1090x80
+          ▸ "Heading 2" 277x22
+            » "Filter Lanjutan & Pencarian Terstruktur"  (16/Semi Bold) rgb(37,34,30)
+          » "Semua Kriteria"  (12/Medium) rgb(55,48,163)
+          ▸ "Button - Info Filter Lanjutan" 17x17
+          ▸ "Visible Crisp Example Tooltip #2: Filter Lanjutan" 288x48 rgb(37,34,30)
+            ▸ "Visible Crisp Example Tooltip #2: Filter Lanjutan:shadow" 288x48 rgb(255,255,255)
+            » "Gabungkan filter bertingkat untuk menyaring / inventaris unit secara presisi."  (12/Medium) rgb(255,255,255)
+          ▸ "Button" 117x36 rgb(255,255,255)
+            » "Reset Filter"  (13/Semi Bold) rgb(37,34,30)
+          ▸ "Button" 168x36 rgb(235,245,255)
+            » "Cetak Label Massal"  (13/Semi Bold) rgb(3,83,136)
+          ▸ "Button" 166x36 rgb(230,247,245)
+            » "Impor Spreadsheet"  (13/Semi Bold) rgb(15,107,98)
+          ▸ "Button" 164x36 rgb(243,238,255)
+            » "Ekspor XLSX / PDF"  (13/Semi Bold) rgb(91,33,182)
+        ▸ "8-Control Cascading Filter Grid" 1090x140
+          ▸ "Filter 1: Kata Kunci" 264x64
+            ▸ "Label" 150x18
+              » "Kata Kunci / Nomor Seri"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Kata Kunci" 14x14
+            ▸ "Input" 264x36 rgb(255,255,255)
+              » "Contoh: AST-2026, Genset, SN..."  (13/Regular) rgb(107,103,98)
+              ▸ "Margin" 13x9
+          ▸ "Filter 2: Tipe Aset" 264x64
+            ▸ "Label" 60x18
+              » "Tipe Aset"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Tipe Aset" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Tipe Aset"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 3: Klasifikasi Group" 264x64
+            ▸ "Label" 116x18
+              » "Klasifikasi (Group)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Klasifikasi" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Group Klasifikasi"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 4: Klaster / Sub-Klaster" 264x64
+            ▸ "Label" 131x18
+              » "Klaster / Sub-Klaster"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Klaster" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Klaster"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 5: Status Siklus Hidup" 264x64
+            ▸ "Label" 122x18
+              » "Status Siklus Hidup"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Status" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Status"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 6: Kondisi Fisik" 264x64
+            ▸ "Label" 79x18
+              » "Kondisi Fisik"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Kondisi" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Kondisi"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 7: Lokasi / Gedung" 264x64
+            ▸ "Label" 102x18
+              » "Lokasi / Gedung"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter Lokasi" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua Lokasi"  (13/Regular) rgb(37,34,30)
+          ▸ "Filter 8: Penanggung Jawab (PIC)" 264x64
+            ▸ "Label" 159x18
+              » "Penanggung Jawab (PIC)"  (13/Semi Bold) rgb(37,34,30)
+            ▸ "Button - Info Filter PIC" 14x14
+            ▸ "Options" 264x36 rgb(255,255,255)
+              ▸ "image" 20x20
+              » "Semua PIC"  (13/Regular) rgb(37,34,30)
+        ▸ "Quick Filter Presets" 1090x35
+          » "Preset Cepat:"  (12/Medium) rgb(107,103,98)
+          ▸ "Button" 135x24 rgb(79,70,229)
+            » "Semua Unit (1.284)"  (12/Medium) rgb(255,255,255)
+          ▸ "Button" 165x26 rgb(253,240,238)
+            » "Rusak Berat / Perbaikan"  (12/Medium) rgb(185,50,38)
+          ▸ "Button" 152x26 rgb(254,246,230)
+            » "Sedang Dipinjam (64)"  (12/Medium) rgb(138,83,0)
+          ▸ "Button" 134x26 rgb(230,247,245)
+            » "Aktiva Tetap (842)"  (12/Medium) rgb(15,107,98)
+          » "Menampilkan 8 dari 1.284 Unit"  (12/Medium) rgb(107,103,98)
+      ▸ "Section - Inventaris Data Aset Terkelompok" 1132x1168 rgb(255,255,255)
+        ▸ "Top View Tabs & Bulk Action Bar" 1130x61 rgb(238,242,255)
+          ▸ "View Mode Tabs" 451x36
+            ▸ "Tablist - Mode Tampilan Data Aset" 324x36 rgb(255,255,255)
+              ▸ "Tab" 171x26 rgb(79,70,229)
+                » "Tampilan Bento Grid"  (13/Semi Bold) rgb(255,255,255)
+              ▸ "Tab" 139x26
+                » "Tampilan Tabel"  (13/Semi Bold) rgb(107,103,98)
+            ▸ "Button - Info Mode Tampilan" 16x16
+            » "2 unit dipilih"  (12/Medium) rgb(255,255,255)
+          ▸ "Bulk Actions" 444x26
+            ▸ "Button" 162x26 rgb(255,255,255)
+              » "Cetak Label Terpilih"  (12/Semi Bold) rgb(55,48,163)
+            ▸ "Button" 129x26 rgb(255,255,255)
+              » "Ajukan Mutasi"  (12/Semi Bold) rgb(3,83,136)
+            ▸ "Button" 137x26 rgb(255,255,255)
+              » "Tandai Opname"  (12/Semi Bold) rgb(46,111,64)
+        ▸ "EXPLORER ADDRESS / BREADCRUMB BAR" 1130x77 rgb(249,247,246)
+          ▸ "Button" 120x24
+            » "Semua Klasifikasi"  (12/Semi Bold) rgb(55,48,163)
+          ▸ "Button" 147x24
+            » "Buka Semua Folder"  (12/Medium) rgb(107,103,98)
+          ▸ "Button - Info Penjelajah Klasifikasi" 15x15
+        ▸ "SPLIT EXPLORER WORKSPACE (LEFT TREE + RIGHT BENTO/TABLE PANE)" 1130x971
+          ▸ "Aside - Penjelajah Klasifikasi Aset" 283x971 rgb(249,247,246)
+            » "HIERARKI KLASIFIKASI"  (11/Semi Bold) rgb(55,48,163)
+            » "4 Group"  (12/Medium) rgb(107,103,98)
+            ▸ "Button - Root Folder" 250x32 rgb(238,242,255)
+              » "Semua Klasifikasi"  (12/Semi Bold) rgb(55,48,163)
+              » "1.284"  (12/Medium) rgb(55,48,163)
+            ▸ "Group 1: Elektronik & IT" 250x80
+              ▸ "Button - Toggle Elektronik & IT" 20x20
+              ▸ "Button" 222x24
+                » "Elektronik & IT"  (12/Medium) rgb(37,34,30)
+                » "512"  (12/Medium) rgb(55,48,163)
+              ▸ "Margin" 246x52
+                ▸ "VerticalBorder" 238x52
+                  ▸ "Button" 221x24
+                    » "Infrastruktur Jaringan"  (12/Medium) rgb(107,103,98)
+                    » "210"  (12/Medium) rgb(107,103,98)
+                  ▸ "Button" 221x24
+                    » "Perangkat Komputasi"  (12/Medium) rgb(107,103,98)
+                    » "302"  (12/Medium) rgb(107,103,98)
+            ▸ "Group 2: Mesin & Utilitas Gedung" 250x52
+              ▸ "Button - Toggle Mesin & Utilitas Gedung" 20x20
+              ▸ "Button" 222x24
+                » "Mesin & Utilitas"  (12/Medium) rgb(37,34,30)
+                » "214"  (12/Medium) rgb(15,107,98)
+              ▸ "Margin" 246x24
+                ▸ "VerticalBorder" 238x24
+                  ▸ "Button" 221x24
+                    » "Kelistrikan & HVAC"  (12/Medium) rgb(107,103,98)
+                    » "214"  (12/Medium) rgb(107,103,98)
+            ▸ "Group 3: Kendaraan Operasional" 250x24
+              ▸ "Button - Toggle Kendaraan Operasional" 20x20
+              ▸ "Button" 222x24
+                » "Kendaraan Operasional"  (12/Medium) rgb(37,34,30)
+                » "140"  (12/Medium) rgb(3,83,136)
+            ▸ "Group 4: Furnitur & Perlengkapan Kantor" 250x24
+              ▸ "Button - Toggle Furnitur & Perlengkapan Kantor" 20x20
+              ▸ "Button" 222x24
+                » "Furnitur & Kantor"  (12/Medium) rgb(37,34,30)
+                » "418"  (12/Medium) rgb(138,83,0)
+          ▸ "RIGHT PANE: BENTO GRID & TABLE TABS → Tabpanel - TAB 1 PANEL: BENTO GRID VIEW GROUPED BY CLASSIFICATION" 848x995
+            ▸ "Group 1: Elektronik & IT" 808x439
+              ▸ "HorizontalBorder" 808x61
+                ▸ "Heading 3" 104x22
+                  » "Elektronik & IT"  (16/Semi Bold) rgb(37,34,30)
+                » "512 Unit (39,9%)"  (12/Medium) rgb(55,48,163)
+                » "Klaster: Infrastruktur Jaringan & Komputasi"  (12/Medium) rgb(107,103,98)
+              ▸ "Article - Bento Card 1: Server Rack" 396x203 rgb(249,247,246)
+                ▸ "Input - Pilih AST-2026-0411" 18x18 rgb(79,70,229)
+                  ▸ "image" 16x16
+                » "AST-2026-0411"  (13/Semi Bold) rgb(55,48,163)
+                » "Aktiva Tetap"  (12/Medium) rgb(55,48,163)
+                ▸ "Heading 4" 362x18
+                  » "Server Rack Utama DC-1"  (13/Semi Bold) rgb(37,34,30)
+                » "Dell PowerEdge R750 · SN: DL-8812"  (12/Medium) rgb(107,103,98)
+                ▸ "HorizontalBorder" 362x83
+                  » "Ruang IT Lt. 3"  (13/Regular) rgb(37,34,30)
+                  » "Dimas Pratama"  (12/Medium) rgb(107,103,98)
+                  » "Aktif (ACT)"  (12/Medium) rgb(46,111,64)
+                  » "Baik"  (12/Medium) rgb(46,111,64)
+                  ▸ "Button" 49x24 rgb(238,242,255)
+                    » "Detail"  (12/Medium) rgb(55,48,163)
+              ▸ "Article - Bento Card 2: Laser Meter" 396x203 rgb(249,247,246)
+                ▸ "Input - Pilih AST-2026-0309" 16x16 rgb(255,255,255)
+                » "AST-2026-0309"  (13/Semi Bold) rgb(55,48,163)
+                » "Peralatan"  (12/Medium) rgb(3,83,136)
+                ▸ "Heading 4" 362x18
+                  » "Laser Distance Meter Leica"  (13/Semi Bold) rgb(37,34,30)
+                » "Leica Disto D2 · SN: LC-44021"  (12/Medium) rgb(107,103,98)
+                ▸ "HorizontalBorder" 362x83
+                  » "Gedung A — Tim Proyek"  (13/Regular) rgb(37,34,30)
+                  » "Rina Kusuma"  (12/Medium) rgb(107,103,98)
+                  » "Dipinjamkan (LOAN)"  (12/Medium) rgb(138,83,0)
+                  » "Baik"  (12/Medium) rgb(46,111,64)
+                  ▸ "Button" 49x24 rgb(238,242,255)
+                    » "Detail"  (12/Medium) rgb(55,48,163)
+              ▸ "Article - Bento Card 3: Laptop ThinkPad T14" 396x175 rgb(249,247,246)
+                ▸ "Input - Pilih AST-2026-0518" 16x16 rgb(255,255,255)
+                » "AST-2026-0518"  (13/Semi Bold) rgb(55,48,163)
+                » "Peralatan"  (12/Medium) rgb(3,83,136)
+                ▸ "Heading 4" 362x18
+                  » "Laptop ThinkPad T14"  (13/Semi Bold) rgb(37,34,30)
+                » "Lenovo T14 Gen 4 · SN: LN-77319"  (12/Medium) rgb(107,103,98)
+                ▸ "HorizontalBorder" 362x55
+                  » "Gudang Logistik → Cabang B"  (13/Regular) rgb(37,34,30)
+                  » "Siti Aminah"  (12/Medium) rgb(107,103,98)
+                  » "Dimutasi (MUT)"  (12/Medium) rgb(3,83,136)
+                  » "Rusak Ringan"  (12/Medium) rgb(138,83,0)
+                  ▸ "Button" 49x24 rgb(238,242,255)
+                    » "Detail"  (12/Medium) rgb(55,48,163)
+              ▸ "Article - Bento Card 4: Proyektor Ruang Rapat 2" 396x175 rgb(249,247,246)
+                ▸ "Input - Pilih AST-2024-0092" 16x16 rgb(255,255,255)
+                » "AST-2024-0092"  (13/Semi Bold) rgb(107,103,98)
+                » "Peralatan"  (12/Medium) rgb(3,83,136)
+                ▸ "Heading 4" 362x18
+                  » "Proyektor Ruang Rapat 2"  (13/Semi Bold) rgb(107,103,98)
+                » "Epson EB-X400 · SN: EP-10294"  (12/Medium) rgb(107,103,98)
+                ▸ "HorizontalBorder" 362x55
+                  » "Gedung B — Gudang Arsip"  (13/Regular) rgb(107,103,98)
+                  » "Dimas Pratama"  (12/Medium) rgb(107,103,98)
+                  » "Dihapus (DSP)"  (12/Medium) rgb(91,33,182)
+                  » "Rusak Berat"  (12/Medium) rgb(185,50,38)
+                  ▸ "Button" 49x24 rgb(249,247,246)
+                    » "Detail"  (12/Medium) rgb(37,34,30)
+            ▸ "Group 2, 3 & 4 Full-Width Sections inside Right Pane" 808x496
+              ▸ "Group 2: Mesin & Utilitas Gedung" 808x194
+                ▸ "HorizontalBorder" 808x37
+                  ▸ "Heading 3" 175x22
+                    » "Mesin & Utilitas Gedung"  (16/Semi Bold) rgb(37,34,30)
+                  » "214 Unit (16,7%)"  (12/Medium) rgb(15,107,98)
+                ▸ "Article - Bento Card 4: Genset Utama" 398x145 rgb(249,247,246)
+                  ▸ "Input - Pilih AST-2026-0142" 18x18 rgb(79,70,229)
+                    ▸ "image" 16x16
+                  » "AST-2026-0142"  (12/Semi Bold) rgb(55,48,163)
+                  » "Aktiva"  (12/Medium) rgb(55,48,163)
+                  ▸ "Heading 4" 364x18
+                    » "Genset Utama Lt. 1"  (13/Semi Bold) rgb(37,34,30)
+                  » "Perkins 150kVA · Gedung A"  (12/Medium) rgb(107,103,98)
+                  ▸ "HorizontalBorder" 364x61
+                    » "ACT"  (12/Medium) rgb(46,111,64)
+                    » "Baik"  (12/Medium) rgb(46,111,64)
+                    ▸ "Button" 49x24 rgb(238,242,255)
+                      » "Detail"  (12/Medium) rgb(55,48,163)
+                ▸ "Article - Bento Card 5: Chiller HVAC" 398x145 rgb(253,240,238)
+                  ▸ "Input - Pilih AST-2026-0089" 16x16 rgb(255,255,255)
+                  » "AST-2026-0089"  (12/Semi Bold) rgb(55,48,163)
+                  » "Aktiva"  (12/Medium) rgb(55,48,163)
+                  ▸ "Heading 4" 364x18
+                    » "Chiller HVAC Tower B"  (13/Semi Bold) rgb(37,34,30)
+                  » "Daikin Applied · Gedung B"  (12/Medium) rgb(107,103,98)
+                  ▸ "HorizontalBorder" 364x33
+                    » "RPR"  (12/Medium) rgb(185,50,38)
+                    » "Rusak Berat"  (12/Medium) rgb(185,50,38)
+                    ▸ "Button" 49x24 rgb(238,242,255)
+                      » "Detail"  (12/Medium) rgb(55,48,163)
+              ▸ "Group 3 & 4: Kendaraan & Furnitur" 808x282
+                ▸ "Group 3: Kendaraan Operasional" 808x133
+                  ▸ "HorizontalBorder" 808x37
+                    ▸ "Heading 3" 174x22
+                      » "Kendaraan Operasional"  (16/Semi Bold) rgb(37,34,30)
+                    » "140 Unit (10,9%)"  (12/Medium) rgb(3,83,136)
+                  ▸ "Article" 808x84 rgb(249,247,246)
+                    ▸ "Input - Pilih AST-2026-0215" 16x16 rgb(255,255,255)
+                    » "AST-2026-0215"  (12/Semi Bold) rgb(55,48,163)
+                    » "Mobil Box L300"  (13/Semi Bold) rgb(37,34,30)
+                    » "Mitsubishi L300 · Gudang Logistik · Budi Santoso"  (12/Medium) rgb(107,103,98)
+                    » "Aktif (ACT)"  (12/Medium) rgb(46,111,64)
+                    ▸ "Button" 49x24 rgb(238,242,255)
+                      » "Detail"  (12/Medium) rgb(55,48,163)
+                ▸ "Group 4: Furnitur & Perlengkapan Kantor" 808x133
+                  ▸ "HorizontalBorder" 808x37
+                    ▸ "Heading 3" 230x22
+                      » "Furnitur & Perlengkapan Kantor"  (16/Semi Bold) rgb(37,34,30)
+                    » "418 Unit (32,6%)"  (12/Medium) rgb(138,83,0)
+                  ▸ "Article" 808x84 rgb(249,247,246)
+                    ▸ "Input - Pilih AST-2026-0674" 16x16 rgb(255,255,255)
+                    » "AST-2026-0674"  (12/Semi Bold) rgb(55,48,163)
+                    » "Meja Kerja Modular 4-Seat"  (13/Semi Bold) rgb(37,34,30)
+                    » "Informa Pro · Gedung A · Rina Kusuma"  (12/Medium) rgb(107,103,98)
+                    » "Aktif (ACT)"  (12/Medium) rgb(46,111,64)
+                    ▸ "Button" 49x24 rgb(238,242,255)
+                      » "Detail"  (12/Medium) rgb(55,48,163)
+        ▸ "Pagination Footer" 1130x57 rgb(249,247,246)
+          » "Menampilkan 1–8 dari 1.284 Unit"  (13/Regular) rgb(107,103,98)
+          ▸ "Options - Jumlah baris per halaman" 94x26 rgb(255,255,255)
+            ▸ "image" 18x18
+            » "8 / halaman"  (12/Medium) rgb(37,34,30)
+          ▸ "Navigasi Halaman Tabel" 351x32
+            ▸ "Button - Halaman sebelumnya" 90x26 rgb(255,255,255)
+              » "Sebelumnya"  (12/Medium) rgb(107,103,98)
+            ▸ "Button" 32x32 rgb(79,70,229)
+              » "1"  (12/Medium) rgb(255,255,255)
+            ▸ "Button" 32x32 rgb(255,255,255)
+              » "2"  (12/Medium) rgb(37,34,30)
+            ▸ "Button" 32x32 rgb(255,255,255)
+              » "3"  (12/Medium) rgb(37,34,30)
+            » "..."  (12/Medium) rgb(107,103,98)
+            ▸ "Button" 42x32 rgb(255,255,255)
+              » "161"  (12/Medium) rgb(37,34,30)
+            ▸ "Button - Halaman berikutnya" 80x26 rgb(255,255,255)
+              » "Berikutnya"  (12/Medium) rgb(37,34,30)

@@ -1,0 +1,26 @@
+1118| ············<div·className="flex·flex-col-reverse·gap-2·border-t·border-fc-border·pt-6·sm:flex-row·sm:justify-end">
+1119| ················<Button
+1120| ····················type="button"
+1121| ····················variant="outline"
+1122| ····················className="h-10"
+1123| ····················onClick={()·=>·history.back()}
+1124| ················>
+1125| ····················Batal
+1126| ················</Button>
+1127| ················<Button
+1128| ····················type="submit"
+1129| ····················className="h-10·gap-2·font-semibold"
+1130| ····················disabled={form.processing·||·mediaBusy}
+1131| ················>
+1132| ····················{form.processing·&&·<Spinner·className="size-4"·/>}
+1133| ····················{mediaBusy·&&·!form.processing
+1134| ························?·'Mengunggah·file...'
+1135| ························:·mode·===·'edit'
+1136| ··························?·'Simpan·Perubahan'
+1137| ··························:·'Tambah·Aset'}
+1138| ················</Button>
+1139| ············</div>
+1140| ········</form>
+1141| ····);
+1142| }
+1143| 

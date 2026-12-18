@@ -1,0 +1,235 @@
+F @13854,-602 1280x1048 [Opti-Asset — Tambah & Ubah Data Aset Desktop (1440px)] rgb(255,255,255)
+F @13854,-602 260x1048 [Aside - LEFT SIDEBAR (260px)] rgb(249,247,246) b=1px 
+F @13870,-586 227x336 [frame] 
+F @13870,-586 227x36 [frame] 
+F @13874,-582 124x32 [frame] 
+F @13874,-582 32x32 [frame] rgb(79,70,229) r=8
+F @13881,-575 18x18 [frame] 
+F @13914,-577 84x22 [frame] 
+T @13914,-577 84x22 "Opti-Asset" 16/Semi Bold rgb(37,34,30)
+F @13870,-534 227x72 [Background+Border] rgb(238,242,255) r=10
+F @13883,-521 201x14 [frame] 
+F @13883,-521 201x14 [frame] 
+T @13883,-521 201x14 "ORGANISASI AKTIF" 11/Semi Bold rgb(55,48,163)
+F @13883,-503 201x28 [frame] 
+F @13883,-503 28x28 [frame] rgb(79,70,229) r=6
+F @13889,-497 16x16 [frame] 
+F @13919,-497 154x17 [frame] 
+T @13919,-497 154x17 "PT Tata Optima Property" 13/Semi Bold rgb(37,34,30)
+F @13870,-446 227x196 [Navigasi Utama] 
+F @13870,-446 227x28 [frame] 
+T @13878,-439 211x14 "UTAMA" 11/Semi Bold rgb(55,48,163)
+F @13870,-414 227x38 [Link]  r=8
+F @13882,-404 19x19 [frame] 
+F @13913,-406 81x22 [frame] 
+T @13913,-406 81x22 "Dashboard" 15.5/Medium rgb(37,34,30)
+F @13870,-372 227x38 [Link] rgb(3,83,136) r=8
+F @13882,-362 19x19 [frame] 
+F @13913,-364 72x22 [frame] 
+T @13913,-364 72x22 "Data Aset" 15.5/Medium rgb(255,255,255)
+F @13870,-330 227x38 [Link]  r=8
+F @13882,-320 19x19 [frame] 
+F @13913,-322 75x22 [frame] 
+T @13913,-322 75x22 "Klasifikasi" 15.5/Medium rgb(37,34,30)
+F @13870,-288 227x38 [Link]  r=8
+F @13882,-278 19x19 [frame] 
+F @13913,-280 98x22 [frame] 
+T @13913,-280 98x22 "Laporan Aset" 15.5/Medium rgb(37,34,30)
+F @14114,-602 1020x1048 [MAIN COLUMN] 
+F @14114,-602 1020x121 [Header - STICKY TOP HEADER (72px)] rgb(255,255,255) b=1px 
+F @14138,-590 582x44 [frame] 
+F @14138,-586 36x36 [Link - Kembali ke Data Aset] rgb(249,247,246) r=8
+F @14147,-577 18x18 [frame] 
+F @14186,-590 534x44 [frame] 
+F @14186,-590 534x28 [Heading 1] 
+T @14186,-590 233x28 "Tambah Data Aset Baru" 22/Semi Bold rgb(37,34,30)
+F @14186,-562 534x16 [frame] 
+T @14186,-562 534x16 "Pendataan identitas, klasifikasi, tipe kapitalisasi otomatis (FR-13), serta lokasi & kondisi fisik" 12/Medium rgb(107,103,98)
+F @14138,-530 378x36 [frame] 
+F @14138,-529 290x34 [MODE SWITCHER] rgb(249,247,246) r=8
+F @14143,-524 107x24 [Button] rgb(3,83,136) r=6
+F @14155,-520 83x16 [frame] 
+T @14155,-520 83x16 "Mode Tambah" 12/Medium rgb(255,255,255)
+F @14254,-524 169x24 [Button]  r=6
+F @14266,-520 145x16 [frame] 
+T @14266,-520 145x16 "Mode Ubah (AST-IT-012)" 12/Medium rgb(107,103,98)
+F @14436,-530 36x36 [Button - Ubah tema] rgb(254,246,230) r=9999
+F @14446,-520 16x16 [frame] 
+F @14480,-530 36x36 [frame] rgb(79,70,229) r=9999
+T @14490,-521 17x18 "RS" 13/Semi Bold rgb(255,255,255)
+F @14114,-481 1020x927 [Main - MAIN WORKSPACE] 
+F @14138,-457 972x879 [Form] 
+F @14138,-457 643x880 [LEFT COLUMN (8 cols)] 
+F @14138,-457 643x292 [Section - SECTION 1: IDENTITAS & KLASIFIKASI] rgb(249,247,246) r=10
+F @14159,-436 601x22 [frame] 
+F @14159,-436 207x22 [Heading 2] 
+T @14159,-436 207x22 "1. Identitas & Klasifikasi Aset" 16/Semi Bold rgb(37,34,30)
+F @14648,-436 111x22 [frame] rgb(238,242,255) r=6
+T @14656,-432 95x14 "FR-01.6 · FR-01.7" 11/Semi Bold rgb(55,48,163)
+F @14159,-398 601x212 [frame] 
+F @14159,-398 292x60 [frame] 
+F @14159,-398 292x18 [Label] 
+T @14159,-398 292x18 "Kode Aset (Unik Otomatis)" 13/Semi Bold rgb(37,34,30)
+F @14159,-376 292x38 [Input] rgb(255,255,255) r=8
+F @14172,-367 266x20 [frame] 
+T @14172,-367 266x20 "AST-IT-089" 14/Regular rgb(107,103,98)
+F @14467,-398 292x60 [frame] 
+F @14467,-398 292x18 [Label] 
+T @14467,-398 292x18 "Nama Aset" 13/Semi Bold rgb(37,34,30)
+F @14467,-376 292x38 [Input] rgb(255,255,255) r=8
+F @14480,-367 266x20 [frame] 
+T @14480,-367 266x20 "MacBook Pro 14 M3 Pro" 14/Regular rgb(37,34,30)
+F @14159,-322 292x60 [frame] 
+F @14159,-322 292x18 [Label] 
+T @14159,-322 292x18 "Klasifikasi (Group / Category)" 13/Semi Bold rgb(37,34,30)
+F @14159,-300 292x38 [Options] rgb(255,255,255) r=8
+F @14421,-291 21x21 [frame] 
+F @14172,-291 266x20 [frame] 
+T @14172,-291 266x20 "IT & Komputasi / Laptop" 14/Regular rgb(37,34,30)
+F @14467,-322 292x60 [frame] 
+F @14467,-322 292x18 [Label] 
+T @14467,-322 292x18 "Master Item" 13/Semi Bold rgb(37,34,30)
+F @14467,-300 292x38 [Options] rgb(255,255,255) r=8
+F @14730,-291 21x21 [frame] 
+F @14480,-291 266x20 [frame] 
+T @14480,-291 266x20 "ITM-LPT-01 · Laptop Kerja" 14/Regular rgb(37,34,30)
+F @14159,-246 292x60 [frame] 
+F @14159,-246 292x18 [Label] 
+T @14159,-246 292x18 "Merek / Tipe" 13/Semi Bold rgb(37,34,30)
+F @14159,-224 292x38 [Input] rgb(255,255,255) r=8
+F @14172,-215 266x20 [frame] 
+T @14172,-215 266x20 "Apple / MacBook Pro 14 (2025)" 14/Regular rgb(37,34,30)
+F @14467,-246 292x60 [frame] 
+F @14467,-246 292x18 [Label] 
+T @14467,-246 292x18 "Nomor Seri (Serial Number)" 13/Semi Bold rgb(37,34,30)
+F @14467,-224 292x38 [Input] rgb(255,255,255) r=8
+F @14480,-215 266x20 [frame] 
+T @14480,-215 266x20 "SN-APL-99421-ID" 14/Regular rgb(37,34,30)
+F @14138,-149 643x340 [Section - SECTION 2: TIPE ASET & AKUNTANSI (FR-13)] rgb(249,247,246) r=10
+F @14159,-128 601x58 [frame] 
+F @14159,-128 486x58 [frame] 
+F @14159,-128 486x22 [Heading 2] 
+T @14159,-128 270x22 "2. Tipe Aset & Data Akuntansi (FR-13)" 16/Semi Bold rgb(37,34,30)
+F @14159,-102 486x32 [frame] 
+T @14159,-102 453x32 "Ambang batas kapitalisasi aktif: 5.000.000. Tipe ditentukan otomatis dari nilai / perolehan." 12/Medium rgb(107,103,98)
+F @14657,-112 103x26 [frame] rgb(235,245,255) r=6
+T @14669,-108 79x18 "Aktiva Tetap" 13/Semi Bold rgb(3,83,136)
+F @14159,-54 601x61 [frame] 
+F @14159,-54 292x60 [frame] 
+F @14159,-54 292x18 [Label] 
+T @14159,-54 292x18 "Nilai Perolehan" 13/Semi Bold rgb(37,34,30)
+F @14159,-32 292x38 [Input] rgb(255,255,255) r=8
+F @14172,-23 266x20 [frame] 
+F @14172,-23 251x20 [frame] 
+F @14172,-23 251x20 [frame] 
+T @14172,-23 251x20 "24500000" 14/Regular rgb(37,34,30)
+F @14423,-23 15x20 [Rectangle:align-stretch] 
+F @14423,-23 15x20 [rectangle] 
+F @14467,-54 292x61 [frame] 
+F @14467,-54 292x18 [Label] 
+T @14467,-54 292x18 "Tanggal Perolehan" 13/Semi Bold rgb(37,34,30)
+F @14467,-32 292x39 [Input] rgb(255,255,255) r=8
+F @14480,-23 266x21 [frame] 
+F @14480,-23 248x21 [frame] 
+F @14480,-23 89x21 [Paragraph] 
+T @14481,-23 18x20 "12" 14/Regular rgb(37,34,30)
+T @14500,-23 5x20 "/" 14/Regular rgb(37,34,30)
+T @14507,-23 18x20 "01" 14/Regular rgb(37,34,30)
+T @14526,-23 5x20 "/" 14/Regular rgb(37,34,30)
+T @14532,-23 36x20 "2026" 14/Regular rgb(37,34,30)
+F @14729,-22 18x18 [Button menu] 
+F @14731,-20 14x13 [frame] 
+F @14159,23 601x62 [OVERRIDE MANUAL (FR-13.9)] rgb(255,255,255) r=8
+F @14172,36 575x36 [frame] 
+F @14172,36 462x36 [frame] 
+F @14172,36 462x18 [frame] 
+T @14172,36 228x18 "Override Manual Tipe Aset (FR-13.9)" 13/Semi Bold rgb(37,34,30)
+F @14172,58 462x14 [frame] 
+T @14172,58 462x14 "Aktifkan hanya jika kebijakan internal memerlukan tipe berbeda dari ambang batas" 11/Semi Bold rgb(107,103,98)
+F @14731,46 16x16 [Input - Aktifkan override manual] rgb(255,255,255) r=6
+F @14159,101 601x69 [ACCOUNTING FIELDS (VISIBLE FOR AKTIVA TETAP ONLY)]  b=1px 
+F @14159,110 190x60 [frame] 
+F @14159,110 190x18 [Label] 
+T @14159,110 190x18 "Masa Manfaat (Tahun)" 13/Semi Bold rgb(37,34,30)
+F @14159,132 190x38 [Input] rgb(255,255,255) r=8
+F @14172,141 164x20 [frame] 
+F @14172,141 149x20 [frame] 
+F @14172,141 149x20 [frame] 
+T @14172,141 149x20 "4" 14/Regular rgb(37,34,30)
+F @14321,141 15x20 [Rectangle:align-stretch] 
+F @14321,141 15x20 [rectangle] 
+F @14365,110 190x60 [frame] 
+F @14365,110 190x18 [Label] 
+T @14365,110 190x18 "Metode Penyusutan" 13/Semi Bold rgb(37,34,30)
+F @14365,132 190x38 [Options] rgb(255,255,255) r=8
+F @14524,140 21x21 [frame] 
+F @14378,141 164x20 [frame] 
+T @14378,141 164x20 "Garis Lurus" 14/Regular rgb(37,34,30)
+F @14570,110 190x60 [frame] 
+F @14570,110 190x18 [Label] 
+T @14570,110 190x18 "Estimasi Nilai Buku" 13/Semi Bold rgb(37,34,30)
+F @14570,132 190x38 [Input] rgb(255,255,255) r=8
+F @14583,141 164x20 [frame] 
+T @14583,141 164x20 "24.500.000" 14/Regular rgb(107,103,98)
+F @14138,207 643x216 [Section - SECTION 3: LOKASI, PIC, STATUS & KONDISI FISIK] rgb(249,247,246) r=10
+F @14159,228 601x22 [Heading 2] 
+T @14159,228 601x22 "3. Penempatan, PIC, Status & Kondisi Fisik" 16/Semi Bold rgb(37,34,30)
+F @14159,266 601x136 [frame] 
+F @14159,266 292x60 [frame] 
+F @14159,266 292x18 [Label] 
+T @14159,266 292x18 "Lokasi Penempatan" 13/Semi Bold rgb(37,34,30)
+F @14159,288 292x38 [Options] rgb(255,255,255) r=8
+F @14421,296 21x21 [frame] 
+F @14172,297 266x20 [frame] 
+T @14172,297 266x20 "Kantor Pusat · Lt. 3 Ruang IT" 14/Regular rgb(37,34,30)
+F @14467,266 292x60 [frame] 
+F @14467,266 292x18 [Label] 
+T @14467,266 292x18 "Penanggung Jawab (PIC)" 13/Semi Bold rgb(37,34,30)
+F @14467,288 292x38 [Input] rgb(255,255,255) r=8
+F @14480,297 266x20 [frame] 
+T @14480,297 266x20 "Dimas Pratama (IT Ops)" 14/Regular rgb(37,34,30)
+F @14159,342 292x60 [frame] 
+F @14159,342 292x18 [Label] 
+T @14159,342 292x18 "Status Operasional (FR-09)" 13/Semi Bold rgb(37,34,30)
+F @14159,364 292x38 [Options] rgb(255,255,255) r=8
+F @14421,372 21x21 [frame] 
+F @14172,373 266x20 [frame] 
+T @14172,373 266x20 "Aktif (ACT)" 14/Regular rgb(37,34,30)
+F @14467,342 292x60 [frame] 
+F @14467,342 292x18 [Label] 
+T @14467,342 292x18 "Kondisi Fisik (FR-15)" 13/Semi Bold rgb(37,34,30)
+F @14467,364 292x38 [Options] rgb(255,255,255) r=8
+F @14730,372 21x21 [frame] 
+F @14480,373 266x20 [frame] 
+T @14480,373 266x20 "Baik" 14/Regular rgb(37,34,30)
+F @14797,-457 313x454 [Aside - RIGHT COLUMN (4 cols): BARCODE PREVIEW & SUBMIT] 
+F @14797,-457 313x236 [Background+Border+Shadow] rgb(249,247,246) r=10
+F @14818,-436 271x22 [Heading 2] 
+T @14818,-436 271x22 "Pratinjau Label Barcode" 16/Semi Bold rgb(37,34,30)
+F @14818,-402 271x160 [Background+Border] rgb(255,255,255) r=8
+T @14885,-385 137x14 "PT Tata Optima Property" 11/Semi Bold rgb(107,103,98)
+F @14835,-363 237x56 [Background+Border] rgb(255,255,255) r=6
+F @14911,-353 4x36 [rectangle] rgb(37,34,30)
+F @14919,-353 2x36 [Vertical Divider] rgb(37,34,30)
+F @14925,-353 6x36 [rectangle] rgb(37,34,30)
+F @14935,-353 2x36 [Vertical Divider] rgb(37,34,30)
+F @14941,-353 4x36 [rectangle] rgb(37,34,30)
+F @14949,-353 8x36 [rectangle] rgb(37,34,30)
+F @14961,-353 2x36 [Vertical Divider] rgb(37,34,30)
+F @14967,-353 4x36 [rectangle] rgb(37,34,30)
+F @14975,-353 6x36 [rectangle] rgb(37,34,30)
+F @14985,-353 2x36 [Vertical Divider] rgb(37,34,30)
+F @14991,-353 4x36 [rectangle] rgb(37,34,30)
+T @14914,-299 79x18 "AST-IT-089" 13/Semi Bold rgb(37,34,30)
+T @14887,-273 132x14 "MacBook Pro 14 M3 Pro" 11/Semi Bold rgb(107,103,98)
+F @14797,-205 313x202 [Background+Border+Shadow] rgb(249,247,246) r=10
+F @14818,-184 271x22 [Heading 2] 
+T @14818,-184 271x22 "Simpan Perubahan" 16/Semi Bold rgb(37,34,30)
+F @14818,-150 271x32 [frame] 
+T @14818,-150 271x32 "Seluruh penambahan dan perubahan data / aset otomatis tercatat ke dalam Audit Trail." 12/Medium rgb(107,103,98)
+F @14818,-106 271x34 [Button] rgb(3,83,136) r=8
+F @14886,-98 18x18 [frame] 
+F @14908,-98 112x18 [frame] 
+T @14908,-98 112x18 "Simpan Aset Baru" 13/Semi Bold rgb(255,255,255)
+F @14818,-60 271x36 [Link]  r=8
+T @14905,-51 97x18 "Batal & Kembali" 13/Semi Bold rgb(37,34,30)

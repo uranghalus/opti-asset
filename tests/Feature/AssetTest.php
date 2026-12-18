@@ -432,7 +432,7 @@ class AssetTest extends TestCase
         $this->actingAs($this->user)
             ->getJson(route('tenant.assets.scan-lookup', array_merge(['tenant' => $this->tenant->code], ['code' => 'TIDAK-ADA'])))
             ->assertNotFound()
-            ->assertJsonPath('message', 'Aset tidak ditemukan.');
+            ->assertJsonPath('message', 'Kode tidak cocok dengan aset mana pun yang dapat Anda akses. Periksa kembali kode pada tag fisik, atau hubungi asset-staff bila unit berasal dari departemen lain.');
     }
 
     public function test_scan_lookup_requires_code(): void

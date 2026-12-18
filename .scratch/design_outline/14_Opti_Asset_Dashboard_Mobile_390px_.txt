@@ -1,0 +1,106 @@
+▸ "Opti-Asset — Dashboard Mobile (390px)" 390x1190 rgb(255,255,255)
+  ▸ "Header - TOP STICKY MOBILE HEADER (60px)" 390x60 rgb(255,255,255)
+    ▸ "Left: Compact Tenant Switcher Dropdown Pill" 181x28
+      ▸ "Button" 162x28 rgb(238,242,255)
+        » "PT Tata Optima"  (13/Semi Bold) rgb(55,48,163)
+      ▸ "Button - Info Organisasi Aktif" 15x15
+    ▸ "Right: Docs (?), Dark Mode Toggle, Avatar" 112x32
+      ▸ "Button - Buka Dokumentasi" 32x32 rgb(235,245,255)
+      ▸ "Button - Ubah tema Terang atau Gelap" 32x32 rgb(254,246,230)
+      ▸ "Button - Profil Admin Aset" 32x32 rgb(79,70,229)
+        » "AA"  (12/Medium) rgb(255,255,255)
+  ▸ "Main - SCROLLABLE SINGLE-COLUMN CONTENT (16px padding, 16px gaps, 88px bottom padding)" 390x1130
+    ▸ "Page Title" 358x46
+      ▸ "Heading 1" 358x24
+        » "Dashboard Operasional Aset"  (18/Semi Bold) rgb(37,34,30)
+      » "Ringkasan populasi & siklus hidup aset"  (13/Regular) rgb(107,103,98)
+    ▸ "Section - Compact Collapsible Walkthrough Card" 358x134 rgb(243,238,255)
+      » "Panduan Cepat Aplikasi (1/4)"  (13/Semi Bold) rgb(91,33,182)
+      ▸ "Button - Info Panduan Cepat" 15x15
+      ▸ "Button" 94x24 rgb(124,58,237)
+        » "Berikutnya →"  (12/Medium) rgb(255,255,255)
+      » "01. Pendataan & Klasifikasi: Input unit baru atau / impor spreadsheet ke Group/Kategori."  (13/Regular) rgb(37,34,30)
+      » "Lihat Dokumentasi →"  (12/Medium) rgb(91,33,182)
+    ▸ "Section - Ringkasan KPI Unit" 358x272
+      ▸ "Article - KPI 1: Total Aset" 173x130 rgb(230,247,245)
+        » "Total Aset"  (12/Medium) rgb(15,107,98)
+        ▸ "Button - Info Total Aset" 15x15
+        ▸ "Paragraph" 139x32
+          » "1.284"  (28/Bold) rgb(15,107,98)
+          » "Unit"  (12/Medium) rgb(15,107,98)
+        ▸ "Background:align-flex-start" 141x24
+          » "+24 unit"  (12/Medium) rgb(46,111,64)
+      ▸ "Article - KPI 2: Aktiva Tetap + VISIBLE EXAMPLE TOOLTIP" 173x130 rgb(238,242,255)
+        » "Aktiva Tetap"  (12/Medium) rgb(55,48,163)
+        ▸ "Button - Info Aktiva Tetap" 15x15
+        ▸ "Visible Crisp Example Tooltip on Mobile" 192x48 rgb(37,34,30)
+          ▸ "Visible Crisp Example Tooltip on Mobile:shadow" 192x48 rgb(255,255,255)
+          » "Tipe Aset kapitalisasi di atas / ambang batas organisasi."  (12/Medium) rgb(255,255,255)
+        ▸ "Paragraph" 139x32
+          » "842"  (28/Bold) rgb(55,48,163)
+          » "Unit"  (12/Medium) rgb(55,48,163)
+        » "65,6% populasi"  (12/Medium) rgb(55,48,163)
+      ▸ "Article - KPI 3: Peralatan" 173x130 rgb(235,245,255)
+        » "Peralatan"  (12/Medium) rgb(3,83,136)
+        ▸ "Button - Info Peralatan" 15x15
+        ▸ "Paragraph" 139x32
+          » "442"  (28/Bold) rgb(3,83,136)
+          » "Unit"  (12/Medium) rgb(3,83,136)
+        » "34,4% populasi"  (12/Medium) rgb(3,83,136)
+      ▸ "Article - KPI 4: Perlu Tindakan" 173x130 rgb(253,240,238)
+        » "Perlu Tindakan"  (12/Medium) rgb(185,50,38)
+        ▸ "Button - Info Perlu Tindakan" 15x15
+        ▸ "Paragraph" 139x32
+          » "19"  (28/Bold) rgb(222,72,58)
+          » "Unit"  (12/Medium) rgb(185,50,38)
+        ▸ "Background:align-flex-start" 141x24
+          » "7 Servis · 12 Rusak"  (12/Medium) rgb(185,50,38)
+    ▸ "Section - STACKED CARD: Status & Kondisi Fisik Aset" 358x244 rgb(249,247,246)
+      ▸ "Heading 2" 192x22
+        » "Status & Kondisi Fisik Aset"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Info Status dan Kondisi" 16x16
+      ▸ "Dual Tab" 324x34 rgb(238,242,255)
+        ▸ "Button" 157x24 rgb(255,255,255)
+          » "Status Siklus"  (12/Medium) rgb(55,48,163)
+        ▸ "Button" 157x24
+          » "Kondisi Fisik"  (12/Medium) rgb(107,103,98)
+      ▸ "Panel Status" 324x128
+        » "Aktif (ACT)"  (13/Regular) rgb(37,34,30)
+        » "1.148 Unit (89,4%)"  (13/Regular) rgb(46,111,64)
+        » "Dipinjamkan (LOAN)"  (13/Regular) rgb(37,34,30)
+        » "64 Unit (5,0%)"  (13/Regular) rgb(138,83,0)
+        » "Perbaikan (RPR)"  (13/Regular) rgb(37,34,30)
+        » "28 Unit (2,2%)"  (13/Regular) rgb(185,50,38)
+        » "Dimutasi (MUT)"  (13/Regular) rgb(37,34,30)
+        » "16 Unit (1,2%)"  (13/Regular) rgb(3,83,136)
+        » "Disposed (DSP)"  (13/Regular) rgb(37,34,30)
+        » "28 Unit (2,2%)"  (13/Regular) rgb(91,33,182)
+    ▸ "Section - STACKED CARD: Prioritas Hari Ini" 358x266 rgb(249,247,246)
+      ▸ "Heading 2" 113x22
+        » "Prioritas Hari Ini"  (16/Semi Bold) rgb(37,34,30)
+      ▸ "Button - Info Prioritas Hari Ini" 16x16
+      ▸ "Background+Border" 324x60 rgb(255,255,255)
+        » "Genset Utama Lt. 1"  (13/Semi Bold) rgb(37,34,30)
+        » "AST-2026-0142 · Gedung A"  (12/Medium) rgb(107,103,98)
+        » "Terlambat 3 Hari"  (12/Medium) rgb(185,50,38)
+      ▸ "Background+Border" 324x60 rgb(255,255,255)
+        » "Laser Distance Meter"  (13/Semi Bold) rgb(37,34,30)
+        » "AST-2026-0309 · Tim Proyek"  (12/Medium) rgb(107,103,98)
+        » "Tempo Hari Ini"  (12/Medium) rgb(138,83,0)
+      ▸ "Background+Border" 324x60 rgb(255,255,255)
+        » "Stock Opname Q4 2026"  (13/Semi Bold) rgb(37,34,30)
+        » "1.052 / 1.284 Unit terpindai"  (12/Medium) rgb(107,103,98)
+        » "82%"  (12/Medium) rgb(15,107,98)
+  ▸ "Navigasi Bawah Mobile" 390x68 rgb(255,255,255)
+    ▸ "Link" 61x38
+      » "Dashboard"  (11/Semi Bold) rgb(79,70,229)
+    ▸ "Link" 26x38
+      » "Aset"  (11/Semi Bold) rgb(15,107,98)
+    ▸ "Link - Scan Barcode:margin" 48x50
+      ▸ "Link - Scan Barcode" 48x66
+        ▸ "Overlay+Shadow" 48x48 rgb(255,255,255)
+        » "Scan"  (11/Semi Bold) rgb(55,48,163)
+    ▸ "Link" 47x38
+      » "Opname"  (11/Semi Bold) rgb(46,111,64)
+    ▸ "Link" 31x38
+      » "Menu"  (11/Semi Bold) rgb(91,33,182)

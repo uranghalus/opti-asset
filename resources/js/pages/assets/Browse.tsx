@@ -1,5 +1,5 @@
-import { router, usePage } from '@inertiajs/react';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -12,13 +12,14 @@ import {
 } from '@/components/ui/sheet';
 import { Spinner } from '@/components/ui/spinner';
 
+import { useCan } from '@/hooks/use-can';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { buildBrowseQuery } from '@/lib/asset-browse-url';
 import { rememberAssetListUrl } from '@/lib/asset-return';
 import { cn } from '@/lib/utils';
 import { store as storeTransfer } from '@/routes/tenant/asset-transfers';
-import { index } from '@/routes/tenant/assets';
+import { create, index } from '@/routes/tenant/assets';
 import { store as storeOpname } from '@/routes/tenant/stock-opnames';
 
 import type { ClassificationLevel } from '@/types/classification';
@@ -73,6 +74,9 @@ export default function Browse({ pageProps }: BrowseProps) {
         usePage().props as { tenant?: { code: string | number } | null }
     ).tenant?.code as string | number;
 
+    const { can } = useCan();
+    const canCreate = can('asset.create');
+
     const [search, setSearch] = useState(filters.search);
     const [statusFilter, setStatusFilter] = useState(filters.status);
     const [assetTypeFilter, setAssetTypeFilter] = useState(
@@ -104,7 +108,7 @@ export default function Browse({ pageProps }: BrowseProps) {
         'opti-asset.assets-list-view',
         'bento',
     );
-    // Nilai lama ('cards') tidak lagi dikenal � jatuh ke bento seperti frame.
+    // Nilai lama ('cards') tidak lagi dikenal → jatuh ke bento seperti frame.
     const activeView: ViewMode = listView === 'table' ? 'table' : 'bento';
 
     const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -438,7 +442,7 @@ export default function Browse({ pageProps }: BrowseProps) {
     const scopeLabel = selectedGroup?.name ?? 'Semua Klasifikasi';
     const rangeLabel =
         safeAssets.from > 0
-            ? `Menampilkan ${numId(safeAssets.from)}�${numId(safeAssets.to)} dari ${numId(filteredTotal)} Unit`
+            ? `Menampilkan ${numId(safeAssets.from)}–${numId(safeAssets.to)} dari ${numId(filteredTotal)} Unit`
             : `Menampilkan 0 dari ${numId(filteredTotal)} Unit`;
 
     const groupedSections = groupAssetsByClassification(pageAssets);
@@ -455,6 +459,27 @@ export default function Browse({ pageProps }: BrowseProps) {
                         lanjutan, lalu inventaris bertab. Sembunyi di bawah `lg`
                         supaya layout mobile (`1556`) dipakai. */}
                     <div className="hidden flex-col gap-5 lg:flex">
+                <header className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div className="min-w-0">
+                        <h1 className="font-jakarta text-[18px] leading-6 font-semibold tracking-[-0.4px] text-fc-ink lg:text-[22px] lg:leading-7 lg:tracking-[-0.5px]">
+                            Data Aset &amp; Filter Lanjutan
+                        </h1>
+                        <p className="mt-0.5 text-[13px] leading-[18px] text-fc-ink-muted">
+                            Inventaris lengkap unit aset, klasifikasi bertingkat, status siklus hidup, dan kondisi fisik
+                        </p>
+                    </div>
+                    {canCreate && (
+                        <Button
+                            asChild
+                            className="h-[34px] shrink-0 gap-1.5 rounded-lg bg-fc-primary px-4 text-[13px] font-semibold text-white shadow-fc hover:bg-fc-primary-hover"
+                        >
+                            <Link href={create.url({ tenant: String(tenantCode) })}>
+                                <Plus className="size-[18px]" aria-hidden="true" />
+                                Tambah Aset
+                            </Link>
+                        </Button>
+                    )}
+                </header>
                 {isProcessing && (
                     <div className="absolute top-1/2 left-1/2 z-[200] -translate-x-1/2 -translate-y-1/2">
                         <div className="flex items-center gap-2 rounded-lg border border-fc-border bg-card px-4 py-2 text-[13px] font-semibold text-fc-ink shadow-overlay">

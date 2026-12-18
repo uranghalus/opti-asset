@@ -1,0 +1,20 @@
+1097| ····························/>
+1098| ························</div>
+1099| ························<p·className="mt-1.5·text-xs·text-fc-ink-muted">
+1100| ····························Bisa·pilih·lebih·dari·satu.
+1101| ························</p>
+1102| ························<FieldError·message={form.errors.pic}·/>
+1103| ····················</div>
+1104| ················</div>
+1105| ············</section>
+1106| 
+1107| ············<section·className="space-y-5·rounded-[10px]·border·border-fc-border·bg-fc-panel·p-5·shadow-fc·md:p-6">
+1108| ················<SectionHeader
+1109| ····················icon={ClipboardList}
+1110| ····················step={9}
+1111| ····················title="Catatan·Tambahan"
+1112| ····················description="Informasi·lain·yang·perlu·dicatat."
+1113| ················/>
+1114| 
+1115| ················<div>
+1116| ····················<Label·htmlFor="notes">Catatan</Label>

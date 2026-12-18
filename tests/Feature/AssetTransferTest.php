@@ -152,6 +152,58 @@ class AssetTransferTest extends TestCase
                 ->where('transfers.data.0.id', $approved->id));
     }
 
+    public function test_index_enriches_transfers_with_document_number_and_flow_type(): void
+    {
+        AssetTransfer::factory()->create([
+            'to_department_id' => Department::factory(),
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-transfers.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('transfers.total', 1)
+                ->where('transfers.data.0.flow_type', 'department')
+                ->where('transfers.data.0.document_number', 'MUT-'.now()->format('Y').'-001')
+                ->where('stats.total', 1)
+                ->where('stats.department', 1)
+                ->where('stats.division', 0)
+                ->where('stats.pending', 1)
+                ->where('filters.flow', ''));
+
+        $documentNumber = 'MUT-'.now()->format('Y').'-001';
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-transfers.index', array_merge(['tenant' => $this->tenant->code], ['search' => $documentNumber])))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('transfers.total', 1)
+                ->where('filters.search', $documentNumber));
+    }
+
+    public function test_index_filters_transfers_by_flow(): void
+    {
+        $departmentTransfer = AssetTransfer::factory()->create([
+            'to_department_id' => Department::factory(),
+        ]);
+
+        $divisionTransfer = AssetTransfer::factory()->create([
+            'to_department_id' => null,
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-transfers.index', array_merge(['tenant' => $this->tenant->code], ['flow' => 'department'])))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('transfers.total', 1)
+                ->where('transfers.data.0.id', $departmentTransfer->id)
+                ->where('filters.flow', 'department'));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.asset-transfers.index', array_merge(['tenant' => $this->tenant->code], ['flow' => 'division'])))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('transfers.total', 1)
+                ->where('transfers.data.0.id', $divisionTransfer->id)
+                ->where('filters.flow', 'division'));
+    }
+
     public function test_index_only_lists_current_tenants_transfers(): void
     {
         AssetTransfer::factory()->create();

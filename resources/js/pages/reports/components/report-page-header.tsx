@@ -63,13 +63,11 @@ function MoneyStat({
 
     return (
         <div className={className}>
-            <dt className="text-xs font-medium text-muted-foreground">
-                {label}
-            </dt>
+            <dt className="text-xs font-medium text-fc-ink-muted">{label}</dt>
             <dd>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <p className="mt-0.5 w-fit font-mono text-lg font-semibold text-foreground tabular-nums">
+                        <p className="mt-0.5 w-fit font-mono text-lg font-semibold text-fc-ink tabular-nums">
                             {rpCompact(value)}
                         </p>
                     </TooltipTrigger>
@@ -100,22 +98,22 @@ export function ReportPageHeader({
     const count = useCountUp(totalAssets);
 
     return (
-        <Card className="animate-in gap-6 rounded-lg border-border p-5 duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2 sm:p-6">
+        <Card className="animate-in gap-6 rounded-xl border-fc-border bg-fc-panel p-5 shadow-fc duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2 sm:p-6">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="min-w-0">
-                    <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                    <p className="text-xs font-medium tracking-wide text-fc-ink-muted uppercase">
                         Laporan · Aset
                     </p>
-                    <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-[2rem]">
+                    <h1 className="mt-1.5 font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                         Laporan Daftar Aset
                     </h1>
-                    <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 max-w-prose text-sm leading-relaxed text-fc-ink-muted">
                         Saring, tinjau, dan ekspor daftar aset. Tabel, Excel,
                         PDF, dan halaman cetak selalu memakai satu hasil yang
                         sama sesuai filter aktif.
                     </p>
                     {departmentScoped && (
-                        <p className="mt-3 inline-flex items-center gap-2 rounded-sm border border-primary-muted-border bg-primary-muted px-2.5 py-1.5 text-xs font-medium text-primary">
+                        <p className="mt-3 inline-flex items-center gap-2 rounded-sm border border-fc-primary/20 bg-fc-primary-tint px-2.5 py-1.5 text-xs font-medium text-fc-primary">
                             <Info className="size-3.5 shrink-0" aria-hidden />
                             Anda hanya melihat aset pada department Anda.
                         </p>
@@ -125,14 +123,14 @@ export function ReportPageHeader({
                 <div className="w-full shrink-0 lg:w-auto">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-6">
                         <div>
-                            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                            <p className="text-xs font-medium tracking-wide text-fc-ink-muted uppercase">
                                 Aset hasil filter
                             </p>
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <p
                                         aria-label={`Total aset hasil filter: ${numInt(totalAssets)}`}
-                                        className="mt-1 w-fit text-4xl leading-none font-extrabold tracking-tight text-primary tabular-nums lg:text-5xl"
+                                        className="mt-1 w-fit font-jakarta text-[26px] leading-none font-bold tracking-tight text-fc-ink tabular-nums sm:text-[32px] lg:text-[36px]"
                                     >
                                         {numInt(count)}
                                     </p>
@@ -161,7 +159,7 @@ export function ReportPageHeader({
                                 scope="total nilai perolehan hasil filter"
                                 className={cn(
                                     totalPurchasePrice &&
-                                        'border-l border-border pl-6',
+                                        'border-l border-fc-border pl-6',
                                 )}
                             />
                         </dl>

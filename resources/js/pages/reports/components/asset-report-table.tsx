@@ -52,8 +52,8 @@ export function AssetReportTable({
             aria-busy={loading || undefined}
             tabIndex={0}
         >
-            <table className="w-full caption-bottom text-sm">
-                <TableHeader className="sticky top-0 z-10 bg-surface-sunken">
+            <table className="w-full caption-bottom text-[13px]">
+                <TableHeader className="sticky top-0 z-10 bg-fc-track">
                     <TableRow className="hover:bg-transparent">
                         {visibleCols.map((col) => {
                             const isSticky = col.key === STICKY_KEY;
@@ -73,11 +73,11 @@ export function AssetReportTable({
                                             : undefined
                                     }
                                     className={cn(
-                                        'border-b border-border whitespace-nowrap',
+                                        'border-b border-fc-border whitespace-nowrap',
                                         col.align === 'right' && 'text-right',
                                         col.align === 'center' && 'text-center',
                                         isSticky &&
-                                            'sticky left-0 z-20 border-r border-border bg-surface-sunken',
+                                            'sticky left-0 z-20 border-r border-fc-border bg-fc-track',
                                     )}
                                 >
                                     {col.sortable ? (
@@ -85,7 +85,7 @@ export function AssetReportTable({
                                             variant="ghost"
                                             size="sm"
                                             onClick={() => onSort(col.key)}
-                                            className="h-auto p-0 font-medium hover:bg-transparent"
+                                            className="h-auto p-0 text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase hover:bg-transparent hover:text-fc-ink"
                                         >
                                             {col.label}
                                             {isSorted ? (
@@ -131,7 +131,7 @@ export function AssetReportTable({
                                             col.align === 'center' &&
                                                 'text-center',
                                             col.key === STICKY_KEY &&
-                                                'sticky left-0 z-10 border-r border-border bg-card',
+                                                'sticky left-0 z-10 border-r border-fc-border bg-fc-panel',
                                         )}
                                     >
                                         <Skeleton
@@ -152,7 +152,7 @@ export function AssetReportTable({
                         <TableRow className="hover:bg-transparent">
                             <TableCell
                                 colSpan={visibleCols.length}
-                                className="py-10 text-center text-sm text-muted-foreground"
+                                className="py-10 text-center text-sm text-fc-ink-muted"
                             >
                                 Tidak ada aset untuk ditampilkan.
                             </TableCell>
@@ -194,7 +194,7 @@ export function AssetReportTable({
                                 className={cn(
                                     'group animate-in transition-colors duration-150 animation-duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2',
                                     interactive &&
-                                        'cursor-pointer hover:bg-primary-muted/60 focus-visible:bg-primary-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset',
+                                        'cursor-pointer hover:bg-fc-primary-tint/60 focus-visible:bg-fc-primary-tint/60 focus-visible:ring-2 focus-visible:ring-fc-primary focus-visible:outline-none focus-visible:ring-inset',
                                 )}
                             >
                                 {visibleCols.map((col) => {
@@ -211,7 +211,7 @@ export function AssetReportTable({
                                                 col.align === 'center' &&
                                                     'text-center',
                                                 isSticky &&
-                                                    'sticky left-0 z-10 border-r border-border bg-card group-hover:bg-primary-muted group-focus-visible:bg-primary-muted',
+                                                    'sticky left-0 z-10 border-r border-fc-border bg-fc-panel group-hover:bg-fc-primary-tint group-focus-visible:bg-fc-primary-tint',
                                             )}
                                         >
                                             {isSticky && asset.kode_asset ? (

@@ -68,14 +68,14 @@ export function CopyButton({
                     }}
                     aria-label={copied ? 'Kode tersalin' : label}
                     className={cn(
-                        'relative inline-flex items-center justify-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                        'relative inline-flex items-center justify-center gap-1.5 rounded-sm text-fc-ink-muted transition-colors hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/50 focus-visible:outline-none',
                         showText ? 'h-7 px-2 text-xs font-medium' : 'size-7',
                         'after:absolute after:-inset-1.5 after:content-[""]',
                         className,
                     )}
                 >
                     <Icon
-                        className={cn('size-3.5', copied && 'text-success')}
+                        className={cn('size-3.5', copied && 'text-fc-green')}
                         aria-hidden
                     />
                     {showText && <span>{copied ? 'Tersalin' : 'Salin'}</span>}

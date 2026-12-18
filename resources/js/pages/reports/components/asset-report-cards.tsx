@@ -53,9 +53,9 @@ function CardShell({
             }
             style={{ animationDelay: `${delay}ms` }}
             className={cn(
-                'animate-in rounded-lg border border-border bg-card p-4 animation-duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2',
+                'animate-in rounded-lg border border-fc-border bg-fc-panel p-4 animation-duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2',
                 onClick &&
-                    'cursor-pointer transition-colors hover:bg-primary-muted/60 focus-visible:bg-primary-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                    'cursor-pointer transition-colors hover:bg-fc-primary-tint/60 focus-visible:bg-fc-primary-tint/60 focus-visible:ring-2 focus-visible:ring-fc-primary/50 focus-visible:outline-none',
                 className,
             )}
         >
@@ -67,8 +67,8 @@ function CardShell({
 function MetaItem({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">{label}</p>
-            <p className="mt-0.5 truncate text-sm font-medium text-foreground">
+            <p className="text-xs text-fc-ink-muted">{label}</p>
+            <p className="mt-0.5 truncate text-sm font-medium text-fc-ink">
                 {children}
             </p>
         </div>
@@ -113,7 +113,7 @@ export function AssetReportCards({
 
     if (assets.length === 0) {
         return (
-            <p className="py-10 text-center text-sm text-muted-foreground">
+            <p className="py-10 text-center text-sm text-fc-ink-muted">
                 Tidak ada aset untuk ditampilkan.
             </p>
         );
@@ -135,7 +135,7 @@ export function AssetReportCards({
                 >
                     <div className="flex items-center justify-between gap-3">
                         <span className="flex min-w-0 items-center gap-1.5">
-                            <span className="truncate font-mono text-sm font-semibold text-foreground tabular-nums">
+                            <span className="truncate font-mono text-sm font-semibold text-fc-ink tabular-nums">
                                 {asset.kode_asset ?? '—'}
                             </span>
                             {asset.kode_asset && (
@@ -149,13 +149,13 @@ export function AssetReportCards({
                     </div>
 
                     <div>
-                        <p className="truncate text-sm font-medium text-foreground">
+                        <p className="truncate text-sm font-medium text-fc-ink">
                             {asset.item
                                 ? `${asset.item.code ? `${asset.item.code} - ` : ''}${asset.item.name}`
                                 : '—'}
                         </p>
                         {(asset.brand || asset.model) && (
-                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                            <p className="mt-0.5 truncate text-xs text-fc-ink-muted">
                                 {[asset.brand, asset.model]
                                     .filter(Boolean)
                                     .join(' · ')}
@@ -163,7 +163,7 @@ export function AssetReportCards({
                         )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 border-t border-border pt-3">
+                    <div className="grid grid-cols-2 gap-3 border-t border-fc-border pt-3">
                         <MetaItem label="Lokasi">
                             {asset.location?.name ?? '—'}
                         </MetaItem>
@@ -181,7 +181,7 @@ export function AssetReportCards({
                     </div>
 
                     {canSelect && (
-                        <p className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
+                        <p className="flex items-center justify-end gap-1 text-xs text-fc-ink-muted">
                             Ketuk untuk detail
                             <ChevronRight className="size-3.5" aria-hidden />
                         </p>

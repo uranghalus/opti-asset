@@ -80,14 +80,14 @@ export function ReportToolbar({
     }, [isProcessing]);
 
     return (
-        <div className="rounded-lg border border-border bg-card">
+        <div className="rounded-lg border border-fc-border bg-fc-panel">
             <div className="flex flex-wrap items-center gap-2 p-3 sm:gap-3 sm:p-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <span className="truncate text-sm text-muted-foreground tabular-nums">
+                    <span className="truncate text-sm text-fc-ink-muted tabular-nums">
                         {rangeLabel}
                     </span>
                     {isProcessing && (
-                        <span className="flex items-center gap-1.5 text-xs font-medium text-primary">
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-fc-primary">
                             <Spinner className="size-3.5" />
                             Memuat data…
                         </span>
@@ -101,12 +101,12 @@ export function ReportToolbar({
                         onClick={onToggleFilters}
                         aria-expanded={filtersOpen}
                         aria-controls="report-filter-panel"
-                        className="h-9 gap-1.5"
+                        className="h-9 gap-1.5 rounded-lg border-fc-border bg-white px-3.5 text-fc-ink hover:bg-fc-track dark:bg-fc-panel"
                     >
                         <Filter className="size-4" aria-hidden />
                         Filter
                         {activeFilterCount > 0 && (
-                            <span className="rounded-sm border border-primary-muted-border bg-primary-muted px-1.5 text-xs font-semibold text-primary tabular-nums">
+                            <span className="rounded-sm border border-fc-primary/20 bg-fc-primary-tint px-1.5 text-xs font-semibold text-fc-primary tabular-nums">
                                 {activeFilterCount}
                             </span>
                         )}
@@ -116,7 +116,10 @@ export function ReportToolbar({
 
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button size="sm" className="h-9 gap-1.5">
+                            <Button
+                                size="sm"
+                                className="h-9 gap-1.5 rounded-lg bg-fc-primary px-3.5 text-white shadow-sm hover:bg-fc-primary-hover dark:text-fc-canvas"
+                            >
                                 <FileDown className="size-4" aria-hidden />
                                 Ekspor
                                 <ChevronDown
@@ -165,7 +168,7 @@ export function ReportToolbar({
             >
                 <Progress
                     value={isProcessing ? progress : 0}
-                    className="h-0.5 rounded-none bg-primary/15"
+                    className="h-0.5 rounded-none bg-fc-primary/15"
                 />
             </div>
         </div>

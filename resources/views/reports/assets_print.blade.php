@@ -10,51 +10,51 @@
         body {
             margin: 0;
             padding: 32px;
-            font-family: 'Public Sans', sans-serif;
-            background-color: #f1f5f9;
-            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: #f2efed;
+            color: #25221e;
         }
         .sheet {
             max-width: 1200px;
             margin: 0 auto;
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d8d4d0;
             border-radius: 12px;
             padding: 32px;
         }
         .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
         .title { font-size: 20px; font-weight: 700; margin: 0; }
-        .subtitle { font-size: 13px; color: #475569; margin: 4px 0 0; }
-        .stamp { text-align: right; font-size: 12px; color: #475569; }
-        .stamp strong { display: block; font-size: 13px; color: #0f172a; }
+        .subtitle { font-size: 13px; color: #6b6762; margin: 4px 0 0; }
+        .stamp { text-align: right; font-size: 12px; color: #6b6762; }
+        .stamp strong { display: block; font-size: 13px; color: #25221e; }
         .filters { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
         .chip {
             font-size: 11px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #d8d4d0;
             border-radius: 999px;
             padding: 3px 10px;
-            background: #f8fafc;
-            color: #334155;
+            background: #f9f7f6;
+            color: #6b6762;
         }
-        .chip b { color: #0f172a; font-weight: 600; }
-        .summary { display: flex; gap: 24px; margin: 20px 0 0; font-size: 12px; color: #475569; }
-        .summary b { display: block; font-size: 14px; color: #0f172a; font-family: 'Noto Sans Mono', monospace; }
+        .chip b { color: #25221e; font-weight: 600; }
+        .summary { display: flex; gap: 24px; margin: 20px 0 0; font-size: 12px; color: #6b6762; }
+        .summary b { display: block; font-size: 14px; color: #25221e; font-family: 'Noto Sans Mono', monospace; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 12px; }
         thead th {
-            background: #2d82b7;
+            background: #4f46e5;
             color: #ffffff;
             text-align: left;
             font-weight: 600;
             padding: 8px 10px;
-            border: 1px solid #2d82b7;
+            border: 1px solid #4f46e5;
             white-space: nowrap;
         }
-        tbody td { padding: 7px 10px; border: 1px solid #e2e8f0; vertical-align: top; }
-        tbody tr:nth-child(even) td { background: #f8fafc; }
+        tbody td { padding: 7px 10px; border: 1px solid #d8d4d0; vertical-align: top; }
+        tbody tr:nth-child(even) td { background: #f9f7f6; }
         td.right { text-align: right; font-family: 'Noto Sans Mono', monospace; white-space: nowrap; }
         th.right { text-align: right; }
         td.center, th.center { text-align: center; }
-        .row-no { color: #94a3b8; font-family: 'Noto Sans Mono', monospace; }
+        .row-no { color: #6b6762; font-family: 'Noto Sans Mono', monospace; }
         .actions { margin-top: 24px; display: flex; gap: 12px; }
         button, a.btn {
             font-family: inherit;
@@ -62,20 +62,20 @@
             font-weight: 600;
             padding: 9px 18px;
             border-radius: 8px;
-            border: 1px solid #2d82b7;
-            background: #2d82b7;
+            border: 1px solid #4f46e5;
+            background: #4f46e5;
             color: #ffffff;
             cursor: pointer;
             text-decoration: none;
         }
-        a.btn { background: #ffffff; color: #475569; border-color: #cbd5e1; }
-        .footer { margin-top: 16px; font-size: 11px; color: #94a3b8; }
+        a.btn { background: #ffffff; color: #6b6762; border-color: #d8d4d0; }
+        .footer { margin-top: 16px; font-size: 11px; color: #6b6762; }
         @media print {
             body { background: #ffffff; padding: 0; }
             .sheet { border: 0; border-radius: 0; padding: 0; max-width: none; }
             .actions { display: none; }
-            thead th { background: #2d82b7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            tbody tr:nth-child(even) td { background: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            thead th { background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            tbody tr:nth-child(even) td { background: #f9f7f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -130,7 +130,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="{{ count($columnMeta) + 1 }}" style="text-align:center; padding:32px; color:#64748b;">
+                        <td colspan="{{ count($columnMeta) + 1 }}" style="text-align:center; padding:32px; color:#6b6762;">
                             Tidak ada aset yang cocok dengan filter.
                         </td>
                     </tr>

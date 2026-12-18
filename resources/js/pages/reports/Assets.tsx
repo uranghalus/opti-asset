@@ -5,7 +5,6 @@ import { EmptyState } from '@/components/empty-state';
 import { ResourcePagination } from '@/components/resource-pagination';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import {
     ASSET_REPORT_COLUMN_KEYS,
@@ -307,8 +306,6 @@ export default function AssetsReport() {
     return (
         <>
             <Head title="Laporan Daftar Aset" />
-            <VibrantBackground variant="default" className="opacity-70" />
-
             <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 p-4 md:gap-5 md:p-6">
                 <ReportPageHeader
                     totalAssets={summary.total_assets}
@@ -344,7 +341,7 @@ export default function AssetsReport() {
                                 key={chip.key}
                                 type="button"
                                 onClick={() => removeFilter(chip.key)}
-                                className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-border bg-surface-sunken px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                                className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-fc-border bg-fc-track px-2 text-xs font-medium text-fc-ink transition-colors hover:bg-fc-track/60 focus-visible:ring-2 focus-visible:ring-fc-primary/50 focus-visible:outline-none"
                             >
                                 {chip.label}
                                 <X className="size-3" aria-hidden />
@@ -357,7 +354,7 @@ export default function AssetsReport() {
                             <button
                                 type="button"
                                 onClick={resetFilters}
-                                className="inline-flex h-7 items-center rounded-sm px-2 text-xs font-medium text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="inline-flex h-7 items-center rounded-sm px-2 text-xs font-medium text-fc-ink-muted underline-offset-2 transition-colors hover:text-fc-ink hover:underline focus-visible:ring-2 focus-visible:ring-fc-primary/50 focus-visible:outline-none"
                             >
                                 Bersihkan semua
                             </button>
@@ -390,7 +387,7 @@ export default function AssetsReport() {
                 </Collapsible>
 
                 <div
-                    className="overflow-hidden rounded-lg border border-border bg-card"
+                    className="overflow-hidden rounded-xl border border-fc-border bg-fc-panel shadow-fc"
                     aria-busy={isProcessing}
                 >
                     {isEmpty && !isProcessing ? (

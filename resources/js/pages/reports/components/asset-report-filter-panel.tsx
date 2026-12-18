@@ -63,7 +63,12 @@ function Field({
 }) {
     return (
         <div className={className}>
-            <Label htmlFor={id}>{label}</Label>
+            <Label
+                htmlFor={id}
+                className="text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase"
+            >
+                {label}
+            </Label>
             <div className="mt-1.5">{children}</div>
             {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
         </div>
@@ -617,13 +622,16 @@ export function AssetReportFilterPanel({
     ];
 
     return (
-        <div className="rounded-lg border bg-card p-4" aria-busy={isProcessing}>
+        <div
+            className="rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc"
+            aria-busy={isProcessing}
+        >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                     <Filter className="size-4" />
                     <span className="font-medium">Filter</span>
                     {activeCount > 0 && (
-                        <span className="rounded-sm border border-primary-muted-border bg-primary-muted px-1.5 text-xs font-semibold text-primary tabular-nums">
+                        <span className="rounded-sm border border-fc-primary/20 bg-fc-primary-tint px-1.5 text-xs font-semibold text-fc-primary tabular-nums">
                             {activeCount}
                         </span>
                     )}
@@ -671,7 +679,7 @@ export function AssetReportFilterPanel({
                     open={openSections[section.name]}
                     onOpenChange={() => toggleSection(section.name)}
                 >
-                    <CollapsibleTrigger className="flex w-full items-center justify-between border-t border-border py-2 first:border-t-0">
+                    <CollapsibleTrigger className="flex w-full items-center justify-between border-t border-fc-border py-2 first:border-t-0">
                         <span className="text-sm font-medium">
                             {section.name}
                         </span>

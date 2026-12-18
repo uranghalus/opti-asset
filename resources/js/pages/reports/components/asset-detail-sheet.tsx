@@ -29,7 +29,7 @@ export function AssetDetailSheet({ asset, open, onOpenChange }: Props) {
                     side="right"
                     className="flex w-full flex-col gap-0 sm:max-w-md"
                 >
-                    <SheetHeader className="border-b border-border pb-4">
+                    <SheetHeader className="border-b border-fc-border pb-4">
                         <SheetTitle className="flex flex-wrap items-center gap-2 font-mono text-base tabular-nums">
                             {asset.kode_asset ?? 'Tanpa kode'}
                             <StatusBadge value={asset.status} />
@@ -44,7 +44,7 @@ export function AssetDetailSheet({ asset, open, onOpenChange }: Props) {
                             <CopyButton
                                 value={asset.kode_asset}
                                 showText
-                                className="mt-1 w-fit text-foreground"
+                                className="mt-1 w-fit text-fc-ink"
                             />
                         )}
                     </SheetHeader>
@@ -56,10 +56,10 @@ export function AssetDetailSheet({ asset, open, onOpenChange }: Props) {
                                     key={col.key}
                                     className="grid grid-cols-3 items-start gap-3 py-2.5"
                                 >
-                                    <dt className="text-xs font-medium text-muted-foreground">
+                                    <dt className="text-xs font-medium text-fc-ink-muted">
                                         {col.label}
                                     </dt>
-                                    <dd className="col-span-2 min-w-0 text-sm text-foreground">
+                                    <dd className="col-span-2 min-w-0 text-sm text-fc-ink">
                                         {col.render(asset)}
                                     </dd>
                                 </div>

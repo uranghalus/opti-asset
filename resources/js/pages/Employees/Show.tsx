@@ -23,7 +23,6 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { cn } from '@/lib/utils';
 import { index as indexRoute } from '@/routes/tenant/employees';
 import { update as updateRoles } from '@/routes/tenant/employees/roles';
@@ -58,12 +57,12 @@ type PageProps = {
 };
 
 const ROLE_ACCENTS: string[] = [
-    'bg-sky-500/10 text-sky-700 ring-sky-500/20 dark:text-sky-300',
+    'bg-sky-500/10 text-sky-700 ring-sky-500/20 ',
     'bg-violet-500/10 text-violet-700 ring-violet-500/20 dark:text-violet-300',
-    'bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-300',
-    'bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-300',
-    'bg-rose-500/10 text-rose-700 ring-rose-500/20 dark:text-rose-300',
-    'bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-300',
+    'border-fc-teal/15 bg-fc-teal-tint text-fc-teal-ink',
+    'border-fc-amber/15 bg-fc-amber-tint text-fc-amber',
+    'border-fc-red/20 bg-fc-red-tint text-fc-red-ink',
+    'border-fc-sky/15 bg-fc-sky-tint text-fc-sky-ink',
 ];
 
 function roleAccent(index: number): string {
@@ -118,17 +117,21 @@ export default function EmployeeShow() {
 
     const handleAssign = () => {
         setAssigning(true);
-        assignPost(updateRoles({ tenant: tenantCode, employee: employee.id_employee }).url, {
-            preserveScroll: true,
-            onSuccess: () => {
-                toast.success('Role karyawan berhasil diperbarui.');
-                closeAssign();
+        assignPost(
+            updateRoles({ tenant: tenantCode, employee: employee.id_employee })
+                .url,
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    toast.success('Role karyawan berhasil diperbarui.');
+                    closeAssign();
+                },
+                onError: () => {
+                    toast.error('Gagal memperbarui role karyawan.');
+                },
+                onFinish: () => setAssigning(false),
             },
-            onError: () => {
-                toast.error('Gagal memperbarui role karyawan.');
-            },
-            onFinish: () => setAssigning(false),
-        });
+        );
     };
 
     const stats = [
@@ -136,7 +139,7 @@ export default function EmployeeShow() {
             label: 'NIK',
             value: employee.nik_employee ?? '-',
             icon: Hash,
-            accent: 'text-sky-600 dark:text-sky-400',
+            accent: 'text-fc-sky-ink dark:text-sky-400',
         },
         {
             label: 'Department',
@@ -163,31 +166,27 @@ export default function EmployeeShow() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="amber" />
             <div className="mx-auto w-full max-w-5xl">
                 <Link
                     href={indexRoute({ tenant: tenantCode }).url}
-                    className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-fc-ink-muted transition-colors hover:text-fc-ink"
                 >
-                    <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                    <ArrowLeft className="size-4 group-hover:-translate-x-0.5" />
                     Kembali ke Anggota
                 </Link>
 
-                <div className="glass-panel card-enter relative mt-5 overflow-hidden rounded-2xl p-6 md:p-8">
-                    <div
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_0%,rgba(245,158,11,0.14),transparent_60%)]"
-                    />
+                <div className="relative mt-5 overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-6 shadow-fc md:p-8">
+                    <div aria-hidden />
                     <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
                             {employee.photo_url ? (
                                 <img
                                     src={employee.photo_url}
                                     alt={employee.nama_employee}
-                                    className="size-14 shrink-0 rounded-2xl object-cover shadow-lg ring-1 ring-primary/10"
+                                    className="size-14 shrink-0 rounded-2xl object-cover"
                                 />
                             ) : (
-                                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 font-semibold text-white shadow-lg ring-1 ring-white/20">
+                                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl font-semibold text-white">
                                     <span className="text-lg">
                                         {employee.nama_employee
                                             .split(' ')
@@ -199,10 +198,10 @@ export default function EmployeeShow() {
                                 </div>
                             )}
                             <div className="min-w-0">
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     {employee.nama_employee}
                                 </h1>
-                                <p className="mt-1 flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
+                                <p className="mt-1 flex items-center gap-1.5 font-mono text-sm text-fc-ink-muted">
                                     <Network
                                         className="size-3.5 text-sky-500"
                                         strokeWidth={2}
@@ -211,7 +210,7 @@ export default function EmployeeShow() {
                                 </p>
                             </div>
                         </div>
-                        <p className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+                        <p className="flex shrink-0 items-center gap-1.5 text-xs text-fc-ink-muted">
                             <CalendarClock
                                 className="size-3.5"
                                 strokeWidth={2}
@@ -221,22 +220,22 @@ export default function EmployeeShow() {
                     </div>
                 </div>
 
-                <div className="card-enter mt-4 grid grid-cols-1 gap-4 delay-100 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {stats.map((stat) => (
                         <div
                             key={stat.label}
-                            className="glass-card flex flex-col gap-3 rounded-2xl p-4"
+                            className="flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-4 p-5 shadow-fc"
                         >
                             <div className="flex items-center gap-2">
                                 <stat.icon
                                     className={cn('size-4', stat.accent)}
                                     strokeWidth={1.75}
                                 />
-                                <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                                <span className="text-xs font-medium tracking-wide text-fc-ink-muted uppercase">
                                     {stat.label}
                                 </span>
                             </div>
-                            <p className="truncate text-base font-semibold text-foreground tabular-nums">
+                            <p className="truncate text-base font-semibold text-fc-ink tabular-nums">
                                 {stat.value}
                             </p>
                         </div>
@@ -244,35 +243,35 @@ export default function EmployeeShow() {
                 </div>
 
                 {employee.last_login_ip && (
-                    <div className="glass-panel card-enter mt-4 flex items-center gap-3 rounded-2xl p-4 delay-150">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                    <div className="mt-4 flex items-center gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-4 shadow-fc delay-150">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-fc-sky-ink dark:text-sky-400">
                             <Network className="size-4" strokeWidth={1.75} />
                         </div>
                         <div className="min-w-0">
-                            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                            <p className="text-xs font-medium tracking-wide text-fc-ink-muted uppercase">
                                 Terakhir login dari IP
                             </p>
-                            <p className="mt-0.5 truncate font-mono text-sm font-semibold text-foreground">
+                            <p className="mt-0.5 truncate font-mono text-sm font-semibold text-fc-ink">
                                 {employee.last_login_ip}
                             </p>
                         </div>
                     </div>
                 )}
 
-                <div className="glass-panel card-enter mt-4 rounded-2xl p-6 delay-200">
+                <div className="mt-4 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-6 shadow-fc">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="glass-card flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/15 to-emerald-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <ShieldCheck
                                     className="size-5"
                                     strokeWidth={1.5}
                                 />
                             </div>
                             <div>
-                                <h2 className="text-lg font-semibold text-foreground">
+                                <h2 className="text-lg font-semibold text-fc-ink">
                                     Role & Hak Akses
                                 </h2>
-                                <p className="mt-0.5 text-sm text-muted-foreground">
+                                <p className="mt-0.5 text-sm text-fc-ink-muted">
                                     {employee.roles.length > 0
                                         ? `${employee.roles.length} role ditetapkan`
                                         : 'Belum ada role'}
@@ -313,17 +312,17 @@ export default function EmployeeShow() {
 
                     {employee.roles.length === 0 && (
                         <div className="mt-4 flex items-center justify-center gap-4 py-8 text-center">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-xl text-primary shadow-md">
+                            <div className="flex size-12 items-center justify-center rounded-xl text-fc-primary">
                                 <ShieldCheck
                                     className="size-5"
                                     strokeWidth={1.5}
                                 />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     Belum ada role
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     Tetapkan role ke karyawan ini untuk
                                     memberikan hak akses ke modul aplikasi.
                                 </p>
@@ -342,7 +341,7 @@ export default function EmployeeShow() {
                         <DialogTitle>Kelola Role</DialogTitle>
                         <DialogDescription>
                             Tetapkan role untuk{' '}
-                            <span className="font-semibold text-foreground">
+                            <span className="font-semibold text-fc-ink">
                                 {employee.nama_employee}
                             </span>
                             . Role menentukan hak akses ke modul dan fitur
@@ -366,8 +365,8 @@ export default function EmployeeShow() {
                                     className={cn(
                                         'flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 transition-all duration-150',
                                         checked
-                                            ? 'border-primary/40 bg-primary/5 shadow-sm'
-                                            : 'border-border/70 bg-card/40 hover:border-border hover:bg-card/70',
+                                            ? 'border-fc-primary/40 bg-fc-primary/5'
+                                            : 'hover: border-fc-border bg-fc-panel/40 hover:border-fc-border',
                                     )}
                                 >
                                     <Checkbox
@@ -380,13 +379,13 @@ export default function EmployeeShow() {
                                         }
                                     />
                                     <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary">
                                             <ShieldCheck
                                                 className="size-4"
                                                 strokeWidth={2}
                                             />
                                         </span>
-                                        <span className="truncate text-sm font-medium text-foreground">
+                                        <span className="truncate text-sm font-medium text-fc-ink">
                                             {role.name}
                                         </span>
                                     </div>
@@ -394,7 +393,7 @@ export default function EmployeeShow() {
                             );
                         })}
                         {allRoles.length === 0 && (
-                            <p className="py-8 text-center text-sm text-muted-foreground">
+                            <p className="py-8 text-center text-sm text-fc-ink-muted">
                                 Belum ada role. Buat role terlebih dahulu di
                                 menu Role.
                             </p>
@@ -431,7 +430,9 @@ export default function EmployeeShow() {
     );
 }
 
-EmployeeShow.layout = (props: { tenant?: { code: string | number } | null }) => ({
+EmployeeShow.layout = (props: {
+    tenant?: { code: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
             title: 'Anggota',
@@ -439,4 +440,3 @@ EmployeeShow.layout = (props: { tenant?: { code: string | number } | null }) => 
         },
     ],
 });
-

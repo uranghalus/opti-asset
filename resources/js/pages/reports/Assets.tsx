@@ -95,10 +95,13 @@ export default function AssetsReport() {
         locations,
         departments,
         employees,
-        tenant,
     } = page.props;
 
-    const reportUrl = assetReportIndex({ tenant }).url;
+    const tenantCode = (
+        page.props as unknown as { tenant?: { code?: string | number | null } }
+    ).tenant?.code as string | number;
+
+    const reportUrl = assetReportIndex({ tenant: tenantCode }).url;
     const isProcessing = useIsProcessing();
 
     const [filterState, setFilterState] = useState<FilterState>({ ...filters });
@@ -239,7 +242,10 @@ export default function AssetsReport() {
             format,
             columns,
         };
-        const url = assetReportExport({ tenant }, { query: params }).url;
+        const url = assetReportExport(
+            { tenant: tenantCode },
+            { query: params },
+        ).url;
         window.location.assign(url);
     };
 
@@ -252,7 +258,10 @@ export default function AssetsReport() {
             direction: sort.direction,
             columns,
         };
-        const url = assetReportPrint({ tenant }, { query: params }).url;
+        const url = assetReportPrint(
+            { tenant: tenantCode },
+            { query: params },
+        ).url;
         window.open(url, '_blank', 'noopener');
     };
 
@@ -460,11 +469,13 @@ export default function AssetsReport() {
     );
 }
 
-AssetsReport.layout = (props: { tenant?: string }) => ({
+AssetsReport.layout = (props: {
+    tenant?: { code?: string | number | null };
+}) => ({
     breadcrumbs: [
         {
             title: 'Laporan Daftar Aset',
-            href: assetReportIndex({ tenant: props.tenant ?? '' }).url,
+            href: assetReportIndex({ tenant: props.tenant?.code ?? '' }).url,
         },
     ],
 });

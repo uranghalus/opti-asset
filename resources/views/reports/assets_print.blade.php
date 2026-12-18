@@ -1,246 +1,149 @@
-@php
-    /** @var array<int, array<int, string>> $rows */
-    /** @var array<int, array{label: string, align: string}> $columnMeta */
-    /** @var array<string, string> $filterSummary */
-    $rp = fn ($value): string => 'Rp'.number_format((float) $value, 0, ',', '.');
-@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Daftar Aset — {{ $tenantName }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --ink: #0a2540;
-            --ink-muted: #425466;
-            --ink-subtle: #6b7b8f;
-            --border: #d9e2ec;
-            --paper: #f6f9fc;
-            --primary: #635bff;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         body {
-            font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-            color: var(--ink);
-            background: var(--paper);
             margin: 0;
-            padding: 24px;
-            font-size: 12px;
+            padding: 32px;
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
         }
-
-        .toolbar {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 16px;
-        }
-
-        .toolbar button {
-            font: inherit;
-            font-weight: 600;
-            color: #fff;
-            background: var(--primary);
-            border: 0;
-            border-radius: 6px;
-            padding: 8px 16px;
-            cursor: pointer;
-        }
-
         .sheet {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 24px 28px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
         }
-
-        h1 {
-            font-size: 20px;
-            margin: 0;
-            letter-spacing: -0.01em;
-        }
-
-        .meta {
-            color: var(--ink-muted);
-            margin-top: 4px;
-        }
-
-        .summary {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 32px;
-            margin: 16px 0;
-            padding: 12px 16px;
-            background: var(--paper);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-        }
-
-        .summary .item span {
-            display: block;
-            color: var(--ink-subtle);
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .summary .item strong {
-            font-size: 14px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .filters {
-            margin-bottom: 16px;
-            line-height: 1.7;
-        }
-
-        .filters .chip {
-            display: inline-block;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: var(--paper);
-            padding: 2px 8px;
-            margin: 0 6px 4px 0;
+        .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+        .title { font-size: 20px; font-weight: 700; margin: 0; }
+        .subtitle { font-size: 13px; color: #475569; margin: 4px 0 0; }
+        .stamp { text-align: right; font-size: 12px; color: #475569; }
+        .stamp strong { display: block; font-size: 13px; color: #0f172a; }
+        .filters { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip {
             font-size: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 3px 10px;
+            background: #f8fafc;
+            color: #334155;
         }
-
-        .filters .chip b {
-            color: var(--ink-muted);
-            font-weight: 600;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
+        .chip b { color: #0f172a; font-weight: 600; }
+        .summary { display: flex; gap: 24px; margin: 20px 0 0; font-size: 12px; color: #475569; }
+        .summary b { display: block; font-size: 14px; color: #0f172a; font-family: 'Noto Sans Mono', monospace; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 12px; }
         thead th {
-            background: var(--paper);
-            border: 1px solid var(--border);
-            border-bottom: 2px solid var(--ink);
-            padding: 8px 10px;
+            background: #2d82b7;
+            color: #ffffff;
             text-align: left;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--ink-muted);
+            font-weight: 600;
+            padding: 8px 10px;
+            border: 1px solid #2d82b7;
             white-space: nowrap;
         }
-
-        tbody td {
-            border: 1px solid var(--border);
-            padding: 6px 10px;
-            vertical-align: top;
+        tbody td { padding: 7px 10px; border: 1px solid #e2e8f0; vertical-align: top; }
+        tbody tr:nth-child(even) td { background: #f8fafc; }
+        td.right { text-align: right; font-family: 'Noto Sans Mono', monospace; white-space: nowrap; }
+        th.right { text-align: right; }
+        td.center, th.center { text-align: center; }
+        .row-no { color: #94a3b8; font-family: 'Noto Sans Mono', monospace; }
+        .actions { margin-top: 24px; display: flex; gap: 12px; }
+        button, a.btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid #2d82b7;
+            background: #2d82b7;
+            color: #ffffff;
+            cursor: pointer;
+            text-decoration: none;
         }
-
-        tbody tr:nth-child(even) td {
-            background: #fafbfd;
-        }
-
-        .text-right { text-align: right; }
-        .text-center { text-align: center; }
-
-        .empty {
-            text-align: center;
-            color: var(--ink-subtle);
-            padding: 24px;
-        }
-
+        a.btn { background: #ffffff; color: #475569; border-color: #cbd5e1; }
+        .footer { margin-top: 16px; font-size: 11px; color: #94a3b8; }
         @media print {
-            body {
-                background: #fff;
-                padding: 0;
-                font-size: 10px;
-            }
-
-            .toolbar {
-                display: none;
-            }
-
-            .sheet {
-                border: 0;
-                border-radius: 0;
-                padding: 0;
-                max-width: none;
-            }
-
-            thead {
-                display: table-header-group;
-            }
-
-            tr {
-                break-inside: avoid;
-            }
+            body { background: #ffffff; padding: 0; }
+            .sheet { border: 0; border-radius: 0; padding: 0; max-width: none; }
+            .actions { display: none; }
+            thead th { background: #2d82b7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            tbody tr:nth-child(even) td { background: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
 <body>
-    <div class="toolbar">
-        <button type="button" onclick="window.print()">Cetak</button>
-    </div>
-
     <div class="sheet">
-        <h1>Laporan Daftar Aset</h1>
-        <div class="meta">
-            {{ $tenantName }} &middot; Dicetak {{ $printedAt->format('d/m/Y H:i') }}
-        </div>
-
-        <div class="summary">
-            <div class="item">
-                <span>Total Aset</span>
-                <strong>{{ number_format($total, 0, ',', '.') }}</strong>
+        <div class="head">
+            <div>
+                <h1 class="title">Laporan Daftar Aset</h1>
+                <p class="subtitle">{{ $tenantName }}</p>
             </div>
-            <div class="item">
-                <span>Total Harga Pembelian</span>
-                <strong>{{ $rp($totalPurchasePrice) }}</strong>
-            </div>
-            <div class="item">
-                <span>Total Nilai Perolehan</span>
-                <strong>{{ $rp($totalAcquisitionCost) }}</strong>
+            <div class="stamp">
+                <strong>{{ $printedAt->translatedFormat('d F Y, H:i') }}</strong>
+                {{ $total }} aset
             </div>
         </div>
 
-        @if (! empty($filterSummary))
+        @if ($filterSummary !== [])
             <div class="filters">
                 @foreach ($filterSummary as $label => $value)
-                    <span class="chip"><b>{{ $label }}:</b> {{ $value }}</span>
+                    <span class="chip">{{ $label }}: <b>{{ $value }}</b></span>
                 @endforeach
             </div>
         @endif
 
+        <div class="summary">
+            <div>
+                Total nilai pembelian
+                <b>Rp {{ number_format((float) $totalPurchasePrice, 0, ',', '.') }}</b>
+            </div>
+            <div>
+                Total nilai perolehan
+                <b>Rp {{ number_format((float) $totalAcquisitionCost, 0, ',', '.') }}</b>
+            </div>
+        </div>
+
         <table>
             <thead>
                 <tr>
+                    <th class="center">No</th>
                     @foreach ($columnMeta as $meta)
-                        <th class="text-{{ $meta['align'] }}">{{ $meta['label'] }}</th>
+                        <th class="{{ $meta['align'] === 'right' ? 'right' : ($meta['align'] === 'center' ? 'center' : '') }}">{{ $meta['label'] }}</th>
                     @endforeach
                 </tr>
             </thead>
             <tbody>
-                @forelse ($rows as $row)
+                @forelse ($rows as $index => $row)
                     <tr>
-                        @foreach ($row as $index => $value)
-                            <td class="text-{{ $columnMeta[$index]['align'] }}">{{ $value }}</td>
+                        <td class="center row-no">{{ $index + 1 }}</td>
+                        @foreach ($row as $cellKey => $cell)
+                            <td class="{{ $columnMeta[$cellKey]['align'] === 'right' ? 'right' : ($columnMeta[$cellKey]['align'] === 'center' ? 'center' : '') }}">{{ $cell }}</td>
                         @endforeach
                     </tr>
                 @empty
                     <tr>
-                        <td class="empty" colspan="{{ count($columnMeta) }}">Tidak ada data</td>
+                        <td colspan="{{ count($columnMeta) + 1 }}" style="text-align:center; padding:32px; color:#64748b;">
+                            Tidak ada aset yang cocok dengan filter.
+                        </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
 
-    <script>
-        window.addEventListener('load', function () {
-            window.print();
-        });
-    </script>
+        <div class="actions">
+            <button type="button" onclick="window.print()">Cetak</button>
+            <a class="btn" href="javascript:window.close()">Tutup</a>
+        </div>
+
+        <p class="footer">Dicetak dari OptiAsset pada {{ $printedAt->translatedFormat('d F Y, H:i') }}.</p>
+    </div>
 </body>
 </html>

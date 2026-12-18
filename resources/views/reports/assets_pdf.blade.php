@@ -1,97 +1,53 @@
-@php
-    /** @var array<int, array<int, string>> $rows */
-    /** @var array<int, array{label: string, align: string}> $columnMeta */
-    /** @var array<string, string> $filterSummary */
-@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Laporan Daftar Aset</title>
+    <meta charset="utf-8">
+    <title>Laporan Daftar Aset — {{ $tenantName }}</title>
     <style>
-        @page {
-            size: A4 {{ $orientation }};
-            margin: 12mm;
-        }
-
-        body {
-            font-family: DejaVu Sans, system-ui, -apple-system, sans-serif;
-            font-size: 7pt;
-            color: #111;
-            margin: 0;
-        }
-
-        h1 {
-            font-size: 13pt;
-            margin: 0 0 2mm;
-        }
-
-        .meta {
-            font-size: 7pt;
-            color: #555;
-            margin-bottom: 2mm;
-        }
-
-        .filters {
-            font-size: 6.5pt;
-            color: #333;
-            margin-bottom: 3mm;
-            line-height: 1.5;
-        }
-
-        .filters span {
-            display: inline-block;
-            margin-right: 4mm;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
+        @page { margin: 28px 24px; }
+        body { font-family: sans-serif; font-size: 8px; color: #0f172a; margin: 0; }
+        h1 { font-size: 14px; margin: 0; }
+        .subtitle { font-size: 9px; color: #475569; margin: 2px 0 0; }
+        .stamp { font-size: 8px; color: #475569; text-align: right; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         thead th {
-            background-color: #f3f4f6;
-            border: 0.4pt solid #d1d5db;
-            padding: 2mm 1.5mm;
+            background: #2d82b7;
+            color: #ffffff;
             text-align: left;
-            font-size: 6.5pt;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-            color: #4b5563;
+            font-size: 8px;
+            padding: 5px 6px;
+            border: 0.5pt solid #2d82b7;
         }
-
-        tbody td {
-            border: 0.4pt solid #e5e7eb;
-            padding: 1.6mm 1.5mm;
-            vertical-align: top;
-            font-size: 6.8pt;
-        }
-
-        tbody tr:nth-child(even) td {
-            background-color: #fafafa;
-        }
-
-        .text-right { text-align: right; }
-        .text-center { text-align: center; }
-
-        .empty {
-            text-align: center;
-            color: #6b7280;
-            padding: 6mm;
-        }
+        tbody td { padding: 4px 6px; border: 0.5pt solid #cbd5e1; vertical-align: top; }
+        tbody tr:nth-child(even) td { background: #f8fafc; }
+        td.right, th.right { text-align: right; }
+        td.center, th.center { text-align: center; }
+        td.money { font-family: monospace; white-space: nowrap; }
+        .chips { margin-top: 8px; }
+        .chip { font-size: 7px; border: 0.5pt solid #cbd5e1; padding: 1px 5px; margin-right: 3px; }
+        .totals { margin-top: 6px; font-size: 8px; color: #475569; }
+        tr { page-break-inside: avoid; }
+        .footer { margin-top: 8px; font-size: 7px; color: #64748b; }
     </style>
 </head>
 <body>
-    <h1>Laporan Daftar Aset</h1>
+    <table style="margin-top:0; border:0;">
+        <tr>
+            <td style="border:0; padding:0;">
+                <h1>Laporan Daftar Aset</h1>
+                <p class="subtitle">{{ $tenantName }}</p>
+            </td>
+            <td style="border:0; padding:0;" class="stamp">
+                {{ $printedAt->translatedFormat('d F Y, H:i') }}<br>
+                {{ $total }} aset
+            </td>
+        </tr>
+    </table>
 
-    <div class="meta">
-        Dicetak {{ $printedAt->format('d/m/Y H:i') }} &middot; Total {{ number_format($total, 0, ',', '.') }} aset
-    </div>
-
-    @if (! empty($filterSummary))
-        <div class="filters">
+    @if ($filterSummary !== [])
+        <div class="chips">
             @foreach ($filterSummary as $label => $value)
-                <span><strong>{{ $label }}:</strong> {{ $value }}</span>
+                <span class="chip">{{ $label }}: {{ $value }}</span>
             @endforeach
         </div>
     @endif
@@ -100,23 +56,27 @@
         <thead>
             <tr>
                 @foreach ($columnMeta as $meta)
-                    <th class="text-{{ $meta['align'] }}">{{ $meta['label'] }}</th>
+                    <th class="{{ $meta['align'] === 'right' ? 'right' : ($meta['align'] === 'center' ? 'center' : '') }}">{{ $meta['label'] }}</th>
                 @endforeach
             </tr>
         </thead>
         <tbody>
             @forelse ($rows as $row)
                 <tr>
-                    @foreach ($row as $index => $value)
-                        <td class="text-{{ $columnMeta[$index]['align'] }}">{{ $value }}</td>
+                    @foreach ($row as $cellKey => $cell)
+                        <td class="{{ $columnMeta[$cellKey]['align'] === 'right' ? 'money right' : ($columnMeta[$cellKey]['align'] === 'center' ? 'center' : '') }}">{{ $cell }}</td>
                     @endforeach
                 </tr>
             @empty
                 <tr>
-                    <td class="empty" colspan="{{ count($columnMeta) }}">Tidak ada data</td>
+                    <td colspan="{{ count($columnMeta) }}" class="center" style="padding:16px; color:#64748b;">
+                        Tidak ada aset yang cocok dengan filter.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <p class="footer">OptiAsset — Laporan Daftar Aset, {{ $total }} baris.</p>
 </body>
 </html>

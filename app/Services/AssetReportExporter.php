@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\AssetStatus;
 use App\Models\Asset;
+use App\Models\Tenant;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
@@ -200,6 +201,7 @@ class AssetReportExporter
             'filterSummary' => $filterSummary,
             'total' => $assets->count(),
             'printedAt' => now(),
+            'tenantName' => Tenant::current()?->name ?? config('app.name'),
             'orientation' => $orientation,
         ])->setPaper('a4', $orientation);
 

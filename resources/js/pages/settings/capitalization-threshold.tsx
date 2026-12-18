@@ -105,10 +105,10 @@ export default function CapitalizationThreshold({
                     description="Menentukan batas nilai perolehan antara Aktiva Tetap dan Peralatan. Aset dengan nilai perolehan ≥ ambang batas otomatis menjadi Aktiva Tetap."
                 />
 
-                <Card className="soft-card">
+                <Card className="rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc">
                     <CardHeader>
                         <CardTitle>Ambang Batas Aktif</CardTitle>
-                        <CardDescription className="text-text-tertiary">
+                        <CardDescription className="text-fc-ink-muted">
                             {activeThreshold
                                 ? `Saat ini ${formatAmount(activeThreshold.amount)} (${activeThreshold.currency})`
                                 : 'Belum ada ambang batas aktif — semua aset baru dikategorikan sebagai Peralatan.'}
@@ -124,7 +124,10 @@ export default function CapitalizationThreshold({
                                 <>
                                     <div className="grid gap-4 sm:grid-cols-[1fr_140px]">
                                         <div className="grid gap-2">
-                                            <Label htmlFor="amount" className="text-text-secondary">
+                                            <Label
+                                                htmlFor="amount"
+                                                className="text-fc-ink"
+                                            >
                                                 Nilai Ambang Batas
                                             </Label>
                                             <Input
@@ -147,7 +150,10 @@ export default function CapitalizationThreshold({
                                             )}
                                         </div>
                                         <div className="grid gap-2">
-                                            <Label htmlFor="currency" className="text-text-secondary">
+                                            <Label
+                                                htmlFor="currency"
+                                                className="text-fc-ink"
+                                            >
                                                 Mata Uang
                                             </Label>
                                             <input
@@ -197,10 +203,10 @@ export default function CapitalizationThreshold({
                     </CardContent>
                 </Card>
 
-                <Card className="soft-card">
+                <Card className="rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc">
                     <CardHeader>
                         <CardTitle>Riwayat Ambang Batas</CardTitle>
-                        <CardDescription className="text-text-tertiary">
+                        <CardDescription className="text-fc-ink-muted">
                             Perubahan tidak berlaku surut — gunakan tombol
                             hitung ulang untuk menerapkan ke aset yang sudah
                             ada.
@@ -208,23 +214,19 @@ export default function CapitalizationThreshold({
                     </CardHeader>
                     <CardContent>
                         {thresholds.length === 0 ? (
-                            <p className="text-sm text-text-tertiary">
+                            <p className="text-sm text-fc-ink-muted">
                                 Belum ada riwayat ambang batas.
                             </p>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-border-subtle text-left text-xs font-medium text-text-tertiary">
-                                            <th className="py-2 pr-4">
-                                                Nilai
-                                            </th>
+                                        <tr className="border-b border-fc-border text-left text-xs font-medium text-fc-ink-muted">
+                                            <th className="py-2 pr-4">Nilai</th>
                                             <th className="py-2 pr-4">
                                                 Ditetapkan
                                             </th>
-                                            <th className="py-2 pr-4">
-                                                Oleh
-                                            </th>
+                                            <th className="py-2 pr-4">Oleh</th>
                                             <th className="py-2 pr-4">
                                                 Status
                                             </th>
@@ -235,19 +237,19 @@ export default function CapitalizationThreshold({
                                         {thresholds.map((threshold) => (
                                             <tr
                                                 key={threshold.id}
-                                                className="border-b border-border-subtle/70 last:border-b-0"
+                                                className="border-b border-fc-border/70 last:border-b-0"
                                             >
-                                                <td className="py-2.5 pr-4 font-medium text-text-primary">
+                                                <td className="py-2.5 pr-4 font-medium text-fc-ink">
                                                     {formatAmount(
                                                         threshold.amount,
                                                     )}
                                                 </td>
-                                                <td className="py-2.5 pr-4 text-text-tertiary">
+                                                <td className="py-2.5 pr-4 text-fc-ink-muted">
                                                     {formatDate(
                                                         threshold.activated_at,
                                                     )}
                                                 </td>
-                                                <td className="py-2.5 pr-4 text-text-tertiary">
+                                                <td className="py-2.5 pr-4 text-fc-ink-muted">
                                                     {threshold.creator?.name ??
                                                         '—'}
                                                 </td>
@@ -259,7 +261,7 @@ export default function CapitalizationThreshold({
                                                     ) : (
                                                         <Badge
                                                             variant="soft-pill"
-                                                            className="border border-border-subtle bg-surface-card text-text-tertiary shadow-flat"
+                                                            className="border border-fc-border bg-fc-panel text-fc-ink-muted shadow-fc"
                                                         >
                                                             Nonaktif
                                                         </Badge>
@@ -299,10 +301,10 @@ export default function CapitalizationThreshold({
                     </CardContent>
                 </Card>
 
-                <Card className="soft-card">
+                <Card className="rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc">
                     <CardHeader>
                         <CardTitle>Hitung Ulang Tipe Aset</CardTitle>
-                        <CardDescription className="text-text-tertiary">
+                        <CardDescription className="text-fc-ink-muted">
                             Terapkan ambang batas aktif ke seluruh aset yang
                             tidak di-override manual.
                         </CardDescription>

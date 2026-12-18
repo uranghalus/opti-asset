@@ -22,7 +22,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import { index as indexRoute, show, sync } from '@/routes/tenant/departments';
@@ -60,25 +59,25 @@ type PageProps = {
 
 const ACCENTS = [
     {
-        tile: 'from-amber-500 to-orange-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(245,158,11,0.22),transparent_60%)]',
-        icon: 'text-amber-600 dark:text-amber-400',
-        bar: 'from-amber-400 to-orange-500',
-        badge: 'from-amber-500/10 to-orange-600/10 text-amber-700 ring-amber-500/10 dark:text-amber-300',
+        tile: 'bg-fc-amber',
+        glow: '',
+        icon: 'text-fc-amber',
+        bar: 'bg-fc-amber',
+        badge: 'border-fc-amber/15 bg-fc-amber-tint text-fc-amber',
     },
     {
-        tile: 'from-emerald-500 to-teal-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(16,185,129,0.22),transparent_60%)]',
-        icon: 'text-emerald-600 dark:text-emerald-400',
-        bar: 'from-emerald-400 to-teal-500',
-        badge: 'from-emerald-500/10 to-teal-600/10 text-emerald-700 ring-emerald-500/10 dark:text-emerald-300',
+        tile: 'bg-fc-teal',
+        glow: '',
+        icon: 'text-fc-teal-ink',
+        bar: 'bg-fc-teal',
+        badge: 'border-fc-teal/15 bg-fc-teal-tint text-fc-teal-ink',
     },
     {
-        tile: 'from-sky-500 to-blue-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(56,189,248,0.22),transparent_60%)]',
-        icon: 'text-sky-600 dark:text-sky-400',
-        bar: 'from-sky-400 to-blue-500',
-        badge: 'from-sky-500/10 to-blue-600/10 text-sky-700 ring-sky-500/10 dark:text-sky-300',
+        tile: 'bg-fc-sky',
+        glow: '',
+        icon: 'text-fc-sky-ink',
+        bar: 'bg-fc-sky',
+        badge: 'border-fc-sky/15 bg-fc-sky-tint text-fc-sky-ink',
     },
 ];
 
@@ -193,33 +192,32 @@ export default function DepartmentsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="amber" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-emerald-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Network className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Department
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Struktur departemen organisasi Anda,
                                     disinkronkan dari Portal Optigate.
                                 </p>
@@ -230,7 +228,7 @@ export default function DepartmentsIndex() {
                             size="sm"
                             onClick={() => setSyncOpen(true)}
                             disabled={syncing}
-                            className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                            className="group hover: h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover dark:text-fc-canvas"
                         >
                             <RefreshCw
                                 className={cn(
@@ -242,9 +240,9 @@ export default function DepartmentsIndex() {
                         </Button>
                     </div>
 
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100">
+                    <div className="mt-7 flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc">
                         <div className="group relative min-w-0 flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted transition-colors group-focus-within:text-fc-primary" />
                             <Input
                                 ref={searchInputRef}
                                 value={search}
@@ -252,30 +250,30 @@ export default function DepartmentsIndex() {
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari nama atau kode department..."
-                                className="h-11! rounded-xl border-border/70 bg-card/70 pr-16 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-all duration-200 placeholder:text-muted-foreground focus:border-primary/50 focus:shadow-md focus:ring-primary/25"
+                                className="h-11! rounded-xl border-fc-border pr-16 pl-10 text-sm text-fc-ink transition-all duration-200 placeholder:text-fc-ink-muted focus:border-fc-primary focus:focus:ring-fc-primary/25"
                             />
                             {search ? (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:scale-110 hover:bg-card hover:text-foreground active:scale-95"
+                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-fc-ink-muted transition-all duration-200 hover:scale-110 hover:bg-fc-panel hover:text-fc-ink"
                                     onClick={clearSearch}
                                     aria-label="Bersihkan pencarian"
                                 >
                                     <X className="size-4" />
                                 </button>
                             ) : (
-                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-border/70 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors group-focus-within:border-primary/30 group-focus-within:text-primary/70 sm:inline-flex">
+                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-fc-border bg-fc-track/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fc-ink-muted transition-colors group-focus-within:border-primary/30 group-focus-within:text-fc-primary/70 sm:inline-flex">
                                     /
                                 </kbd>
                             )}
                         </div>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
-                        <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                    <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
+                        <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                             Semua Department
                         </h2>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary tabular-nums">
                             <Building2
                                 className="size-3.5"
                                 strokeWidth={1.75}
@@ -285,17 +283,17 @@ export default function DepartmentsIndex() {
                     </div>
 
                     {departments.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {search.trim()
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada department'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {search.trim()
                                         ? `Tidak ditemukan department untuk "${search}". Coba kata kunci lain.`
                                         : 'Sinkronkan data dari Portal Optigate untuk memuat struktur department organisasi Anda.'}
@@ -330,10 +328,16 @@ export default function DepartmentsIndex() {
                                 return (
                                     <Link
                                         key={department.id_department}
-                                        href={show({ tenant: tenantCode, department: department.id_department }).url}
+                                        href={
+                                            show({
+                                                tenant: tenantCode,
+                                                department:
+                                                    department.id_department,
+                                            }).url
+                                        }
                                         className="group block"
                                     >
-                                        <div className="glass-card ease-premium relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]">
+                                        <div className="relative flex h-full flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200">
                                             <div
                                                 aria-hidden
                                                 className={cn(
@@ -352,7 +356,7 @@ export default function DepartmentsIndex() {
                                                 <div className="flex min-w-0 items-center gap-3.5">
                                                     <div
                                                         className={cn(
-                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl text-white',
                                                             accent.tile,
                                                         )}
                                                     >
@@ -362,21 +366,21 @@ export default function DepartmentsIndex() {
                                                         />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <h3 className="truncate text-sm font-semibold text-foreground">
+                                                        <h3 className="truncate text-sm font-semibold text-fc-ink">
                                                             {department.nama_department ??
                                                                 '-'}
                                                         </h3>
-                                                        <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
+                                                        <p className="mt-0.5 truncate font-mono text-xs text-fc-ink-muted">
                                                             {
                                                                 department.kode_department
                                                             }
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <ArrowRight className="size-4 shrink-0 -translate-x-1 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                                                <ArrowRight className="size-4 shrink-0 -translate-x-1 text-fc-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                                             </div>
 
-                                            <div className="relative mt-4 flex flex-1 items-end justify-between gap-3 border-t border-border/60 pt-3.5">
+                                            <div className="relative mt-4 flex flex-1 items-end justify-between gap-3 border-t border-fc-border pt-3.5">
                                                 <p
                                                     className={cn(
                                                         'flex items-center gap-1.5 text-xs font-medium',
@@ -390,7 +394,7 @@ export default function DepartmentsIndex() {
                                                     {department.employees_count}{' '}
                                                     karyawan
                                                 </p>
-                                                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                <p className="flex items-center gap-1.5 text-xs text-fc-ink-muted">
                                                     <CalendarClock
                                                         className="size-3.5"
                                                         strokeWidth={2}
@@ -408,10 +412,10 @@ export default function DepartmentsIndex() {
                     )}
 
                     {departments.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground tabular-nums">
-                                Menampilkan {departments.from}â€“{departments.to}{' '}
-                                dari {departments.total}
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted tabular-nums">
+                                Menampilkan {departments.from}â€“
+                                {departments.to} dari {departments.total}
                             </p>
                             <div className="flex items-center gap-1">
                                 <Button
@@ -503,7 +507,9 @@ export default function DepartmentsIndex() {
     );
 }
 
-DepartmentsIndex.layout = (props: { tenant?: { code: string | number } | null }) => ({
+DepartmentsIndex.layout = (props: {
+    tenant?: { code: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
             title: 'Department',
@@ -511,4 +517,3 @@ DepartmentsIndex.layout = (props: { tenant?: { code: string | number } | null })
         },
     ],
 });
-

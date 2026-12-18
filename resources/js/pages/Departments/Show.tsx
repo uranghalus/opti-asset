@@ -11,7 +11,6 @@ import {
     Users,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import { index as indexRoute } from '@/routes/tenant/departments';
@@ -56,14 +55,14 @@ function EmployeeAvatar({ employee }: { employee: Employee }) {
             <img
                 src={employee.photo_url}
                 alt={employee.nama_employee}
-                className="size-9 shrink-0 rounded-xl object-cover ring-1 ring-primary/10"
+                className="size-9 shrink-0 rounded-xl object-cover"
             />
         );
     }
 
     return (
         <Avatar className="size-9 shrink-0 overflow-hidden rounded-xl">
-            <AvatarFallback className="bg-gradient-to-br from-sky-500/15 to-emerald-500/15 text-xs font-semibold text-sky-600 ring-1 ring-primary/10 dark:text-sky-300">
+            <AvatarFallback className="text-xs font-semibold text-sky-600 dark:text-sky-300">
                 {getInitials(employee.nama_employee)}
             </AvatarFallback>
         </Avatar>
@@ -74,33 +73,31 @@ function LeaderCard({ employee, role }: { employee: Employee; role: string }) {
     const isHod = role === 'Kepala Departemen';
 
     return (
-        <div className="glass-card flex items-center gap-3.5 rounded-2xl p-4">
+        <div className="flex items-center gap-3.5 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-4 p-5 shadow-fc">
             {employee.photo_url ? (
                 <img
                     src={employee.photo_url}
                     alt={employee.nama_employee}
-                    className="size-10 shrink-0 rounded-xl object-cover ring-1 ring-primary/10"
+                    className="size-10 shrink-0 rounded-xl object-cover"
                 />
             ) : (
                 <div
                     className={cn(
-                        'flex size-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md',
-                        isHod
-                            ? 'bg-gradient-to-br from-amber-500 to-orange-600'
-                            : 'bg-gradient-to-br from-emerald-500 to-teal-600',
+                        'flex size-10 shrink-0 items-center justify-center rounded-xl text-white',
+                        isHod ? 'bg-fc-amber' : 'bg-fc-teal',
                     )}
                 >
                     <Crown className="size-4" strokeWidth={2} />
                 </div>
             )}
             <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-foreground">
+                <p className="truncate text-sm font-semibold text-fc-ink">
                     {employee.nama_employee}
                 </p>
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                <p className="mt-0.5 truncate text-xs text-fc-ink-muted">
                     {employee.email ?? '-'}
                 </p>
-                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-fc-primary-tint px-2 py-0.5 text-xs font-medium text-fc-primary">
                     <UserRound className="size-3" strokeWidth={2} />
                     {role}
                 </span>
@@ -119,13 +116,13 @@ export default function DepartmentsShow() {
             label: 'Kode',
             value: department.kode_department,
             icon: Hash,
-            accent: 'text-sky-600 dark:text-sky-400',
+            accent: 'text-fc-sky-ink',
         },
         {
             label: 'Karyawan',
             value: String(department.employees.length),
             icon: Users,
-            accent: 'text-emerald-600 dark:text-emerald-400',
+            accent: 'text-fc-teal-ink',
         },
     ];
 
@@ -139,34 +136,33 @@ export default function DepartmentsShow() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="amber" />
             <div className="mx-auto w-full max-w-5xl">
                 <Link
                     href={indexRoute({ tenant: tenantCode }).url}
-                    className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-fc-ink-muted transition-colors hover:text-fc-ink"
                 >
-                    <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                    <ArrowLeft className="size-4" />
                     Kembali ke Department
                 </Link>
 
-                <div className="glass-panel card-enter relative mt-5 overflow-hidden rounded-2xl p-6 md:p-8">
+                <div className="relative mt-5 overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-6 shadow-fc md:p-8">
                     <div
                         aria-hidden
                         className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_0%,rgba(245,158,11,0.14),transparent_60%)]"
                     />
                     <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg ring-1 ring-white/20">
+                            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-fc-sky text-white">
                                 <Building2
                                     className="size-6"
                                     strokeWidth={1.75}
                                 />
                             </div>
                             <div className="min-w-0">
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     {department.nama_department ?? 'Department'}
                                 </h1>
-                                <p className="mt-1 flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
+                                <p className="mt-1 flex items-center gap-1.5 font-mono text-sm text-fc-ink-muted">
                                     <Network
                                         className="size-3.5 text-sky-500"
                                         strokeWidth={2}
@@ -175,7 +171,7 @@ export default function DepartmentsShow() {
                                 </p>
                             </div>
                         </div>
-                        <p className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+                        <p className="flex shrink-0 items-center gap-1.5 text-xs text-fc-ink-muted">
                             <CalendarClock
                                 className="size-3.5"
                                 strokeWidth={2}
@@ -185,22 +181,22 @@ export default function DepartmentsShow() {
                     </div>
                 </div>
 
-                <div className="card-enter mt-4 grid grid-cols-1 gap-4 delay-100 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {stats.map((stat) => (
                         <div
                             key={stat.label}
-                            className="glass-card flex flex-col gap-3 rounded-2xl p-4"
+                            className="flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-4 p-5 shadow-fc"
                         >
                             <div className="flex items-center gap-2">
                                 <stat.icon
                                     className={cn('size-4', stat.accent)}
                                     strokeWidth={1.75}
                                 />
-                                <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                                <span className="text-xs font-medium tracking-wide text-fc-ink-muted uppercase">
                                     {stat.label}
                                 </span>
                             </div>
-                            <p className="truncate text-base font-semibold text-foreground tabular-nums">
+                            <p className="truncate text-base font-semibold text-fc-ink tabular-nums">
                                 {stat.value}
                             </p>
                         </div>
@@ -209,17 +205,22 @@ export default function DepartmentsShow() {
 
                 {leaders.length > 0 && (
                     <>
-                        <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
-                            <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                        <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
+                            <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                                 Pimpinan
                             </h2>
                         </div>
-                        <div className="card-enter mt-4 grid grid-cols-1 gap-4 delay-150 sm:grid-cols-2">
+                        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             {leaders.map(({ role, employee }) => (
                                 <Link
                                     key={role}
-                                    href={showEmployee({ tenant: tenantCode, employee: employee.id_employee }).url}
-                                    className="transition-transform duration-200 hover:-translate-y-0.5"
+                                    href={
+                                        showEmployee({
+                                            tenant: tenantCode,
+                                            employee: employee.id_employee,
+                                        }).url
+                                    }
+                                    className="transition-transform duration-200"
                                 >
                                     <LeaderCard
                                         employee={employee}
@@ -231,45 +232,50 @@ export default function DepartmentsShow() {
                     </>
                 )}
 
-                <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-200">
-                    <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
+                    <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                         Anggota
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary tabular-nums">
                         <Users className="size-3.5" strokeWidth={1.75} />
                         {department.employees.length}
                     </span>
                 </div>
 
                 {department.employees.length === 0 ? (
-                    <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-16 text-center delay-200">
-                        <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                    <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-16 text-center shadow-fc">
+                        <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                             <Inbox className="size-7" strokeWidth={1.25} />
                         </div>
                         <div>
-                            <p className="text-base font-semibold text-foreground">
+                            <p className="text-base font-semibold text-fc-ink">
                                 Belum ada anggota
                             </p>
-                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                 Belum ada karyawan yang terdaftar di department
                                 ini.
                             </p>
                         </div>
                     </div>
                 ) : (
-                    <div className="glass-panel card-enter mt-4 flex flex-col divide-y divide-border/50 overflow-hidden rounded-2xl delay-200">
+                    <div className="mt-4 flex flex-col divide-y divide-border/50 overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc">
                         {department.employees.map((employee) => (
                             <Link
                                 key={employee.id_employee}
-                                href={showEmployee({ tenant: tenantCode, employee: employee.id_employee }).url}
-                                className="flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-card/60"
+                                href={
+                                    showEmployee({
+                                        tenant: tenantCode,
+                                        employee: employee.id_employee,
+                                    }).url
+                                }
+                                className="flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-fc-panel/60"
                             >
                                 <EmployeeAvatar employee={employee} />
                                 <div className="min-w-0">
-                                    <p className="truncate text-sm font-medium text-foreground">
+                                    <p className="truncate text-sm font-medium text-fc-ink">
                                         {employee.nama_employee}
                                     </p>
-                                    <p className="truncate text-xs text-muted-foreground">
+                                    <p className="truncate text-xs text-fc-ink-muted">
                                         {employee.email ?? '-'}
                                     </p>
                                 </div>
@@ -282,7 +288,9 @@ export default function DepartmentsShow() {
     );
 }
 
-DepartmentsShow.layout = (props: { tenant?: { code: string | number } | null }) => ({
+DepartmentsShow.layout = (props: {
+    tenant?: { code: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
             title: 'Department',
@@ -294,4 +302,3 @@ DepartmentsShow.layout = (props: { tenant?: { code: string | number } | null }) 
         },
     ],
 });
-

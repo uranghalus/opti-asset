@@ -32,7 +32,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -81,11 +80,11 @@ type PageProps = {
 
 const STATUS_STYLES: Record<string, string> = {
     pending:
-        'bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-300',
+        'bg-fc-amber-tint text-fc-amber border-fc-amber/15 dark:text-fc-amber',
     approved:
-        'bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-300',
+        'bg-fc-teal-tint text-fc-teal-ink border-fc-teal/15 dark:text-fc-teal-ink',
     rejected:
-        'bg-rose-500/10 text-rose-700 ring-rose-500/20 dark:text-rose-300',
+        'bg-fc-red-tint text-fc-red-ink border-fc-red/15 dark:text-fc-red-ink',
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -246,36 +245,35 @@ export default function DisposalsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500/15 to-violet-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <ArchiveX
                                     className="size-6"
                                     strokeWidth={1.5}
                                 />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Penghapusan Aset
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Ajukan dan pantau penghapusan aset
                                     organisasi.
                                 </p>
@@ -285,9 +283,9 @@ export default function DisposalsIndex() {
                         <Link href={createRoute().url}>
                             <Button
                                 size="sm"
-                                className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                                className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                             >
-                                <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                                <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                     <Plus
                                         className="size-3.5"
                                         strokeWidth={2.25}
@@ -298,9 +296,9 @@ export default function DisposalsIndex() {
                         </Link>
                     </div>
 
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100 lg:flex-row lg:items-center lg:gap-4">
+                    <div className="mt-7 flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc lg:flex-row lg:items-center lg:gap-4">
                         <div className="group relative min-w-0 flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted transition-colors group-focus-within:text-fc-primary" />
                             <Input
                                 value={search}
                                 onChange={(event) => {
@@ -319,12 +317,12 @@ export default function DisposalsIndex() {
                                     );
                                 }}
                                 placeholder="Cari kode aset atau nama aset..."
-                                className="h-11! rounded-xl border-border/70 bg-card/70 pr-10 pl-10 text-sm shadow-sm backdrop-blur-xl"
+                                className="h-11! rounded-xl border-fc-border pr-10 pl-10 text-sm"
                             />
                             {search ? (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all hover:scale-110 hover:bg-card hover:text-foreground"
+                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-fc-ink-muted transition-all hover:bg-fc-panel hover:text-fc-ink"
                                     onClick={() => {
                                         setSearch('');
                                         reload({ search: '' });
@@ -348,7 +346,7 @@ export default function DisposalsIndex() {
                                     });
                                 }}
                             >
-                                <SelectTrigger className="h-11! w-44 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl">
+                                <SelectTrigger className="h-11! w-44 rounded-xl border-fc-border text-sm">
                                     <SelectValue placeholder="Semua Status" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -382,28 +380,28 @@ export default function DisposalsIndex() {
                         </div>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
-                        <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                    <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
+                        <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                             Daftar Penghapusan
                         </h2>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary tabular-nums">
                             <ArchiveX className="size-3.5" strokeWidth={1.75} />
                             {disposals.total}
                         </span>
                     </div>
 
                     {disposals.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {activeFilterCount > 0 || search
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada penghapusan aset'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {activeFilterCount > 0 || search
                                         ? 'Tidak ditemukan penghapusan aset dengan filter tersebut.'
                                         : 'Ajukan penghapusan aset pertama Anda untuk mulai mencatat disposisi.'}
@@ -421,7 +419,7 @@ export default function DisposalsIndex() {
                             {disposals.data.map((disposal) => (
                                 <div
                                     key={disposal.id}
-                                    className="glass-card ease-premium group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
+                                    className="group hover: relative flex h-full flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex min-w-0 items-center gap-3">
@@ -441,7 +439,7 @@ export default function DisposalsIndex() {
                                                 />
                                             )}
                                             <div className="relative size-11 shrink-0">
-                                                <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500/15 to-violet-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                                                <div className="flex size-11 items-center justify-center rounded-xl text-fc-primary">
                                                     <Package
                                                         className="size-5"
                                                         strokeWidth={1.75}
@@ -454,12 +452,12 @@ export default function DisposalsIndex() {
                                                         showRoute(disposal.id)
                                                             .url
                                                     }
-                                                    className="block truncate text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                                                    className="block truncate text-sm font-semibold text-fc-ink transition-colors hover:text-fc-primary"
                                                 >
                                                     {disposal.asset
                                                         ?.nama_asset ?? 'Aset'}
                                                 </Link>
-                                                <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
+                                                <p className="mt-0.5 truncate font-mono text-xs text-fc-ink-muted">
                                                     {disposal.asset
                                                         ?.kode_asset ?? '-'}
                                                 </p>
@@ -471,7 +469,7 @@ export default function DisposalsIndex() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="size-8 text-emerald-600 hover:bg-emerald-500/10"
+                                                        className="size-8 text-fc-teal-ink hover:bg-fc-teal-tint"
                                                         onClick={() =>
                                                             updateStatus(
                                                                 disposal,
@@ -485,7 +483,7 @@ export default function DisposalsIndex() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="size-8 text-rose-600 hover:bg-rose-500/10"
+                                                        className="size-8 text-fc-red-ink hover:bg-fc-red-tint"
                                                         onClick={() =>
                                                             updateStatus(
                                                                 disposal,
@@ -530,10 +528,10 @@ export default function DisposalsIndex() {
                                         </div>
                                     </div>
 
-                                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 py-2.5">
+                                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-primary/15 bg-fc-primary/5 px-3 py-2.5">
                                         <span
                                             className={cn(
-                                                'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold uppercase ring-1',
+                                                'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold uppercase',
                                                 STATUS_STYLES[
                                                     disposal.status
                                                 ] ??
@@ -543,19 +541,19 @@ export default function DisposalsIndex() {
                                             {STATUS_LABELS[disposal.status] ??
                                                 disposal.status}
                                         </span>
-                                        <span className="truncate text-xs text-muted-foreground">
+                                        <span className="truncate text-xs text-fc-ink-muted">
                                             {formatDate(disposal.disposal_date)}
                                         </span>
                                     </div>
 
                                     <div className="relative mt-3.5 flex flex-1 flex-col gap-2">
-                                        <p className="line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
+                                        <p className="line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-fc-ink-muted">
                                             {disposal.reason ??
                                                 'Tidak ada alasan.'}
                                         </p>
 
-                                        <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-3">
-                                            <span className="truncate text-xs text-muted-foreground">
+                                        <div className="mt-auto flex items-center justify-between border-t border-fc-border pt-3">
+                                            <span className="truncate text-xs text-fc-ink-muted">
                                                 {disposal.disposedBy?.name ??
                                                     '-'}
                                             </span>
@@ -563,7 +561,7 @@ export default function DisposalsIndex() {
                                                 href={
                                                     showRoute(disposal.id).url
                                                 }
-                                                className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/80"
+                                                className="inline-flex items-center gap-1 text-xs font-semibold text-fc-primary transition-colors hover:text-fc-primary/80"
                                             >
                                                 Detail
                                                 <ChevronRight className="size-3" />
@@ -576,7 +574,7 @@ export default function DisposalsIndex() {
                     )}
 
                     {pendingDisposals.length > 0 && (
-                        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-3">
+                        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-primary/20 bg-fc-primary/5 p-3">
                             <button
                                 type="button"
                                 onClick={() =>
@@ -590,7 +588,7 @@ export default function DisposalsIndex() {
                                               ),
                                     )
                                 }
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                                className="inline-flex items-center gap-2 text-sm font-semibold text-fc-primary"
                             >
                                 <CheckSquare className="size-4" />
                                 {allPendingSelected
@@ -612,10 +610,10 @@ export default function DisposalsIndex() {
                     )}
 
                     {disposals.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground tabular-nums">
-                                Menampilkan {disposals.from}â€“{disposals.to} dari{' '}
-                                {disposals.total}
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted tabular-nums">
+                                Menampilkan {disposals.from}â€“{disposals.to}{' '}
+                                dari {disposals.total}
                             </p>
                             <div className="flex items-center gap-1">
                                 <Button
@@ -738,4 +736,3 @@ export default function DisposalsIndex() {
         </div>
     );
 }
-

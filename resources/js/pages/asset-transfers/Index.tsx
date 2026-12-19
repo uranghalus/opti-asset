@@ -423,7 +423,7 @@ export default function AssetTransfersIndex() {
                 <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 p-4 md:p-6">
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-[200] -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-lg border border-fc-border bg-card px-4 py-2 text-[13px] font-semibold text-fc-ink shadow-overlay">
+                            <div className="flex items-center gap-2 rounded-lg border border-fc-border bg-fc-panel px-4 py-2 text-[13px] font-semibold text-fc-ink shadow-overlay">
                                 <Spinner className="size-4" />
                                 Memuat data...
                             </div>
@@ -517,7 +517,7 @@ export default function AssetTransfersIndex() {
                                             </span>
                                         </p>
                                     </div>
-                                    <span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-card sm:flex">
+                                    <span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-fc-panel sm:flex">
                                         <Icon
                                             className={cn(
                                                 'size-5',
@@ -554,9 +554,9 @@ export default function AssetTransfersIndex() {
                                                 handleFlowChange(tab.value)
                                             }
                                             className={cn(
-                                                'flex h-6 flex-1 items-center justify-center rounded-md px-2 text-[11px] font-medium whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/40 lg:px-3 lg:text-[12px]',
+                                                'flex h-6 flex-1 items-center justify-center rounded-md px-2 text-[11px] font-medium whitespace-nowrap transition-colors duration-150 outline-none focus-visible:focus-visible:ring-fc-primary/40 lg:px-3 lg:text-[12px]',
                                                 active
-                                                    ? 'bg-card text-fc-ink shadow-fc'
+                                                    ? 'bg-fc-panel text-fc-ink shadow-fc'
                                                     : 'text-fc-ink-muted hover:text-fc-ink',
                                             )}
                                         >
@@ -593,7 +593,7 @@ export default function AssetTransfersIndex() {
                                         }
                                         placeholder="Cari No. BA, unit, atau PIC..."
                                         aria-label="Cari mutasi"
-                                        className="h-9 w-full rounded-[13px] border border-fc-border bg-card pr-9 pl-9 text-[13px] text-fc-ink transition-colors duration-150 outline-none placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
+                                        className="h-9 w-full rounded-[13px] border border-fc-border bg-fc-panel pr-9 pl-9 text-[13px] text-fc-ink transition-colors duration-150 outline-none placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-fc-primary/30"
                                     />
                                     {search ? (
                                         <button
@@ -619,7 +619,7 @@ export default function AssetTransfersIndex() {
                                         handleStatusChange(event.target.value)
                                     }
                                     aria-label="Filter status mutasi"
-                                    className="h-9 w-full rounded-lg border border-fc-border bg-card px-3 text-[12px] font-medium text-fc-ink transition-colors duration-150 outline-none focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30 lg:w-[162px]"
+                                    className="h-9 w-full rounded-lg border border-fc-border bg-fc-panel px-3 text-[12px] font-medium text-fc-ink transition-colors duration-150 outline-none focus:border-fc-primary focus:ring-fc-primary/30 lg:w-[162px]"
                                 >
                                     {STATUS_OPTIONS.map((option) => (
                                         <option
@@ -634,7 +634,7 @@ export default function AssetTransfersIndex() {
                         </div>
 
                         {transfers.data.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-fc-border bg-card px-4 py-16 text-center">
+                            <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-fc-border bg-fc-panel px-4 py-16 text-center">
                                 <span className="flex size-12 items-center justify-center rounded-xl bg-fc-primary-tint text-fc-primary">
                                     <Inbox
                                         className="size-6"
@@ -693,7 +693,7 @@ export default function AssetTransfersIndex() {
                         ) : (
                             <>
                                 {/* Desktop table (frame FigCraft `7153`). */}
-                                <div className="hidden overflow-hidden rounded-lg border border-fc-border bg-card lg:block">
+                                <div className="hidden overflow-hidden rounded-lg border border-fc-border bg-fc-panel lg:block">
                                     <Table className="table-fixed">
                                         <colgroup>
                                             <col className="w-[15%]" />
@@ -826,7 +826,7 @@ export default function AssetTransfersIndex() {
                                                                         transfer,
                                                                     )
                                                                 }
-                                                                className="inline-flex h-7 items-center gap-1 rounded-md bg-fc-primary-tint px-2.5 text-[12px] font-semibold whitespace-nowrap text-fc-indigo-ink transition-colors duration-150 hover:bg-fc-primary/15 focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                                                                className="inline-flex h-7 items-center gap-1 rounded-md bg-fc-primary-tint px-2.5 text-[12px] font-semibold whitespace-nowrap text-fc-indigo-ink transition-colors duration-150 hover:bg-fc-primary/15 focus-visible:focus-visible:ring-fc-primary/40"
                                                             >
                                                                 Lihat Detail
                                                                 <ArrowRight
@@ -902,7 +902,7 @@ export default function AssetTransfersIndex() {
                                                     </span>
                                                 </div>
 
-                                                <div className="flex flex-col gap-1 rounded-md border border-fc-border-soft bg-card px-2 py-1.5">
+                                                <div className="flex flex-col gap-1 rounded-md border border-fc-border-soft bg-fc-panel px-2 py-1.5">
                                                     <p className="truncate text-[12px] leading-[14px] text-fc-ink">
                                                         {originLabel(transfer)}{' '}
                                                         →{' '}
@@ -922,7 +922,7 @@ export default function AssetTransfersIndex() {
                                                         onClick={() =>
                                                             openDetail(transfer)
                                                         }
-                                                        className="inline-flex h-7 items-center gap-1 rounded-md bg-fc-sky-deep px-3 text-[12px] font-semibold text-white transition-colors duration-150 hover:bg-fc-sky-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                                                        className="inline-flex h-7 items-center gap-1 rounded-md bg-fc-sky-deep px-3 text-[12px] font-semibold text-white transition-colors duration-150 hover:bg-fc-sky-ink focus-visible:focus-visible:ring-fc-primary/40"
                                                     >
                                                         Lihat Detail
                                                     </button>
@@ -1069,7 +1069,7 @@ function PaginationFooter({
     const pages = pageWindow(transfers.current_page, transfers.last_page);
 
     return (
-        <div className="flex flex-col gap-3 rounded-lg border border-fc-border bg-card px-3 py-2.5 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 rounded-lg border border-fc-border bg-fc-panel px-3 py-2.5 md:flex-row md:items-center md:justify-between">
             <span className="text-[12px] leading-[18px] text-fc-ink-muted tabular-nums">
                 {transfers.from && transfers.to
                     ? `Menampilkan ${formatNumber(transfers.from)}–${formatNumber(
@@ -1151,7 +1151,7 @@ function PageButton({
                 'inline-flex h-7 items-center rounded-md border px-2 text-[12px] font-medium transition-colors duration-150',
                 active
                     ? 'border-transparent bg-fc-primary text-white'
-                    : 'border-fc-border bg-card text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
+                    : 'border-fc-border bg-fc-panel text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
                 disabled && 'cursor-not-allowed opacity-40',
             )}
         >

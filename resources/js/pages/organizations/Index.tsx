@@ -3,7 +3,6 @@ import { Building2, RefreshCw, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import { index as tenantsIndex } from '@/routes/tenants';
@@ -108,25 +107,23 @@ export default function OrganizationsIndex() {
 
     return (
         <div className="min-h-screen bg-background">
-            <VibrantBackground className="pointer-events-none" />
-
             <div className="container mx-auto px-4 py-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                        <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                             Organisasi
                         </h1>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            Data organisasi / tenant, disinkronkan dari
-                            Portal Optigate.
+                        <p className="mt-1 text-sm text-fc-ink-muted">
+                            Data organisasi / tenant, disinkronkan dari Portal
+                            Optigate.
                         </p>
                     </div>
                 </div>
 
-                <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100">
+                <div className="mt-7 flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                         <div className="relative flex-1">
-                            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fc-ink-muted" />
                             <Input
                                 id="search"
                                 value={search}
@@ -140,21 +137,21 @@ export default function OrganizationsIndex() {
                                     type="button"
                                     onClick={clearSearch}
                                     aria-label="Hapus pencarian"
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground transition-colors hover:text-text-primary"
+                                    className="hover:text-text-fc-primary absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 text-fc-ink-muted transition-colors"
                                 >
                                     <X className="size-4" />
                                 </button>
                             )}
                         </div>
-                        <div className="text-sm font-medium text-muted-foreground">
+                        <div className="text-sm font-medium text-fc-ink-muted">
                             {tenants.total} organisasi
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-border/60">
+                    <div className="overflow-x-auto rounded-xl border border-fc-border">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="border-b border-border/60 bg-muted/40 text-left text-xs tracking-wide text-muted-foreground uppercase">
+                                <tr className="border-b border-fc-border bg-fc-track/40 text-left text-xs tracking-wide text-fc-ink-muted uppercase">
                                     <th className="px-4 py-3 font-semibold">
                                         ID
                                     </th>
@@ -170,15 +167,15 @@ export default function OrganizationsIndex() {
                                 {tenants.data.map((tenant) => (
                                     <tr
                                         key={tenant.id}
-                                        className="border-b border-border/40 transition-colors last:border-0 hover:bg-muted/30"
+                                        className="border-b border-fc-border transition-colors last:border-0 hover:bg-fc-track/30"
                                     >
-                                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                                        <td className="px-4 py-3 font-mono text-xs text-fc-ink-muted">
                                             {tenant.id}
                                         </td>
-                                        <td className="px-4 py-3 font-medium text-foreground">
+                                        <td className="px-4 py-3 font-medium text-fc-ink">
                                             {tenant.name}
                                         </td>
-                                        <td className="px-4 py-3 text-sm text-muted-foreground">
+                                        <td className="px-4 py-3 text-sm text-fc-ink-muted">
                                             {formatDate(tenant.created_at)}
                                         </td>
                                     </tr>
@@ -190,8 +187,8 @@ export default function OrganizationsIndex() {
                                             className="px-4 py-12 text-center"
                                         >
                                             <div className="flex flex-col items-center gap-2">
-                                                <Building2 className="size-8 text-muted-foreground/50" />
-                                                <p className="text-sm text-muted-foreground">
+                                                <Building2 className="size-8 text-fc-ink-muted/50" />
+                                                <p className="text-sm text-fc-ink-muted">
                                                     Belum ada organisasi.
                                                 </p>
                                             </div>
@@ -208,18 +205,16 @@ export default function OrganizationsIndex() {
                                 variant="outline"
                                 size="sm"
                                 disabled={!tenants.links[0]?.url}
-                                onClick={() =>
-                                    goToPage(tenants.links[0]?.url)
-                                }
+                                onClick={() => goToPage(tenants.links[0]?.url)}
                             >
                                 Sebelumnya
                             </Button>
-                            {tenants.links.slice(1, -1).map((link, i) => (
+                            {tenants.links.slice(1, -1).map((link, i) =>
                                 tenants.active === link.url ? (
                                     <Button
                                         key={i}
                                         onClick={() => goToPage(link.url)}
-                                        className="relative inline-flex items-center justify-center border border-border-subtle bg-primary px-3 py-2 text-sm font-medium text-primary-foreground shadow-sm"
+                                        className="border-fc-border-subtle relative inline-flex items-center justify-center border bg-fc-primary px-3 py-2 text-sm font-medium text-white dark:text-fc-canvas"
                                     >
                                         {link.label}
                                     </Button>
@@ -228,24 +223,26 @@ export default function OrganizationsIndex() {
                                         key={i}
                                         onClick={() => goToPage(link.url)}
                                         className={cn(
-                                            'relative inline-flex items-center border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-text-primary shadow-sm hover:bg-muted',
+                                            'border-fc-border-subtle text-text-fc-primary relative inline-flex items-center border bg-white px-3 py-2 text-sm font-medium hover:bg-fc-track',
                                             tenants.active === link.url &&
-                                                'bg-primary text-primary-foreground',
+                                                'bg-fc-primary text-white dark:text-fc-canvas',
                                         )}
                                     >
                                         {link.label}
                                     </Button>
-                                )
-                            ))}
+                                ),
+                            )}
                             <Button
                                 variant="outline"
                                 size="sm"
-                                disabled={!tenants.links[tenants.links.length - 1]?.url}
+                                disabled={
+                                    !tenants.links[tenants.links.length - 1]
+                                        ?.url
+                                }
                                 onClick={() =>
                                     goToPage(
-                                        tenants.links[
-                                            tenants.links.length - 1
-                                        ]?.url,
+                                        tenants.links[tenants.links.length - 1]
+                                            ?.url,
                                     )
                                 }
                             >

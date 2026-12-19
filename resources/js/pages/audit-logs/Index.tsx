@@ -20,7 +20,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { cn } from '@/lib/utils';
 import { index as indexRoute } from '@/routes/tenant/audit-logs';
 
@@ -62,10 +61,11 @@ const ACTION_LABELS: Record<string, string> = {
 
 const ACTION_STYLES: Record<string, string> = {
     created:
-        'bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-300',
+        'bg-fc-teal-tint text-fc-teal-ink border-fc-teal/15 dark:text-fc-teal-ink',
     updated:
-        'bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-300',
-    deleted: 'bg-rose-500/10 text-rose-700 ring-rose-500/20 dark:text-rose-300',
+        'bg-fc-amber-tint text-fc-amber border-fc-amber/15 dark:text-fc-amber',
+    deleted:
+        'bg-fc-red-tint text-fc-red-ink border-fc-red/15 dark:text-fc-red-ink',
 };
 
 function formatDateTime(value: string): string {
@@ -147,28 +147,27 @@ export default function AuditLogsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 sm:p-6 lg:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
-                <div className="card-enter flex items-center gap-3">
-                    <div className="glass-card flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFB23E]/20 to-[#B892FF]/20 text-primary shadow-md ring-1 ring-primary/10 sm:size-12">
+                <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel from-[#FFB23E]/20 to-[#B892FF]/20 p-5 text-fc-primary shadow-fc sm:size-12">
                         <History
                             className="size-5 sm:size-6"
                             strokeWidth={1.5}
                         />
                     </div>
                     <div className="min-w-0">
-                        <h1 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                        <h1 className="truncate text-xl font-bold tracking-tight text-fc-ink sm:text-2xl">
                             Audit Log
                         </h1>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
+                        <p className="mt-0.5 truncate text-xs text-fc-ink-muted sm:text-sm">
                             Jejak aktivitas perubahan data organisasi.
                         </p>
                     </div>
                 </div>
 
-                <div className="glass-panel card-enter mt-5 flex flex-col gap-2.5 rounded-2xl p-3 delay-100 sm:mt-7 sm:flex-row sm:items-center sm:gap-3">
+                <div className="mt-5 flex flex-col gap-2.5 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc sm:mt-7 sm:flex-row sm:items-center sm:gap-3">
                     <div className="group relative min-w-0 flex-1">
-                        <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted transition-colors group-focus-within:text-fc-primary" />
                         <Input
                             value={search}
                             onChange={(event) => {
@@ -185,12 +184,12 @@ export default function AuditLogsIndex() {
                                 );
                             }}
                             placeholder="Cari pengguna atau objek..."
-                            className="h-12! rounded-xl border-border/70 bg-card/70 pr-10 pl-10 text-base shadow-sm backdrop-blur-xl sm:h-11! sm:text-sm"
+                            className="h-12! rounded-xl border-fc-border pr-10 pl-10 text-base sm:h-11! sm:text-sm"
                         />
                         {search ? (
                             <button
                                 type="button"
-                                className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all hover:bg-card hover:text-foreground"
+                                className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-fc-ink-muted transition-all hover:bg-fc-panel hover:text-fc-ink"
                                 onClick={() => {
                                     setSearch('');
                                     reload({ search: '' });
@@ -210,7 +209,7 @@ export default function AuditLogsIndex() {
                             reload({ action: next });
                         }}
                     >
-                        <SelectTrigger className="h-12! w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:h-11! sm:w-40">
+                        <SelectTrigger className="h-12! w-full rounded-xl border-fc-border text-sm sm:h-11! sm:w-40">
                             <SelectValue placeholder="Semua Aksi" />
                         </SelectTrigger>
                         <SelectContent>
@@ -230,7 +229,7 @@ export default function AuditLogsIndex() {
                                 reload({ type: next });
                             }}
                         >
-                            <SelectTrigger className="h-12! w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:h-11! sm:w-44">
+                            <SelectTrigger className="h-12! w-full rounded-xl border-fc-border text-sm sm:h-11! sm:w-44">
                                 <SelectValue placeholder="Semua Objek" />
                             </SelectTrigger>
                             <SelectContent>
@@ -263,22 +262,22 @@ export default function AuditLogsIndex() {
                     )}
                 </div>
 
-                <p className="card-enter mt-4 text-xs text-muted-foreground tabular-nums delay-150">
+                <p className="mt-4 text-xs text-fc-ink-muted tabular-nums">
                     {logs.total} aktivitas tercatat
                 </p>
 
                 {logs.data.length === 0 ? (
-                    <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                        <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                    <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                        <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                             <Inbox className="size-7" strokeWidth={1.25} />
                         </div>
                         <div>
-                            <p className="text-base font-semibold text-foreground">
+                            <p className="text-base font-semibold text-fc-ink">
                                 {hasActiveFilters
                                     ? 'Tidak ada aktivitas cocok'
                                     : 'Belum ada aktivitas'}
                             </p>
-                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                 {hasActiveFilters
                                     ? 'Coba kata kunci atau filter lain.'
                                     : 'Aktivitas tambah, ubah, dan hapus data akan tercatat otomatis di sini.'}
@@ -288,10 +287,10 @@ export default function AuditLogsIndex() {
                 ) : (
                     <>
                         {/* Tabel desktop */}
-                        <div className="glass-panel card-enter mt-4 hidden overflow-hidden rounded-2xl delay-200 md:block">
+                        <div className="mt-4 hidden overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc md:block">
                             <table className="w-full text-left text-sm">
                                 <thead>
-                                    <tr className="border-b border-border/40 text-xs tracking-wide text-muted-foreground uppercase">
+                                    <tr className="border-b border-fc-border text-xs tracking-wide text-fc-ink-muted uppercase">
                                         <th className="px-4 py-3 font-semibold">
                                             Waktu
                                         </th>
@@ -313,22 +312,22 @@ export default function AuditLogsIndex() {
                                     {logs.data.map((log) => (
                                         <tr
                                             key={log.id}
-                                            className="border-b border-border/30 transition-colors last:border-0 hover:bg-accent/30"
+                                            className="border-b border-fc-border transition-colors last:border-0 hover:bg-fc-track/30"
                                         >
-                                            <td className="px-4 py-3 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                                            <td className="px-4 py-3 text-xs whitespace-nowrap text-fc-ink-muted tabular-nums">
                                                 {formatDateTime(log.created_at)}
                                             </td>
-                                            <td className="px-4 py-3 font-medium text-foreground">
+                                            <td className="px-4 py-3 font-medium text-fc-ink">
                                                 {log.user_name ?? 'Sistem'}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <span
                                                     className={cn(
-                                                        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ring-1',
+                                                        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase',
                                                         ACTION_STYLES[
                                                             log.action
                                                         ] ??
-                                                            'bg-slate-500/10 text-muted-foreground ring-slate-500/20',
+                                                            'bg-slate-500/10 text-fc-ink-muted ring-slate-500/20',
                                                     )}
                                                 >
                                                     {ACTION_LABELS[
@@ -337,10 +336,10 @@ export default function AuditLogsIndex() {
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <p className="font-medium text-foreground">
+                                                <p className="font-medium text-fc-ink">
                                                     {log.subject_label ?? '-'}
                                                 </p>
-                                                <p className="text-[11px] text-muted-foreground">
+                                                <p className="text-[11px] text-fc-ink-muted">
                                                     {log.subject_type}
                                                 </p>
                                             </td>
@@ -358,24 +357,24 @@ export default function AuditLogsIndex() {
                             {logs.data.map((log) => (
                                 <div
                                     key={log.id}
-                                    className="glass-card ease-premium rounded-2xl p-4"
+                                    className="rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-4 p-5 shadow-fc"
                                 >
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="min-w-0">
-                                            <p className="truncate text-sm font-semibold text-foreground">
+                                            <p className="truncate text-sm font-semibold text-fc-ink">
                                                 {log.subject_label ??
                                                     log.subject_type}
                                             </p>
-                                            <p className="text-[11px] text-muted-foreground">
+                                            <p className="text-[11px] text-fc-ink-muted">
                                                 {log.user_name ?? 'Sistem'} Â·{' '}
                                                 {log.subject_type}
                                             </p>
                                         </div>
                                         <span
                                             className={cn(
-                                                'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ring-1',
+                                                'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase',
                                                 ACTION_STYLES[log.action] ??
-                                                    'bg-slate-500/10 text-muted-foreground ring-slate-500/20',
+                                                    'bg-slate-500/10 text-fc-ink-muted ring-slate-500/20',
                                             )}
                                         >
                                             {ACTION_LABELS[log.action] ??
@@ -383,7 +382,7 @@ export default function AuditLogsIndex() {
                                         </span>
                                     </div>
                                     <PropertyList log={log} className="mt-3" />
-                                    <p className="mt-3 border-t border-border/40 pt-2 text-[10px] text-muted-foreground tabular-nums">
+                                    <p className="mt-3 border-t border-fc-border pt-2 text-[10px] text-fc-ink-muted tabular-nums">
                                         {formatDateTime(log.created_at)}
                                     </p>
                                 </div>
@@ -393,8 +392,8 @@ export default function AuditLogsIndex() {
                 )}
 
                 {logs.last_page > 1 && (
-                    <div className="card-enter mt-6 flex items-center justify-between gap-3 pb-2 delay-200">
-                        <p className="text-xs text-muted-foreground tabular-nums">
+                    <div className="mt-6 flex items-center justify-between gap-3 pb-2">
+                        <p className="text-xs text-fc-ink-muted tabular-nums">
                             {logs.from}â€“{logs.to}
                             <span className="hidden sm:inline"> dari </span>
                             <span className="sm:hidden"> / </span>
@@ -411,9 +410,9 @@ export default function AuditLogsIndex() {
                             >
                                 <ChevronLeft className="size-4" />
                             </Button>
-                            <span className="min-w-14 text-center text-sm font-semibold text-foreground tabular-nums">
+                            <span className="min-w-14 text-center text-sm font-semibold text-fc-ink tabular-nums">
                                 {logs.current_page}
-                                <span className="text-muted-foreground">
+                                <span className="text-fc-ink-muted">
                                     {' '}
                                     / {logs.last_page}
                                 </span>
@@ -455,7 +454,7 @@ function PropertyList({
         return (
             <span
                 className={cn(
-                    'inline-flex items-center gap-1 text-xs text-muted-foreground',
+                    'inline-flex items-center gap-1 text-xs text-fc-ink-muted',
                     className,
                 )}
             >
@@ -481,7 +480,7 @@ function PropertyList({
             {entries.slice(0, 3).map(([field, change]) => (
                 <p
                     key={field}
-                    className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground"
+                    className="flex items-center gap-1 font-mono text-[11px] text-fc-ink-muted"
                 >
                     {log.action === 'updated' && (
                         <Pencil className="size-3 shrink-0" strokeWidth={2} />
@@ -491,13 +490,13 @@ function PropertyList({
                         {formatValue(change.old)}
                     </span>
                     <span>â†’</span>
-                    <span className="truncate text-foreground">
+                    <span className="truncate text-fc-ink">
                         {formatValue(change.new)}
                     </span>
                 </p>
             ))}
             {entries.length > 3 && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-[11px] text-fc-ink-muted">
                     +{entries.length - 3} field lainnya
                 </p>
             )}
@@ -513,4 +512,3 @@ AuditLogsIndex.layout = {
         },
     ],
 };
-

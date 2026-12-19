@@ -42,7 +42,6 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import { index as permissionsIndex } from '@/routes/permissions';
@@ -246,7 +245,7 @@ function PermissionsSheet({
             >
                 <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <span className="flex size-8 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary">
                             <ShieldCheck className="size-4" />
                         </span>
                         Atur Izin — {role.name}
@@ -258,18 +257,18 @@ function PermissionsSheet({
                 </SheetHeader>
 
                 <div className="flex flex-col gap-3 px-6">
-                    <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5">
-                        <span className="text-sm font-medium text-foreground">
+                    <div className="flex items-center justify-between rounded-xl border border-fc-border bg-fc-track/40 px-3.5 py-2.5">
+                        <span className="text-sm font-medium text-fc-ink">
                             {selectedCount} dari {totalCount} izin dipilih
                         </span>
                         {changed && (
-                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                            <span className="rounded-full bg-fc-primary-tint px-2 py-0.5 text-[11px] font-semibold text-fc-primary">
                                 Belum disimpan
                             </span>
                         )}
                     </div>
                     <div className="relative">
-                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fc-ink-muted" />
                         <Input
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
@@ -282,10 +281,10 @@ function PermissionsSheet({
                 <div className="flex-1 space-y-1.5 overflow-y-auto px-3 py-2">
                     {filteredGroups.length === 0 && (
                         <div className="flex flex-col items-center gap-2 py-10 text-center">
-                            <p className="text-sm font-medium text-foreground">
+                            <p className="text-sm font-medium text-fc-ink">
                                 Tidak ada izin ditemukan
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-fc-ink-muted">
                                 Coba kata kunci lain.
                             </p>
                         </div>
@@ -304,12 +303,12 @@ function PermissionsSheet({
                         return (
                             <div
                                 key={group.group}
-                                className="overflow-hidden rounded-xl border border-border/60"
+                                className="overflow-hidden rounded-xl border border-fc-border"
                             >
                                 <button
                                     type="button"
                                     onClick={() => toggleGroup(group)}
-                                    className="flex w-full items-center gap-3 bg-muted/40 px-3.5 py-2.5 text-left transition-colors hover:bg-muted/70"
+                                    className="flex w-full items-center gap-3 bg-fc-track/40 px-3.5 py-2.5 text-left transition-colors hover:bg-fc-track/70"
                                 >
                                     <Checkbox
                                         checked={
@@ -327,10 +326,10 @@ function PermissionsSheet({
                                         }
                                         aria-label={`Pilih semua di grup ${group.group}`}
                                     />
-                                    <span className="flex-1 text-sm font-semibold text-foreground capitalize">
+                                    <span className="flex-1 text-sm font-semibold text-fc-ink capitalize">
                                         {group.group.replace(/\./g, ' ')}
                                     </span>
-                                    <span className="text-xs text-muted-foreground">
+                                    <span className="text-xs text-fc-ink-muted">
                                         {
                                             names.filter((name) =>
                                                 selected.has(name),
@@ -339,11 +338,11 @@ function PermissionsSheet({
                                         /{names.length}
                                     </span>
                                 </button>
-                                <div className="divide-y divide-border/50 border-t border-border/50">
+                                <div className="divide-y divide-border/50 border-t border-fc-border/50">
                                     {group.permissions.map((permission) => (
                                         <label
                                             key={permission.id}
-                                            className="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-muted/40"
+                                            className="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-fc-track/40"
                                         >
                                             <Checkbox
                                                 checked={selected.has(
@@ -357,7 +356,7 @@ function PermissionsSheet({
                                                 aria-label={permission.name}
                                             />
                                             <div className="min-w-0">
-                                                <p className="truncate font-mono text-[13px] text-foreground">
+                                                <p className="truncate font-mono text-[13px] text-fc-ink">
                                                     {permission.name}
                                                 </p>
                                             </div>
@@ -584,33 +583,32 @@ export default function RolesIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl text-primary shadow-md">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Shield className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Peran &amp; Izin
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Kelola peran dan hak akses administrator.
                                 </p>
                             </div>
@@ -631,9 +629,9 @@ export default function RolesIndex() {
                             <Button
                                 size="sm"
                                 onClick={openCreate}
-                                className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                                className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                             >
-                                <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                                <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                     <Plus
                                         className="size-3.5"
                                         strokeWidth={2.25}
@@ -644,21 +642,21 @@ export default function RolesIndex() {
                         </div>
                     </div>
 
-                    <div className="card-enter mt-7 flex flex-col gap-3 delay-100 sm:flex-row">
+                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                         <div className="relative flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted" />
                             <Input
                                 value={search}
                                 onChange={(event) =>
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari peran..."
-                                className="h-11 rounded-xl border-border/70 bg-card/70 pr-10 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-shadow placeholder:text-muted-foreground focus:border-primary/40 focus:ring-primary/20"
+                                className="h-11 rounded-xl border-fc-border pr-10 pl-10 text-sm text-fc-ink transition-shadow placeholder:text-fc-ink-muted focus:border-fc-primary/40 focus:ring-fc-primary/20"
                             />
                             {search && (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-fc-ink-muted transition-colors hover:text-fc-ink"
                                     onClick={() => {
                                         setSearch('');
                                         reload({ search: '' });
@@ -670,7 +668,7 @@ export default function RolesIndex() {
                             )}
                         </div>
                         <Select value={sort} onValueChange={handleSortChange}>
-                            <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-52">
+                            <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm sm:w-52">
                                 <SelectValue
                                     placeholder={activeSort?.label ?? 'Urutkan'}
                                 />
@@ -688,28 +686,28 @@ export default function RolesIndex() {
                         </Select>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 delay-150">
-                        <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                    <div className="mt-8 flex items-center justify-between gap-2">
+                        <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                             Daftar Peran
                         </h2>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary">
                             <Shield className="size-3.5" strokeWidth={1.75} />
                             {roles.total}
                         </span>
                     </div>
 
                     {roles.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {search
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada peran'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {search
                                         ? `Tidak ditemukan peran untuk "${search}".`
                                         : 'Buat peran pertama untuk mulai mengatur hak akses.'}
@@ -742,8 +740,8 @@ export default function RolesIndex() {
                     ) : (
                         <>
                             {selectedRoles.size > 0 && (
-                                <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-border/50 bg-primary/5 px-3 py-2">
-                                    <span className="text-sm font-medium text-primary">
+                                <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-fc-border/50 bg-fc-primary/5 px-3 py-2">
+                                    <span className="text-sm font-medium text-fc-primary">
                                         {selectedRoles.size} peran dipilih
                                     </span>
                                     <div className="flex items-center gap-2">
@@ -782,10 +780,10 @@ export default function RolesIndex() {
                                         <div
                                             key={role.id}
                                             className={cn(
-                                                'glass-card group ease-premium relative flex flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]',
+                                                'group hover: relative flex flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200',
                                                 role.name ===
                                                     SUPER_ADMIN_ROLE_NAME
-                                                    ? 'bg-teal-500/5 ring-2 ring-teal-500/50'
+                                                    ? 'bg-teal-500/5 ring-teal-500/50'
                                                     : '',
                                             )}
                                         >
@@ -816,7 +814,7 @@ export default function RolesIndex() {
                                                 <div className="flex min-w-0 items-center gap-3.5">
                                                     <div
                                                         className={cn(
-                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+                                                            'group- flex size-12 shrink-0 items-center justify-center rounded-xl text-white duration-300',
                                                             accent.tile,
                                                         )}
                                                     >
@@ -826,13 +824,13 @@ export default function RolesIndex() {
                                                         />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <h3 className="truncate text-sm font-semibold text-foreground capitalize">
+                                                        <h3 className="truncate text-sm font-semibold text-fc-ink capitalize">
                                                             {role.name.replace(
                                                                 /-/g,
                                                                 ' ',
                                                             )}
                                                         </h3>
-                                                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                                                        <p className="mt-0.5 truncate text-xs text-fc-ink-muted">
                                                             {ROLE_HINTS[
                                                                 role.name
                                                             ] ?? 'Peran kustom'}
@@ -843,7 +841,7 @@ export default function RolesIndex() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                                        className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-fc-primary-tint hover:text-fc-primary"
                                                         onClick={() =>
                                                             openEdit(role)
                                                         }
@@ -854,7 +852,7 @@ export default function RolesIndex() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                                        className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-destructive/10 hover:text-destructive"
                                                         onClick={() =>
                                                             setDeleting(role)
                                                         }
@@ -870,17 +868,17 @@ export default function RolesIndex() {
                                             </div>
 
                                             <div className="relative mt-4 flex items-center gap-2">
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-track/60 px-2.5 py-1 text-[11px] font-medium text-fc-ink-muted">
                                                     <Users className="size-3.5" />
                                                     {role.users_count} pengguna
                                                 </span>
                                                 {role.name === 'super-admin' ? (
-                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5EEAD4]/15 px-2.5 py-1 text-[11px] font-semibold text-teal-600 dark:text-teal-300">
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5EEAD4]/15 px-2.5 py-1 text-[11px] font-semibold text-fc-teal-ink dark:text-teal-300">
                                                         <ShieldCheck className="size-3.5" />
                                                         Bypass semua gate
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-2.5 py-1 text-[11px] font-medium text-fc-primary">
                                                         <ShieldCheck className="size-3.5" />
                                                         {
                                                             role.permissions
@@ -891,8 +889,8 @@ export default function RolesIndex() {
                                                 )}
                                             </div>
 
-                                            <div className="relative mt-4 flex items-center justify-between border-t border-border/60 pt-3">
-                                                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                            <div className="relative mt-4 flex items-center justify-between border-t border-fc-border pt-3">
+                                                <p className="flex items-center gap-1.5 text-xs text-fc-ink-muted">
                                                     <CalendarClock
                                                         className="size-3.5"
                                                         strokeWidth={2}
@@ -925,8 +923,8 @@ export default function RolesIndex() {
                     )}
 
                     {roles.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground">
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted">
                                 Menampilkan {roles.from}–{roles.to} dari{' '}
                                 {roles.total}
                             </p>

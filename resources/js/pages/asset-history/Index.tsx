@@ -95,22 +95,22 @@ export default function AssetHistoryIndex() {
                 className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_50%_at_10%_-10%,rgba(0,128,255,0.14),transparent_60%),radial-gradient(50%_45%_at_100%_100%,rgba(139,92,246,0.1),transparent_60%)] dark:bg-[radial-gradient(60%_50%_at_10%_-10%,rgba(90,169,236,0.16),transparent_60%),radial-gradient(50%_45%_at_100%_100%,rgba(139,92,246,0.12),transparent_60%)]"
             />
             <div className="mx-auto w-full max-w-6xl">
-                <div className="card-enter flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 shrink-0 rounded-xl border-border/70 bg-card/70 shadow-sm backdrop-blur-xl"
+                            className="h-10 w-10 shrink-0 rounded-xl border-fc-border"
                             onClick={goBack}
                             aria-label="Kembali ke detail aset"
                         >
                             <ChevronLeft className="size-4" />
                         </Button>
                         <div>
-                            <h1 className="text-xl font-bold tracking-tight text-foreground">
+                            <h1 className="text-xl font-bold tracking-tight text-fc-ink">
                                 Riwayat Aset
                             </h1>
-                            <p className="mt-1 text-sm text-muted-foreground">
+                            <p className="mt-1 text-sm text-fc-ink-muted">
                                 {asset.item?.name ?? 'Aset'}{' '}
                                 {asset.kode_asset
                                     ? `(${asset.kode_asset})`
@@ -120,7 +120,7 @@ export default function AssetHistoryIndex() {
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2 text-sm text-fc-ink-muted">
                             {asset.location && (
                                 <>
                                     <MapPin className="size-4" />
@@ -139,30 +139,30 @@ export default function AssetHistoryIndex() {
                     </div>
                 </div>
 
-                <div className="card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100 sm:flex-row sm:items-center sm:gap-4">
+                <div className="mt-7 flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-center sm:gap-4">
                     <div className="flex items-center gap-2">
-                        <History className="size-5 text-primary" />
-                        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                        <History className="size-5 text-fc-primary" />
+                        <h2 className="text-lg font-semibold tracking-tight text-fc-ink">
                             Riwayat Perubahan
                         </h2>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                        <span className="text-xs text-fc-ink-muted tabular-nums">
                             Total: {histories.total} catatan
                         </span>
                     </div>
                 </div>
 
                 {histories.data.length === 0 ? (
-                    <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                        <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                    <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                        <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                             <History className="size-7" strokeWidth={1.25} />
                         </div>
                         <div>
-                            <p className="text-base font-semibold text-foreground">
+                            <p className="text-base font-semibold text-fc-ink">
                                 Belum ada riwayat
                             </p>
-                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                 Riwayat perubahan akan muncul di sini setelah
                                 aset mengalami perubahan.
                             </p>
@@ -170,10 +170,10 @@ export default function AssetHistoryIndex() {
                     </div>
                 ) : (
                     <>
-                        <div className="card-enter mt-4 overflow-hidden rounded-2xl delay-200">
+                        <div className="mt-4 overflow-hidden rounded-2xl">
                             <Table className="w-full">
                                 <TableHeader>
-                                    <tr className="border-b border-border/40 text-xs tracking-wide text-muted-foreground uppercase">
+                                    <tr className="border-b border-fc-border text-xs tracking-wide text-fc-ink-muted uppercase">
                                         <th className="px-4 py-3 font-semibold">
                                             Waktu
                                         </th>
@@ -195,9 +195,9 @@ export default function AssetHistoryIndex() {
                                     {histories.data.map((history) => (
                                         <TableRow
                                             key={history.id}
-                                            className="border-b border-border/30 transition-colors last:border-0 hover:bg-accent/30"
+                                            className="border-b border-fc-border transition-colors last:border-0 hover:bg-fc-track/30"
                                         >
-                                            <TableCell className="px-4 py-3 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                                            <TableCell className="px-4 py-3 text-xs whitespace-nowrap text-fc-ink-muted tabular-nums">
                                                 {new Date(
                                                     history.created_at,
                                                 ).toLocaleString('id-ID', {
@@ -208,16 +208,16 @@ export default function AssetHistoryIndex() {
                                                     minute: '2-digit',
                                                 })}
                                             </TableCell>
-                                            <TableCell className="px-4 py-3 font-medium text-foreground">
+                                            <TableCell className="px-4 py-3 font-medium text-fc-ink">
                                                 {getFieldLabel(history.field)}
                                             </TableCell>
-                                            <TableCell className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                                            <TableCell className="px-4 py-3 font-mono text-xs text-fc-ink-muted">
                                                 {formatValue(history.old_value)}
                                             </TableCell>
-                                            <TableCell className="px-4 py-3 font-mono text-xs text-foreground">
+                                            <TableCell className="px-4 py-3 font-mono text-xs text-fc-ink">
                                                 {formatValue(history.new_value)}
                                             </TableCell>
-                                            <TableCell className="px-4 py-3 text-xs text-muted-foreground">
+                                            <TableCell className="px-4 py-3 text-xs text-fc-ink-muted">
                                                 {history.changed_by_name ??
                                                     'Sistem'}
                                             </TableCell>
@@ -228,8 +228,8 @@ export default function AssetHistoryIndex() {
                         </div>
 
                         {histories.last_page > 1 && (
-                            <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                                <p className="text-xs text-muted-foreground tabular-nums">
+                            <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                                <p className="text-xs text-fc-ink-muted tabular-nums">
                                     Menampilkan {histories.from}–{histories.to}{' '}
                                     dari {histories.total}
                                 </p>

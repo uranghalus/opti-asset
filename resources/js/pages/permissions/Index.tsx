@@ -42,7 +42,6 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -96,21 +95,21 @@ type PageProps = {
 // NOON action semantics — tertiary (teal) = read, primary (amber) = mutate,
 // destructive rose = delete. Never blue (NOON rule).
 const ACTION_STYLES: Record<string, string> = {
-    view: 'bg-[#5EEAD4]/10 text-teal-600 dark:text-teal-300',
-    read: 'bg-[#5EEAD4]/10 text-teal-600 dark:text-teal-300',
-    create: 'bg-[#FFB23E]/15 text-amber-600 dark:text-amber-300',
-    add: 'bg-[#FFB23E]/15 text-amber-600 dark:text-amber-300',
-    edit: 'bg-[#B892FF]/15 text-violet-600 dark:text-violet-300',
-    update: 'bg-[#B892FF]/15 text-violet-600 dark:text-violet-300',
-    delete: 'bg-rose-500/10 text-rose-600 dark:text-rose-300',
-    adjust: 'bg-[#5EEAD4]/15 text-teal-600 dark:text-teal-300',
-    export: 'bg-[#B892FF]/10 text-violet-600 dark:text-violet-300',
-    import: 'bg-[#FFB23E]/10 text-amber-600 dark:text-amber-300',
-    grant: 'bg-rose-500/10 text-rose-600 dark:text-rose-300',
-    revoke: 'bg-rose-500/10 text-rose-600 dark:text-rose-300',
+    view: 'bg-[#5EEAD4]/10 text-fc-teal-ink dark:text-teal-300',
+    read: 'bg-[#5EEAD4]/10 text-fc-teal-ink dark:text-teal-300',
+    create: 'bg-[#FFB23E]/15 text-fc-amber dark:text-fc-amber',
+    add: 'bg-[#FFB23E]/15 text-fc-amber dark:text-fc-amber',
+    edit: 'bg-[#B892FF]/15 text-fc-violet dark:text-fc-violet',
+    update: 'bg-[#B892FF]/15 text-fc-violet dark:text-fc-violet',
+    delete: 'bg-fc-red-tint text-fc-red-ink dark:text-fc-red-ink',
+    adjust: 'bg-[#5EEAD4]/15 text-fc-teal-ink dark:text-teal-300',
+    export: 'bg-[#B892FF]/10 text-fc-violet dark:text-fc-violet',
+    import: 'bg-[#FFB23E]/10 text-fc-amber dark:text-fc-amber',
+    grant: 'bg-fc-red-tint text-fc-red-ink dark:text-fc-red-ink',
+    revoke: 'bg-fc-red-tint text-fc-red-ink dark:text-fc-red-ink',
 };
 
-const DEFAULT_ACTION_STYLE = 'bg-muted/60 text-muted-foreground';
+const DEFAULT_ACTION_STYLE = 'bg-fc-track/60 text-fc-ink-muted';
 
 const ACTION_OPTIONS = [
     { value: 'view' },
@@ -161,7 +160,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
                 part.match ? (
                     <span
                         key={i}
-                        className="rounded bg-primary/20 px-0.5 text-primary"
+                        className="rounded bg-primary/20 px-0.5 text-fc-primary"
                     >
                         {part.value}
                     </span>
@@ -419,36 +418,35 @@ export default function PermissionsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl text-primary shadow-md">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <KeyRound
                                     className="size-6"
                                     strokeWidth={1.5}
                                 />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Izin
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Definisikan hak akses untuk setiap modul.
                                 </p>
                             </div>
@@ -467,9 +465,9 @@ export default function PermissionsIndex() {
                             <Button
                                 size="sm"
                                 onClick={openCreate}
-                                className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                                className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                             >
-                                <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                                <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                     <Plus
                                         className="size-3.5"
                                         strokeWidth={2.25}
@@ -480,21 +478,21 @@ export default function PermissionsIndex() {
                         </div>
                     </div>
 
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 p-3 delay-100 lg:flex-row lg:items-center">
+                    <div className="mt-7 flex flex-col gap-3 rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc lg:flex-row lg:items-center">
                         <div className="relative flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted" />
                             <Input
                                 value={search}
                                 onChange={(event) =>
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari izin..."
-                                className="h-11 rounded-xl border-border/60 bg-background/60 pr-10 pl-10 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary/40 focus:ring-primary/20"
+                                className="h-11 rounded-xl border-fc-border bg-background/60 pr-10 pl-10 text-sm text-fc-ink placeholder:text-fc-ink-muted focus:border-fc-primary/40 focus:ring-fc-primary/20"
                             />
                             {search && (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-fc-ink-muted transition-colors hover:text-fc-ink"
                                     onClick={() => {
                                         setSearch('');
                                         reload({ search: '' });
@@ -510,7 +508,7 @@ export default function PermissionsIndex() {
                                 value={group}
                                 onValueChange={handleGroupChange}
                             >
-                                <SelectTrigger className="h-11 min-w-44 rounded-xl border-border/60 bg-background/60 text-sm shadow-sm">
+                                <SelectTrigger className="h-11 min-w-44 rounded-xl border-fc-border bg-background/60 text-sm">
                                     <SelectValue
                                         placeholder={
                                             group
@@ -538,7 +536,7 @@ export default function PermissionsIndex() {
                                 value={String(perPage)}
                                 onValueChange={handlePerPageChange}
                             >
-                                <SelectTrigger className="h-11 w-28 rounded-xl border-border/60 bg-background/60 text-sm shadow-sm">
+                                <SelectTrigger className="h-11 w-28 rounded-xl border-fc-border bg-background/60 text-sm">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -555,17 +553,17 @@ export default function PermissionsIndex() {
                         </div>
                     </div>
 
-                    <div className="glass-panel card-enter mt-4 flex flex-col overflow-hidden delay-150">
+                    <div className="mt-4 flex flex-col overflow-hidden rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc">
                         <div className="glass-header relative overflow-hidden px-4 py-2.5">
                             <div
                                 aria-hidden
                                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_0%_0%,rgba(255,178,62,0.16),transparent_60%)] dark:bg-[radial-gradient(60%_120%_at_0%_0%,rgba(184,146,255,0.2),transparent_60%)]"
                             />
                             <div className="relative flex items-center justify-between gap-2">
-                                <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                                <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                                     Daftar Izin
                                 </h2>
-                                <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                                <span className="inline-flex items-center rounded-md bg-fc-primary-tint px-2 py-0.5 text-[11px] font-semibold text-fc-primary">
                                     {permissions.total} izin · {totalGroups}{' '}
                                     grup
                                 </span>
@@ -573,29 +571,29 @@ export default function PermissionsIndex() {
                         </div>
 
                         <div className="max-h-[62dvh] flex-1 overflow-auto">
-                            <Table className="[&_tr]:border-border/50">
-                                <TableHeader className="sticky top-0 z-10 bg-background/80 backdrop-blur-xl">
+                            <Table className="[&_tr]:border-fc-border/50">
+                                <TableHeader className="sticky top-0 z-10 bg-background/80">
                                     <TableRow className="hover:bg-transparent">
-                                        <TableHead className="w-12 text-center text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
+                                        <TableHead className="w-12 text-center text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
                                             #
                                         </TableHead>
                                         <TableHead>
                                             <button
                                                 type="button"
                                                 onClick={toggleSort}
-                                                className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground"
+                                                className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase transition-colors hover:text-fc-ink"
                                             >
                                                 Nama Izin
                                                 {sortIcon}
                                             </button>
                                         </TableHead>
-                                        <TableHead className="hidden text-[11px] font-semibold tracking-wide text-muted-foreground uppercase sm:table-cell">
+                                        <TableHead className="hidden text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase sm:table-cell">
                                             Tindakan
                                         </TableHead>
-                                        <TableHead className="hidden text-[11px] font-semibold tracking-wide text-muted-foreground uppercase md:table-cell">
+                                        <TableHead className="hidden text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase md:table-cell">
                                             Dibuat
                                         </TableHead>
-                                        <TableHead className="w-24 text-right text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
+                                        <TableHead className="w-24 text-right text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
                                             Aksi
                                         </TableHead>
                                     </TableRow>
@@ -627,15 +625,15 @@ export default function PermissionsIndex() {
                                             return (
                                                 <TableRow
                                                     key={permission.id}
-                                                    className="group transition-colors hover:bg-muted/50"
+                                                    className="group transition-colors hover:bg-fc-track/50"
                                                 >
-                                                    <TableCell className="text-center font-mono text-xs text-muted-foreground">
+                                                    <TableCell className="text-center font-mono text-xs text-fc-ink-muted">
                                                         {permissions.from +
                                                             index}
                                                     </TableCell>
                                                     <TableCell>
                                                         <div className="flex items-center gap-3">
-                                                            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
+                                                            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary duration-200">
                                                                 <KeyRound
                                                                     className="size-4"
                                                                     strokeWidth={
@@ -643,8 +641,8 @@ export default function PermissionsIndex() {
                                                                     }
                                                                 />
                                                             </div>
-                                                            <span className="font-mono text-[13px] text-foreground">
-                                                                <span className="text-muted-foreground/70">
+                                                            <span className="font-mono text-[13px] text-fc-ink">
+                                                                <span className="text-fc-ink-muted/70">
                                                                     <Highlight
                                                                         text={
                                                                             groupPart
@@ -665,7 +663,7 @@ export default function PermissionsIndex() {
                                                                 {permission.name.startsWith(
                                                                     'super-admin.',
                                                                 ) && (
-                                                                    <span className="ml-2 inline-flex items-center gap-1 rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400">
+                                                                    <span className="ml-2 inline-flex items-center gap-1 rounded-md bg-fc-red-tint px-2 py-0.5 text-[10px] font-semibold text-fc-red-ink dark:text-fc-red-ink">
                                                                         <Shield className="size-3" />
                                                                         SuperAdmin
                                                                     </span>
@@ -683,7 +681,7 @@ export default function PermissionsIndex() {
                                                             {actionPart}
                                                         </span>
                                                     </TableCell>
-                                                    <TableCell className="hidden text-sm text-muted-foreground md:table-cell">
+                                                    <TableCell className="hidden text-sm text-fc-ink-muted md:table-cell">
                                                         {formatDate(
                                                             permission.created_at,
                                                         )}
@@ -693,7 +691,7 @@ export default function PermissionsIndex() {
                                                             <Button
                                                                 variant="ghost"
                                                                 size="icon"
-                                                                className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                                                className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-fc-primary-tint hover:text-fc-primary"
                                                                 onClick={() =>
                                                                     openEdit(
                                                                         permission,
@@ -706,7 +704,7 @@ export default function PermissionsIndex() {
                                                             <Button
                                                                 variant="ghost"
                                                                 size="icon"
-                                                                className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                                                className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-destructive/10 hover:text-destructive"
                                                                 onClick={() =>
                                                                     setDeleting(
                                                                         permission,
@@ -730,19 +728,19 @@ export default function PermissionsIndex() {
                                                 className="py-20"
                                             >
                                                 <div className="flex flex-col items-center justify-center gap-3 text-center">
-                                                    <div className="glass-card flex size-14 items-center justify-center rounded-2xl text-primary shadow-md">
+                                                    <div className="flex size-14 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                                         <Inbox
                                                             className="size-6"
                                                             strokeWidth={1.25}
                                                         />
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-medium text-foreground">
+                                                        <p className="text-sm font-medium text-fc-ink">
                                                             {search || group
                                                                 ? 'Tidak ada hasil filter'
                                                                 : 'Belum ada izin'}
                                                         </p>
-                                                        <p className="mt-1 text-xs text-muted-foreground">
+                                                        <p className="mt-1 text-xs text-fc-ink-muted">
                                                             {search || group
                                                                 ? 'Coba ubah kata kunci atau filter grup.'
                                                                 : 'Buat izin pertama untuk mulai mengatur akses.'}
@@ -757,8 +755,8 @@ export default function PermissionsIndex() {
                         </div>
 
                         {permissions.last_page > 1 && (
-                            <div className="glass-header flex flex-col items-center justify-between gap-3 border-t border-border/60 px-4 py-3 sm:flex-row">
-                                <p className="text-xs text-muted-foreground">
+                            <div className="glass-header flex flex-col items-center justify-between gap-3 border-t border-fc-border px-4 py-3 sm:flex-row">
+                                <p className="text-xs text-fc-ink-muted">
                                     Menampilkan {permissions.from}–
                                     {permissions.to} dari {permissions.total}{' '}
                                     izin
@@ -864,7 +862,7 @@ export default function PermissionsIndex() {
                                 {ACTION_OPTIONS.map((option) => (
                                     <label
                                         key={option.value}
-                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-2 transition-colors hover:bg-muted/70"
+                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-fc-border bg-fc-track/40 px-2.5 py-2 transition-colors hover:bg-fc-track/70"
                                     >
                                         <Checkbox
                                             checked={createForm.data.actions.includes(
@@ -879,14 +877,14 @@ export default function PermissionsIndex() {
                                             className={cn(
                                                 'font-mono text-xs font-medium',
                                                 ACTION_STYLES[option.value] ??
-                                                    'text-foreground',
+                                                    'text-fc-ink',
                                             )}
                                         >
                                             {option.value}
                                         </span>
                                     </label>
                                 ))}
-                                <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-2 transition-colors hover:bg-muted/70">
+                                <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-fc-border bg-fc-track/40 px-2.5 py-2 transition-colors hover:bg-fc-track/70">
                                     <Checkbox
                                         checked={customOn}
                                         onCheckedChange={(checked) =>
@@ -894,7 +892,7 @@ export default function PermissionsIndex() {
                                         }
                                         aria-label="Lainnya"
                                     />
-                                    <span className="text-xs font-medium text-foreground">
+                                    <span className="text-xs font-medium text-fc-ink">
                                         Lainnya...
                                     </span>
                                 </label>
@@ -932,9 +930,9 @@ export default function PermissionsIndex() {
                                     {previewActions.map((action) => (
                                         <span
                                             key={action}
-                                            className="inline-flex items-center gap-0.5 rounded-lg border border-border/60 bg-background/60 px-2 py-1 font-mono text-[11px] text-foreground"
+                                            className="inline-flex items-center gap-0.5 rounded-lg border border-fc-border bg-background/60 px-2 py-1 font-mono text-[11px] text-fc-ink"
                                         >
-                                            <span className="text-muted-foreground/70">
+                                            <span className="text-fc-ink-muted/70">
                                                 {createForm.data.resource}.
                                             </span>
                                             <span

@@ -40,7 +40,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -117,25 +116,25 @@ const ALL = '';
 
 const ACCENTS = [
     {
-        tile: 'from-sky-500 to-blue-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(56,189,248,0.22),transparent_60%)]',
-        icon: 'text-sky-600 dark:text-sky-400',
-        bar: 'from-sky-400 to-blue-500',
-        badge: 'from-sky-500/10 to-blue-600/10 text-sky-700 ring-sky-500/10 dark:text-sky-300',
+        tile: 'bg-fc-sky',
+        glow: '',
+        icon: 'text-fc-sky-ink dark:text-fc-sky-ink',
+        bar: 'bg-fc-sky',
+        badge: '  text-fc-sky-ink ring-sky-500/10 dark:text-fc-sky-ink',
     },
     {
-        tile: 'from-violet-500 to-indigo-600',
+        tile: 'bg-fc-violet',
         glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(139,92,246,0.22),transparent_60%)]',
-        icon: 'text-violet-600 dark:text-violet-400',
-        bar: 'from-violet-400 to-indigo-500',
-        badge: 'from-violet-500/10 to-indigo-600/10 text-violet-700 ring-violet-500/10 dark:text-violet-300',
+        icon: 'text-fc-violet dark:text-fc-violet',
+        bar: 'bg-fc-violet',
+        badge: 'from-violet-500/10  text-fc-violet border-fc-violet/15 dark:text-fc-violet',
     },
     {
-        tile: 'from-emerald-500 to-teal-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(16,185,129,0.22),transparent_60%)]',
-        icon: 'text-emerald-600 dark:text-emerald-400',
-        bar: 'from-emerald-400 to-teal-500',
-        badge: 'from-emerald-500/10 to-teal-600/10 text-emerald-700 ring-emerald-500/10 dark:text-emerald-300',
+        tile: 'bg-fc-teal',
+        glow: '',
+        icon: 'text-fc-teal-ink dark:text-fc-teal-ink',
+        bar: 'bg-fc-teal',
+        badge: '  text-fc-teal-ink border-fc-teal/15 dark:text-fc-teal-ink',
     },
 ];
 
@@ -335,7 +334,10 @@ export default function ItemsIndex() {
         };
 
         if (editing) {
-            form.patch(update({ tenant: tenantCode, item: editing.id }).url, options);
+            form.patch(
+                update({ tenant: tenantCode, item: editing.id }).url,
+                options,
+            );
         } else {
             form.post(store({ tenant: tenantCode }).url, options);
         }
@@ -429,33 +431,32 @@ export default function ItemsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl text-primary shadow-md">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Package className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Master Item
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Kelola katalog item aset organisasi Anda.
                                 </p>
                             </div>
@@ -464,18 +465,18 @@ export default function ItemsIndex() {
                         <Button
                             size="sm"
                             onClick={openCreate}
-                            className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                            className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                         >
-                            <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                            <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                 <Plus className="size-3.5" strokeWidth={2.25} />
                             </span>
                             Tambah Item
                         </Button>
                     </div>
 
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100 lg:flex-row lg:items-center lg:gap-4">
+                    <div className="mt-7 flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc lg:flex-row lg:items-center lg:gap-4">
                         <div className="group relative min-w-0 flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted transition-colors group-focus-within:text-fc-primary" />
                             <Input
                                 ref={searchInputRef}
                                 value={search}
@@ -483,19 +484,19 @@ export default function ItemsIndex() {
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari nama atau kode item..."
-                                className="h-11! rounded-xl border-border/70 bg-card/70 pr-16 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-all duration-200 placeholder:text-muted-foreground focus:border-primary/50 focus:shadow-md focus:ring-primary/25"
+                                className="h-11! rounded-xl border-fc-border pr-16 pl-10 text-sm text-fc-ink transition-all duration-200 placeholder:text-fc-ink-muted focus:border-primary/50 focus:focus:ring-fc-primary/25"
                             />
                             {search ? (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:scale-110 hover:bg-card hover:text-foreground active:scale-95"
+                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-fc-ink-muted transition-all duration-200 hover:bg-fc-panel hover:text-fc-ink"
                                     onClick={clearFilters}
                                     aria-label="Bersihkan pencarian"
                                 >
                                     <X className="size-4" />
                                 </button>
                             ) : (
-                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-border/70 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors group-focus-within:border-primary/30 group-focus-within:text-primary/70 sm:inline-flex">
+                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-fc-border bg-fc-track/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fc-ink-muted transition-colors group-focus-within:border-fc-primary/30 group-focus-within:text-fc-primary/70 sm:inline-flex">
                                     /
                                 </kbd>
                             )}
@@ -511,8 +512,8 @@ export default function ItemsIndex() {
                                 value={category}
                                 onValueChange={handleCategoryChange}
                             >
-                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-52">
-                                    <FolderTree className="size-4 shrink-0 text-muted-foreground" />
+                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-fc-border text-sm sm:w-52">
+                                    <FolderTree className="size-4 shrink-0 text-fc-ink-muted" />
                                     <SelectValue placeholder="Semua Kategori" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -533,8 +534,8 @@ export default function ItemsIndex() {
                                 value={department}
                                 onValueChange={handleDepartmentChange}
                             >
-                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-52">
-                                    <Building2 className="size-4 shrink-0 text-muted-foreground" />
+                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-fc-border text-sm sm:w-52">
+                                    <Building2 className="size-4 shrink-0 text-fc-ink-muted" />
                                     <SelectValue placeholder="Semua Departemen" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -555,8 +556,8 @@ export default function ItemsIndex() {
                                 value={sort}
                                 onValueChange={handleSortChange}
                             >
-                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-44">
-                                    <ArrowUpDown className="size-4 shrink-0 text-muted-foreground" />
+                                <SelectTrigger className="h-11! w-full justify-start rounded-xl border-fc-border text-sm sm:w-44">
+                                    <ArrowUpDown className="size-4 shrink-0 text-fc-ink-muted" />
                                     <SelectValue
                                         placeholder={
                                             activeSort?.label ?? 'Urutkan'
@@ -577,7 +578,7 @@ export default function ItemsIndex() {
                         </div>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
+                    <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
                         <div className="flex items-center gap-2.5">
                             <Checkbox
                                 id="select-all-items"
@@ -586,28 +587,28 @@ export default function ItemsIndex() {
                                 onCheckedChange={toggleSelectAll}
                                 disabled={items.data.length === 0}
                             />
-                            <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                            <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                                 Semua Item
                             </h2>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary tabular-nums">
                             <Package className="size-3.5" strokeWidth={1.75} />
                             {items.total}
                         </span>
                     </div>
 
                     {items.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {hasActiveFilters
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada item'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {search.trim()
                                         ? `Tidak ditemukan item untuk "${search}". Coba kata kunci lain.`
                                         : hasActiveFilters
@@ -644,12 +645,12 @@ export default function ItemsIndex() {
                                 return (
                                     <div
                                         key={item.id}
-                                        className="glass-card group ease-premium relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
+                                        className="group hover: relative flex h-full flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200"
                                     >
                                         <div
                                             aria-hidden
                                             className={cn(
-                                                'absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-60 transition-opacity duration-300 group-hover:opacity-100',
+                                                'absolute inset-x-0 top-0 h-1 opacity-60 transition-opacity duration-300 group-hover:opacity-100',
                                                 accent.bar,
                                             )}
                                         />
@@ -675,7 +676,7 @@ export default function ItemsIndex() {
                                                 <div className="flex min-w-0 items-center gap-3.5">
                                                     <div
                                                         className={cn(
-                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+                                                            'group- flex size-12 shrink-0 items-center justify-center rounded-xl text-white duration-300',
                                                             accent.tile,
                                                         )}
                                                     >
@@ -685,10 +686,10 @@ export default function ItemsIndex() {
                                                         />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <h3 className="truncate text-sm font-semibold text-foreground">
+                                                        <h3 className="truncate text-sm font-semibold text-fc-ink">
                                                             {item.name}
                                                         </h3>
-                                                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                                                        <p className="mt-0.5 truncate text-xs text-fc-ink-muted">
                                                             {item.category
                                                                 ?.name ??
                                                                 'Tanpa kategori'}
@@ -700,7 +701,7 @@ export default function ItemsIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-fc-primary-tint hover:text-fc-primary"
                                                     onClick={() =>
                                                         openEdit(item)
                                                     }
@@ -711,7 +712,7 @@ export default function ItemsIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-destructive/10 hover:text-destructive"
                                                     onClick={() =>
                                                         setDeleting(item)
                                                     }
@@ -726,7 +727,7 @@ export default function ItemsIndex() {
                                             {item.category && (
                                                 <span
                                                     className={cn(
-                                                        'inline-flex items-center gap-1 rounded-md bg-gradient-to-br px-2 py-1 text-xs font-semibold shadow-sm ring-1',
+                                                        'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold',
                                                         accent.badge,
                                                     )}
                                                 >
@@ -738,7 +739,7 @@ export default function ItemsIndex() {
                                                 </span>
                                             )}
                                             {item.department && (
-                                                <span className="inline-flex items-center gap-1 rounded-md bg-card/60 px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border/60">
+                                                <span className="inline-flex items-center gap-1 rounded-md bg-fc-panel/60 px-2 py-1 text-xs font-medium text-fc-ink-muted ring-border/60">
                                                     <Building2
                                                         className="size-3"
                                                         strokeWidth={2.25}
@@ -753,13 +754,13 @@ export default function ItemsIndex() {
 
                                         <div className="relative mt-3 flex min-h-[2.5rem] flex-1">
                                             {item.description && (
-                                                <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                                                <p className="line-clamp-2 text-sm leading-relaxed text-fc-ink-muted">
                                                     {item.description}
                                                 </p>
                                             )}
                                         </div>
 
-                                        <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                                        <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-fc-border pt-3">
                                             <p
                                                 className={cn(
                                                     'flex items-center gap-1.5 text-xs font-medium',
@@ -773,7 +774,7 @@ export default function ItemsIndex() {
                                                 Dibuat{' '}
                                                 {formatDate(item.created_at)}
                                             </p>
-                                            <span className="font-mono text-[11px] text-muted-foreground">
+                                            <span className="font-mono text-[11px] text-fc-ink-muted">
                                                 <Hash
                                                     className="mr-1 inline size-3"
                                                     strokeWidth={2.25}
@@ -788,9 +789,9 @@ export default function ItemsIndex() {
                     )}
 
                     {selected.size > 0 && (
-                        <div className="card-enter sticky bottom-4 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-primary/25 bg-background/85 px-4 py-3 shadow-xl backdrop-blur-xl delay-150">
-                            <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
-                                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">
+                        <div className="sticky bottom-4 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-fc-primary/25 bg-fc-panel px-4 py-3">
+                            <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-fc-ink">
+                                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-fc-primary text-[11px] font-bold text-white tabular-nums dark:text-fc-canvas">
                                     {selected.size}
                                 </span>
                                 <span className="truncate">item dipilih</span>
@@ -819,8 +820,8 @@ export default function ItemsIndex() {
                     )}
 
                     {items.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground tabular-nums">
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted tabular-nums">
                                 Menampilkan {items.from}â€“{items.to} dari{' '}
                                 {items.total}
                             </p>
@@ -884,7 +885,7 @@ export default function ItemsIndex() {
                 <DialogContent className="sm:max-w-lg">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-3">
-                            <span className="glass-card flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/15 to-blue-600/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 {editing ? (
                                     <Pencil
                                         className="size-5"
@@ -939,7 +940,7 @@ export default function ItemsIndex() {
                                 autoFocus
                                 required
                             />
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-[11px] text-fc-ink-muted">
                                 Kode unik, contoh ITM-001.
                             </p>
                             {form.errors.code && (
@@ -973,8 +974,8 @@ export default function ItemsIndex() {
                             )}
                         </div>
 
-                        <div className="grid gap-2.5 rounded-xl border border-border/60 bg-muted/30 p-3.5">
-                            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                        <div className="grid gap-2.5 rounded-xl border border-fc-border bg-fc-track/30 p-3.5">
+                            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-fc-ink-muted uppercase">
                                 <Link2 className="size-3.5" strokeWidth={2} />
                                 Relasi opsional
                             </p>
@@ -991,7 +992,7 @@ export default function ItemsIndex() {
                                     >
                                         <SelectTrigger
                                             id="item-category"
-                                            className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                            className="h-11 rounded-xl border-fc-border text-sm"
                                         >
                                             <SelectValue placeholder="Tanpa kategori" />
                                         </SelectTrigger>
@@ -1027,7 +1028,7 @@ export default function ItemsIndex() {
                                     >
                                         <SelectTrigger
                                             id="item-department"
-                                            className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                            className="h-11 rounded-xl border-fc-border text-sm"
                                         >
                                             <SelectValue placeholder="Tanpa departemen" />
                                         </SelectTrigger>
@@ -1118,7 +1119,7 @@ export default function ItemsIndex() {
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-3">
-                            <span className="glass-card flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/15 to-teal-600/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <FolderTree
                                     className="size-5"
                                     strokeWidth={1.75}
@@ -1128,7 +1129,7 @@ export default function ItemsIndex() {
                         </DialogTitle>
                         <DialogDescription>
                             Ubah kategori untuk{' '}
-                            <span className="font-semibold text-foreground">
+                            <span className="font-semibold text-fc-ink">
                                 {selected.size} item
                             </span>{' '}
                             yang dipilih sekaligus.
@@ -1143,7 +1144,7 @@ export default function ItemsIndex() {
                         >
                             <SelectTrigger
                                 id="assign-category"
-                                className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                className="h-11 rounded-xl border-fc-border text-sm"
                             >
                                 <SelectValue placeholder="Pilih kategori" />
                             </SelectTrigger>
@@ -1155,7 +1156,7 @@ export default function ItemsIndex() {
                                 ))}
                             </SelectContent>
                         </Select>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-[11px] text-fc-ink-muted">
                             Item yang dipilih akan mengganti kategorinya dengan
                             kategori baru ini.
                         </p>
@@ -1170,7 +1171,7 @@ export default function ItemsIndex() {
                                 setAssignCategory('');
                             }}
                             disabled={assigning}
-                            className="text-muted-foreground"
+                            className="text-fc-ink-muted"
                         >
                             Batal
                         </Button>
@@ -1197,7 +1198,7 @@ export default function ItemsIndex() {
             >
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
-                        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive shadow-sm ring-1 ring-destructive/20">
+                        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive ring-destructive/20">
                             <Trash2 className="size-6" strokeWidth={1.75} />
                         </div>
                         <DialogTitle className="mt-3 text-center">
@@ -1209,18 +1210,18 @@ export default function ItemsIndex() {
                         </DialogDescription>
                     </DialogHeader>
                     {deleting && (
-                        <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/40 p-3">
-                            <div className="glass-card flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-destructive/15 to-red-600/15 text-destructive shadow-sm">
+                        <div className="flex items-center gap-3 rounded-xl border border-fc-border bg-fc-track/40 p-3">
+                            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-fc-border bg-fc-panel from-destructive/15 p-5 text-destructive shadow-fc">
                                 <Package
                                     className="size-5"
                                     strokeWidth={1.75}
                                 />
                             </div>
                             <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-foreground">
+                                <p className="truncate text-sm font-semibold text-fc-ink">
                                     {deleting.name}
                                 </p>
-                                <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+                                <p className="mt-0.5 font-mono text-xs text-fc-ink-muted">
                                     {deleting.code}
                                 </p>
                             </div>
@@ -1265,4 +1266,3 @@ ItemsIndex.layout = (props: { tenant?: { code: string | number } | null }) => ({
         },
     ],
 });
-

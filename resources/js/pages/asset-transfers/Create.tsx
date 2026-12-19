@@ -12,7 +12,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { index as indexRoute } from '@/routes/tenant/asset-transfers';
 
 type Asset = {
@@ -98,7 +97,6 @@ export default function AssetTransferCreate() {
             <Head title="Ajukan Mutasi Aset" />
 
             <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-                <VibrantBackground variant="amber" />
                 <div className="mx-auto w-full max-w-3xl">
                     <div className="mb-6 flex items-center gap-3">
                         <Button
@@ -114,16 +112,16 @@ export default function AssetTransferCreate() {
                         </Button>
                     </div>
 
-                    <div className="glass-panel relative flex flex-col gap-3 rounded-2xl p-6">
+                    <div className="relative flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-6 shadow-fc">
                         <div className="flex items-center gap-3.5">
-                            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-emerald-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl text-fc-primary">
                                 <Package className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Ajukan Mutasi Aset
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Isi formulir di bawah untuk memindahkan aset
                                     ke lokasi, departemen, atau pengguna
                                     lainnya.
@@ -144,7 +142,7 @@ export default function AssetTransferCreate() {
                                 >
                                     <SelectTrigger
                                         id="asset-id"
-                                        className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                        className="h-11 rounded-xl border-fc-border text-sm"
                                     >
                                         <SelectValue placeholder="Pilih aset" />
                                     </SelectTrigger>
@@ -178,21 +176,21 @@ export default function AssetTransferCreate() {
                             </div>
 
                             {selectedAssetData && (
-                                <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                                <div className="rounded-xl border border-primary/20 bg-fc-primary/5 p-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-fc-primary/15 text-fc-primary">
                                             <Hash
                                                 className="size-5"
                                                 strokeWidth={1.75}
                                             />
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-xs font-semibold text-foreground">
+                                            <p className="text-xs font-semibold text-fc-ink">
                                                 {selectedAssetData?.kode_asset ??
                                                     selectedAssetData?.serial_number ??
                                                     'Aset'}
                                             </p>
-                                            <p className="mt-0.5 truncate text-sm text-muted-foreground">
+                                            <p className="mt-0.5 truncate text-sm text-fc-ink-muted">
                                                 {selectedAssetData?.brand
                                                     ? `${selectedAssetData.brand} ${selectedAssetData?.model ?? ''}`
                                                     : 'Tanpa nama aset'}
@@ -215,7 +213,7 @@ export default function AssetTransferCreate() {
                                 >
                                     <SelectTrigger
                                         id="to-location-id"
-                                        className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                        className="h-11 rounded-xl border-fc-border text-sm"
                                     >
                                         <SelectValue placeholder="Pilih lokasi tujuan" />
                                     </SelectTrigger>
@@ -226,7 +224,7 @@ export default function AssetTransferCreate() {
                                                 value={location.id}
                                             >
                                                 <div className="flex min-w-0 items-center gap-2">
-                                                    <MapPin className="size-4 shrink-0 text-muted-foreground" />
+                                                    <MapPin className="size-4 shrink-0 text-fc-ink-muted" />
                                                     {location.name}
                                                 </div>
                                             </SelectItem>
@@ -253,7 +251,7 @@ export default function AssetTransferCreate() {
                                 >
                                     <SelectTrigger
                                         id="to-department-id"
-                                        className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                        className="h-11 rounded-xl border-fc-border text-sm"
                                     >
                                         <SelectValue placeholder="Pilih departemen (opsional)" />
                                     </SelectTrigger>
@@ -288,7 +286,7 @@ export default function AssetTransferCreate() {
                                 >
                                     <SelectTrigger
                                         id="to-user-id"
-                                        className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                        className="h-11 rounded-xl border-fc-border text-sm"
                                     >
                                         <SelectValue placeholder="Pilih pengguna (opsional)" />
                                     </SelectTrigger>
@@ -299,7 +297,7 @@ export default function AssetTransferCreate() {
                                                 value={emp.id_employee}
                                             >
                                                 <div className="flex min-w-0 items-center gap-2">
-                                                    <User className="size-4 shrink-0 text-muted-foreground" />
+                                                    <User className="size-4 shrink-0 text-fc-ink-muted" />
                                                     {emp.nama_employee}
                                                 </div>
                                             </SelectItem>
@@ -327,7 +325,7 @@ export default function AssetTransferCreate() {
                                         )
                                     }
                                     disabled={form.processing}
-                                    className="h-11 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                    className="h-11 rounded-xl border-fc-border text-sm"
                                 />
                                 {form.errors.quantity && (
                                     <p className="text-xs text-destructive">
@@ -346,7 +344,7 @@ export default function AssetTransferCreate() {
                                         form.setData('notes', e.target.value)
                                     }
                                     disabled={form.processing}
-                                    className="min-h-[100px] rounded-xl border-border/70 bg-card/70 text-sm shadow-sm"
+                                    className="min-h-[100px] rounded-xl border-fc-border text-sm"
                                 />
                                 {form.errors.notes && (
                                     <p className="text-xs text-destructive">
@@ -356,8 +354,8 @@ export default function AssetTransferCreate() {
                             </div>
 
                             <div className="flex items-center gap-3 pt-2">
-                                <Calendar className="size-4 text-muted-foreground" />
-                                <span className="text-xs text-muted-foreground">
+                                <Calendar className="size-4 text-fc-ink-muted" />
+                                <span className="text-xs text-fc-ink-muted">
                                     Tanggal pengajuan:{' '}
                                     {new Date().toLocaleDateString('id-ID', {
                                         day: 'numeric',

@@ -36,7 +36,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -124,25 +123,25 @@ const SORT_OPTIONS = [
 
 const ACCENTS = [
     {
-        tile: 'from-amber-500 to-orange-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(245,158,11,0.22),transparent_60%)]',
-        icon: 'text-amber-600 dark:text-amber-400',
-        bar: 'from-amber-400 to-orange-500',
-        badge: 'from-amber-500/10 to-orange-600/10 text-amber-700 ring-amber-500/10 dark:text-amber-300',
+        tile: 'bg-fc-amber',
+        glow: '',
+        icon: 'text-fc-amber dark:text-fc-amber',
+        bar: 'bg-fc-amber',
+        badge: 'border-fc-amber/15 bg-fc-amber-tint text-fc-amber',
     },
     {
-        tile: 'from-emerald-500 to-teal-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(16,185,129,0.22),transparent_60%)]',
-        icon: 'text-emerald-600 dark:text-emerald-400',
-        bar: 'from-emerald-400 to-teal-500',
-        badge: 'from-emerald-500/10 to-teal-600/10 text-emerald-700 ring-emerald-500/10 dark:text-emerald-300',
+        tile: 'bg-fc-teal',
+        glow: '',
+        icon: 'text-fc-teal-ink dark:text-fc-teal-ink',
+        bar: 'bg-fc-teal',
+        badge: 'border-fc-teal/15 bg-fc-teal-tint text-fc-teal-ink',
     },
     {
-        tile: 'from-sky-500 to-blue-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(56,189,248,0.22),transparent_60%)]',
-        icon: 'text-sky-600 dark:text-sky-400',
-        bar: 'from-sky-400 to-blue-500',
-        badge: 'from-sky-500/10 to-blue-600/10 text-sky-700 ring-sky-500/10 dark:text-sky-300',
+        tile: 'bg-fc-sky',
+        glow: '',
+        icon: 'text-fc-sky-ink dark:text-fc-sky-ink',
+        bar: 'bg-fc-sky',
+        badge: 'border-fc-sky/15 bg-fc-sky-tint text-fc-sky-ink',
     },
 ];
 
@@ -461,7 +460,10 @@ export default function CategoriesIndex() {
         };
 
         if (editing) {
-            form.patch(update({ tenant: tenantCode, category: editing.id }).url, options);
+            form.patch(
+                update({ tenant: tenantCode, category: editing.id }).url,
+                options,
+            );
         } else {
             form.post(store({ tenant: tenantCode }).url, options);
         }
@@ -472,18 +474,21 @@ export default function CategoriesIndex() {
             return;
         }
 
-        router.delete(destroy({ tenant: tenantCode, category: deleting.id }).url, {
-            only: ['categories', 'groups', 'filters'],
-            preserveState: true,
-            preserveScroll: true,
-            onSuccess: () => {
-                setDeleting(null);
-                toast.success('Kategori berhasil dihapus.');
+        router.delete(
+            destroy({ tenant: tenantCode, category: deleting.id }).url,
+            {
+                only: ['categories', 'groups', 'filters'],
+                preserveState: true,
+                preserveScroll: true,
+                onSuccess: () => {
+                    setDeleting(null);
+                    toast.success('Kategori berhasil dihapus.');
+                },
+                onError: () => {
+                    toast.error('Gagal menghapus kategori.');
+                },
             },
-            onError: () => {
-                toast.error('Gagal menghapus kategori.');
-            },
-        });
+        );
     };
 
     const handleBulkDelete = () => {
@@ -580,33 +585,32 @@ export default function CategoriesIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="amber" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-emerald-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Tags className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Kategori Item
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Kelola kategori untuk mengelompokkan item
                                     berdasarkan klasifikasi aset Anda.
                                 </p>
@@ -618,7 +622,7 @@ export default function CategoriesIndex() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => setGenerateOpen(true)}
-                                className="ease-premium h-auto gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+                                className="h-auto gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:active:translate-y-0"
                             >
                                 <Sparkles
                                     className="size-4"
@@ -629,9 +633,9 @@ export default function CategoriesIndex() {
                             <Button
                                 size="sm"
                                 onClick={openCreate}
-                                className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                                className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                             >
-                                <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                                <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                     <Plus
                                         className="size-3.5"
                                         strokeWidth={2.25}
@@ -642,9 +646,9 @@ export default function CategoriesIndex() {
                         </div>
                     </div>
 
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100 lg:flex-row lg:items-center lg:gap-4">
+                    <div className="mt-7 flex flex-col gap-3 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 shadow-fc lg:flex-row lg:items-center lg:gap-4">
                         <div className="group relative min-w-0 flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted transition-colors group-focus-within:text-fc-primary" />
                             <Input
                                 ref={searchInputRef}
                                 value={search}
@@ -652,19 +656,19 @@ export default function CategoriesIndex() {
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari nama atau kode kategori..."
-                                className="h-11! rounded-xl border-border/70 bg-card/70 pr-16 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-all duration-200 placeholder:text-muted-foreground focus:border-primary/50 focus:shadow-md focus:ring-primary/25"
+                                className="h-11! rounded-xl border-fc-border pr-16 pl-10 text-sm text-fc-ink transition-all duration-200 placeholder:text-fc-ink-muted focus:border-primary/50 focus:focus:ring-fc-primary/25"
                             />
                             {search ? (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:scale-110 hover:bg-card hover:text-foreground active:scale-95"
+                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-fc-ink-muted transition-all duration-200 hover:bg-fc-panel hover:text-fc-ink"
                                     onClick={clearFilters}
                                     aria-label="Bersihkan pencarian"
                                 >
                                     <X className="size-4" />
                                 </button>
                             ) : (
-                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-border/70 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors group-focus-within:border-primary/30 group-focus-within:text-primary/70 sm:inline-flex">
+                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-fc-border bg-fc-track/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fc-ink-muted transition-colors group-focus-within:border-fc-primary/30 group-focus-within:text-fc-primary/70 sm:inline-flex">
                                     /
                                 </kbd>
                             )}
@@ -676,8 +680,8 @@ export default function CategoriesIndex() {
                         />
 
                         <Select value={sort} onValueChange={handleSortChange}>
-                            <SelectTrigger className="h-11! w-full justify-start rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-44">
-                                <ArrowUpDown className="size-4 shrink-0 text-muted-foreground" />
+                            <SelectTrigger className="h-11! w-full justify-start rounded-xl border-fc-border text-sm sm:w-44">
+                                <ArrowUpDown className="size-4 shrink-0 text-fc-ink-muted" />
                                 <SelectValue
                                     placeholder={activeSort?.label ?? 'Urutkan'}
                                 />
@@ -695,7 +699,7 @@ export default function CategoriesIndex() {
                         </Select>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
+                    <div className="mt-8 flex items-center justify-between gap-2 border-b border-fc-border pb-3">
                         <div className="flex items-center gap-2.5">
                             <Checkbox
                                 id="select-all-categories"
@@ -704,28 +708,28 @@ export default function CategoriesIndex() {
                                 onCheckedChange={toggleSelectAll}
                                 disabled={categories.data.length === 0}
                             />
-                            <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                            <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                                 Semua Kategori
                             </h2>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary tabular-nums">
                             <Tags className="size-3.5" strokeWidth={1.75} />
                             {categories.total}
                         </span>
                     </div>
 
                     {categories.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {search.trim()
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada kategori'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {search.trim()
                                         ? `Tidak ditemukan kategori untuk "${search}". Coba kata kunci lain.`
                                         : 'Buat kategori pertama untuk mulai mengelompokkan item Anda.'}
@@ -760,12 +764,12 @@ export default function CategoriesIndex() {
                                 return (
                                     <div
                                         key={category.id}
-                                        className="glass-card group ease-premium relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
+                                        className="group hover: relative flex h-full flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200"
                                     >
                                         <div
                                             aria-hidden
                                             className={cn(
-                                                'absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-60 transition-opacity duration-300 group-hover:opacity-100',
+                                                'absolute inset-x-0 top-0 h-1 opacity-60 transition-opacity duration-300 group-hover:opacity-100',
                                                 accent.bar,
                                             )}
                                         />
@@ -793,7 +797,7 @@ export default function CategoriesIndex() {
                                                 <div className="flex min-w-0 items-center gap-3.5">
                                                     <div
                                                         className={cn(
-                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+                                                            'group- flex size-12 shrink-0 items-center justify-center rounded-xl text-white duration-300',
                                                             accent.tile,
                                                         )}
                                                     >
@@ -803,10 +807,10 @@ export default function CategoriesIndex() {
                                                         />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <h3 className="truncate text-sm font-semibold text-foreground">
+                                                        <h3 className="truncate text-sm font-semibold text-fc-ink">
                                                             {category.name}
                                                         </h3>
-                                                        <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
+                                                        <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-fc-ink-muted">
                                                             {category.chain
                                                                 .length > 0 ? (
                                                                 category.chain.map(
@@ -820,7 +824,7 @@ export default function CategoriesIndex() {
                                                                         >
                                                                             {i >
                                                                                 0 && (
-                                                                                <ChevronRight className="size-3 text-muted-foreground/60" />
+                                                                                <ChevronRight className="size-3 text-fc-ink-muted/60" />
                                                                             )}
                                                                             {
                                                                                 node.name
@@ -839,7 +843,7 @@ export default function CategoriesIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-fc-primary-tint hover:text-fc-primary"
                                                     onClick={() =>
                                                         openEdit(category)
                                                     }
@@ -850,7 +854,7 @@ export default function CategoriesIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-destructive/10 hover:text-destructive"
                                                     onClick={() =>
                                                         setDeleting(category)
                                                     }
@@ -861,10 +865,10 @@ export default function CategoriesIndex() {
                                             </div>
                                         </div>
 
-                                        <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                                        <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-fc-border pt-3">
                                             <span
                                                 className={cn(
-                                                    'inline-flex items-center gap-1.5 rounded-md bg-gradient-to-br px-2 py-1 text-xs font-semibold shadow-sm ring-1',
+                                                    'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold',
                                                     accent.badge,
                                                 )}
                                             >
@@ -899,7 +903,7 @@ export default function CategoriesIndex() {
                                         <div className="relative mt-3 flex items-center justify-between gap-3">
                                             <span
                                                 className={cn(
-                                                    'inline-flex items-center gap-1 rounded-md bg-gradient-to-br px-2 py-1 font-mono text-[11px] font-semibold shadow-sm ring-1',
+                                                    'inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[11px] font-semibold',
                                                     accent.badge,
                                                 )}
                                             >
@@ -917,9 +921,9 @@ export default function CategoriesIndex() {
                     )}
 
                     {selected.size > 0 && (
-                        <div className="card-enter sticky bottom-4 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-primary/25 bg-background/85 px-4 py-3 shadow-xl backdrop-blur-xl delay-150">
-                            <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
-                                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">
+                        <div className="sticky bottom-4 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-fc-primary/25 bg-fc-panel px-4 py-3">
+                            <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-fc-ink">
+                                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-fc-primary text-[11px] font-bold text-white tabular-nums dark:text-fc-canvas">
                                     {selected.size}
                                 </span>
                                 <span className="truncate">
@@ -951,8 +955,8 @@ export default function CategoriesIndex() {
                     )}
 
                     {categories.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground tabular-nums">
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted tabular-nums">
                                 Menampilkan {categories.from}â€“{categories.to}{' '}
                                 dari {categories.total}
                             </p>
@@ -1026,12 +1030,12 @@ export default function CategoriesIndex() {
                             tertaut ke node yang sama akan dilewati.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-3">
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/15 text-primary">
+                    <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-fc-primary/5 px-3.5 py-3">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-fc-primary/25 bg-fc-primary/15 text-fc-primary">
                             <Sparkles className="size-4" strokeWidth={1.75} />
                         </span>
-                        <div className="space-y-1 text-xs text-muted-foreground">
-                            <p className="font-semibold text-foreground">
+                        <div className="space-y-1 text-xs text-fc-ink-muted">
+                            <p className="font-semibold text-fc-ink">
                                 Sub cluster, cluster tanpa sub cluster, kategori
                                 tanpa cluster, dan golongan tanpa kategori akan
                                 dijadikan kategori.
@@ -1075,7 +1079,7 @@ export default function CategoriesIndex() {
                 open={formOpen}
                 onOpenChange={(open) => !open && setFormOpen(false)}
             >
-                <DialogContent className="bg-card/95 backdrop-blur-xl sm:max-w-3xl">
+                <DialogContent className="bg-fc-panel/95 sm:max-w-3xl">
                     <DialogHeader>
                         <DialogTitle>
                             {editing ? 'Edit Kategori' : 'Tambah Kategori'}
@@ -1087,15 +1091,15 @@ export default function CategoriesIndex() {
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleSubmit} className="grid gap-4">
-                        <div className="flex items-center gap-2.5 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-3">
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/15 text-primary">
+                        <div className="flex items-center gap-2.5 rounded-xl border border-primary/20 bg-fc-primary/5 px-3.5 py-3">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-fc-primary/25 bg-fc-primary/15 text-fc-primary">
                                 <Layers className="size-4" strokeWidth={1.75} />
                             </span>
                             <div>
-                                <p className="text-xs font-semibold text-foreground">
+                                <p className="text-xs font-semibold text-fc-ink">
                                     Pilih dari Klasifikasi Aset
                                 </p>
-                                <p className="mt-0.5 text-[11px] text-muted-foreground">
+                                <p className="mt-0.5 text-[11px] text-fc-ink-muted">
                                     Kode & nama mengikuti level terdalam yang
                                     dipilih.
                                 </p>
@@ -1112,7 +1116,7 @@ export default function CategoriesIndex() {
                                     value={selGroup}
                                     onValueChange={handleSelectGroup}
                                 >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
+                                    <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm">
                                         <SelectValue placeholder="Pilih Golongan" />
                                     </SelectTrigger>
                                     <SelectContent
@@ -1148,7 +1152,7 @@ export default function CategoriesIndex() {
                                     onValueChange={handleSelectCategory}
                                     disabled={!selGroup}
                                 >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
+                                    <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm">
                                         <SelectValue
                                             placeholder={
                                                 selGroup
@@ -1185,7 +1189,7 @@ export default function CategoriesIndex() {
                                     onValueChange={handleSelectCluster}
                                     disabled={!selCategory}
                                 >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
+                                    <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm">
                                         <SelectValue
                                             placeholder={
                                                 selCategory
@@ -1222,7 +1226,7 @@ export default function CategoriesIndex() {
                                     onValueChange={handleSelectSubCluster}
                                     disabled={!selCluster}
                                 >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
+                                    <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm">
                                         <SelectValue
                                             placeholder={
                                                 selCluster
@@ -1255,18 +1259,18 @@ export default function CategoriesIndex() {
                         </div>
 
                         {selectedLevel && (
-                            <div className="flex items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2.5">
-                                <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-primary/15 text-primary">
+                            <div className="flex items-center gap-2.5 rounded-lg border border-fc-primary/25 bg-fc-primary/5 px-3 py-2.5">
+                                <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-fc-primary/25 bg-fc-primary/15 text-fc-primary">
                                     <Hash
                                         className="size-3.5"
                                         strokeWidth={2}
                                     />
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                                    <p className="text-[10px] font-semibold tracking-wider text-fc-ink-muted uppercase">
                                         Kode Kategori Otomatis
                                     </p>
-                                    <p className="truncate font-mono text-sm font-bold text-primary tabular-nums">
+                                    <p className="truncate font-mono text-sm font-bold text-fc-primary tabular-nums">
                                         {selectedCode || '-'}
                                     </p>
                                 </div>
@@ -1391,7 +1395,9 @@ export default function CategoriesIndex() {
     );
 }
 
-CategoriesIndex.layout = (props: { tenant?: { code: string | number } | null }) => ({
+CategoriesIndex.layout = (props: {
+    tenant?: { code: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
             title: 'Kategori',

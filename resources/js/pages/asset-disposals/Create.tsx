@@ -12,7 +12,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -59,29 +58,28 @@ export default function AssetDisposalsCreate() {
             <Head title="Ajukan Penghapusan Aset" />
 
             <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-                <VibrantBackground variant="default" />
                 <div className="mx-auto w-full max-w-2xl">
                     <Link
                         href={indexRoute().url}
-                        className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        className="group inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-fc-ink-muted transition-colors hover:text-fc-ink"
                     >
-                        <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                        <ArrowLeft className="size-4 duration-200" />
                         Kembali ke Daftar Penghapusan
                     </Link>
 
-                    <div className="glass-panel card-enter mt-5 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-5 flex flex-col gap-4 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-5 shadow-fc sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="glass-card flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500/15 to-violet-500/15 text-primary shadow-md ring-1 ring-primary/10">
+                            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <ArchiveX
                                     className="size-6"
                                     strokeWidth={1.5}
                                 />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Ajukan Penghapusan Aset
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Pilih aset yang akan dihapus, berikan
                                     alasan, dan pilih tanggal penghapusan.
                                 </p>
@@ -91,13 +89,13 @@ export default function AssetDisposalsCreate() {
 
                     <form
                         onSubmit={handleSubmit}
-                        className="glass-panel card-enter mt-4 rounded-2xl p-5 delay-100 md:p-7"
+                        className="mt-4 rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-3 p-5 shadow-fc md:p-7"
                     >
                         <div className="grid gap-6">
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="asset_id"
-                                    className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                                    className="text-xs font-semibold tracking-wide text-fc-ink-muted uppercase"
                                 >
                                     Aset
                                 </Label>
@@ -111,7 +109,7 @@ export default function AssetDisposalsCreate() {
                                     <SelectTrigger
                                         id="asset_id"
                                         className={cn(
-                                            'h-10 rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl',
+                                            'h-10 rounded-xl border-fc-border text-sm',
                                             errors.asset_id &&
                                                 'border-destructive',
                                         )}
@@ -129,7 +127,7 @@ export default function AssetDisposalsCreate() {
                                                         {asset.nama_asset ??
                                                             'Aset'}
                                                     </span>
-                                                    <span className="text-xs text-muted-foreground">
+                                                    <span className="text-xs text-fc-ink-muted">
                                                         {asset.kode_asset ??
                                                             asset.item?.code ??
                                                             '-'}
@@ -149,12 +147,12 @@ export default function AssetDisposalsCreate() {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="reason"
-                                    className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                                    className="text-xs font-semibold tracking-wide text-fc-ink-muted uppercase"
                                 >
                                     Alasan Penghapusan
                                 </Label>
                                 <div className="relative">
-                                    <FileText className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                                    <FileText className="absolute top-3 left-3 size-4 text-fc-ink-muted" />
                                     <Textarea
                                         id="reason"
                                         value={data.reason}
@@ -164,7 +162,7 @@ export default function AssetDisposalsCreate() {
                                         placeholder="Masukkan alasan penghapusan aset..."
                                         rows={4}
                                         className={cn(
-                                            'resize-y rounded-xl border-border/70 bg-card/70 pl-10 text-sm shadow-sm backdrop-blur-xl',
+                                            'resize-y rounded-xl border-fc-border pl-10 text-sm',
                                             errors.reason &&
                                                 'border-destructive',
                                         )}
@@ -180,12 +178,12 @@ export default function AssetDisposalsCreate() {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="disposal_date"
-                                    className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                                    className="text-xs font-semibold tracking-wide text-fc-ink-muted uppercase"
                                 >
                                     Tanggal Penghapusan
                                 </Label>
                                 <div className="relative">
-                                    <Calendar className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                                    <Calendar className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fc-ink-muted" />
                                     <Input
                                         id="disposal_date"
                                         type="date"
@@ -197,7 +195,7 @@ export default function AssetDisposalsCreate() {
                                             )
                                         }
                                         className={cn(
-                                            'h-10 rounded-xl border-border/70 bg-card/70 pl-10 text-sm shadow-sm backdrop-blur-xl',
+                                            'h-10 rounded-xl border-fc-border pl-10 text-sm',
                                             errors.disposal_date &&
                                                 'border-destructive',
                                         )}
@@ -211,7 +209,7 @@ export default function AssetDisposalsCreate() {
                             </div>
                         </div>
 
-                        <div className="mt-7 flex items-center justify-end gap-3 border-t border-border/60 pt-5">
+                        <div className="mt-7 flex items-center justify-end gap-3 border-t border-fc-border pt-5">
                             <Link href={indexRoute().url}>
                                 <Button
                                     type="button"
@@ -224,10 +222,10 @@ export default function AssetDisposalsCreate() {
                             <Button
                                 type="submit"
                                 disabled={isProcessing}
-                                className="gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:bg-primary/90 hover:shadow-lg active:scale-[0.98]"
+                                className="hover: gap-2 rounded-xl bg-fc-primary px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover dark:text-fc-canvas"
                             >
                                 {isProcessing && (
-                                    <div className="ease-premium flex size-4 items-center justify-center">
+                                    <div className="flex size-4 items-center justify-center">
                                         <Package className="animate-spin" />
                                     </div>
                                 )}

@@ -30,7 +30,6 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
 import {
@@ -81,19 +80,19 @@ const SORT_OPTIONS = [
 
 const ACCENTS = [
     {
-        tile: 'from-sky-500 to-blue-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(56,189,248,0.22),transparent_60%)]',
-        icon: 'text-sky-600 dark:text-sky-400',
+        tile: 'bg-fc-sky',
+        glow: '',
+        icon: 'text-fc-sky-ink dark:text-fc-sky-ink',
     },
     {
-        tile: 'from-violet-500 to-indigo-600',
+        tile: 'bg-fc-violet',
         glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(139,92,246,0.22),transparent_60%)]',
-        icon: 'text-violet-600 dark:text-violet-400',
+        icon: 'text-fc-violet dark:text-fc-violet',
     },
     {
-        tile: 'from-teal-500 to-cyan-600',
+        tile: 'bg-fc-teal',
         glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(45,212,191,0.22),transparent_60%)]',
-        icon: 'text-teal-600 dark:text-teal-400',
+        icon: 'text-fc-teal-ink dark:text-fc-teal-ink',
     },
 ];
 
@@ -243,33 +242,32 @@ export default function LocationsIndex() {
 
     return (
         <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="default" />
             <div className="mx-auto w-full max-w-6xl">
                 <div
                     className={cn(
-                        'ease-premium relative transition-all duration-200',
+                        'relative transition-all duration-200',
                         isProcessing && 'pointer-events-none opacity-60',
                     )}
                 >
                     {isProcessing && (
                         <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
+                            <div className="flex items-center gap-2 rounded-full bg-fc-ink px-4 py-2 text-sm font-semibold text-fc-canvas">
                                 <Spinner className="size-4" />
                                 Memproses...
                             </div>
                         </div>
                     )}
 
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl text-primary shadow-md">
+                            <div className="flex size-12 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <MapPin className="size-6" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                                <h1 className="font-jakarta text-[24px] leading-8 font-bold tracking-[-0.6px] text-fc-ink">
                                     Lokasi
                                 </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="mt-1 text-sm text-fc-ink-muted">
                                     Kelola lokasi penyimpanan aset organisasi
                                     Anda.
                                 </p>
@@ -279,30 +277,30 @@ export default function LocationsIndex() {
                         <Button
                             size="sm"
                             onClick={openCreate}
-                            className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+                            className="group h-auto gap-2 rounded-xl bg-fc-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-fc-primary-hover hover:active:translate-y-0 dark:text-fc-canvas"
                         >
-                            <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
+                            <span className="flex size-5 items-center justify-center rounded-lg bg-white/20 duration-200">
                                 <Plus className="size-3.5" strokeWidth={2.25} />
                             </span>
                             Tambah Lokasi
                         </Button>
                     </div>
 
-                    <div className="card-enter mt-7 flex flex-col gap-3 delay-100 sm:flex-row">
+                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                         <div className="relative flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-fc-ink-muted" />
                             <Input
                                 value={search}
                                 onChange={(event) =>
                                     handleSearchChange(event.target.value)
                                 }
                                 placeholder="Cari lokasi..."
-                                className="h-11 rounded-xl border-border/70 bg-card/70 pr-10 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-shadow placeholder:text-muted-foreground focus:border-primary/40 focus:ring-primary/20"
+                                className="h-11 rounded-xl border-fc-border pr-10 pl-10 text-sm text-fc-ink transition-shadow placeholder:text-fc-ink-muted focus:border-fc-primary/40 focus:ring-fc-primary/20"
                             />
                             {search && (
                                 <button
                                     type="button"
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-fc-ink-muted transition-colors hover:text-fc-ink"
                                     onClick={() => {
                                         setSearch('');
                                         reload({ search: '' });
@@ -314,7 +312,7 @@ export default function LocationsIndex() {
                             )}
                         </div>
                         <Select value={sort} onValueChange={handleSortChange}>
-                            <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-52">
+                            <SelectTrigger className="h-11 w-full rounded-xl border-fc-border text-sm sm:w-52">
                                 <SelectValue
                                     placeholder={activeSort?.label ?? 'Urutkan'}
                                 />
@@ -332,28 +330,28 @@ export default function LocationsIndex() {
                         </Select>
                     </div>
 
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 delay-150">
-                        <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                    <div className="mt-8 flex items-center justify-between gap-2">
+                        <h2 className="text-sm font-semibold tracking-wide text-fc-ink">
                             Semua Lokasi
                         </h2>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-fc-primary-tint px-3 py-1 text-xs font-semibold text-fc-primary">
                             <MapPin className="size-3.5" strokeWidth={1.75} />
                             {locations.total}
                         </span>
                     </div>
 
                     {locations.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
+                        <div className="mt-4 flex flex-col items-center justify-center gap-4 rounded-xl border border-fc-border bg-fc-panel p-3 py-20 text-center shadow-fc">
+                            <div className="flex size-16 items-center justify-center rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 text-fc-primary shadow-fc">
                                 <Inbox className="size-7" strokeWidth={1.25} />
                             </div>
                             <div>
-                                <p className="text-base font-semibold text-foreground">
+                                <p className="text-base font-semibold text-fc-ink">
                                     {search
                                         ? 'Tidak ada hasil pencarian'
                                         : 'Belum ada lokasi'}
                                 </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-fc-ink-muted">
                                     {search
                                         ? `Tidak ditemukan lokasi untuk "${search}". Coba kata kunci lain.`
                                         : 'Buat lokasi pertama untuk mulai memetakan tempat penyimpanan aset Anda.'}
@@ -391,7 +389,7 @@ export default function LocationsIndex() {
                                 return (
                                     <div
                                         key={location.id}
-                                        className="glass-card group ease-premium relative flex flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
+                                        className="group hover: relative flex flex-col overflow-hidden rounded-2xl rounded-xl border border-fc-border bg-fc-panel p-5 shadow-fc transition-all duration-200"
                                     >
                                         <div
                                             aria-hidden
@@ -404,7 +402,7 @@ export default function LocationsIndex() {
                                             <div className="flex min-w-0 items-center gap-3.5">
                                                 <div
                                                     className={cn(
-                                                        'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+                                                        'group- flex size-12 shrink-0 items-center justify-center rounded-xl text-white duration-300',
                                                         accent.tile,
                                                     )}
                                                 >
@@ -414,7 +412,7 @@ export default function LocationsIndex() {
                                                     />
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <h3 className="truncate text-sm font-semibold text-foreground">
+                                                    <h3 className="truncate text-sm font-semibold text-fc-ink">
                                                         {location.name}
                                                     </h3>
                                                 </div>
@@ -423,7 +421,7 @@ export default function LocationsIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-fc-primary-tint hover:text-fc-primary"
                                                     onClick={() =>
                                                         openEdit(location)
                                                     }
@@ -434,7 +432,7 @@ export default function LocationsIndex() {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                                    className="size-8 rounded-lg text-fc-ink-muted transition-colors hover:bg-destructive/10 hover:text-destructive"
                                                     onClick={() =>
                                                         setDeleting(location)
                                                     }
@@ -445,7 +443,7 @@ export default function LocationsIndex() {
                                             </div>
                                         </div>
 
-                                        <div className="relative mt-5 flex items-center justify-between border-t border-border/60 pt-3">
+                                        <div className="relative mt-5 flex items-center justify-between border-t border-fc-border pt-3">
                                             <p
                                                 className={cn(
                                                     'flex items-center gap-1.5 text-xs font-medium',
@@ -461,7 +459,7 @@ export default function LocationsIndex() {
                                                     location.created_at,
                                                 )}
                                             </p>
-                                            <span className="font-mono text-[11px] text-muted-foreground">
+                                            <span className="font-mono text-[11px] text-fc-ink-muted">
                                                 #
                                                 {(locations.from + index)
                                                     .toString()
@@ -475,10 +473,10 @@ export default function LocationsIndex() {
                     )}
 
                     {locations.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground">
-                                Menampilkan {locations.from}â€“{locations.to} dari{' '}
-                                {locations.total}
+                        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                            <p className="text-xs text-fc-ink-muted">
+                                Menampilkan {locations.from}â€“{locations.to}{' '}
+                                dari {locations.total}
                             </p>
                             <div className="flex items-center gap-1">
                                 <Button
@@ -632,4 +630,3 @@ LocationsIndex.layout = {
         },
     ],
 };
-

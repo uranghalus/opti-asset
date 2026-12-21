@@ -23,6 +23,8 @@ class StoreItemRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'category_id' => ['nullable', 'exists:categories,id'],
             'department_id' => ['nullable', 'exists:tb_department,id_department'],
+            'brand' => ['nullable', 'string', 'max:255'],
+            'useful_life_years' => ['nullable', 'integer', 'min:0', 'max:100'],
             'description' => ['nullable', 'string'],
         ];
     }

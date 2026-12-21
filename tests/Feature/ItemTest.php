@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Asset;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Tenant;
@@ -269,5 +270,56 @@ class ItemTest extends TestCase
             ->assertRedirect();
 
         $this->assertNull($foreign->fresh()->category_id);
+    }
+
+    public function test_stats_expose_brand_and_useful_life_years_in_index(): void
+    {
+        Item::factory()->create(['brand' => 'Apple 18GB/512GB', 'useful_life_years' => 4]);
+
+        $this->actingAs($this->user)->get(route('tenant.items.index', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('stats')
+                ->where('stats.total', 1)
+                ->where('stats.unused', 1)
+                ->where('stats.assets_linked', 0));
+    }
+
+    public function test_stats_do_not_change_when_category_filter_is_active(): void
+    {
+        $category = Category::factory()->create();
+        Item::factory()->create(['category_id' => $category->id]);
+        Item::factory()->create();
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.items.index', array_merge(['tenant' => $this->tenant->code], ['category' => $category->id])))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('stats.total', 2)
+                ->where('stats.categories_used', 1)
+                ->where('items.total', 1));
+    }
+
+    public function test_index_exposes_assets_count_per_item(): void
+    {
+        Item::factory()->count(2)->create()->each(function ($item) {
+            Asset::factory()->count(3)->create(['item_id' => $item->id]);
+        });
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.items.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('items.data.0.assets_count', 3)
+                ->where('items.data.1.assets_count', 3));
+    }
+
+    public function test_store_rejects_invalid_useful_life_years(): void
+    {
+        $this->actingAs($this->user)->post(route('tenant.items.store', ['tenant' => $this->tenant->code]), [
+            'code' => 'ITM-XL',
+            'name' => 'Baru',
+            'useful_life_years' => 101,
+        ])->assertSessionHasErrors('useful_life_years');
+
+        $this->assertDatabaseMissing('items', ['code' => 'ITM-XL']);
     }
 }

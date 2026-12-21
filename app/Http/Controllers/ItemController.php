@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
+use App\Models\Asset;
 use App\Models\Category;
 use App\Models\Department;
 use App\Models\Item;
@@ -37,6 +38,7 @@ class ItemController extends Controller
 
         $items = Item::query()
             ->with('category:id,name', 'department:id_department,nama_department')
+            ->withCount('assets')
             ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('code', 'like', "%{$search}%")))
@@ -45,6 +47,13 @@ class ItemController extends Controller
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
             ->withQueryString();
+
+        $stats = [
+            'total' => Item::query()->count(),
+            'categories_used' => Item::query()->whereNotNull('category_id')->distinct()->count('category_id'),
+            'assets_linked' => Asset::query()->whereNotNull('item_id')->count(),
+            'unused' => Item::query()->whereDoesntHave('assets')->count(),
+        ];
 
         return Inertia::render('items/Index', [
             'items' => $items,
@@ -56,6 +65,7 @@ class ItemController extends Controller
                 'category' => $category,
                 'department' => $department,
             ],
+            'stats' => $stats,
         ]);
     }
 

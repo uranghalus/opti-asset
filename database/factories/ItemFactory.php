@@ -17,6 +17,8 @@ class ItemFactory extends Factory
             'name' => fake()->words(3, true),
             'category_id' => null,
             'department_id' => null,
+            'brand' => fake()->optional(0.7)->words(2, true),
+            'useful_life_years' => fake()->optional()->numberBetween(1, 15),
             'description' => fake()->optional()->sentence(),
         ];
     }

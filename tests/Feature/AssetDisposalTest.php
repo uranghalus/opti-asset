@@ -440,6 +440,143 @@ class AssetDisposalTest extends TestCase
         $this->assertDatabaseHas('asset_disposals', ['id' => $rejected->id]);
     }
 
+    public function test_index_shares_tenant_scoped_status_stats(): void
+    {
+        AssetDisposal::factory()->create(['status' => 'pending']);
+        AssetDisposal::factory()->create(['status' => 'approved']);
+        AssetDisposal::factory()->create(['status' => 'rejected']);
+        AssetDisposal::factory()->create(['status' => 'approved']);
+
+        $other = Tenant::create(['id' => 'other', 'code' => 'other', 'name' => 'Other Corp']);
+        AssetDisposal::withoutGlobalScopes()->forceCreate([
+            'tenant_id' => $other->id,
+            'asset_id' => Asset::withoutGlobalScopes()->forceCreate([
+                'tenant_id' => $other->id,
+                'kode_asset' => 'AST-OTHER',
+                'status' => 'ACT',
+            ])->id,
+            'disposed_by' => $this->user->id,
+            'status' => 'pending',
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.disposals.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('stats.total', 4)
+                ->where('stats.pending', 1)
+                ->where('stats.approved', 2)
+                ->where('stats.rejected', 1)
+                ->where('disposals.total', 4));
+    }
+
+    public function test_store_rejects_asset_from_another_tenant(): void
+    {
+        $other = Tenant::create(['id' => 'other', 'code' => 'other', 'name' => 'Other Corp']);
+        $foreignAsset = Asset::withoutGlobalScopes()->forceCreate([
+            'tenant_id' => $other->id,
+            'kode_asset' => 'AST-FOREIGN',
+            'status' => 'ACT',
+        ]);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.create', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.disposals.store', ['tenant' => $this->tenant->code]), [
+                'asset_id' => $foreignAsset->id,
+                'reason' => 'Aset tenant lain',
+                'disposal_date' => now()->toDateString(),
+            ])
+            ->assertSessionHasErrors('asset_id');
+
+        $this->assertDatabaseCount('asset_disposals', 0);
+    }
+
+    public function test_store_rejects_duplicate_pending_or_approved_disposal_for_same_asset(): void
+    {
+        $asset = Asset::factory()->create(['status' => 'ACT']);
+        AssetDisposal::factory()->create(['asset_id' => $asset->id, 'status' => 'pending']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.create', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.disposals.store', ['tenant' => $this->tenant->code]), [
+                'asset_id' => $asset->id,
+                'reason' => 'Duplikat pending',
+            ])
+            ->assertSessionHasErrors('asset_id');
+
+        $this->assertSame(1, AssetDisposal::count());
+
+        AssetDisposal::query()->update(['status' => 'approved']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.create', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.disposals.store', ['tenant' => $this->tenant->code]), [
+                'asset_id' => $asset->id,
+                'reason' => 'Duplikat approved',
+            ])
+            ->assertSessionHasErrors('asset_id');
+
+        $this->assertSame(1, AssetDisposal::count());
+    }
+
+    public function test_store_allows_asset_with_only_rejected_disposal(): void
+    {
+        $asset = Asset::factory()->create(['status' => 'ACT']);
+        AssetDisposal::factory()->create(['asset_id' => $asset->id, 'status' => 'rejected']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.create', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.disposals.store', ['tenant' => $this->tenant->code]), [
+                'asset_id' => $asset->id,
+                'reason' => 'Pengajuan ulang',
+                'disposal_date' => now()->toDateString(),
+            ])
+            ->assertRedirect(route('tenant.disposals.index', ['tenant' => $this->tenant->code]));
+
+        $this->assertSame(2, AssetDisposal::count());
+    }
+
+    public function test_update_rejects_non_active_or_duplicate_asset(): void
+    {
+        $disposal = AssetDisposal::factory()->create(['status' => 'pending']);
+        $disposedAsset = Asset::factory()->create(['status' => 'DSP']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.edit', ['tenant' => $this->tenant->code, 'disposal' => $disposal]))
+            ->patch(route('tenant.disposals.update', ['tenant' => $this->tenant->code, 'disposal' => $disposal]), [
+                'asset_id' => $disposedAsset->id,
+                'reason' => 'Aset non-aktif',
+            ])
+            ->assertSessionHasErrors('asset_id');
+
+        $occupiedAsset = Asset::factory()->create(['status' => 'ACT']);
+        AssetDisposal::factory()->create(['asset_id' => $occupiedAsset->id, 'status' => 'pending']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.edit', ['tenant' => $this->tenant->code, 'disposal' => $disposal]))
+            ->patch(route('tenant.disposals.update', ['tenant' => $this->tenant->code, 'disposal' => $disposal]), [
+                'asset_id' => $occupiedAsset->id,
+                'reason' => 'Aset sudah diajukan',
+            ])
+            ->assertSessionHasErrors('asset_id');
+
+        $this->assertSame($disposal->asset_id, $disposal->refresh()->asset_id);
+    }
+
+    public function test_update_allows_keeping_same_asset(): void
+    {
+        $disposal = AssetDisposal::factory()->create(['status' => 'pending']);
+
+        $this->actingAs($this->user)
+            ->from(route('tenant.disposals.edit', ['tenant' => $this->tenant->code, 'disposal' => $disposal]))
+            ->patch(route('tenant.disposals.update', ['tenant' => $this->tenant->code, 'disposal' => $disposal]), [
+                'asset_id' => $disposal->asset_id,
+                'reason' => 'Alasan sama aset',
+            ])
+            ->assertRedirect(route('tenant.disposals.index', ['tenant' => $this->tenant->code]));
+
+        $this->assertSame('Alasan sama aset', $disposal->refresh()->reason);
+    }
+
     public function test_guests_are_redirected_from_index(): void
     {
         $this->get(route('tenant.disposals.index', ['tenant' => $this->tenant->code]))

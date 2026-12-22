@@ -40,6 +40,7 @@
     --shadow-sticky: 0 1px 0 rgba(0, 0, 0, 0.06);
     --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.12);
     --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-fab: 0 8px 20px rgba(79, 70, 229, 0.32);
     --ease-standard: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -155,6 +156,7 @@
     --color-fc-amber: var(--fc-amber);
     --color-fc-amber-tint: var(--fc-amber-tint);
     --color-fc-violet: var(--fc-violet);
+    --color-fc-violet-ink: var(--fc-violet-ink);
     --color-fc-violet-tint: var(--fc-violet-tint);
     --color-fc-red: var(--fc-red);
     --color-fc-red-ink: var(--fc-red-ink);
@@ -201,6 +203,7 @@
     --fc-amber-deep: #8a5300;
     --fc-amber-tint: #fef6e6;
     --fc-violet: #7c3aed;
+    --fc-violet-ink: #5b21b6;
     --fc-violet-tint: #f3eeff;
     --fc-red: #de483a;
     --fc-red-ink: #b42318;
@@ -405,6 +408,7 @@
     --fc-amber: #fbbf24;
     --fc-amber-tint: rgba(138, 83, 0, 0.28);
     --fc-violet: #a78bfa;
+    --fc-violet-ink: #c4b5fd;
     --fc-violet-tint: rgba(124, 58, 237, 0.2);
     --fc-red: #f87171;
     --fc-red-ink: #fca5a5;
@@ -418,6 +422,11 @@
 @layer base {
     * {
         @apply border-border outline-ring/50;
+    }
+
+    html {
+        /* Offset heading anchors & skip-link target below the sticky header. */
+        scroll-padding-top: 88px;
     }
 
     body {
@@ -557,6 +566,7 @@
         --fc-amber-tint: #fef6e6;
         --fc-amber-deep: #8a5300;
         --fc-violet: #7c3aed;
+        --fc-violet-ink: #5b21b6;
         --fc-violet-tint: #f3eeff;
         --fc-red: #de483a;
         --fc-red-ink: #b42318;

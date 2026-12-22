@@ -46,6 +46,7 @@ class AssetDisposalSeeder extends Seeder
                 : now()->addDays(rand(1, 90));
 
             AssetDisposal::create([
+                'tenant_id' => $asset->tenant_id,
                 'asset_id' => $asset->id,
                 'reason' => $reasons[array_rand($reasons)],
                 'disposal_date' => $disposalDate,

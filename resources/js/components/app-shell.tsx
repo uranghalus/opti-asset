@@ -8,14 +8,17 @@ type Props = {
     variant?: AppVariant;
 };
 
+/**
+ * Ukuran chrome aplikasi (frame FigCraft): sidebar 260px, rail ciut 64px
+ * (area sentuh ikon tetap nyaman), dan bar navigasi bawah mobile 68px.
+ * Dipakai juga oleh `AppContent` untuk padding bawah di mobile.
+ */
 export function AppShell({ children, variant = 'sidebar' }: Props) {
     const page = usePage();
     const isOpen = page.props.sidebarOpen ?? true;
 
     if (variant === 'header') {
-        return (
-            <div className="flex min-h-screen w-full flex-col">{children}</div>
-        );
+        return <div className="flex min-h-svh w-full flex-col">{children}</div>;
     }
 
     return (
@@ -24,7 +27,8 @@ export function AppShell({ children, variant = 'sidebar' }: Props) {
             style={
                 {
                     '--sidebar-width': '260px',
-                    '--sidebar-width-icon': '52px',
+                    '--sidebar-width-icon': '64px',
+                    '--mobile-nav-height': '68px',
                 } as React.CSSProperties
             }
         >

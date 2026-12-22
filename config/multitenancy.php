@@ -34,9 +34,9 @@ return [
 
     'queues_are_tenant_aware_by_default' => true,
 
-    'tenant_database_connection_name' => $isTesting ? 'sqlite' : env('TENANT_DB_CONNECTION', 'mysql'),
+    'tenant_database_connection_name' => $isTesting ? 'sqlite' : env('TENANT_DB_CONNECTION', env('DB_CONNECTION', 'mysql')),
 
-    'landlord_database_connection_name' => $isTesting ? 'sqlite' : env('LANDLORD_DB_CONNECTION', 'mysql'),
+    'landlord_database_connection_name' => $isTesting ? 'sqlite' : env('LANDLORD_DB_CONNECTION', env('DB_CONNECTION', 'mysql')),
 
     'tenant_aware_actions' => [
         ForgetCurrentTenantAction::class,

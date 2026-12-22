@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,13 +32,24 @@ class AssetDisposalController extends Controller
         $search = $request->string('search')->trim()->toString();
         $status = $request->string('status')->trim()->toString();
 
-        $disposals = AssetDisposal::query()
-            ->whereHas('asset', fn ($query) => $query->where('tenant_id', Tenant::current()?->id))
-            ->with(['asset:id,kode_asset', 'disposedBy:id,name'])
-            ->when($search !== '', fn ($query) => $query->whereHas('asset', fn ($q) => $q
-                ->where('kode_asset', 'like', "%{$search}%")
-                ->orWhereHas('item', fn ($item) => $item->where('name', 'like', "%{$search}%")))
-                ->orWhere('reason', 'like', "%{$search}%"))
+        $tenantId = Tenant::current()?->id;
+
+        $tenantDisposals = fn () => AssetDisposal::query()
+            ->whereHas('asset', fn ($query) => $query->where('tenant_id', $tenantId));
+
+        $disposals = $tenantDisposals()
+            ->with([
+                'asset:id,kode_asset,serial_number,brand,model,item_id',
+                'asset.item:id,name,code',
+                'disposedBy:id,name',
+            ])
+            ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
+                ->whereHas('asset', fn ($query) => $query
+                    ->where('kode_asset', 'like', "%{$search}%")
+                    ->orWhere('serial_number', 'like', "%{$search}%")
+                    ->orWhereHas('item', fn ($item) => $item->where('name', 'like', "%{$search}%")))
+                ->orWhere('reason', 'like', "%{$search}%")
+                ->orWhereHas('disposedBy', fn ($query) => $query->where('name', 'like', "%{$search}%"))))
             ->when($status !== '', fn ($query) => $query->where('status', $status))
             ->orderBy('created_at', 'desc')
             ->paginate($perPage)
@@ -45,6 +57,12 @@ class AssetDisposalController extends Controller
 
         return Inertia::render('asset-disposals/Index', [
             'disposals' => $disposals,
+            'stats' => [
+                'total' => $tenantDisposals()->count(),
+                'pending' => $tenantDisposals()->where('status', AssetDisposalStatus::Pending->value)->count(),
+                'approved' => $tenantDisposals()->where('status', AssetDisposalStatus::Approved->value)->count(),
+                'rejected' => $tenantDisposals()->where('status', AssetDisposalStatus::Rejected->value)->count(),
+            ],
             'filters' => [
                 'search' => $search,
                 'status' => $status,
@@ -69,7 +87,7 @@ class AssetDisposalController extends Controller
                 ->select('asset_id'))
             ->with('item:id,name,code')
             ->orderBy('kode_asset')
-            ->get(['id', 'kode_asset', 'item_id']);
+            ->get(['id', 'kode_asset', 'serial_number', 'brand', 'model', 'item_id']);
 
         return Inertia::render('asset-disposals/Create', [
             'preselectedAssetId' => $preselectedAssetId,
@@ -86,25 +104,13 @@ class AssetDisposalController extends Controller
 
         $validated = $request->validated();
 
-        $asset = Asset::query()->findOrFail((string) $validated['asset_id']);
-
-        // FR-07.6 — hanya aset aktif yang dapat diajukan untuk penghapusan.
-        if ($asset->status !== AssetStatus::ACTIVE) {
-            Inertia::flash('toast', [
-                'type' => 'error',
-                'message' => 'Hanya aset berstatus aktif yang dapat diajukan untuk penghapusan.',
-            ]);
-
-            return back();
-        }
-
         $validated['disposed_by'] = Auth::id();
 
         $disposal = AssetDisposal::create($validated);
 
         app(RecordAssetHistoryAction::class)->record(
             $disposal->asset,
-            [['disposal', null, 'Aset ditandai untuk penghapusan: '.$validated['reason']]],
+            [['disposal', null, 'Aset ditandai untuk penghapusan: '.($validated['reason'] ?? '-')]],
             Auth::user()
         );
 
@@ -127,7 +133,11 @@ class AssetDisposalController extends Controller
             abort(404);
         }
 
-        $disposal->load(['asset:id,kode_asset,serial_number,item_id', 'asset.item:id,name,code', 'disposedBy:id,name']);
+        $disposal->load([
+            'asset:id,kode_asset,serial_number,brand,model,status,item_id',
+            'asset.item:id,name,code',
+            'disposedBy:id,name',
+        ]);
 
         return Inertia::render('asset-disposals/Show', [
             'disposal' => $disposal,
@@ -164,7 +174,7 @@ class AssetDisposalController extends Controller
                 ->select('asset_id'))
             ->with('item:id,name,code')
             ->orderBy('kode_asset')
-            ->get(['id', 'kode_asset', 'item_id']);
+            ->get(['id', 'kode_asset', 'serial_number', 'brand', 'model', 'item_id']);
 
         return Inertia::render('asset-disposals/Edit', [
             'disposal' => $disposal,
@@ -214,14 +224,14 @@ class AssetDisposalController extends Controller
             if ($newAsset !== null) {
                 app(RecordAssetHistoryAction::class)->record(
                     $newAsset,
-                    [['disposal', null, 'Ditambahkan ke pengajuan penghapusan: '.$validated['reason']]],
+                    [['disposal', null, 'Ditambahkan ke pengajuan penghapusan: '.($validated['reason'] ?? '-')]],
                     Auth::user()
                 );
             }
         } else {
             app(RecordAssetHistoryAction::class)->record(
                 $disposal->asset,
-                [['disposal', null, 'Alasan penghapusan diperbarui: '.$validated['reason']]],
+                [['disposal', null, 'Alasan penghapusan diperbarui: '.($validated['reason'] ?? '-')]],
                 Auth::user()
             );
         }
@@ -355,8 +365,8 @@ class AssetDisposalController extends Controller
         Gate::authorize('asset.disposal.delete');
 
         $validated = $request->validate([
-            'ids' => ['required', 'array'],
-            'ids.*' => ['exists:asset_disposals,id'],
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => [Rule::exists('asset_disposals', 'id')->where('tenant_id', Tenant::current()?->id)],
         ]);
 
         $pendingIds = AssetDisposal::whereIn('id', $validated['ids'])

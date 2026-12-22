@@ -9,6 +9,7 @@ import {
     Search,
     Users,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import {
     Command,
@@ -57,6 +58,51 @@ const EMPTY_RESULTS: SearchResults = {
     employees: [],
     items: [],
 };
+
+const commandItemClass =
+    'cursor-pointer gap-3 rounded-lg px-2 py-2 text-fc-ink data-[selected=true]:bg-fc-track data-[selected=true]:text-fc-ink';
+
+const commandIconClass =
+    'flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-primary';
+
+const kbdClass =
+    'rounded border border-fc-border bg-card px-1 py-0.5 text-[10px] leading-4 font-semibold text-fc-ink-muted';
+
+function ResultRow({
+    value,
+    icon: Icon,
+    title,
+    subtitle,
+    onSelect,
+}: {
+    value: string;
+    icon: LucideIcon;
+    title: string;
+    subtitle?: string;
+    onSelect: () => void;
+}) {
+    return (
+        <CommandItem
+            value={value}
+            onSelect={onSelect}
+            className={commandItemClass}
+        >
+            <span className={commandIconClass} aria-hidden="true">
+                <Icon className="size-4 text-fc-primary" />
+            </span>
+            <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] leading-[18px] font-medium text-fc-ink">
+                    {title}
+                </span>
+                {subtitle ? (
+                    <span className="block truncate text-xs leading-4 text-fc-ink-muted">
+                        {subtitle}
+                    </span>
+                ) : null}
+            </span>
+        </CommandItem>
+    );
+}
 
 /**
  * Pencarian global header (palette `Ctrl/Cmd+K`): mencari halaman dari
@@ -219,12 +265,21 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
         visibleResults.employees.length > 0 ||
         visibleResults.items.length > 0;
 
+    // Server baru dipanggil untuk query ≥ 2 huruf; selama jeda debounce atau
+    // fetch berjalan, jangan tampilkan empty state "tidak ada hasil" lebih dulu.
+    const awaitingServer =
+        Boolean(tenantCode) &&
+        canViewAssets &&
+        trimmedQuery.length >= 2 &&
+        resultsState.forQuery !== trimmedQuery;
+
+    const isSearching = loading || awaitingServer;
+
     const showEmptyState =
         trimmedQuery.length > 0 &&
-        !loading &&
+        !isSearching &&
         filteredPages.length === 0 &&
-        !hasServerResults &&
-        !canViewAssets;
+        !hasServerResults;
 
     return (
         <>
@@ -232,30 +287,38 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Cari halaman atau aset"
+                aria-haspopup="dialog"
+                aria-expanded={open}
                 className={cn(
-                    'hidden h-9 items-center gap-2 rounded-[13px] border border-fc-border bg-fc-panel pr-2 pl-3 text-left transition-colors duration-150 outline-none hover:border-fc-primary/50 hover:bg-white focus-visible:ring-2 focus-visible:ring-fc-primary/30 lg:flex',
+                    'hidden h-9 cursor-pointer items-center gap-2 rounded-[13px] border border-fc-border bg-fc-panel pr-2.5 pl-3 text-left transition-colors duration-150 outline-none hover:border-fc-primary/40 hover:bg-card focus-visible:ring-2 focus-visible:ring-fc-primary/40 lg:flex',
                     barClassName,
                 )}
             >
                 <Search
                     className="size-[18px] shrink-0 text-fc-ink-muted"
+                    strokeWidth={1.9}
                     aria-hidden="true"
                 />
-                <span className="flex-1 truncate text-[13px] text-fc-ink-muted">
+                <span className="flex-1 truncate text-[13px] leading-[18px] text-fc-ink-muted">
                     Cari halaman, aset, lokasi…
                 </span>
-                <kbd className="shrink-0 rounded-md border border-fc-border bg-card px-1.5 py-0.5 text-[10px] leading-4 font-semibold text-fc-ink-muted">
-                    Ctrl K
-                </kbd>
+                <kbd className={kbdClass}>Ctrl K</kbd>
             </button>
 
             <button
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Cari halaman atau aset"
-                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-fc-border bg-fc-panel text-fc-ink-muted transition-colors duration-150 outline-none hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 lg:hidden"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                title="Cari (Ctrl+K)"
+                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-fc-border bg-fc-panel text-fc-ink-muted transition-colors duration-150 outline-none hover:border-fc-primary/40 hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 lg:hidden"
             >
-                <Search className="size-[18px]" aria-hidden="true" />
+                <Search
+                    className="size-[18px]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                />
             </button>
 
             <Dialog
@@ -268,7 +331,7 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                     }
                 }}
             >
-                <DialogContent className="max-w-xl gap-0 overflow-hidden p-0">
+                <DialogContent className="max-w-xl gap-0 overflow-hidden border-fc-border bg-card p-0 [&_[data-slot=command-input-wrapper]]:h-[52px] [&_[data-slot=command-input-wrapper]]:border-fc-border-soft [&_[data-slot=command-input-wrapper]]:pr-11 [&_[data-slot=command-input-wrapper]]:pl-4 [&_[data-slot=command-input-wrapper]_svg]:text-fc-ink-muted [&_[data-slot=command-input-wrapper]_svg]:opacity-100 [&_[data-slot=command-input]]:text-[14px] [&_[data-slot=command-input]]:text-fc-ink [&_[data-slot=command-input]]:placeholder:text-fc-ink-muted [&_[data-slot=dialog-close]]:text-fc-ink-muted [&_[data-slot=dialog-close]]:hover:text-fc-ink">
                     <DialogHeader className="sr-only">
                         <DialogTitle>Pencarian global</DialogTitle>
                         <DialogDescription>
@@ -277,16 +340,23 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                         </DialogDescription>
                     </DialogHeader>
 
-                    <Command shouldFilter={false} loop>
+                    <Command
+                        shouldFilter={false}
+                        loop
+                        className="bg-card text-fc-ink"
+                    >
                         <CommandInput
                             placeholder="Cari halaman, aset, lokasi, departemen, pegawai, item…"
                             value={query}
                             onValueChange={setQuery}
                         />
-                        <CommandList className="max-h-[440px]">
-                            {loading ? (
-                                <div className="flex items-center justify-center gap-2 px-3 py-8 text-sm text-fc-ink-muted">
-                                    <Loader2 className="size-4 animate-spin" />
+                        <CommandList className="max-h-[440px] p-1.5">
+                            {isSearching ? (
+                                <div className="flex items-center justify-center gap-2 px-3 py-6 text-[13px] text-fc-ink-muted">
+                                    <Loader2
+                                        className="size-4 animate-spin text-fc-primary"
+                                        aria-hidden="true"
+                                    />
                                     Mencari di server…
                                 </div>
                             ) : null}
@@ -294,61 +364,44 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                             {trimmedQuery.length === 0 &&
                             can.can('asset.create') ? (
                                 <CommandGroup heading="Aksi Cepat">
-                                    <CommandItem
+                                    <ResultRow
                                         value="quick-create-asset"
+                                        icon={Plus}
+                                        title="Tambah Aset"
+                                        subtitle="Daftarkan aset baru"
                                         onSelect={() =>
                                             navigate(
                                                 tenantUrl('/assets/create'),
                                             )
                                         }
-                                        className="gap-3 px-2 py-2"
-                                    >
-                                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                            <Plus className="size-4" />
-                                        </span>
-                                        <span className="min-w-0 flex-1">
-                                            <span className="block truncate text-sm font-medium">
-                                                Tambah Aset
-                                            </span>
-                                            <span className="block truncate text-xs text-muted-foreground">
-                                                Daftarkan aset baru
-                                            </span>
-                                        </span>
-                                    </CommandItem>
+                                    />
                                 </CommandGroup>
                             ) : null}
 
                             {filteredPages.length > 0 ? (
                                 <CommandGroup heading="Halaman">
                                     {filteredPages.map((page) => (
-                                        <CommandItem
+                                        <ResultRow
                                             key={page.url}
                                             value={`page-${page.url}`}
+                                            icon={page.icon}
+                                            title={page.title}
+                                            subtitle={page.group}
                                             onSelect={() =>
                                                 navigate(tenantUrl(page.url))
                                             }
-                                            className="gap-3 px-2 py-2"
-                                        >
-                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                <page.icon className="size-4" />
-                                            </span>
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium">
-                                                    {page.title}
-                                                </span>
-                                                <span className="block truncate text-xs text-muted-foreground">
-                                                    {page.group}
-                                                </span>
-                                            </span>
-                                        </CommandItem>
+                                        />
                                     ))}
                                 </CommandGroup>
                             ) : null}
 
                             {canViewAssets && trimmedQuery.length >= 1 ? (
                                 <CommandGroup heading="Aset">
-                                    <CommandItem
+                                    <ResultRow
                                         value="assets-browse-search"
+                                        icon={Search}
+                                        title={`Lihat semua aset “${trimmedQuery}”`}
+                                        subtitle="Buka Data Aset dengan kata kunci ini"
                                         onSelect={() =>
                                             navigate(
                                                 tenantUrl(
@@ -356,27 +409,20 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                                 ),
                                             )
                                         }
-                                        className="gap-3 px-2 py-2"
-                                    >
-                                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                            <Search className="size-4" />
-                                        </span>
-                                        <span className="min-w-0 flex-1">
-                                            <span className="block truncate text-sm font-medium">
-                                                Lihat semua aset “{trimmedQuery}
-                                                ”
-                                            </span>
-                                            <span className="block truncate text-xs text-muted-foreground">
-                                                Buka Data Aset dengan kata kunci
-                                                ini
-                                            </span>
-                                        </span>
-                                    </CommandItem>
+                                    />
 
                                     {visibleResults.assets.map((asset) => (
-                                        <CommandItem
+                                        <ResultRow
                                             key={asset.id}
                                             value={`asset-${asset.id}`}
+                                            icon={Boxes}
+                                            title={asset.title}
+                                            subtitle={[
+                                                asset.kode_asset,
+                                                asset.subtitle,
+                                            ]
+                                                .filter(Boolean)
+                                                .join(' · ')}
                                             onSelect={() =>
                                                 navigate(
                                                     tenantUrl(
@@ -384,25 +430,7 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                                     ),
                                                 )
                                             }
-                                            className="gap-3 px-2 py-2"
-                                        >
-                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                <Boxes className="size-4" />
-                                            </span>
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium">
-                                                    {asset.title}
-                                                </span>
-                                                <span className="block truncate text-xs text-muted-foreground">
-                                                    {[
-                                                        asset.kode_asset,
-                                                        asset.subtitle,
-                                                    ]
-                                                        .filter(Boolean)
-                                                        .join(' · ')}
-                                                </span>
-                                            </span>
-                                        </CommandItem>
+                                        />
                                     ))}
                                 </CommandGroup>
                             ) : null}
@@ -411,9 +439,15 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                 <CommandGroup heading="Lokasi">
                                     {visibleResults.locations.map(
                                         (location) => (
-                                            <CommandItem
+                                            <ResultRow
                                                 key={location.id}
                                                 value={`location-${location.id}`}
+                                                icon={MapPin}
+                                                title={location.name}
+                                                subtitle={
+                                                    location.subtitle ??
+                                                    'Lokasi'
+                                                }
                                                 onSelect={() =>
                                                     navigate(
                                                         searchHref(
@@ -421,21 +455,7 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                                         ),
                                                     )
                                                 }
-                                                className="gap-3 px-2 py-2"
-                                            >
-                                                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                    <MapPin className="size-4" />
-                                                </span>
-                                                <span className="min-w-0 flex-1">
-                                                    <span className="block truncate text-sm font-medium">
-                                                        {location.name}
-                                                    </span>
-                                                    <span className="block truncate text-xs text-muted-foreground">
-                                                        {location.subtitle ??
-                                                            'Lokasi'}
-                                                    </span>
-                                                </span>
-                                            </CommandItem>
+                                            />
                                         ),
                                     )}
                                 </CommandGroup>
@@ -445,9 +465,15 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                 <CommandGroup heading="Departemen">
                                     {visibleResults.departments.map(
                                         (department) => (
-                                            <CommandItem
+                                            <ResultRow
                                                 key={department.id}
                                                 value={`department-${department.id}`}
+                                                icon={Building2}
+                                                title={department.name}
+                                                subtitle={
+                                                    department.subtitle ??
+                                                    'Departemen'
+                                                }
                                                 onSelect={() =>
                                                     navigate(
                                                         searchHref(
@@ -455,21 +481,7 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                                         ),
                                                     )
                                                 }
-                                                className="gap-3 px-2 py-2"
-                                            >
-                                                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                    <Building2 className="size-4" />
-                                                </span>
-                                                <span className="min-w-0 flex-1">
-                                                    <span className="block truncate text-sm font-medium">
-                                                        {department.name}
-                                                    </span>
-                                                    <span className="block truncate text-xs text-muted-foreground">
-                                                        {department.subtitle ??
-                                                            'Departemen'}
-                                                    </span>
-                                                </span>
-                                            </CommandItem>
+                                            />
                                         ),
                                     )}
                                 </CommandGroup>
@@ -479,9 +491,15 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                 <CommandGroup heading="Pegawai">
                                     {visibleResults.employees.map(
                                         (employee) => (
-                                            <CommandItem
+                                            <ResultRow
                                                 key={employee.id}
                                                 value={`employee-${employee.id}`}
+                                                icon={Users}
+                                                title={employee.name}
+                                                subtitle={
+                                                    employee.subtitle ??
+                                                    'Pegawai'
+                                                }
                                                 onSelect={() =>
                                                     navigate(
                                                         searchHref(
@@ -489,21 +507,7 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                                                         ),
                                                     )
                                                 }
-                                                className="gap-3 px-2 py-2"
-                                            >
-                                                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                    <Users className="size-4" />
-                                                </span>
-                                                <span className="min-w-0 flex-1">
-                                                    <span className="block truncate text-sm font-medium">
-                                                        {employee.name}
-                                                    </span>
-                                                    <span className="block truncate text-xs text-muted-foreground">
-                                                        {employee.subtitle ??
-                                                            'Pegawai'}
-                                                    </span>
-                                                </span>
-                                            </CommandItem>
+                                            />
                                         ),
                                     )}
                                 </CommandGroup>
@@ -512,41 +516,54 @@ export function GlobalSearch({ barClassName }: { barClassName?: string }) {
                             {visibleResults.items.length > 0 ? (
                                 <CommandGroup heading="Item">
                                     {visibleResults.items.map((item) => (
-                                        <CommandItem
+                                        <ResultRow
                                             key={item.id}
                                             value={`item-${item.id}`}
+                                            icon={Package}
+                                            title={item.name}
+                                            subtitle={item.subtitle ?? 'Item'}
                                             onSelect={() =>
                                                 navigate(searchHref('/items'))
                                             }
-                                            className="gap-3 px-2 py-2"
-                                        >
-                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-fc-track text-fc-primary">
-                                                <Package className="size-4" />
-                                            </span>
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium">
-                                                    {item.name}
-                                                </span>
-                                                <span className="block truncate text-xs text-muted-foreground">
-                                                    {item.subtitle ?? 'Item'}
-                                                </span>
-                                            </span>
-                                        </CommandItem>
+                                        />
                                     ))}
                                 </CommandGroup>
                             ) : null}
 
                             {showEmptyState ? (
-                                <div className="px-3 py-10 text-center text-sm text-fc-ink-muted">
-                                    Tidak ada hasil untuk “{trimmedQuery}”.
+                                <div className="flex flex-col items-center gap-1.5 px-4 py-9 text-center">
+                                    <span
+                                        className="flex size-10 items-center justify-center rounded-full bg-fc-track text-fc-ink-muted"
+                                        aria-hidden="true"
+                                    >
+                                        <Search className="size-[18px]" />
+                                    </span>
+                                    <p className="text-[13px] leading-[18px] font-semibold text-fc-ink">
+                                        Tidak ada hasil untuk “{trimmedQuery}”
+                                    </p>
+                                    <p className="text-xs leading-4 text-fc-ink-muted">
+                                        {trimmedQuery.length < 2 &&
+                                        canViewAssets
+                                            ? 'Ketik minimal 2 huruf untuk mencari aset, lokasi, dan data lain.'
+                                            : 'Coba kata kunci lain atau periksa ejaan.'}
+                                    </p>
                                 </div>
                             ) : null}
                         </CommandList>
 
-                        <div className="flex items-center gap-4 border-t px-3 py-2 text-[11px] text-fc-ink-muted">
-                            <span>Enter membuka hasil</span>
-                            <span>↑↓ navigasi</span>
-                            <span>Esc menutup</span>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-fc-border-soft bg-fc-panel px-4 py-2.5 text-[11px] leading-4 text-fc-ink-muted">
+                            <span className="inline-flex items-center gap-1.5">
+                                <kbd className={kbdClass}>Enter</kbd>
+                                buka
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <kbd className={kbdClass}>↑↓</kbd>
+                                navigasi
+                            </span>
+                            <span className="ml-auto inline-flex items-center gap-1.5">
+                                <kbd className={kbdClass}>Esc</kbd>
+                                tutup
+                            </span>
                         </div>
                     </Command>
                 </DialogContent>

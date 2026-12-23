@@ -420,7 +420,8 @@ params.per_page = String(perPage);
                     setGenerating(false);
                     setGenerateOpen(false);
                     setSelected(new Set());
-                    const flash = (visitPage?.props as {
+                    // Flash Inertia berada top-level page object (bukan di props).
+                    const flash = (visitPage as {
                         flash?: { success?: string; generate_summary?: GenerateSummary };
                     } | undefined)?.flash;
                     const summary = flash?.generate_summary;

@@ -159,6 +159,8 @@ export function CategoryFormDialog({
         return codes === '' ? null : codes;
     }, [cascade, groups, cascadeCategories, cascadeClusters, cascadeSubClusters]);
 
+    const classificationError = errors.classification_type ?? errors.classification_id;
+
     /** Pilih node terdalam: sinkronkan cascade bawah + form classification + auto-fill nama. */
     const selectLevelNode = (state: CascadeState, level: ClassificationLevel, node: ClassificationOption | null) => {
         setCascade(state);
@@ -256,7 +258,13 @@ export function CategoryFormDialog({
                                 value={cascade.group || NONE}
                                 onValueChange={(next) => pickGroup(next === NONE ? '' : next)}
                             >
-                                <SelectTrigger id="category-group" aria-label="Pilih golongan" className={selectTriggerClass}>
+                                <SelectTrigger
+                                id="category-group"
+                                aria-label="Pilih golongan"
+                                aria-invalid={classificationError ? true : undefined}
+                                aria-describedby={classificationError ? 'category-group-error' : undefined}
+                                className={selectTriggerClass}
+                            >
                                     <SelectValue placeholder="Pilih golongan" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -268,7 +276,9 @@ export function CategoryFormDialog({
                                     ))}
                                 </SelectContent>
                             </Select>
-                            <FieldError message={errors.classification_type ?? errors.classification_id} />
+                            <span id="category-group-error">
+                                <FieldError message={classificationError} />
+                            </span>
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Label htmlFor="category-classification-category" className={labelClass}>

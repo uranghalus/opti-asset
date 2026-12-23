@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeftRight,
     Boxes,
-    Home,
+    LayoutDashboard,
     LayoutGrid,
     ScanLine,
 } from 'lucide-react';
@@ -24,7 +24,10 @@ type NavItem = {
     icon: LucideIcon;
     href: string | null;
     active: boolean;
-    accent: string;
+    /** Latar + warna teks saat tab aktif (hue mengikuti perannya). */
+    activeClass: string;
+    /** Warna ikon saat tab tidak aktif. */
+    iconClass: string;
     scan?: boolean;
     permission?: string;
 };
@@ -36,15 +39,19 @@ const isWithin = (currentUrl: string, base: string): boolean =>
     currentUrl === base || currentUrl.startsWith(`${base}/`);
 
 /**
- * Navigasi bawah mobile — frame FigCraft "Dashboard Mobile (390px)":
- * bar 68px dengan ikon 20px + label 11px berwarna per tujuan, dan aksi Scan
- * sebagai lingkaran indigo 48px di tengah. Hanya tampil di bawah `md`;
- * semua URL lewat Wayfinder.
+ * Navigasi bawah mobile — frame FigCraft "Navigasi Bawah Mobile":
+ * bar 68px berisi lima tujuan (Dashboard, Aset, Scan sebagai lingkaran indigo
+ * 48px di tengah, Aktivitas, Menu). Tab aktif ditandai `aria-current` +
+ * latar tint sesuai perannya; tombol Menu membuka sheet sidebar.
+ *
+ * Catatan: frame menampilkan tab "Opname", tetapi halaman Stock Opname belum
+ * ada di aplikasi (hanya endpoint backend). Tab keempat memakai modul nyata
+ * "Aktivitas" (Mutasi Aset) agar tidak menjadi tautan mati.
  */
 export function AppMobileNav() {
     const { can } = useCan();
     const { currentUrl } = useCurrentUrl();
-    const { setOpenMobile } = useSidebar();
+    const { openMobile, setOpenMobile } = useSidebar();
     const page = usePage().props as { tenant?: { code?: string } | null };
     const tenantCode = page.tenant?.code;
 
@@ -63,11 +70,12 @@ export function AppMobileNav() {
 
     const items: NavItem[] = [
         {
-            key: 'beranda',
-            label: 'Beranda',
-            icon: Home,
+            key: 'dashboard',
+            label: 'Dashboard',
+            icon: LayoutDashboard,
             href: dashboardHref,
-            accent: 'text-fc-primary',
+            activeClass: 'bg-fc-primary-tint text-fc-indigo-ink',
+            iconClass: 'text-fc-primary',
             active: dashboardHref
                 ? currentUrl === pathOf(dashboardHref)
                 : false,
@@ -77,7 +85,8 @@ export function AppMobileNav() {
             label: 'Aset',
             icon: Boxes,
             href: assetsHref,
-            accent: 'text-fc-teal-ink',
+            activeClass: 'bg-fc-teal-tint text-fc-teal-ink',
+            iconClass: 'text-fc-teal',
             permission: 'asset.view',
             active:
                 assetsPath !== null &&
@@ -89,7 +98,8 @@ export function AppMobileNav() {
             label: 'Scan',
             icon: ScanLine,
             href: scanHref,
-            accent: 'text-fc-primary',
+            activeClass: 'text-fc-indigo-ink',
+            iconClass: 'text-white dark:text-fc-canvas',
             permission: 'asset.view',
             active: scanPath !== null && isWithin(currentUrl, scanPath),
             scan: true,
@@ -99,7 +109,8 @@ export function AppMobileNav() {
             label: 'Aktivitas',
             icon: ArrowLeftRight,
             href: transfersHref,
-            accent: 'text-fc-sky-ink',
+            activeClass: 'bg-fc-sky-tint text-fc-sky-deep',
+            iconClass: 'text-fc-sky',
             permission: 'asset.transfer.view',
             active:
                 transfersPath !== null && isWithin(currentUrl, transfersPath),
@@ -109,53 +120,57 @@ export function AppMobileNav() {
     const visibleItems = items.filter(
         (item) => !item.permission || can(item.permission),
     );
-    const hasActiveTab = visibleItems.some((item) => item.active);
 
     const tabClass = (item: NavItem): string =>
         cn(
-            'flex min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] leading-none font-semibold transition-colors duration-150',
-            item.scan ? 'h-[66px]' : 'h-[60px]',
-            item.accent,
-            item.active ? 'opacity-100' : 'opacity-75 hover:opacity-100',
+            'group flex h-[60px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] leading-[14px] font-semibold tracking-[0.01em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/45 focus-visible:ring-offset-2 focus-visible:ring-offset-card',
+            item.scan && 'h-[66px]',
+            item.active
+                ? item.activeClass
+                : 'text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
         );
+
+    const tabContent = (item: NavItem) => {
+        const Icon = item.icon;
+
+        return (
+            <>
+                {item.scan ? (
+                    <span
+                        className={cn(
+                            'flex size-12 items-center justify-center rounded-full bg-fc-primary text-white shadow-fab transition-transform duration-150 group-active:scale-95 dark:text-fc-canvas',
+                            item.active &&
+                                'ring-2 ring-fc-primary/35 ring-offset-2 ring-offset-card',
+                        )}
+                    >
+                        <Icon
+                            className={cn('size-6', item.iconClass)}
+                            strokeWidth={1.9}
+                            aria-hidden="true"
+                        />
+                    </span>
+                ) : (
+                    <Icon
+                        className={cn(
+                            'size-5 shrink-0 transition-colors duration-150',
+                            item.active ? 'text-current' : item.iconClass,
+                        )}
+                        strokeWidth={item.active ? 2.2 : 1.8}
+                        aria-hidden="true"
+                    />
+                )}
+                <span className="max-w-full truncate">{item.label}</span>
+            </>
+        );
+    };
 
     return (
         <nav
             aria-label="Navigasi utama mobile"
             className="fixed inset-x-0 bottom-0 z-40 border-t border-fc-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
         >
-            <div className="flex h-[68px] items-center justify-around gap-1 px-3">
+            <div className="flex h-[68px] items-center gap-1 px-2">
                 {visibleItems.map((item) => {
-                    const Icon = item.icon;
-                    const content = (
-                        <>
-                            {item.scan ? (
-                                <span
-                                    className={cn(
-                                        'flex size-12 items-center justify-center rounded-full bg-fc-primary text-white transition-transform active:scale-95 dark:text-fc-canvas',
-                                        item.active &&
-                                            'ring-2 ring-fc-primary/30 ring-offset-2 ring-offset-card',
-                                    )}
-                                >
-                                    <Icon
-                                        className="size-6"
-                                        strokeWidth={1.9}
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                            ) : (
-                                <Icon
-                                    className="size-5"
-                                    strokeWidth={item.active ? 2.2 : 1.8}
-                                    aria-hidden="true"
-                                />
-                            )}
-                            <span className="max-w-full truncate">
-                                {item.label}
-                            </span>
-                        </>
-                    );
-
                     if (!item.href) {
                         return (
                             <span
@@ -163,10 +178,10 @@ export function AppMobileNav() {
                                 aria-disabled="true"
                                 className={cn(
                                     tabClass(item),
-                                    'cursor-not-allowed opacity-40',
+                                    'cursor-not-allowed opacity-50',
                                 )}
                             >
-                                {content}
+                                {tabContent(item)}
                             </span>
                         );
                     }
@@ -179,7 +194,7 @@ export function AppMobileNav() {
                             aria-current={item.active ? 'page' : undefined}
                             className={tabClass(item)}
                         >
-                            {content}
+                            {tabContent(item)}
                         </Link>
                     );
                 })}
@@ -188,17 +203,21 @@ export function AppMobileNav() {
                     type="button"
                     onClick={() => setOpenMobile(true)}
                     aria-label="Buka semua menu"
-                    aria-current={!hasActiveTab ? 'page' : undefined}
+                    aria-haspopup="dialog"
+                    aria-expanded={openMobile}
                     className={cn(
-                        'flex h-[60px] min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] leading-none font-semibold text-fc-violet transition-colors duration-150',
-                        hasActiveTab
-                            ? 'opacity-75 hover:opacity-100'
-                            : 'opacity-100',
+                        'group flex h-[60px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] leading-[14px] font-semibold tracking-[0.01em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-violet/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card',
+                        openMobile
+                            ? 'bg-fc-violet-tint text-fc-violet-ink'
+                            : 'text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
                     )}
                 >
                     <LayoutGrid
-                        className="size-5"
-                        strokeWidth={!hasActiveTab ? 2.2 : 1.8}
+                        className={cn(
+                            'size-5 shrink-0 transition-colors duration-150',
+                            openMobile ? 'text-current' : 'text-fc-violet-ink',
+                        )}
+                        strokeWidth={openMobile ? 2.2 : 1.8}
                         aria-hidden="true"
                     />
                     <span className="max-w-full truncate">Menu</span>

@@ -47,11 +47,13 @@ export const sidebarData: SidebarData = {
                     title: 'Dashboard',
                     url: '/dashboard',
                     icon: LayoutDashboard,
+                    accent: 'primary',
                 },
                 {
                     title: 'Scan Barcode',
                     url: '/assets/scan',
                     icon: ScanLine,
+                    accent: 'teal',
                     permission: {
                         resource: 'asset',
                         actions: ['view'],
@@ -61,6 +63,7 @@ export const sidebarData: SidebarData = {
                     title: 'Data Aset',
                     url: '/assets',
                     icon: Boxes,
+                    accent: 'primary',
                     countKey: 'assetCount',
                     permission: {
                         resource: 'asset',
@@ -78,6 +81,7 @@ export const sidebarData: SidebarData = {
                     title: 'Mutasi Aset',
                     url: '/asset-transfers',
                     icon: Move,
+                    accent: 'sky',
                     alertKey: 'pendingTransfers',
                     permission: {
                         resource: 'asset.transfer',
@@ -88,6 +92,7 @@ export const sidebarData: SidebarData = {
                     title: 'Penghapusan Aset',
                     url: '/asset-disposals',
                     icon: ArchiveX,
+                    accent: 'red',
                     permission: {
                         resource: 'asset.disposal',
                         actions: ['view'],
@@ -104,6 +109,7 @@ export const sidebarData: SidebarData = {
                     title: 'Klasifikasi Aset',
                     url: '/asset-classification',
                     icon: Tags,
+                    accent: 'violet',
                     permission: {
                         resource: 'asset.classification',
                         actions: ['view'],
@@ -113,6 +119,7 @@ export const sidebarData: SidebarData = {
                     title: 'Master Item',
                     url: '/items',
                     icon: Package,
+                    accent: 'teal',
                     permission: {
                         resource: 'asset.item',
                         actions: ['view'],
@@ -122,6 +129,7 @@ export const sidebarData: SidebarData = {
                     title: 'Kategori',
                     url: '/categories',
                     icon: Tags,
+                    accent: 'amber',
                     permission: {
                         resource: 'asset.category',
                         actions: ['view'],
@@ -131,6 +139,7 @@ export const sidebarData: SidebarData = {
                     title: 'Lokasi',
                     url: '/locations',
                     icon: MapPin,
+                    accent: 'sky',
                     permission: {
                         resource: 'asset.location',
                         actions: ['view'],
@@ -140,6 +149,7 @@ export const sidebarData: SidebarData = {
                     title: 'Pegawai',
                     url: '/employees',
                     icon: Users,
+                    accent: 'green',
                     permission: {
                         resource: 'employee',
                         actions: ['view'],
@@ -149,6 +159,7 @@ export const sidebarData: SidebarData = {
                     title: 'Departemen',
                     url: '/departments',
                     icon: Building2,
+                    accent: 'green',
                     permission: {
                         resource: 'organization.department',
                         actions: ['view'],
@@ -165,6 +176,7 @@ export const sidebarData: SidebarData = {
                     title: 'Laporan Daftar Aset',
                     url: '/reports/assets',
                     icon: FileDown,
+                    accent: 'teal',
                     permission: {
                         resource: 'asset',
                         actions: ['view'],
@@ -174,6 +186,7 @@ export const sidebarData: SidebarData = {
                     title: 'Audit Log',
                     url: '/audit-logs',
                     icon: History,
+                    accent: 'sky',
                     permission: {
                         resource: 'audit',
                         actions: ['view'],
@@ -183,6 +196,7 @@ export const sidebarData: SidebarData = {
                     title: 'Hak Akses SuperAdmin',
                     url: '/super-admin-grants',
                     icon: Shield,
+                    accent: 'violet',
                     permission: {
                         resource: 'super-admin',
                         actions: ['view'],

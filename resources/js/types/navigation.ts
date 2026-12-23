@@ -29,6 +29,20 @@ export type SidebarStats = {
     pendingTransfers: number;
 };
 
+/**
+ * Aksen semantik item navigasi (frame FigCraft: tiap ikon item memakai warna
+ * perannya — indigo, teal, sky, amber, violet, hijau, merah, atau netral).
+ */
+export type NavAccent =
+    | 'primary'
+    | 'teal'
+    | 'sky'
+    | 'amber'
+    | 'violet'
+    | 'green'
+    | 'red'
+    | 'neutral';
+
 export type SidebarNavItem = {
     title: string;
     url: string;
@@ -37,6 +51,8 @@ export type SidebarNavItem = {
         resource: string;
         actions: string[];
     };
+    /** Warna ikon item saat tidak aktif (default: netral). */
+    accent?: NavAccent;
     /** Tampilkan angka dari shared sidebar stats di ujung kanan item. */
     countKey?: keyof SidebarStats;
     /** Tampilkan titik status saat nilai statistik terkait lebih dari 0. */

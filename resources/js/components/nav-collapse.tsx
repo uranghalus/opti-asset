@@ -1,13 +1,17 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     SidebarMenu,
-    SidebarMenuItem,
     SidebarMenuButton,
+    SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
-import type { SidebarNavGroup, SidebarStats } from '@/types/navigation';
+import type {
+    NavAccent,
+    SidebarNavGroup,
+    SidebarStats,
+} from '@/types/navigation';
 
 interface NavCollapseProps {
     groups: SidebarNavGroup[];
@@ -21,21 +25,31 @@ const EMPTY_STATS: SidebarStats = {
 };
 
 /**
- * Warna label/ikon per kelompok, mengikuti frame FigCraft
- * (UTAMA indigo, SIKLUS HIDUP teal, MASTER & AUDIT violet). Kelompok tambahan
- * memakai sky dan netral agar hierarki tetap terbaca tanpa warna baru.
+ * Warna ikon per item mengikuti peran di frame FigCraft (Dashboard indigo,
+ * Scan teal, Mutasi sky, Penghapusan merah, dst.). Item tanpa aksen memakai
+ * tinta muted agar tetap tenang.
  */
-const GROUP_ACCENTS: Record<string, { label: string; icon: string }> = {
-    Utama: { label: 'text-fc-primary', icon: 'text-fc-primary' },
-    'Siklus Hidup': { label: 'text-fc-teal-ink', icon: 'text-fc-teal' },
-    'Master Data': { label: 'text-fc-violet', icon: 'text-fc-violet' },
-    'Laporan & Audit': { label: 'text-fc-sky-ink', icon: 'text-fc-sky' },
-    Pengaturan: { label: 'text-fc-ink-muted', icon: 'text-fc-ink-muted' },
+const ICON_ACCENTS: Record<NavAccent, string> = {
+    primary: 'text-fc-primary',
+    teal: 'text-fc-teal',
+    sky: 'text-fc-sky',
+    amber: 'text-fc-amber',
+    violet: 'text-fc-violet',
+    green: 'text-fc-green',
+    red: 'text-fc-red',
+    neutral: 'text-fc-ink-muted',
 };
 
-const DEFAULT_ACCENT = {
-    label: 'text-fc-ink-muted',
-    icon: 'text-fc-ink-muted',
+/**
+ * Warna caption kelompok: UTAMA indigo, SIKLUS HIDUP teal, MASTER & DATA
+ * violet, LAPORAN & AUDIT sky, PENGATURAN netral.
+ */
+const GROUP_ACCENTS: Record<string, string> = {
+    Utama: 'text-fc-indigo-ink',
+    'Siklus Hidup': 'text-fc-teal-ink',
+    'Master Data': 'text-fc-violet-ink',
+    'Laporan & Audit': 'text-fc-sky-deep',
+    Pengaturan: 'text-fc-ink-muted',
 };
 
 export function NavCollapse({
@@ -63,9 +77,13 @@ export function NavCollapse({
         isCurrentUrl(tenantUrl(url));
 
     return (
-        <div className={cn('flex flex-col gap-4', className)}>
+        <nav
+            aria-label="Navigasi utama"
+            className={cn('flex flex-col gap-4', className)}
+        >
             {groups.map((group) => {
-                const accent = GROUP_ACCENTS[group.title] ?? DEFAULT_ACCENT;
+                const groupAccent =
+                    GROUP_ACCENTS[group.title] ?? 'text-fc-ink-muted';
 
                 return (
                     <div key={group.title}>
@@ -76,15 +94,15 @@ export function NavCollapse({
                             ) : (
                                 <div
                                     className={cn(
-                                        'flex h-7 items-center px-2 text-[11px] font-semibold tracking-[0.04em] uppercase',
-                                        accent.label,
+                                        'flex h-7 items-center px-2 text-[11px] leading-4 font-semibold tracking-[0.04em] uppercase',
+                                        groupAccent,
                                     )}
                                 >
                                     {group.title}
                                 </div>
                             ))}
 
-                        <SidebarMenu className="mt-1 gap-1">
+                        <SidebarMenu className="mt-1 gap-0.5">
                             {group.items.map((item) => {
                                 const active = isActiveRoute(item.url);
                                 const count = item.countKey
@@ -93,6 +111,8 @@ export function NavCollapse({
                                 const showAlert = item.alertKey
                                     ? stats[item.alertKey] > 0
                                     : false;
+                                const iconAccent =
+                                    ICON_ACCENTS[item.accent ?? 'neutral'];
 
                                 return (
                                     <SidebarMenuItem key={item.url}>
@@ -101,41 +121,42 @@ export function NavCollapse({
                                             isActive={active}
                                             tooltip={item.title}
                                             className={cn(
-                                                'h-[38px] gap-3 rounded-lg px-3 transition-colors duration-150 group-data-[state=collapsed]:px-2',
+                                                'relative h-[38px] w-full gap-3 rounded-lg px-3 text-[15px] leading-[22px] font-medium transition-colors duration-150 group-data-[state=collapsed]:h-11 group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:px-0 focus-visible:ring-2 focus-visible:ring-fc-primary/40',
                                                 active
-                                                    ? 'bg-fc-primary font-medium text-white hover:bg-fc-primary-hover hover:text-white data-[active=true]:bg-fc-primary data-[active=true]:text-white dark:text-fc-canvas dark:hover:text-fc-canvas dark:data-[active=true]:text-fc-canvas'
+                                                    ? 'bg-fc-primary text-white shadow-fc hover:bg-fc-primary-hover hover:text-white data-[active=true]:bg-fc-primary data-[active=true]:text-white dark:text-fc-canvas dark:hover:text-fc-canvas dark:data-[active=true]:text-fc-canvas'
                                                     : 'text-fc-ink hover:bg-fc-track hover:text-fc-ink data-[active=true]:bg-fc-track',
                                             )}
                                         >
                                             <Link
                                                 href={tenantUrl(item.url)}
                                                 prefetch
+                                                aria-current={
+                                                    active ? 'page' : undefined
+                                                }
                                             >
-                                                <div className="flex w-full items-center gap-3">
+                                                <div className="flex w-full items-center gap-3 group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:gap-0">
                                                     {item.icon && (
                                                         <item.icon
                                                             className={cn(
-                                                                'size-[19px] shrink-0',
+                                                                'size-[19px] shrink-0 transition-colors duration-150',
                                                                 active
                                                                     ? 'text-white dark:text-fc-canvas'
-                                                                    : accent.icon,
+                                                                    : iconAccent,
                                                             )}
+                                                            strokeWidth={1.9}
+                                                            aria-hidden="true"
                                                         />
                                                     )}
-                                                    <span
-                                                        className={cn(
-                                                            'hide-menu flex-1 text-[15px] leading-[22px] font-medium whitespace-nowrap',
-                                                        )}
-                                                    >
+                                                    <span className="hide-menu flex-1 truncate text-left">
                                                         {item.title}
                                                     </span>
                                                     {count !== undefined && (
                                                         <span
                                                             className={cn(
-                                                                'hide-menu shrink-0 text-xs font-medium tabular-nums',
+                                                                'hide-menu shrink-0 rounded-full px-1.5 py-0.5 text-[11px] leading-4 font-semibold tabular-nums',
                                                                 active
-                                                                    ? 'text-white/80 dark:text-fc-canvas/70'
-                                                                    : 'text-fc-ink-muted',
+                                                                    ? 'bg-white/15 text-white dark:bg-fc-canvas/15 dark:text-fc-canvas'
+                                                                    : 'bg-fc-track text-fc-ink-muted',
                                                             )}
                                                         >
                                                             {count.toLocaleString(
@@ -144,15 +165,21 @@ export function NavCollapse({
                                                         </span>
                                                     )}
                                                     {showAlert && (
-                                                        <span
-                                                            className={cn(
-                                                                'hide-menu size-2 shrink-0 rounded-full',
-                                                                active
-                                                                    ? 'bg-white dark:bg-fc-canvas'
-                                                                    : 'bg-fc-red',
-                                                            )}
-                                                            aria-hidden="true"
-                                                        />
+                                                        <>
+                                                            <span
+                                                                className={cn(
+                                                                    'hide-menu size-2 shrink-0 rounded-full',
+                                                                    active
+                                                                        ? 'bg-white dark:bg-fc-canvas'
+                                                                        : 'bg-fc-red',
+                                                                )}
+                                                                aria-hidden="true"
+                                                            />
+                                                            <span className="sr-only">
+                                                                Ada tindak
+                                                                lanjut
+                                                            </span>
+                                                        </>
                                                     )}
                                                 </div>
                                             </Link>
@@ -164,6 +191,6 @@ export function NavCollapse({
                     </div>
                 );
             })}
-        </div>
+        </nav>
     );
 }

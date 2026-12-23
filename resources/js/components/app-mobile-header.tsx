@@ -19,9 +19,10 @@ type PageProps = {
 };
 
 /**
- * Header mobile — frame FigCraft "Dashboard Mobile (390px)": bar 60px,
- * pill tenant di kiri, lalu aksi tema, notifikasi, dan menu pengguna.
- * Judul halaman ada di konten masing-masing halaman, bukan di bar ini.
+ * Header mobile — frame FigCraft "Header - TOP STICKY MOBILE HEADER (60px)":
+ * pill tenant ringkas di kiri (plus area info), lalu aksi bulat tema,
+ * notifikasi, dan avatar pengguna di kanan. Target sentuh tiap tombol 44px;
+ * judul halaman dirender oleh konten masing-masing halaman.
  */
 export function AppMobileHeader() {
     const page = usePage();
@@ -48,22 +49,28 @@ export function AppMobileHeader() {
     ];
 
     return (
-        <header className="sticky top-0 z-30 border-b border-fc-border bg-card pt-[env(safe-area-inset-top)] md:hidden">
-            <div className="flex h-[60px] items-center justify-between gap-3 px-4">
-                <TenantSelector compact />
+        <header
+            aria-label="Bilah atas mobile"
+            className="sticky top-0 z-30 border-b border-fc-border bg-card pt-[env(safe-area-inset-top)] md:hidden print:hidden"
+        >
+            <div className="flex h-[60px] items-center justify-between gap-2 px-4">
+                <div className="min-w-0">
+                    <TenantSelector compact />
+                </div>
 
                 <div className="flex shrink-0 items-center gap-0.5">
                     <ThemeToggle iconOnly />
                     <NotificationBell variant="mobile" />
 
-                    {user && (
+                    {user ? (
                         <ProfileDropdown
                             trigger={
                                 <button
-                                    aria-label="Menu pengguna"
-                                    className="flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                    type="button"
+                                    aria-label={`Menu pengguna — ${user.name}`}
+                                    className="flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-2 focus-visible:ring-fc-primary/45"
                                 >
-                                    <Avatar className="size-8 rounded-full">
+                                    <Avatar className="size-8 shrink-0 rounded-full">
                                         {user.avatar ? (
                                             <AvatarImage
                                                 src={user.avatar}
@@ -85,7 +92,7 @@ export function AppMobileHeader() {
                             links={profileLinks}
                             onSignOut={() => router.post(logout.url())}
                         />
-                    )}
+                    ) : null}
                 </div>
             </div>
         </header>

@@ -77,7 +77,7 @@
 
 **Steps:**
 
-- [ ] **Step 1: Tulis test gagal** di `tests/Feature/CategoryTest.php`:
+- [x] **Step 1: Tulis test gagal** di `tests/Feature/CategoryTest.php`:
   - `test_index_provides_catalog_stats` — buat kategori (linked/unlinked classification, dengan/tanpa item via `Item::factory()` dengan `category_id`), assert `stats.*` benar atas semua kategori meski pagination/filter aktif.
   - `test_index_provides_level_counts_and_filters_by_level` — kategori di tiap `ClassificationLevel`, assert `level_counts` + filter `?level=GROUP` hanya level itu.
   - `test_index_filters_categories_by_group` — kategori tiap level yang berada di bawah satu AssetGroup: terjawab lewat peta in-memory (GROUP: `classification_id = groupId`; level lain: `classification_id IN node di bawah group`); kategori tanpa klasifikasi tidak muncul saat filter group; nilai asing diabaikan.
@@ -86,8 +86,8 @@
   - `test_index_serializes_item_count_per_category` — `categories.data.0.item_count` integer.
   - `test_stats_and_filters_respect_tenant_isolation` — kategori tenant lain tidak ikut di stats/level_counts.
   - Update `test_index_renders_categories_with_pagination`: default 8 (`has('categories.data', 8)`, `per_page` 8, `last_page` 3 dari 20) + assert `->has('stats')->has('level_counts')->where('filters.per_page', 8)`.
-- [ ] **Step 2: Jalankan, pastikan FAIL** — `php artisan test --compact tests/Feature/CategoryTest.php`
-- [ ] **Step 3: Implementasi `index()`**:
+- [x] **Step 2: Jalankan, pastikan FAIL** — `php artisan test --compact tests/Feature/CategoryTest.php`
+- [x] **Step 3: Implementasi `index()`**:
   - Whitelist konstanta private: `ALLOWED_PER_PAGE = [8, 16, 32]`, `USAGE_FILTERS = ['used', 'unused']`, `SORTS = ['name','-name','code','-code']`; `level` divalidasi `ClassificationLevel::try_from`, asing → `''`.
   - Muat peta klasifikasi sekali: `$this->buildClassificationMaps()` mengembalikan `groups`, `categoriesById`, `clustersById`, `subClustersById`, `node_ids_by_group` (map `level => [ids]` in-memory: cluster→category→group, subcluster→cluster→category→group).
   - Query dasar: `Category::query()` + `when(search)` (name/code like — existing), `when(level)`, `when(group)` (satu `where(function)` orWhere per level dari peta; group tak dikenal → diabaikan; hasil `whereRaw('1=0')` hanya bila group valid tanpa node), `when(status)` (`whereHas('items')`/`whereDoesntHave('items')`).
@@ -96,9 +96,9 @@
   - Paginasi: `->withCount('items')->orderBy(...)->paginate($perPage)->withQueryString()`; `through(fn (Category $c) => $this->serialize($c, $maps))` — `serialize()` menerima peta dan membangun `chain` in-memory (group→category→cluster→subcluster sesuai chainFor lama; tetap pakai kolom `code`), **tanpa** memanggil `Category::chainFor()` per baris.
   - Props Inertia: existing dipertahankan + `stats`, `level_counts`; `filters` ditambah `level`, `group`, `status`, `per_page` (tipe int).
   - `store()`/`update()` tidak berubah perilakunya (tetap `chainFor` validasi + `buildCode`); hanya `index` pakai peta.
-- [ ] **Step 4: Jalankan test sampai PASS** + `vendor/bin/pint --dirty --format agent`.
-- [ ] **Step 5: Regresi** — `php artisan test --compact tests/Feature/CategoryTest.php tests/Feature/ItemTest.php tests/Feature/ItemCategoryLocationGateTest.php` (test `test_index_serializes_the_classification_chain` existing harus tetap lulus tanpa mengubah bentuk chain).
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(categories): stats, level_counts, filter level/group/status dan anti-N+1 chain untuk Master Kategori"`
+- [x] **Step 4: Jalankan test sampai PASS** + `vendor/bin/pint --dirty --format agent`.
+- [x] **Step 5: Regresi** — `php artisan test --compact tests/Feature/CategoryTest.php tests/Feature/ItemTest.php tests/Feature/ItemCategoryLocationGateTest.php` (test `test_index_serializes_the_classification_chain` existing harus tetap lulus tanpa mengubah bentuk chain).
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(categories): stats, level_counts, filter level/group/status dan anti-N+1 chain untuk Master Kategori"`
 
 ---
 
@@ -114,9 +114,9 @@
 
 **Steps:**
 
-- [ ] **Step 1: `types.ts`** — sesuai kontrak Task 1 (`CategoryRecord` + `item_count`, `CatalogStats`, `LevelCounts`, `Filters` lengkap, `PageProps` dengan `flash.generate_summary` existing).
-- [ ] **Step 2: `category-tokens.ts`** — `LEVEL_LABELS` (GROUP→'Golongan', CATEGORY→'Kategori', CLUSTER→'Cluster', SUBCLUSTER→'Sub Cluster'), `SORT_OPTIONS` dengan dash `–` (label: 'Terbaru', 'Nama (A–Z)', 'Nama (Z–A)', 'Kode (A–Z)', 'Kode (Z–A)'), `STATUS_OPTIONS` ('Semua status', 'Dipakai item', 'Belum dipakai'), `PER_PAGE_OPTIONS = [8,16,32]`, `CATEGORY_PARTIAL_PROPS`.
-- [ ] **Step 3: Komponen presentasi** (pola 1:1 dengan `items/components/`):
+- [x] **Step 1: `types.ts`** — sesuai kontrak Task 1 (`CategoryRecord` + `item_count`, `CatalogStats`, `LevelCounts`, `Filters` lengkap, `PageProps` dengan `flash.generate_summary` existing).
+- [x] **Step 2: `category-tokens.ts`** — `LEVEL_LABELS` (GROUP→'Golongan', CATEGORY→'Kategori', CLUSTER→'Cluster', SUBCLUSTER→'Sub Cluster'), `SORT_OPTIONS` dengan dash `–` (label: 'Terbaru', 'Nama (A–Z)', 'Nama (Z–A)', 'Kode (A–Z)', 'Kode (Z–A)'), `STATUS_OPTIONS` ('Semua status', 'Dipakai item', 'Belum dipakai'), `PER_PAGE_OPTIONS = [8,16,32]`, `CATEGORY_PARTIAL_PROPS`.
+- [x] **Step 3: Komponen presentasi** (pola 1:1 dengan `items/components/`):
   - `CategorySummaryCards`: 4 kartu `grid-cols-2 lg:grid-cols-4`, tone teal (Total Kategori), indigo (Terhubung Klasifikasi), sky (Dipakai Item), amber (Belum Dipakai); meta `%` dari total; ikon Lucide (`Tags`, `Network`, `Package`, `Inbox`); `section aria-label="Ringkasan master kategori"`.
   - `CategoryLevelPills`: 'Semua (N)' + per level dari `level_counts`, `role="group" aria-label="Filter level klasifikasi"`, aktif `bg-fc-primary text-white dark:text-fc-canvas`, pill `h-6` + `compactHitArea`.
   - `CategoryDesktopFilterBar` (hidden `<lg` → `hidden lg:flex`): search input (shortcut `/`, debounce 350ms, tombol clear, `aria-label`), select Golongan, select Status, select Urutan, select Baris/halaman, tombol "Reset Filter" hanya aktif bila ada filter.
@@ -126,7 +126,7 @@
   - `CategoryMobileCards` (`lg:hidden`): kartu per kategori (checkbox 44px, tile, kode+badge level, nama `line-clamp-2`+`title`, jalur, footer usage + aksi), terpilih `border-fc-primary/50`.
   - `CategoryPagination`: impor `buildPageWindow` dari items; desktop = rentang + select per_page + nav window dengan ellipsis + `aria-current="page"`; mobile ringkas.
   - `CategoryDialogs`: (a) Form Tambah/Edit `sm:max-w-2xl` opaque `bg-card`: callout netral `bg-fc-panel border-fc-border`, 4 select cascade (Golongan wajib, Kategori/Cluster/SubCluster disabled berjenjang), preview kode otomatis mono, error inline `role="alert"` + `aria-invalid` + `aria-describedby`; (b) Hapus: menyebut nama + "N item akan kehilangan kategori" bila `item_count > 0`; (c) Hapus Terpilih: jumlah kategori + total item terdampak; (d) Buat dari Klasifikasi: dialog konfirmasi yang memanggil `generate` (flash `generate_summary` existing ditampilkan via toast).
-- [ ] **Step 4: `Index.tsx`** — orkestrasi mengikuti `items/Index.tsx`:
+- [x] **Step 4: `Index.tsx`** — orkestrasi mengikuti `items/Index.tsx`:
   - `useCan('asset.category.create|edit|delete')`; state filter lokal disinkronkan dari prop `filters` via pola `prevFilters` useEffect; `reload()` = `router.get(indexRoute({tenant}).url, params, { preserveState: true, preserveScroll: true, replace: true, only: CATEGORY_PARTIAL_PROPS })`; `selected: Set<string>` dibersihkan saat `filters`/halaman berubah (bandingkan serialized filters) dan setelah mutasi sukses.
   - `usePageHeader({ title: 'Master Kategori', subtitle: 'Kelola kategori item berdasarkan struktur klasifikasi aset.', action: canCreate ? { label: 'Tambah Kategori', onClick: openCreate } : null })` — tanpa `tag` (tidak mengarang FR-xx).
   - Blok judul mobile `lg:hidden` (`h1` `font-jakarta text-[18px]`): judul + subjudul; kanan: tombol ikon `Sparkles` 44×44 `aria-label="Buat dari Klasifikasi"` + primary "Tambah".
@@ -134,19 +134,19 @@
   - Loading: indikator `role="status" aria-live="polite"` "Memuat data..." non-blocking + `aria-busy` di area hasil; HAPUS `VibrantBackground`, `glass-*`, `backdrop-blur`, ACCENTS gradient, `hover-lift`.
   - Empty state jujur: "Belum ada kategori" + CTA "Tambah Kategori" (jika boleh create) / "Tidak ada kategori yang cocok" + "Reset Filter".
   - Toast sukses/error Bahasa Indonesia existing dipertahankan; copy tombol "Buat dari Klasifikasi" (bukan "Generate").
-- [ ] **Step 5: Verifikasi statis** — `npm run types:check && npm run lint:check && npm run build`.
-- [ ] **Step 6: Smoke visual** (browser `composer run dev`/build): light+dark, lebar 1440 & 390; cek satu `h1` per viewport, shortcut `/`, pill level mengubah hasil server-side, usage link ke `/items?category=…`, bulk selection hilang saat ganti filter, dialog form cascade + preview kode, target 44px, tanpa blur/gradient.
-- [ ] **Step 7: Commit** — `git commit -m "feat(categories): redesign Master Kategori mengikuti FigCraft frame 28080/28590"`
+- [x] **Step 5: Verifikasi statis** — `npm run types:check && npm run lint:check && npm run build`.
+- [x] **Step 6: Smoke visual** (browser `composer run dev`/build): light+dark, lebar 1440 & 390; cek satu `h1` per viewport, shortcut `/`, pill level mengubah hasil server-side, usage link ke `/items?category=…`, bulk selection hilang saat ganti filter, dialog form cascade + preview kode, target 44px, tanpa blur/gradient.
+- [x] **Step 7: Commit** — `git commit -m "feat(categories): redesign Master Kategori mengikuti FigCraft frame 28080/28590"`
 
 ---
 
 ### Task 3: Verifikasi akhir & cleanup
 
-- [ ] `php artisan test --compact` (suite penuh) — semua lulus.
-- [ ] `vendor/bin/pint --dirty --format agent` — tidak ada diff.
-- [ ] `npm run types:check && npm run lint:check` — bersih.
-- [ ] `graphify update .` — graf diperbarui; verifikasi `GRAPH_REPORT.md` ter-generate ulang (hook post-commit atau manual) dan laporkan ke user bila gagal.
-- [ ] Konfirmasi `git status` tidak menyisakan file scratch baru di repo; jangan commit `opti-asset.figcraft` bila tidak berubah oleh tugas ini (file graf desain di-update user 15:09 — biarkan apa adanya).
+- [x] `php artisan test --compact` (suite penuh) — semua lulus.
+- [x] `vendor/bin/pint --dirty --format agent` — tidak ada diff.
+- [x] `npm run types:check && npm run lint:check` — bersih.
+- [x] `graphify update .` — graf diperbarui; verifikasi `GRAPH_REPORT.md` ter-generate ulang (hook post-commit atau manual) dan laporkan ke user bila gagal.
+- [x] Konfirmasi `git status` tidak menyisakan file scratch baru di repo; jangan commit `opti-asset.figcraft` bila tidak berubah oleh tugas ini (file graf desain di-update user 15:09 — biarkan apa adanya).
 
 ## Execution
 

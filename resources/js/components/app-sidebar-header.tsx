@@ -11,6 +11,9 @@ import {
 import { useEffect, useState } from 'react';
 import { GlobalSearch } from '@/components/global-search';
 import { NotificationBell } from '@/components/notification-bell';
+import {
+    usePageHeaderMeta,
+} from '@/components/page-header-context';
 import { ProfileDropdown } from '@/components/profile-dropdown';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -101,6 +104,8 @@ export function AppSidebarHeader({
 
     const pageTitle = resolvePageTitle(breadcrumbs, currentUrl);
     const roleLabel = resolveRoleLabel(roles);
+    const headerMeta = usePageHeaderMeta();
+    const hasCustomHeader = headerMeta !== null;
 
     // Bayangan sticky saat halaman digulir. Dependensi `page.url` untuk cek
     // ulang setelah navigasi Inertia karena posisi scroll direset tanpa
@@ -173,14 +178,60 @@ export function AppSidebarHeader({
                     )}
                 </Button>
 
-                <span className="min-w-0 flex-1 truncate font-jakarta text-[16px] leading-5 font-semibold tracking-[-0.015em] text-fc-ink">
-                    {pageTitle}
-                </span>
+                {hasCustomHeader ? (
+                    <>
+                        <span className="min-w-0 flex-1 truncate font-jakarta text-[16px] leading-5 font-semibold tracking-[-0.015em] text-fc-ink lg:hidden">
+                            {pageTitle}
+                        </span>
+                        <div className="hidden min-w-0 flex-1 flex-col justify-center lg:flex">
+                            <div className="flex min-w-0 items-center gap-2">
+                                <h1 className="truncate font-jakarta text-[20px] leading-7 font-semibold tracking-[-0.5px] text-fc-ink xl:text-[22px]">
+                                    {headerMeta.title}
+                                </h1>
+                                {headerMeta.tag ? (
+                                    <span className="inline-flex h-[22px] shrink-0 items-center rounded-md bg-fc-teal-tint px-2 text-[11px] leading-[14px] font-semibold tracking-[0.3px] text-fc-teal-ink">
+                                        {headerMeta.tag}
+                                    </span>
+                                ) : null}
+                            </div>
+                            {headerMeta.subtitle ? (
+                                <p className="truncate text-[13px] leading-[18px] text-fc-ink-muted">
+                                    {headerMeta.subtitle}
+                                </p>
+                            ) : null}
+                        </div>
+                    </>
+                ) : (
+                    <span className="min-w-0 flex-1 truncate font-jakarta text-[16px] leading-5 font-semibold tracking-[-0.015em] text-fc-ink">
+                        {pageTitle}
+                    </span>
+                )}
 
                 <div className="flex shrink-0 items-center gap-1.5 xl:gap-2.5">
                     <GlobalSearch barClassName="lg:w-[200px] xl:w-[240px] 2xl:w-[300px]" />
 
-                    {canCreateAsset && tenant?.code ? (
+                    {hasCustomHeader ? (
+                        headerMeta.action ? (
+                            <button
+                                type="button"
+                                onClick={headerMeta.action.onClick}
+                                aria-label={headerMeta.action.label}
+                                title={headerMeta.action.label}
+                                className="hidden h-9 min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-fc-primary px-2.5 lg:inline-flex text-[13px] font-semibold text-white shadow-none transition-colors duration-150 outline-none hover:bg-fc-primary-hover focus-visible:ring-2 focus-visible:ring-fc-primary/45 xl:px-4 dark:text-fc-canvas"
+                            >
+                                {headerMeta.action.icon ?? (
+                                    <Plus
+                                        className="size-[18px] shrink-0"
+                                        strokeWidth={2.2}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                <span className="hidden xl:inline">
+                                    {headerMeta.action.label}
+                                </span>
+                            </button>
+                        ) : null
+                    ) : canCreateAsset && tenant?.code ? (
                         <Button
                             asChild
                             className="h-9 min-h-9 shrink-0 gap-1.5 rounded-lg bg-fc-primary px-2.5 text-[13px] font-semibold text-white shadow-none hover:bg-fc-primary-hover focus-visible:ring-2 focus-visible:ring-fc-primary/45 xl:px-4 dark:text-fc-canvas"

@@ -2160,9 +2160,9 @@
     "semantic_hash": ""
   },
   "resources/js/pages/categories/Index.tsx": {
-    "mtime": 1798019176.9208958,
-    "seen": 1798020329.3583996,
-    "ast_hash": "a8e9cc42cb8f0eecf3ddab8fff140444",
+    "mtime": 1798027801.0045807,
+    "seen": 1798028015.255538,
+    "ast_hash": "690099fa7d8379a188758871b8b23b47",
     "semantic_hash": ""
   },
   "resources/js/pages/dashboard.tsx": {
@@ -7554,9 +7554,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-23-master-kategori-redesign.md": {
-    "mtime": 1798012900.9310932,
-    "seen": 1798013046.1571138,
-    "ast_hash": "d4b4e6f18a82b43cb38b5ac499df4e84",
+    "mtime": 1798020330.1803114,
+    "seen": 1798028015.297332,
+    "ast_hash": "f35504adf7a73ac121bdad5e6860f8a3",
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-23-master-kategori-redesign-design.md": {
@@ -7572,9 +7572,9 @@
     "semantic_hash": ""
   },
   "resources/js/pages/categories/components/category-dialogs.tsx": {
-    "mtime": 1798019327.0982153,
-    "seen": 1798020329.3584054,
-    "ast_hash": "8169e196feb1cfabbea76e2493bcaa36",
+    "mtime": 1798027855.3725786,
+    "seen": 1798028015.2556276,
+    "ast_hash": "d6762fa3cf2b2b7acaf65f2ada6cc914",
     "semantic_hash": ""
   },
   "resources/js/pages/categories/components/category-filters.tsx": {

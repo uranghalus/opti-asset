@@ -1,327 +1,115 @@
 ﻿import { router, useForm, usePage } from '@inertiajs/react';
-import {
-    ArrowUpDown,
-    CalendarClock,
-    ChevronRight,
-    Hash,
-    Inbox,
-    Layers,
-    Pencil,
-    Plus,
-    Search,
-    Sparkles,
-    Tags,
-    Trash2,
-    X,
-} from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Package, Plus, Sparkles, Tags } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+
+import { usePageHeader } from '@/components/page-header-context';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
-import { VibrantBackground } from '@/components/vibrant-background';
+import { useCan } from '@/hooks/use-can';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import { cn } from '@/lib/utils';
+import { buildGroupTones } from '@/pages/items/components/item-tokens';
 import {
-    destroy,
+    destroy as destroyRoute,
     destroyBulk,
-    generate,
+    generate as generateRoute,
     index as indexRoute,
     store,
     update,
 } from '@/routes/tenant/categories';
+import { index as itemsIndexRoute } from '@/routes/tenant/items';
 
-type ClassificationOption = {
-    id: string;
-    code: string | null;
-    name: string;
-    asset_group_id?: string;
-    asset_category_id?: string;
-    asset_cluster_id?: string;
-};
+import { CategoryBulkDeleteDialog, CategoryDeleteDialog, CategoryFormDialog, CategoryGenerateDialog } from './components/category-dialogs';
+import { CategoryDesktopFilterBar, CategoryLevelPills, CategoryMobileFilterPanel } from './components/category-filters';
+import { CategoryMobileCards } from './components/category-mobile-cards';
+import {
+    CategoryDesktopPagination,
+    CategoryMobilePagination,
+    categoryRangeLabel,
+} from './components/category-pagination';
+import { CategorySummaryCards } from './components/category-summary-cards';
+import { CategoryTable } from './components/category-table';
+import { CATALOG_PARTIAL_PROPS } from './components/category-tokens';
+import type {
+    CatalogStats,
+    CategoryFormData,
+    CategoryRecord,
+    ClassificationLevel,
+    GenerateSummary,
+    GroupOption,
+    ClassificationOption,
+    LevelCounts,
+    PageProps,
+} from './components/types';
 
-type ClassificationLevel = 'GROUP' | 'CATEGORY' | 'CLUSTER' | 'SUBCLUSTER';
-
-type ChainNode = {
-    level: ClassificationLevel;
-    id: string;
-    code: string | null;
-    name: string;
-};
-
-type Category = {
-    id: string;
-    name: string;
-    code: string | null;
-    classification_type: ClassificationLevel | null;
-    classification_id: string | null;
-    chain: ChainNode[];
-    created_at: string;
-};
-
-type PaginationLink = {
-    url: string | null;
-    label: string;
-    active: boolean;
-};
-
-type PaginatedData<T> = {
-    data: T[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
-    from: number;
-    to: number;
-    links: PaginationLink[];
-};
-
-type Filters = {
-    search: string;
-    sort: string;
-};
-
-type PageProps = {
-    categories: PaginatedData<Category>;
-    groups: ClassificationOption[];
-    optionCategories: ClassificationOption[];
-    optionClusters: ClassificationOption[];
-    optionSubClusters: ClassificationOption[];
-    filters: Filters;
-    tenant?: { code: string | number } | null;
-};
-
-type GenerateSummary = {
-    created: number;
-    skipped: number;
-    total: number;
-};
-
-const SORT_OPTIONS = [
-    { value: '', label: 'Terbaru' },
-    { value: 'name', label: 'Nama (Aâ€“Z)' },
-    { value: '-name', label: 'Nama (Zâ€“A)' },
-    { value: 'code', label: 'Kode (Aâ€“Z)' },
-    { value: '-code', label: 'Kode (Zâ€“A)' },
-];
-
-const ACCENTS = [
-    {
-        tile: 'from-amber-500 to-orange-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(245,158,11,0.22),transparent_60%)]',
-        icon: 'text-amber-600 dark:text-amber-400',
-        bar: 'from-amber-400 to-orange-500',
-        badge: 'from-amber-500/10 to-orange-600/10 text-amber-700 ring-amber-500/10 dark:text-amber-300',
-    },
-    {
-        tile: 'from-emerald-500 to-teal-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(16,185,129,0.22),transparent_60%)]',
-        icon: 'text-emerald-600 dark:text-emerald-400',
-        bar: 'from-emerald-400 to-teal-500',
-        badge: 'from-emerald-500/10 to-teal-600/10 text-emerald-700 ring-emerald-500/10 dark:text-emerald-300',
-    },
-    {
-        tile: 'from-sky-500 to-blue-600',
-        glow: 'bg-[radial-gradient(90%_90%_at_100%_0%,rgba(56,189,248,0.22),transparent_60%)]',
-        icon: 'text-sky-600 dark:text-sky-400',
-        bar: 'from-sky-400 to-blue-500',
-        badge: 'from-sky-500/10 to-blue-600/10 text-sky-700 ring-sky-500/10 dark:text-sky-300',
-    },
-];
-
-const LEVEL_LABELS: Record<ClassificationLevel, string> = {
-    GROUP: 'Golongan',
-    CATEGORY: 'Kategori',
-    CLUSTER: 'Cluster',
-    SUBCLUSTER: 'Sub Cluster',
-};
-
-function formatDate(value: string): string {
-    return new Date(value).toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    });
-}
-
-type CategoryForm = {
-    name: string;
-    classification_type: ClassificationLevel | '';
-    classification_id: string;
-};
-
-const EMPTY_FORM: CategoryForm = {
+const EMPTY_FORM: CategoryFormData = {
     name: '',
     classification_type: '',
     classification_id: '',
 };
 
+const OVERLAY_TRANSITION = 'pointer-events-none opacity-60 transition-opacity duration-200';
+
 export default function CategoriesIndex() {
-    const page = usePage().props as unknown as PageProps;
-    const {
-        categories,
-        groups,
-        optionCategories,
-        optionClusters,
-        optionSubClusters,
-        filters,
-        tenant,
-    } = page;
-    const tenantCode = tenant?.code as string | number;
+    const page = usePage().props as unknown as PageProps & {
+        flash?: { success?: string; generate_summary?: GenerateSummary };
+    };
+    const { categories, stats, level_counts, groups, optionCategories, optionClusters, optionSubClusters, filters, tenant } = page;
+    const tenantCode = (tenant?.code ?? '') as string | number;
+    const { can } = useCan();
+    const canCreate = can('asset.category.create');
+    const canEdit = can('asset.category.edit');
+    const canDelete = can('asset.category.delete');
 
     const [search, setSearch] = useState(filters.search ?? '');
     const [sort, setSort] = useState(filters.sort ?? '');
+    const [level, setLevel] = useState(filters.level ?? '');
+    const [group, setGroup] = useState(filters.group ?? '');
+    const [status, setStatus] = useState(filters.status ?? '');
+    const [perPage, setPerPage] = useState(filters.per_page ?? 8);
     const [prevFilters, setPrevFilters] = useState(filters);
+    const [prevPage, setPrevPage] = useState(categories.current_page);
+
     const [formOpen, setFormOpen] = useState(false);
-    const [editing, setEditing] = useState<Category | null>(null);
-    const [deleting, setDeleting] = useState<Category | null>(null);
-    const [selected, setSelected] = useState<Set<string>>(new Set());
+    const [editing, setEditing] = useState<CategoryRecord | null>(null);
+    const [deleteTarget, setDeleteTarget] = useState<CategoryRecord | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
     const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
-    const [bulkDeleting, setBulkDeleting] = useState(false);
+    const [isBulkDeleting, setIsBulkDeleting] = useState(false);
     const [generateOpen, setGenerateOpen] = useState(false);
     const [generating, setGenerating] = useState(false);
-    const [selGroup, setSelGroup] = useState('');
-    const [selCategory, setSelCategory] = useState('');
-    const [selCluster, setSelCluster] = useState('');
-    const [selSubCluster, setSelSubCluster] = useState('');
+    const [selected, setSelected] = useState<Set<string>>(new Set());
+
     const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const searchInputRef = useRef<HTMLInputElement>(null);
+    const searchInputRef = useRef<HTMLInputElement | null>(null);
     const isProcessing = useIsProcessing();
 
-    const pageIds = categories.data.map((category) => category.id);
-    const allSelected =
-        pageIds.length > 0 && pageIds.every((id) => selected.has(id));
-
-    const toggleSelect = (id: string) => {
-        setSelected((prev) => {
-            const next = new Set(prev);
-
-            if (next.has(id)) {
-                next.delete(id);
-            } else {
-                next.add(id);
-            }
-
-            return next;
-        });
-    };
-
-    const toggleSelectAll = () => {
-        setSelected(allSelected ? new Set() : new Set(pageIds));
-    };
-
-    const form = useForm<CategoryForm>(EMPTY_FORM);
-
-    const cascadeCategories = (optionCategories ?? []).filter(
-        (item) => selGroup && item.asset_group_id === selGroup,
-    );
-    const cascadeClusters = (optionClusters ?? []).filter(
-        (item) => selCategory && item.asset_category_id === selCategory,
-    );
-    const cascadeSubClusters = (optionSubClusters ?? []).filter(
-        (item) => selCluster && item.asset_cluster_id === selCluster,
-    );
-
-    const selectedLevel: ClassificationLevel | null = selSubCluster
-        ? 'SUBCLUSTER'
-        : selCluster
-          ? 'CLUSTER'
-          : selCategory
-            ? 'CATEGORY'
-            : selGroup
-              ? 'GROUP'
-              : null;
-
-    const selectedCode = [
-        groups.find((item) => item.id === selGroup)?.code,
-        cascadeCategories.find((item) => item.id === selCategory)?.code,
-        cascadeClusters.find((item) => item.id === selCluster)?.code,
-        cascadeSubClusters.find((item) => item.id === selSubCluster)?.code,
-    ]
-        .filter((code): code is string => Boolean(code))
-        .join('.');
-
-    const selectedNode =
-        cascadeSubClusters.find((item) => item.id === selSubCluster) ??
-        cascadeClusters.find((item) => item.id === selCluster) ??
-        cascadeCategories.find((item) => item.id === selCategory) ??
-        groups.find((item) => item.id === selGroup) ??
-        null;
-
-    const applySelection = (
-        groupId: string,
-        category?: ClassificationOption,
-        cluster?: ClassificationOption,
-        subCluster?: ClassificationOption,
-    ) => {
-        const node = subCluster ?? cluster ?? category;
-        const selectedGroup = groups.find((item) => item.id === groupId);
-
-        form.setData('name', node?.name ?? selectedGroup?.name ?? '');
-    };
-
-    const handleSelectGroup = (value: string) => {
-        setSelGroup(value);
-        setSelCategory('');
-        setSelCluster('');
-        setSelSubCluster('');
-        applySelection(value);
-    };
-
-    const handleSelectCategory = (value: string) => {
-        setSelCategory(value);
-        setSelCluster('');
-        setSelSubCluster('');
-        applySelection(
-            selGroup,
-            optionCategories.find((item) => item.id === value),
-        );
-    };
-
-    const handleSelectCluster = (value: string) => {
-        setSelCluster(value);
-        setSelSubCluster('');
-        applySelection(
-            selGroup,
-            optionCategories.find((item) => item.id === selCategory),
-            optionClusters.find((item) => item.id === value),
-        );
-    };
-
-    const handleSelectSubCluster = (value: string) => {
-        setSelSubCluster(value);
-        applySelection(
-            selGroup,
-            optionCategories.find((item) => item.id === selCategory),
-            optionClusters.find((item) => item.id === selCluster),
-            optionSubClusters.find((item) => item.id === value),
-        );
-    };
+    const form = useForm<CategoryFormData>(EMPTY_FORM);
 
     if (
         filters.search !== prevFilters.search ||
-        filters.sort !== prevFilters.sort
+        filters.sort !== prevFilters.sort ||
+        filters.level !== prevFilters.level ||
+        filters.group !== prevFilters.group ||
+        filters.status !== prevFilters.status ||
+        filters.per_page !== prevFilters.per_page
     ) {
         setPrevFilters(filters);
         setSearch(filters.search ?? '');
         setSort(filters.sort ?? '');
+        setLevel(filters.level ?? '');
+        setGroup(filters.group ?? '');
+        setStatus(filters.status ?? '');
+        setPerPage(filters.per_page ?? 8);
+        // Seleksi bulk hanya untuk baris yang tampil: bersihkan saat
+        // filter berubah (temuan audit).
+        setSelected(new Set());
+    }
+
+    if (categories.current_page !== prevPage) {
+        setPrevPage(categories.current_page);
+        setSelected(new Set());
     }
 
     useEffect(() => {
@@ -352,35 +140,56 @@ export default function CategoriesIndex() {
         return () => window.removeEventListener('keydown', handler);
     }, []);
 
-    const reload = (overrides: Record<string, string> = {}) => {
-        const currentSearch =
-            overrides.search !== undefined ? overrides.search : search;
-        const currentSort =
-            overrides.sort !== undefined ? overrides.sort : sort;
+    const reload = useCallback(
+        (overrides: Record<string, string> = {}) => {
+            if (searchTimer.current) {
+                clearTimeout(searchTimer.current);
+                searchTimer.current = null;
+            }
 
-        const params: Record<string, string> = {};
+            const params: Record<string, string> = {};
 
-        if (currentSearch.trim()) {
-            params.search = currentSearch.trim();
-        }
+            if (search.trim()) {
+params.search = search.trim();
+}
 
-        if (currentSort) {
-            params.sort = currentSort;
-        }
+            if (sort) {
+params.sort = sort;
+}
 
-        router.get(indexRoute({ tenant: tenantCode }).url, params, {
-            preserveState: true,
-            replace: true,
-            only: [
-                'categories',
-                'groups',
-                'filters',
-                'optionCategories',
-                'optionClusters',
-                'optionSubClusters',
-            ],
-        });
-    };
+            if (level) {
+params.level = level;
+}
+
+            if (group) {
+params.group = group;
+}
+
+            if (status) {
+params.status = status;
+}
+
+            if (perPage !== 8) {
+params.per_page = String(perPage);
+}
+
+            for (const [key, value] of Object.entries(overrides)) {
+                if (value === '') {
+                    delete params[key];
+                } else {
+                    params[key] = value;
+                }
+            }
+
+            router.get(indexRoute({ tenant: tenantCode }).url, params, {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+                only: [...CATALOG_PARTIAL_PROPS],
+            });
+        },
+        [tenantCode, search, sort, level, group, status, perPage],
+    );
 
     const handleSearchChange = (value: string) => {
         setSearch(value);
@@ -390,8 +199,14 @@ export default function CategoriesIndex() {
         }
 
         searchTimer.current = setTimeout(() => {
-            reload(value.trim() ? { search: value.trim() } : { search: '' });
+            searchTimer.current = null;
+            reload({ search: value.trim() });
         }, 350);
+    };
+
+    const clearSearch = () => {
+        setSearch('');
+        reload({ search: '' });
     };
 
     const handleSortChange = (value: string) => {
@@ -399,61 +214,96 @@ export default function CategoriesIndex() {
         reload({ sort: value });
     };
 
-    const clearFilters = () => {
+    const handleLevelChange = (value: string) => {
+        setLevel(value);
+        reload({ level: value });
+    };
+
+    const handleGroupChange = (value: string) => {
+        setGroup(value);
+        reload({ group: value });
+    };
+
+    const handleStatusChange = (value: string) => {
+        setStatus(value);
+        reload({ status: value });
+    };
+
+    const handlePerPageChange = (value: number) => {
+        setPerPage(value);
+        reload({ per_page: String(value) });
+    };
+
+    const handlePageChange = (pageNumber: number) => {
+        reload({ page: String(pageNumber) });
+    };
+
+    const hasActiveFilters =
+        search.trim() !== '' || level !== '' || group !== '' || status !== '' || sort !== '';
+
+    const resetFilters = () => {
         setSearch('');
         setSort('');
-        reload({ search: '', sort: '' });
+        setLevel('');
+        setGroup('');
+        setStatus('');
+        reload({ search: '', sort: '', level: '', group: '', status: '' });
         searchInputRef.current?.focus();
     };
 
     const openCreate = () => {
         setEditing(null);
         form.reset();
-        setSelGroup('');
-        setSelCategory('');
-        setSelCluster('');
-        setSelSubCluster('');
         setFormOpen(true);
     };
 
-    const openEdit = (category: Category) => {
+    const openEdit = (category: CategoryRecord) => {
         setEditing(category);
-        form.reset();
+        form.clearErrors();
         form.setData({
             name: category.name,
             classification_type: category.classification_type ?? '',
             classification_id: category.classification_id ?? '',
         });
-        setSelGroup(category.chain[0]?.id ?? '');
-        setSelCategory(category.chain[1]?.id ?? '');
-        setSelCluster(category.chain[2]?.id ?? '');
-        setSelSubCluster(category.chain[3]?.id ?? '');
         setFormOpen(true);
+    };
+
+    const closeForm = () => {
+        if (form.processing) {
+            return;
+        }
+
+        setFormOpen(false);
+        setEditing(null);
+        form.reset();
+    };
+
+    const handleFormNameChange = (value: string) => form.setData('name', value);
+
+    const handleClassificationChange = (levelValue: ClassificationLevel, id: string) => {
+        form.setData('classification_type', levelValue);
+        form.setData('classification_id', id);
     };
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        if (!selectedLevel || !selectedNode) {
+        if (!form.data.classification_type || !form.data.classification_id) {
             toast.error('Pilih golongan dari klasifikasi terlebih dahulu.');
 
             return;
         }
 
-        form.setData('classification_type', selectedLevel);
-        form.setData('classification_id', selectedNode.id);
-
         const options = {
-            only: ['categories', 'groups', 'filters'],
+            only: [...CATALOG_PARTIAL_PROPS],
             preserveState: true,
             preserveScroll: true,
             onSuccess: () => {
                 setFormOpen(false);
-                toast.success(
-                    editing
-                        ? 'Kategori berhasil diperbarui.'
-                        : 'Kategori berhasil ditambahkan.',
-                );
+                setEditing(null);
+                form.reset();
+                setSelected(new Set());
+                toast.success(editing ? 'Kategori berhasil diperbarui.' : 'Kategori berhasil ditambahkan.');
             },
             onError: () => {
                 toast.error('Periksa kembali data yang diisi.');
@@ -468,99 +318,120 @@ export default function CategoriesIndex() {
     };
 
     const handleDelete = () => {
-        if (!deleting) {
+        if (!deleteTarget || isDeleting) {
             return;
         }
 
-        router.delete(destroy({ tenant: tenantCode, category: deleting.id }).url, {
-            only: ['categories', 'groups', 'filters'],
+        const target = deleteTarget;
+        setIsDeleting(true);
+
+        router.delete(destroyRoute({ tenant: tenantCode, category: target.id }).url, {
+            only: [...CATALOG_PARTIAL_PROPS],
             preserveState: true,
             preserveScroll: true,
             onSuccess: () => {
-                setDeleting(null);
+                setIsDeleting(false);
+                setDeleteTarget(null);
+                setSelected((prev) => {
+                    if (!prev.has(target.id)) {
+                        return prev;
+                    }
+
+                    const next = new Set(prev);
+                    next.delete(target.id);
+
+                    return next;
+                });
                 toast.success('Kategori berhasil dihapus.');
             },
             onError: () => {
+                setIsDeleting(false);
                 toast.error('Gagal menghapus kategori.');
             },
         });
     };
 
+    const pageIds = categories.data.map((category) => category.id);
+    const allSelected = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
+
+    const toggleSelect = (id: string) => {
+        setSelected((prev) => {
+            const next = new Set(prev);
+
+            if (next.has(id)) {
+                next.delete(id);
+            } else {
+                next.add(id);
+            }
+
+            return next;
+        });
+    };
+
+    const toggleSelectAll = () => {
+        setSelected(allSelected ? new Set() : new Set(pageIds));
+    };
+
+    const selectedCategories = categories.data.filter((category) => selected.has(category.id));
+    const affectedItems = selectedCategories.reduce((sum, category) => sum + category.item_count, 0);
+
     const handleBulkDelete = () => {
-        if (selected.size === 0) {
+        if (selected.size === 0 || isBulkDeleting) {
             return;
         }
 
-        setBulkDeleting(true);
-
+        setIsBulkDeleting(true);
         router.delete(destroyBulk({ tenant: tenantCode }).url, {
             data: { ids: Array.from(selected) },
-            only: ['categories', 'groups', 'filters'],
+            only: [...CATALOG_PARTIAL_PROPS],
             preserveState: true,
             preserveScroll: true,
             onSuccess: () => {
-                setBulkDeleting(false);
+                setIsBulkDeleting(false);
                 setBulkDeleteOpen(false);
                 setSelected(new Set());
                 toast.success('Kategori terpilih berhasil dihapus.');
             },
             onError: () => {
-                setBulkDeleting(false);
+                setIsBulkDeleting(false);
                 toast.error('Gagal menghapus kategori.');
             },
         });
     };
 
     const handleGenerate = () => {
-        if (!tenant) {
-            toast.error('Tenant tidak ditemukan.');
+        if (!tenant || generating) {
+            if (!tenant) {
+                toast.error('Tenant tidak ditemukan.');
+            }
 
             return;
         }
 
         setGenerating(true);
-
         router.post(
-            generate({ tenant: tenant.code }).url,
+            generateRoute({ tenant: tenant.code }).url,
             {},
             {
-                only: [
-                    'categories',
-                    'groups',
-                    'filters',
-                    'optionCategories',
-                    'optionClusters',
-                    'optionSubClusters',
-                ],
+                only: [...CATALOG_PARTIAL_PROPS],
                 preserveState: true,
                 preserveScroll: true,
-                onSuccess: (page) => {
+                onSuccess: (visitPage) => {
                     setGenerating(false);
                     setGenerateOpen(false);
-
-                    const flash = (
-                        page as unknown as {
-                            flash?: {
-                                success?: string;
-                                generate_summary?: GenerateSummary;
-                            };
-                        }
-                    ).flash;
+                    setSelected(new Set());
+                    const flash = (visitPage?.props as {
+                        flash?: { success?: string; generate_summary?: GenerateSummary };
+                    } | undefined)?.flash;
                     const summary = flash?.generate_summary;
 
                     if (summary && summary.created === 0) {
-                        toast.info(
-                            flash?.success ??
-                                'Tidak ada kategori baru yang dibuat.',
-                        );
+                        toast.info(flash?.success ?? 'Tidak ada kategori baru yang dibuat.');
 
                         return;
                     }
 
-                    toast.success(
-                        flash?.success ??
-                            `${summary?.created ?? 0} kategori berhasil dibuat.`,
-                    );
+                    toast.success(flash?.success ?? 'Kategori dari klasifikasi berhasil dibuat.');
                 },
                 onError: () => {
                     setGenerating(false);
@@ -570,823 +441,366 @@ export default function CategoriesIndex() {
         );
     };
 
-    const goToPage = (url: string | null) => {
-        if (url) {
-            router.get(url, {}, { preserveState: true, replace: true });
-        }
-    };
+    const itemsUrlFor = useCallback(
+        (category: CategoryRecord) => `${itemsIndexRoute({ tenant: tenantCode }).url}?category=${category.id}`,
+        [tenantCode],
+    );
 
-    const activeSort = SORT_OPTIONS.find((option) => option.value === sort);
+    const groupTones = useMemo(
+        () => buildGroupTones(groups.map((item: GroupOption) => ({ ...item, item_count: 0 }))),
+        [groups],
+    );
+
+    const headerMeta = useMemo(
+        () => ({
+            title: 'Master Kategori',
+            subtitle: 'Kelola kategori item berdasarkan struktur klasifikasi aset.',
+            action: canCreate
+                ? {
+                    label: 'Tambah Kategori',
+                    icon: <Plus className="size-4" aria-hidden="true" />,
+                    onClick: openCreate,
+                }
+                : null,
+        }),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [canCreate],
+    );
+    usePageHeader(headerMeta);
+
+    const emptyTitle = categories.total === 0 && !hasActiveFilters ? 'Belum ada kategori' : 'Tidak ada kategori yang cocok';
+    const emptyDescription =
+        categories.total === 0 && !hasActiveFilters
+            ? 'Buat kategori pertama atau gunakan aksi "Buat dari Klasifikasi".'
+            : 'Ubah kata kunci atau reset filter untuk melihat hasil lainnya.';
+
+    const renderEmpty = (compact: boolean) => (
+        <div
+            role="status"
+            aria-live="polite"
+            className={cn(
+                'flex flex-col items-center justify-center gap-3 rounded-lg border border-fc-border-soft bg-card px-6 text-center shadow-fc',
+                compact ? 'py-10' : 'py-14',
+            )}
+        >
+            <span className="flex size-12 items-center justify-center rounded-lg bg-fc-primary-tint text-fc-indigo-ink">
+                <Tags className="size-6" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="max-w-md">
+                <p className="font-jakarta text-[15px] leading-5 font-semibold tracking-[-0.2px] text-fc-ink">
+                    {emptyTitle}
+                </p>
+                <p className="mt-1 text-[12px] leading-4 text-fc-ink-muted">{emptyDescription}</p>
+            </div>
+            {categories.total === 0 && !hasActiveFilters ? (
+                canCreate ? (
+                    <Button
+                        type="button"
+                        onClick={openCreate}
+                        className="min-h-11 rounded-lg bg-fc-primary font-semibold text-white hover:bg-fc-primary-hover dark:text-fc-canvas"
+                    >
+                        Tambah Kategori
+                    </Button>
+                ) : null
+            ) : (
+                <Button type="button" variant="outline" onClick={resetFilters} className="min-h-11 rounded-lg font-semibold">
+                    Reset Filter
+                </Button>
+            )}
+        </div>
+    );
+
+    const rangeText = categoryRangeLabel(categories.from, categories.to, categories.total);
+    const generateButton = (
+        <button
+            type="button"
+            onClick={() => setGenerateOpen(true)}
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-fc-border bg-fc-panel px-3 text-[13px] font-semibold text-fc-ink transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+        >
+            <Sparkles className="size-4" aria-hidden="true" />
+            Buat dari Klasifikasi
+        </button>
+    );
 
     return (
-        <div className="relative flex min-h-[100dvh] flex-col p-4 md:p-8">
-            <VibrantBackground variant="amber" />
-            <div className="mx-auto w-full max-w-6xl">
+        <div className="relative flex min-h-[100dvh] flex-col bg-fc-canvas text-fc-ink">
+            {isProcessing ? (
                 <div
-                    className={cn(
-                        'ease-premium relative transition-all duration-200',
-                        isProcessing && 'pointer-events-none opacity-60',
-                    )}
+                    role="status"
+                    aria-live="polite"
+                    className="fixed top-20 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-lg border border-fc-border bg-card px-4 py-2 text-[13px] font-semibold text-fc-ink shadow-overlay md:top-24"
                 >
-                    {isProcessing && (
-                        <div className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                            <div className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg">
-                                <Spinner className="size-4" />
-                                Memproses...
-                            </div>
-                        </div>
-                    )}
-
-                    <div className="card-enter flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                        <div className="flex items-center gap-3.5">
-                            <div className="glass-card flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-emerald-500/15 text-primary shadow-md ring-1 ring-primary/10">
-                                <Tags className="size-6" strokeWidth={1.5} />
-                            </div>
-                            <div>
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                                    Kategori Item
-                                </h1>
-                                <p className="mt-1 text-sm text-muted-foreground">
-                                    Kelola kategori untuk mengelompokkan item
-                                    berdasarkan klasifikasi aset Anda.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                            <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => setGenerateOpen(true)}
-                                className="ease-premium h-auto gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
-                            >
-                                <Sparkles
-                                    className="size-4"
-                                    strokeWidth={1.75}
-                                />
-                                Generate dari Klasifikasi
-                            </Button>
-                            <Button
-                                size="sm"
-                                onClick={openCreate}
-                                className="group ease-premium h-auto gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
-                            >
-                                <span className="ease-premium flex size-5 items-center justify-center rounded-lg bg-white/20 transition-transform duration-200 group-hover:scale-110">
-                                    <Plus
-                                        className="size-3.5"
-                                        strokeWidth={2.25}
-                                    />
-                                </span>
-                                Tambah Kategori
-                            </Button>
-                        </div>
-                    </div>
-
-                    <div className="glass-panel card-enter mt-7 flex flex-col gap-3 rounded-2xl p-3 delay-100 lg:flex-row lg:items-center lg:gap-4">
-                        <div className="group relative min-w-0 flex-1">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
-                            <Input
-                                ref={searchInputRef}
-                                value={search}
-                                onChange={(event) =>
-                                    handleSearchChange(event.target.value)
-                                }
-                                placeholder="Cari nama atau kode kategori..."
-                                className="h-11! rounded-xl border-border/70 bg-card/70 pr-16 pl-10 text-sm text-foreground shadow-sm backdrop-blur-xl transition-all duration-200 placeholder:text-muted-foreground focus:border-primary/50 focus:shadow-md focus:ring-primary/25"
-                            />
-                            {search ? (
-                                <button
-                                    type="button"
-                                    className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:scale-110 hover:bg-card hover:text-foreground active:scale-95"
-                                    onClick={clearFilters}
-                                    aria-label="Bersihkan pencarian"
-                                >
-                                    <X className="size-4" />
-                                </button>
-                            ) : (
-                                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center rounded-md border border-border/70 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors group-focus-within:border-primary/30 group-focus-within:text-primary/70 sm:inline-flex">
-                                    /
-                                </kbd>
-                            )}
-                        </div>
-
-                        <div
-                            aria-hidden
-                            className="hidden h-8 w-px shrink-0 bg-border/60 lg:block"
-                        />
-
-                        <Select value={sort} onValueChange={handleSortChange}>
-                            <SelectTrigger className="h-11! w-full justify-start rounded-xl border-border/70 bg-card/70 text-sm shadow-sm backdrop-blur-xl sm:w-44">
-                                <ArrowUpDown className="size-4 shrink-0 text-muted-foreground" />
-                                <SelectValue
-                                    placeholder={activeSort?.label ?? 'Urutkan'}
-                                />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {SORT_OPTIONS.map((option) => (
-                                    <SelectItem
-                                        key={option.value}
-                                        value={option.value}
-                                    >
-                                        {option.label}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
-
-                    <div className="card-enter mt-8 flex items-center justify-between gap-2 border-b border-border/40 pb-3 delay-150">
-                        <div className="flex items-center gap-2.5">
-                            <Checkbox
-                                id="select-all-categories"
-                                aria-label="Pilih semua kategori"
-                                checked={allSelected}
-                                onCheckedChange={toggleSelectAll}
-                                disabled={categories.data.length === 0}
-                            />
-                            <h2 className="text-sm font-semibold tracking-wide text-foreground">
-                                Semua Kategori
-                            </h2>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">
-                            <Tags className="size-3.5" strokeWidth={1.75} />
-                            {categories.total}
-                        </span>
-                    </div>
-
-                    {categories.data.length === 0 ? (
-                        <div className="glass-panel card-enter mt-4 flex flex-col items-center justify-center gap-4 py-20 text-center delay-200">
-                            <div className="glass-card flex size-16 items-center justify-center rounded-2xl text-primary shadow-md">
-                                <Inbox className="size-7" strokeWidth={1.25} />
-                            </div>
-                            <div>
-                                <p className="text-base font-semibold text-foreground">
-                                    {search.trim()
-                                        ? 'Tidak ada hasil pencarian'
-                                        : 'Belum ada kategori'}
-                                </p>
-                                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                                    {search.trim()
-                                        ? `Tidak ditemukan kategori untuk "${search}". Coba kata kunci lain.`
-                                        : 'Buat kategori pertama untuk mulai mengelompokkan item Anda.'}
-                                </p>
-                            </div>
-                            {search.trim() ? (
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={clearFilters}
-                                    className="rounded-xl"
-                                >
-                                    <X className="mr-2 size-4" />
-                                    Hapus filter
-                                </Button>
-                            ) : (
-                                <Button
-                                    size="sm"
-                                    onClick={openCreate}
-                                    className="rounded-xl"
-                                >
-                                    <Plus className="mr-2 size-4" />
-                                    Tambah Kategori
-                                </Button>
-                            )}
-                        </div>
-                    ) : (
-                        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                            {categories.data.map((category, index) => {
-                                const accent = ACCENTS[index % ACCENTS.length];
-
-                                return (
-                                    <div
-                                        key={category.id}
-                                        className="glass-card group ease-premium relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.99]"
-                                    >
-                                        <div
-                                            aria-hidden
-                                            className={cn(
-                                                'absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-60 transition-opacity duration-300 group-hover:opacity-100',
-                                                accent.bar,
-                                            )}
-                                        />
-                                        <div
-                                            aria-hidden
-                                            className={cn(
-                                                'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100',
-                                                accent.glow,
-                                            )}
-                                        />
-                                        <div className="relative flex items-start justify-between gap-3">
-                                            <div className="flex items-center gap-2">
-                                                <Checkbox
-                                                    aria-label={`Pilih ${category.name}`}
-                                                    checked={selected.has(
-                                                        category.id,
-                                                    )}
-                                                    onCheckedChange={() =>
-                                                        toggleSelect(
-                                                            category.id,
-                                                        )
-                                                    }
-                                                    className="mt-1 shrink-0"
-                                                />
-                                                <div className="flex min-w-0 items-center gap-3.5">
-                                                    <div
-                                                        className={cn(
-                                                            'flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
-                                                            accent.tile,
-                                                        )}
-                                                    >
-                                                        <Tags
-                                                            className="size-5"
-                                                            strokeWidth={1.75}
-                                                        />
-                                                    </div>
-                                                    <div className="min-w-0">
-                                                        <h3 className="truncate text-sm font-semibold text-foreground">
-                                                            {category.name}
-                                                        </h3>
-                                                        <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
-                                                            {category.chain
-                                                                .length > 0 ? (
-                                                                category.chain.map(
-                                                                    (
-                                                                        node,
-                                                                        i,
-                                                                    ) => (
-                                                                        <span
-                                                                            key={`${node.level}-${node.id}`}
-                                                                            className="flex items-center gap-1"
-                                                                        >
-                                                                            {i >
-                                                                                0 && (
-                                                                                <ChevronRight className="size-3 text-muted-foreground/60" />
-                                                                            )}
-                                                                            {
-                                                                                node.name
-                                                                            }
-                                                                        </span>
-                                                                    ),
-                                                                )
-                                                            ) : (
-                                                                <span>-</span>
-                                                            )}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="flex shrink-0 gap-0.5 opacity-70 transition-opacity duration-200 group-hover:opacity-100">
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                                                    onClick={() =>
-                                                        openEdit(category)
-                                                    }
-                                                    aria-label={`Edit ${category.name}`}
-                                                >
-                                                    <Pencil className="size-4" />
-                                                </Button>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    className="size-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-                                                    onClick={() =>
-                                                        setDeleting(category)
-                                                    }
-                                                    aria-label={`Hapus ${category.name}`}
-                                                >
-                                                    <Trash2 className="size-4" />
-                                                </Button>
-                                            </div>
-                                        </div>
-
-                                        <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
-                                            <span
-                                                className={cn(
-                                                    'inline-flex items-center gap-1.5 rounded-md bg-gradient-to-br px-2 py-1 text-xs font-semibold shadow-sm ring-1',
-                                                    accent.badge,
-                                                )}
-                                            >
-                                                <Layers
-                                                    className="size-3.5"
-                                                    strokeWidth={2}
-                                                />
-                                                {category.classification_type
-                                                    ? LEVEL_LABELS[
-                                                          category
-                                                              .classification_type
-                                                      ]
-                                                    : '-'}
-                                            </span>
-                                            <p
-                                                className={cn(
-                                                    'flex items-center gap-1.5 text-xs font-medium',
-                                                    accent.icon,
-                                                )}
-                                            >
-                                                <CalendarClock
-                                                    className="size-3.5"
-                                                    strokeWidth={2}
-                                                />
-                                                Dibuat{' '}
-                                                {formatDate(
-                                                    category.created_at,
-                                                )}
-                                            </p>
-                                        </div>
-
-                                        <div className="relative mt-3 flex items-center justify-between gap-3">
-                                            <span
-                                                className={cn(
-                                                    'inline-flex items-center gap-1 rounded-md bg-gradient-to-br px-2 py-1 font-mono text-[11px] font-semibold shadow-sm ring-1',
-                                                    accent.badge,
-                                                )}
-                                            >
-                                                <Hash
-                                                    className="size-3"
-                                                    strokeWidth={2.25}
-                                                />
-                                                {category.code ?? '-'}
-                                            </span>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    )}
-
-                    {selected.size > 0 && (
-                        <div className="card-enter sticky bottom-4 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-primary/25 bg-background/85 px-4 py-3 shadow-xl backdrop-blur-xl delay-150">
-                            <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
-                                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">
-                                    {selected.size}
-                                </span>
-                                <span className="truncate">
-                                    kategori dipilih
-                                </span>
-                            </p>
-                            <div className="flex shrink-0 items-center gap-2">
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
-                                    className="h-9 rounded-xl"
-                                    onClick={() => setSelected(new Set())}
-                                >
-                                    Batal
-                                </Button>
-                                <Button
-                                    type="button"
-                                    variant="destructive"
-                                    size="sm"
-                                    className="h-9 gap-2 rounded-xl"
-                                    onClick={() => setBulkDeleteOpen(true)}
-                                >
-                                    <Trash2 className="size-4" />
-                                    Hapus Terpilih
-                                </Button>
-                            </div>
-                        </div>
-                    )}
-
-                    {categories.last_page > 1 && (
-                        <div className="card-enter mt-6 flex flex-col items-center justify-between gap-3 delay-200 sm:flex-row">
-                            <p className="text-xs text-muted-foreground tabular-nums">
-                                Menampilkan {categories.from}â€“{categories.to}{' '}
-                                dari {categories.total}
-                            </p>
-                            <div className="flex items-center gap-1">
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="h-9 rounded-xl"
-                                    disabled={!categories.links[0]?.url}
-                                    onClick={() =>
-                                        goToPage(categories.links[0]?.url)
-                                    }
-                                >
-                                    Sebelumnya
-                                </Button>
-                                {categories.links
-                                    .slice(1, -1)
-                                    .map((link, i) => (
-                                        <Button
-                                            key={i}
-                                            variant={
-                                                link.active
-                                                    ? 'default'
-                                                    : 'outline'
-                                            }
-                                            size="icon"
-                                            className="h-9 w-9 rounded-xl"
-                                            disabled={!link.url}
-                                            onClick={() => goToPage(link.url)}
-                                        >
-                                            {link.label}
-                                        </Button>
-                                    ))}
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="h-9 rounded-xl"
-                                    disabled={
-                                        !categories.links[
-                                            categories.links.length - 1
-                                        ]?.url
-                                    }
-                                    onClick={() =>
-                                        goToPage(
-                                            categories.links[
-                                                categories.links.length - 1
-                                            ]?.url,
-                                        )
-                                    }
-                                >
-                                    Selanjutnya
-                                </Button>
-                            </div>
-                        </div>
-                    )}
+                    <Spinner className="size-4" />
+                    Memuat data...
                 </div>
-            </div>
+            ) : null}
 
-            <Dialog
-                open={generateOpen}
-                onOpenChange={(open) => !generating && setGenerateOpen(open)}
+            <div
+                className={cn(
+                    'mx-auto flex w-full max-w-[1440px] flex-col gap-4 p-4 md:p-6 lg:gap-6',
+                    isProcessing && OVERLAY_TRANSITION,
+                )}
             >
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>
-                            Generate Kategori dari Klasifikasi
-                        </DialogTitle>
-                        <DialogDescription>
-                            Satu kategori dibuat untuk setiap node terdalam
-                            (daun) pada klasifikasi aset. Kategori yang sudah
-                            tertaut ke node yang sama akan dilewati.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-3">
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/15 text-primary">
-                            <Sparkles className="size-4" strokeWidth={1.75} />
-                        </span>
-                        <div className="space-y-1 text-xs text-muted-foreground">
-                            <p className="font-semibold text-foreground">
-                                Sub cluster, cluster tanpa sub cluster, kategori
-                                tanpa cluster, dan golongan tanpa kategori akan
-                                dijadikan kategori.
-                            </p>
-                            <p>
-                                Aman dijalankan berulang: kategori yang sudah
-                                ada tidak diduplikasi.
-                            </p>
-                        </div>
+                {/* Judul halaman mobile/tablet (frame 28590); lg+ judul sudah tampil header sticky desktop. */}
+                <div className="flex items-start justify-between gap-4 lg:hidden">
+                    <div className="min-w-0">
+                        <h1 className="font-jakarta text-[18px] leading-6 font-semibold tracking-[-0.4px] text-fc-ink">
+                            Master Kategori
+                        </h1>
+                        <p className="mt-1 text-[12px] leading-4 font-medium tracking-[0.1px] text-fc-ink-muted">
+                            Katalog kategori klasifikasi aset
+                        </p>
                     </div>
-                    <DialogFooter>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setGenerateOpen(false)}
-                            disabled={generating}
-                        >
-                            Batal
-                        </Button>
-                        <Button
-                            type="button"
-                            onClick={handleGenerate}
-                            disabled={generating}
-                            className="min-w-28"
-                        >
-                            {generating ? (
-                                <Spinner className="mr-2 size-4" />
-                            ) : (
-                                <Sparkles
-                                    className="mr-2 size-4"
-                                    strokeWidth={1.75}
-                                />
-                            )}
-                            Generate
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
+                    <div className="flex shrink-0 items-center gap-2">
+                        {canCreate ? (
+                            <button
+                                type="button"
+                                onClick={() => setGenerateOpen(true)}
+                                aria-label="Buat dari Klasifikasi"
+                                title="Buat dari Klasifikasi"
+                                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-fc-border bg-fc-panel text-fc-ink transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-2 focus-visible:ring-fc-primary/45"
+                            >
+                                <Sparkles className="size-4" strokeWidth={2} aria-hidden="true" />
+                            </button>
+                        ) : null}
+                        {canCreate ? (
+                            <button
+                                type="button"
+                                onClick={openCreate}
+                                className="inline-flex h-11 min-h-11 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-fc-primary px-3 text-[13px] leading-[18px] font-semibold text-white transition-colors duration-150 outline-none hover:bg-fc-primary-hover focus-visible:ring-2 focus-visible:ring-fc-primary/45 dark:text-fc-canvas"
+                            >
+                                <Plus className="size-4" strokeWidth={2.2} aria-hidden="true" />
+                                Tambah
+                            </button>
+                        ) : null}
+                    </div>
+                </div>
 
-            <Dialog
-                open={formOpen}
-                onOpenChange={(open) => !open && setFormOpen(false)}
-            >
-                <DialogContent className="bg-card/95 backdrop-blur-xl sm:max-w-3xl">
-                    <DialogHeader>
-                        <DialogTitle>
-                            {editing ? 'Edit Kategori' : 'Tambah Kategori'}
-                        </DialogTitle>
-                        <DialogDescription>
-                            {editing
-                                ? 'Perbarui informasi kategori item.'
-                                : 'Buat kategori item baru.'}
-                        </DialogDescription>
-                    </DialogHeader>
-                    <form onSubmit={handleSubmit} className="grid gap-4">
-                        <div className="flex items-center gap-2.5 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-3">
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/15 text-primary">
-                                <Layers className="size-4" strokeWidth={1.75} />
-                            </span>
-                            <div>
-                                <p className="text-xs font-semibold text-foreground">
-                                    Pilih dari Klasifikasi Aset
-                                </p>
-                                <p className="mt-0.5 text-[11px] text-muted-foreground">
-                                    Kode & nama mengikuti level terdalam yang
-                                    dipilih.
-                                </p>
-                            </div>
-                        </div>
+                {/* Desktop (frame 28080) */}
+                <div className="hidden flex-col gap-6 lg:flex">
+                    <CategorySummaryCards stats={stats as CatalogStats} />
 
-                        <div className="grid gap-3 sm:grid-cols-2">
-                            <div className="grid gap-2">
-                                <Label className="flex items-center gap-1">
-                                    Golongan
-                                    <span className="text-destructive">*</span>
-                                </Label>
-                                <Select
-                                    value={selGroup}
-                                    onValueChange={handleSelectGroup}
-                                >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
-                                        <SelectValue placeholder="Pilih Golongan" />
-                                    </SelectTrigger>
-                                    <SelectContent
-                                        className="max-h-60 max-w-full overflow-y-auto"
-                                        position="item-aligned"
-                                        align="start"
-                                    >
-                                        {groups.map((item) => (
-                                            <SelectItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                <div className="max-w-full truncate">
-                                                    {item.code
-                                                        ? `${item.code} - `
-                                                        : ''}
-                                                    {item.name}
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                {form.errors.classification_id && (
-                                    <p className="text-xs text-destructive">
-                                        {form.errors.classification_id}
-                                    </p>
-                                )}
-                            </div>
-                            <div className="grid gap-2">
-                                <Label>Kategori</Label>
-                                <Select
-                                    value={selCategory}
-                                    onValueChange={handleSelectCategory}
-                                    disabled={!selGroup}
-                                >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
-                                        <SelectValue
-                                            placeholder={
-                                                selGroup
-                                                    ? 'Pilih Kategori'
-                                                    : 'Pilih golongan dulu'
-                                            }
-                                        />
-                                    </SelectTrigger>
-                                    <SelectContent
-                                        className="max-h-60 max-w-full overflow-y-auto"
-                                        position="item-aligned"
-                                        align="start"
-                                    >
-                                        {cascadeCategories.map((item) => (
-                                            <SelectItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                <div className="max-w-full truncate">
-                                                    {item.code
-                                                        ? `${item.code} - `
-                                                        : ''}
-                                                    {item.name}
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <div className="grid gap-2">
-                                <Label>Cluster</Label>
-                                <Select
-                                    value={selCluster}
-                                    onValueChange={handleSelectCluster}
-                                    disabled={!selCategory}
-                                >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
-                                        <SelectValue
-                                            placeholder={
-                                                selCategory
-                                                    ? 'Pilih Cluster'
-                                                    : 'Pilih kategori dulu'
-                                            }
-                                        />
-                                    </SelectTrigger>
-                                    <SelectContent
-                                        className="max-h-60 max-w-full overflow-y-auto"
-                                        position="item-aligned"
-                                        align="start"
-                                    >
-                                        {cascadeClusters.map((item) => (
-                                            <SelectItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                <div className="max-w-full truncate">
-                                                    {item.code
-                                                        ? `${item.code} - `
-                                                        : ''}
-                                                    {item.name}
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <div className="grid gap-2">
-                                <Label>Sub Cluster</Label>
-                                <Select
-                                    value={selSubCluster}
-                                    onValueChange={handleSelectSubCluster}
-                                    disabled={!selCluster}
-                                >
-                                    <SelectTrigger className="h-11 w-full rounded-xl border-border/70 bg-card/70 text-sm shadow-sm">
-                                        <SelectValue
-                                            placeholder={
-                                                selCluster
-                                                    ? 'Pilih Sub Cluster'
-                                                    : 'Pilih cluster dulu'
-                                            }
-                                        />
-                                    </SelectTrigger>
-                                    <SelectContent
-                                        className="max-h-60 max-w-full overflow-y-auto"
-                                        position="item-aligned"
-                                        align="start"
-                                    >
-                                        {cascadeSubClusters.map((item) => (
-                                            <SelectItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                <div className="max-w-full truncate">
-                                                    {item.code
-                                                        ? `${item.code} - `
-                                                        : ''}
-                                                    {item.name}
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-
-                        {selectedLevel && (
-                            <div className="flex items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2.5">
-                                <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-primary/15 text-primary">
-                                    <Hash
-                                        className="size-3.5"
-                                        strokeWidth={2}
-                                    />
+                    <section
+                        aria-labelledby="catalog-heading"
+                        className="flex flex-col gap-4 rounded-[10px] border border-fc-border bg-fc-panel p-6"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex min-w-0 items-center gap-2">
+                                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-fc-teal-tint text-fc-teal-ink">
+                                    <Package className="size-5" strokeWidth={1.9} />
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
-                                        Kode Kategori Otomatis
-                                    </p>
-                                    <p className="truncate font-mono text-sm font-bold text-primary tabular-nums">
-                                        {selectedCode || '-'}
+                                    <h2
+                                        id="catalog-heading"
+                                        className="font-jakarta text-[16px] leading-[22px] font-semibold tracking-[-0.3px] text-fc-ink"
+                                    >
+                                        Katalog Kategori Item
+                                    </h2>
+                                    <p className="text-[11px] leading-[14px] font-semibold tracking-[0.3px] text-fc-ink-muted">
+                                        Kelola kategori master yang terhubung ke struktur klasifikasi aset
                                     </p>
                                 </div>
                             </div>
-                        )}
+                            {canCreate ? generateButton : null}
+                        </div>
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="category-name">Nama Kategori</Label>
-                            <Input
-                                id="category-name"
-                                value={form.data.name}
-                                onChange={(event) =>
-                                    form.setData('name', event.target.value)
-                                }
-                                placeholder={
-                                    editing
-                                        ? 'Contoh: Komputer & Laptop'
-                                        : 'Terisi otomatis dari klasifikasi'
-                                }
-                                autoFocus={Boolean(editing)}
-                                required
-                            />
-                            {form.errors.name && (
-                                <p className="text-xs text-destructive">
-                                    {form.errors.name}
-                                </p>
+                        <CategoryLevelPills counts={level_counts as LevelCounts} value={level} onChange={handleLevelChange} />
+
+                        <CategoryDesktopFilterBar
+                            search={search}
+                            onSearchChange={handleSearchChange}
+                            onClearSearch={clearSearch}
+                            group={group}
+                            onGroupChange={handleGroupChange}
+                            groups={groups}
+                            status={status}
+                            onStatusChange={handleStatusChange}
+                            sort={sort}
+                            onSortChange={handleSortChange}
+                            hasActiveFilters={hasActiveFilters}
+                            onReset={resetFilters}
+                            searchInputRef={searchInputRef}
+                        />
+
+                        <div aria-busy={isProcessing}>
+                            {categories.data.length === 0 ? (
+                                renderEmpty(false)
+                            ) : (
+                                <CategoryTable
+                                    categories={categories.data}
+                                    groupTones={groupTones}
+                                    selected={selected}
+                                    allSelected={allSelected}
+                                    itemsUrlFor={itemsUrlFor}
+                                    onToggleSelect={toggleSelect}
+                                    onToggleSelectAll={toggleSelectAll}
+                                    onEdit={openEdit}
+                                    onDelete={setDeleteTarget}
+                                    canEdit={canEdit}
+                                    canDelete={canDelete}
+                                />
                             )}
                         </div>
-                        <DialogFooter>
+
+                        {categories.data.length > 0 ? (
+                            <CategoryDesktopPagination
+                                from={categories.from}
+                                to={categories.to}
+                                total={categories.total}
+                                currentPage={categories.current_page}
+                                lastPage={categories.last_page}
+                                onPageChange={handlePageChange}
+                            />
+                        ) : null}
+                    </section>
+                </div>
+
+                {/* Mobile / tablet (frame 28590) */}
+                <div className="flex flex-col gap-4 lg:hidden">
+                    <CategorySummaryCards stats={stats as CatalogStats} compact />
+
+                    <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h2 className="font-jakarta text-[14px] leading-5 font-semibold tracking-[-0.2px] text-fc-ink">
+                                Katalog Kategori Item
+                            </h2>
+                            <span className="text-[11px] leading-[14px] font-semibold tracking-[0.3px] text-fc-ink-muted tabular-nums">
+                                {rangeText}
+                            </span>
+                        </div>
+                        <CategoryLevelPills counts={level_counts as LevelCounts} value={level} onChange={handleLevelChange} />
+                        <CategoryMobileFilterPanel
+                            search={search}
+                            onSearchChange={handleSearchChange}
+                            onClearSearch={clearSearch}
+                            group={group}
+                            onGroupChange={handleGroupChange}
+                            groups={groups}
+                            status={status}
+                            onStatusChange={handleStatusChange}
+                            sort={sort}
+                            onSortChange={handleSortChange}
+                            perPage={perPage}
+                            onPerPageChange={handlePerPageChange}
+                            hasActiveFilters={hasActiveFilters}
+                            onReset={resetFilters}
+                            rangeText={rangeText}
+                            searchInputRef={searchInputRef}
+                        />
+                    </div>
+
+                    <div aria-busy={isProcessing} className="flex flex-col gap-3">
+                        {categories.data.length === 0 ? (
+                            renderEmpty(true)
+                        ) : (
+                            <>
+                                <CategoryMobileCards
+                                    categories={categories.data}
+                                    groupTones={groupTones}
+                                    selected={selected}
+                                    itemsUrlFor={itemsUrlFor}
+                                    onToggleSelect={toggleSelect}
+                                    onEdit={openEdit}
+                                    onDelete={setDeleteTarget}
+                                    canEdit={canEdit}
+                                    canDelete={canDelete}
+                                />
+                                <CategoryMobilePagination
+                                    currentPage={categories.current_page}
+                                    lastPage={categories.last_page}
+                                    onPageChange={handlePageChange}
+                                />
+                            </>
+                        )}
+                    </div>
+                </div>
+
+                {canDelete && selected.size > 0 ? (
+                    <div className="sticky bottom-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-fc-border bg-card px-4 py-3 shadow-fc md:bottom-4">
+                        <p className="flex min-w-0 items-center gap-2 text-[13px] leading-[18px] font-semibold text-fc-ink">
+                            <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-fc-primary-tint px-1.5 text-[11px] font-semibold text-fc-indigo-ink tabular-nums">
+                                {selected.size}
+                            </span>
+                            <span className="truncate">
+                                kategori dipilih
+                                {affectedItems > 0 ? ` · ${affectedItems} item terdampak` : ''}
+                            </span>
+                        </p>
+                        <div className="flex shrink-0 items-center gap-2">
                             <Button
                                 type="button"
                                 variant="outline"
-                                onClick={() => setFormOpen(false)}
-                                disabled={form.processing}
+                                onClick={() => setSelected(new Set())}
+                                className="min-h-11 rounded-lg border-fc-border font-semibold sm:min-h-9"
                             >
                                 Batal
                             </Button>
                             <Button
-                                type="submit"
-                                disabled={form.processing}
-                                className="min-w-24"
+                                type="button"
+                                onClick={() => setBulkDeleteOpen(true)}
+                                className="min-h-11 rounded-lg bg-destructive font-semibold text-white hover:bg-destructive/90 sm:min-h-9 dark:text-fc-canvas"
                             >
-                                {form.processing ? (
-                                    <Spinner className="mr-2 size-4" />
-                                ) : null}
-                                {editing ? 'Simpan' : 'Tambah'}
+                                Hapus Terpilih
                             </Button>
-                        </DialogFooter>
-                    </form>
-                </DialogContent>
-            </Dialog>
+                        </div>
+                    </div>
+                ) : null}
+            </div>
 
-            <Dialog
-                open={deleting !== null}
-                onOpenChange={(open) => !open && setDeleting(null)}
-            >
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Hapus Kategori</DialogTitle>
-                        <DialogDescription>
-                            Yakin ingin menghapus &ldquo;{deleting?.name}
-                            &rdquo;? Tindakan ini tidak dapat dibatalkan.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <DialogFooter>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setDeleting(null)}
-                        >
-                            Batal
-                        </Button>
-                        <Button
-                            type="button"
-                            variant="destructive"
-                            onClick={handleDelete}
-                        >
-                            <Trash2 className="mr-2 size-4" />
-                            Hapus
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
-            <Dialog
+            <CategoryFormDialog
+                open={formOpen}
+                editing={editing}
+                values={form.data}
+                errors={form.errors}
+                processing={form.processing}
+                groups={groups}
+                optionCategories={optionCategories as ClassificationOption[]}
+                optionClusters={optionClusters as ClassificationOption[]}
+                optionSubClusters={optionSubClusters as ClassificationOption[]}
+                onNameChange={handleFormNameChange}
+                onClassificationChange={handleClassificationChange}
+                onSubmit={handleSubmit}
+                onClose={closeForm}
+            />
+            <CategoryDeleteDialog
+                category={deleteTarget}
+                deleting={isDeleting}
+                onConfirm={handleDelete}
+                onClose={() => {
+                    if (isDeleting) {
+                        return;
+                    }
+
+                    setDeleteTarget(null);
+                }}
+            />
+            <CategoryBulkDeleteDialog
                 open={bulkDeleteOpen}
-                onOpenChange={(open) => !open && setBulkDeleteOpen(false)}
-            >
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Hapus Kategori</DialogTitle>
-                        <DialogDescription>
-                            Yakin ingin menghapus {selected.size} kategori
-                            terpilih? Tindakan ini tidak dapat dibatalkan.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <DialogFooter>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setBulkDeleteOpen(false)}
-                            disabled={bulkDeleting}
-                        >
-                            Batal
-                        </Button>
-                        <Button
-                            type="button"
-                            variant="destructive"
-                            onClick={handleBulkDelete}
-                            disabled={bulkDeleting}
-                        >
-                            {bulkDeleting ? (
-                                <Spinner className="mr-2 size-4" />
-                            ) : (
-                                <Trash2 className="mr-2 size-4" />
-                            )}
-                            Hapus {selected.size} Kategori
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
+                count={selected.size}
+                affectedItems={affectedItems}
+                deleting={isBulkDeleting}
+                onConfirm={handleBulkDelete}
+                onClose={() => {
+                    if (isBulkDeleting) {
+                        return;
+                    }
+
+                    setBulkDeleteOpen(false);
+                }}
+            />
+            <CategoryGenerateDialog
+                open={generateOpen}
+                generating={generating}
+                categoryCount={stats?.total_categories ?? 0}
+                onConfirm={handleGenerate}
+                onClose={() => {
+                    if (generating) {
+                        return;
+                    }
+
+                    setGenerateOpen(false);
+                }}
+            />
         </div>
     );
 }
@@ -1395,7 +809,7 @@ CategoriesIndex.layout = (props: { tenant?: { code: string | number } | null }) 
     breadcrumbs: [
         {
             title: 'Kategori',
-            href: indexRoute({ tenant: props.tenant?.code! }).url,
+            href: indexRoute({ tenant: props.tenant?.code ?? '' }).url,
         },
     ],
 });

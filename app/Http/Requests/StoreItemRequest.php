@@ -14,15 +14,20 @@ class StoreItemRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, string>>
+     * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
+        $tenantId = Tenant::current()?->id;
+
         return [
-            'code' => ['required', 'string', 'max:255', Rule::unique('items', 'code')->where('tenant_id', Tenant::current()?->id)],
+            'code' => ['required', 'string', 'max:255', Rule::unique('items', 'code')->where('tenant_id', $tenantId)],
             'name' => ['required', 'string', 'max:255'],
-            'category_id' => ['nullable', 'exists:categories,id'],
-            'department_id' => ['nullable', 'exists:tb_department,id_department'],
+            'brand' => ['nullable', 'string', 'max:255'],
+            'model' => ['nullable', 'string', 'max:255'],
+            'useful_life_years' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'category_id' => ['nullable', 'string', Rule::exists('categories', 'id')->where('tenant_id', $tenantId)],
+            'department_id' => ['nullable', 'string', Rule::exists('tb_department', 'id_department')->where('tenant_id', $tenantId)],
             'description' => ['nullable', 'string'],
         ];
     }

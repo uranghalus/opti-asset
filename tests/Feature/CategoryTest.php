@@ -8,6 +8,7 @@ use App\Models\AssetCluster;
 use App\Models\AssetGroup;
 use App\Models\AssetSubCluster;
 use App\Models\Category;
+use App\Models\Item;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -60,11 +61,14 @@ class CategoryTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('categories/Index')
-                ->has('categories.data', 15)
+                ->has('categories.data', 8)
                 ->where('categories.total', 20)
-                ->where('categories.per_page', 15)
-                ->where('categories.last_page', 2)
-                ->has('groups', 1));
+                ->where('categories.per_page', 8)
+                ->where('categories.last_page', 3)
+                ->has('groups', 1)
+                ->has('stats')
+                ->has('level_counts')
+                ->where('filters.per_page', 8));
     }
 
     public function test_index_searches_categories_by_name_or_code(): void
@@ -496,5 +500,217 @@ class CategoryTest extends TestCase
             ->assertSessionHasErrors(['ids']);
 
         $this->assertSame(0, Category::withoutGlobalScopes()->count());
+    }
+
+    public function test_index_provides_catalog_stats(): void
+    {
+        $group = AssetGroup::factory()->create();
+        $linked = Category::factory()->create([
+            'classification_id' => $group->id,
+            'classification_type' => ClassificationLevel::GROUP,
+        ]);
+        Category::factory()->create([
+            'name' => 'Tanpa Klasifikasi',
+            'classification_id' => null,
+            'classification_type' => null,
+        ]);
+        Item::factory()->create(['category_id' => $linked->id]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('stats.total_categories', 2)
+                ->where('stats.linked_classification', 1)
+                ->where('stats.used_categories', 1)
+                ->where('stats.unused_categories', 1)
+                ->where('stats.linked_items', 1));
+    }
+
+    public function test_index_stats_ignore_filters_and_pagination(): void
+    {
+        $group = AssetGroup::factory()->create();
+        Category::factory()->count(20)->create([
+            'classification_id' => $group->id,
+            'classification_type' => ClassificationLevel::GROUP,
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'search' => 'no-match', 'per_page' => 8]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 0)
+                ->where('stats.total_categories', 20)
+                ->where('level_counts.all', 0)
+                ->where('level_counts.GROUP', 0));
+    }
+
+    public function test_index_provides_level_counts_and_filters_by_level(): void
+    {
+        $group = AssetGroup::factory()->create(['name' => 'Elektronik']);
+        $assetCategory = AssetCategory::factory()->create(['asset_group_id' => $group->id]);
+        $cluster = AssetCluster::factory()->create(['asset_category_id' => $assetCategory->id]);
+        $subCluster = AssetSubCluster::factory()->create(['asset_cluster_id' => $cluster->id]);
+
+        Category::factory()->create(['classification_id' => $group->id, 'classification_type' => ClassificationLevel::GROUP]);
+        Category::factory()->create(['classification_id' => $assetCategory->id, 'classification_type' => ClassificationLevel::CATEGORY]);
+        Category::factory()->create(['classification_id' => $cluster->id, 'classification_type' => ClassificationLevel::CLUSTER]);
+        Category::factory()->create(['classification_id' => $subCluster->id, 'classification_type' => ClassificationLevel::SUBCLUSTER]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('level_counts.all', 4)
+                ->where('level_counts.GROUP', 1)
+                ->where('level_counts.CATEGORY', 1)
+                ->where('level_counts.CLUSTER', 1)
+                ->where('level_counts.SUBCLUSTER', 1)
+                ->where('filters.level', ''));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'level' => 'CATEGORY']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 1)
+                ->where('categories.data.0.classification_type', 'CATEGORY')
+                ->where('level_counts.GROUP', 1));
+
+        // Nilai level asing diabaikan (semua hasil tetap tampil).
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'level' => 'BOGUS']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 4)
+                ->where('filters.level', ''));
+    }
+
+    public function test_index_filters_categories_by_group(): void
+    {
+        $groupA = AssetGroup::factory()->create(['name' => 'Elektronik']);
+        $categoryA = AssetCategory::factory()->create(['asset_group_id' => $groupA->id]);
+        $clusterA = AssetCluster::factory()->create(['asset_category_id' => $categoryA->id]);
+        $subClusterA = AssetSubCluster::factory()->create(['asset_cluster_id' => $clusterA->id]);
+        $groupB = AssetGroup::factory()->create(['name' => 'Furnitur']);
+
+        $inA = [
+            Category::factory()->create(['classification_id' => $groupA->id, 'classification_type' => ClassificationLevel::GROUP])->id,
+            Category::factory()->create(['classification_id' => $categoryA->id, 'classification_type' => ClassificationLevel::CATEGORY])->id,
+            Category::factory()->create(['classification_id' => $clusterA->id, 'classification_type' => ClassificationLevel::CLUSTER])->id,
+            Category::factory()->create(['classification_id' => $subClusterA->id, 'classification_type' => ClassificationLevel::SUBCLUSTER])->id,
+        ];
+        $inB = Category::factory()->create(['classification_id' => $groupB->id, 'classification_type' => ClassificationLevel::GROUP]);
+        $unlinked = Category::factory()->create(['classification_id' => null, 'classification_type' => null]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'group' => $groupA->id]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 4)
+                ->where('filters.group', $groupA->id)
+                ->has('categories.data', 4));
+
+        $this->assertNotContains($inB->id, $inA);
+        $this->assertNotContains($unlinked->id, $inA);
+
+        // Group asing diabaikan.
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'group' => 'UNKNOWN']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 6)
+                ->where('filters.group', ''));
+    }
+
+    public function test_index_filters_categories_by_usage_status(): void
+    {
+        $used = Category::factory()->create(['name' => 'Dipakai']);
+        $unused = Category::factory()->create(['name' => 'Menganggur']);
+        Item::factory()->create(['category_id' => $used->id]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'status' => 'used']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 1)
+                ->where('categories.data.0.id', $used->id)
+                ->where('filters.status', 'used'));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'status' => 'unused']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 1)
+                ->where('categories.data.0.id', $unused->id));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'status' => 'bogus']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.total', 2)
+                ->where('filters.status', ''));
+    }
+
+    public function test_index_limits_per_page_values(): void
+    {
+        $group = AssetGroup::factory()->create();
+        Category::factory()->count(20)->create([
+            'classification_id' => $group->id,
+            'classification_type' => ClassificationLevel::GROUP,
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('categories.data', 8)
+                ->where('categories.per_page', 8)
+                ->where('filters.per_page', 8));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'per_page' => 16]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('categories.data', 16)
+                ->where('categories.per_page', 16));
+
+        // Nilai per_page asing jatuh ke default 8.
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'per_page' => 7]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.per_page', 8)
+                ->where('filters.per_page', 8));
+    }
+
+    public function test_index_serializes_item_count_per_category(): void
+    {
+        $category = Category::factory()->create(['name' => 'Banyak Item']);
+        Item::factory()->count(2)->create(['category_id' => $category->id]);
+        $empty = Category::factory()->create(['name' => 'Kosong']);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code, 'sort' => 'name']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('categories.data.0.name', 'Banyak Item')
+                ->where('categories.data.0.item_count', 2)
+                ->where('categories.data.1.name', 'Kosong')
+                ->where('categories.data.1.item_count', 0));
+    }
+
+    public function test_stats_and_level_counts_respect_tenant_isolation(): void
+    {
+        $group = AssetGroup::factory()->create();
+        $mine = Category::factory()->create([
+            'classification_id' => $group->id,
+            'classification_type' => ClassificationLevel::GROUP,
+        ]);
+        Item::factory()->create(['category_id' => $mine->id]);
+
+        $other = Tenant::create(['id' => 'other', 'name' => 'Other Corp']);
+        $other->makeCurrent();
+        $otherGroup = AssetGroup::factory()->create();
+        $foreignCategory = Category::factory()->create([
+            'classification_id' => $otherGroup->id,
+            'classification_type' => ClassificationLevel::GROUP,
+        ]);
+        Item::factory()->create(['category_id' => $foreignCategory->id]);
+        $this->tenant->makeCurrent();
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.categories.index', ['tenant' => $this->tenant->code]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('stats.total_categories', 1)
+                ->where('stats.used_categories', 1)
+                ->where('stats.linked_items', 1)
+                ->where('level_counts.all', 1)
+                ->where('level_counts.GROUP', 1));
     }
 }

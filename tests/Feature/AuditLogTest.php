@@ -9,8 +9,11 @@ use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
@@ -64,6 +67,22 @@ class AuditLogTest extends TestCase
         $this->assertSame($this->user->id, $log->user_id);
         $this->assertSame($this->user->name, $log->user_name);
         $this->assertSame('acme', $log->tenant_id);
+    }
+
+    public function test_creating_asset_snapshots_user_role(): void
+    {
+        Role::findOrCreate('administrator', 'web');
+        $this->user->assignRole('administrator');
+
+        $asset = $this->actingAs($this->user)->createAsset();
+
+        $log = ActivityLog::query()
+            ->where('action', 'created')
+            ->where('subject_id', $asset->id)
+            ->first();
+
+        $this->assertNotNull($log);
+        $this->assertSame('administrator', $log->user_role);
     }
 
     public function test_updating_asset_records_only_meaningful_changes(): void
@@ -146,6 +165,92 @@ class AuditLogTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('logs.data.0.subject_label', 'Gudang Filter'));
+    }
+
+    public function test_index_returns_today_summary_counts(): void
+    {
+        Carbon::setTestNow('2026-12-30 12:00:00');
+
+        ActivityLog::factory()->count(2)->create([
+            'action' => 'created',
+            'created_at' => now(),
+        ]);
+        ActivityLog::factory()->create([
+            'action' => 'updated',
+            'created_at' => now(),
+        ]);
+        ActivityLog::factory()->create([
+            'action' => 'deleted',
+            'created_at' => now(),
+        ]);
+        ActivityLog::factory()->create([
+            'action' => 'updated',
+            'created_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.audit-logs.index', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('summary.total_today', 4)
+                ->where('summary.created_today', 2)
+                ->where('summary.updated_today', 1)
+                ->where('summary.deleted_today', 1));
+
+        Carbon::setTestNow();
+    }
+
+    public function test_export_forbids_user_without_audit_view_permission(): void
+    {
+        $this->user->revokePermissionTo('audit.view');
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.audit-logs.export', ['tenant' => $this->tenant->code]))
+            ->assertForbidden();
+    }
+
+    public function test_export_returns_xlsx_with_filtered_logs(): void
+    {
+        Carbon::setTestNow('2026-12-30 12:00:00');
+
+        ActivityLog::factory()->create([
+            'user_name' => 'Ratna Sari',
+            'user_role' => 'administrator',
+            'action' => 'updated',
+            'subject_type' => 'Asset',
+            'subject_label' => 'EXPORT-1',
+            'properties' => [
+                'brand' => ['old' => 'Brand Lama', 'new' => 'Brand Baru'],
+            ],
+        ]);
+        ActivityLog::factory()->create([
+            'user_name' => 'Fajar Nugroho',
+            'action' => 'created',
+            'subject_type' => 'Item',
+            'subject_label' => 'TIDAK-COCOK',
+        ]);
+
+        $response = $this->actingAs($this->user)->get(route('tenant.audit-logs.export', [
+            'tenant' => $this->tenant->code,
+            'action' => 'updated',
+            'search' => 'EXPORT-1',
+        ]));
+
+        $response->assertOk();
+        $response->assertDownload('audit_log_2026-12-30.xlsx');
+
+        $path = $response->baseResponse->getFile()->getPathname();
+        $rows = IOFactory::load($path)->getActiveSheet()->toArray();
+
+        $this->assertCount(2, $rows);
+        $this->assertSame('Ratna Sari', $rows[1][1]);
+        $this->assertSame('Admin Aset', $rows[1][2]);
+        $this->assertSame('Ubah Data', $rows[1][3]);
+        $this->assertSame('Aset', $rows[1][4]);
+        $this->assertSame('EXPORT-1', $rows[1][5]);
+        $this->assertSame('Merek: Brand Lama → Brand Baru', $rows[1][6]);
+
+        Carbon::setTestNow();
     }
 
     /**

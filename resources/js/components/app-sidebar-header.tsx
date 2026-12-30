@@ -217,7 +217,12 @@ export function AppSidebarHeader({
                                 onClick={headerMeta.action.onClick}
                                 aria-label={headerMeta.action.label}
                                 title={headerMeta.action.label}
-                                className="hidden h-9 min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-fc-primary px-2.5 lg:inline-flex text-[13px] font-semibold text-white shadow-none transition-colors duration-150 outline-none hover:bg-fc-primary-hover focus-visible:ring-2 focus-visible:ring-fc-primary/45 xl:px-4 dark:text-fc-canvas"
+                                className={cn(
+                                    'hidden h-9 min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold shadow-none transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-fc-primary/45 lg:inline-flex xl:px-4',
+                                    headerMeta.action.tone === 'teal'
+                                        ? 'bg-fc-teal-ink text-white hover:bg-fc-teal dark:bg-fc-teal dark:text-fc-canvas dark:hover:bg-fc-teal-ink'
+                                        : 'bg-fc-primary text-white hover:bg-fc-primary-hover dark:text-fc-canvas',
+                                )}
                             >
                                 {headerMeta.action.icon ?? (
                                     <Plus

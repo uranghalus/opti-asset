@@ -1,16 +1,14 @@
 import { Head, router, usePage } from '@inertiajs/react';
 import { PackageOpen, SearchX, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EmptyState } from '@/components/empty-state';
-import { ResourcePagination } from '@/components/resource-pagination';
 import { Button } from '@/components/ui/button';
-import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
-import { VibrantBackground } from '@/components/vibrant-background';
 import { useIsProcessing } from '@/hooks/use-is-processing';
 import {
     ASSET_REPORT_COLUMN_KEYS,
     DEFAULT_COLUMN_KEYS,
     LOCAL_STORAGE_KEY,
+    resolveExportColumns,
 } from '@/lib/asset-report-columns';
 import type { AssetRow } from '@/lib/asset-report-columns';
 import {
@@ -21,9 +19,24 @@ import type { ReportFilterValue } from '@/lib/asset-report-filters';
 import { AssetDetailSheet } from '@/pages/reports/components/asset-detail-sheet';
 import { AssetReportCards } from '@/pages/reports/components/asset-report-cards';
 import { AssetReportColumnPicker } from '@/pages/reports/components/asset-report-column-picker';
-import { AssetReportFilterPanel } from '@/pages/reports/components/asset-report-filter-panel';
+import { AssetReportFilterSheet } from '@/pages/reports/components/asset-report-filter-sheet';
+import {
+    AssetReportActiveFilters,
+    AssetReportFilterToolbar,
+} from '@/pages/reports/components/asset-report-filter-toolbar';
+import type { QuickFilterKey } from '@/pages/reports/components/asset-report-filter-toolbar';
+import {
+    buildFilterParams,
+    countActiveFilters,
+    normalizeFilterState,
+} from '@/pages/reports/components/asset-report-filter-utils';
+import type { ReportFilterState } from '@/pages/reports/components/asset-report-filter-utils';
 import { AssetReportTable } from '@/pages/reports/components/asset-report-table';
 import { ReportPageHeader } from '@/pages/reports/components/report-page-header';
+import { ReportPagination } from '@/pages/reports/components/report-pagination';
+import { ReportSummaryCards } from '@/pages/reports/components/report-summary-cards';
+import type { ReportSummary } from '@/pages/reports/components/report-summary-cards';
+import { ReportTabs } from '@/pages/reports/components/report-tabs';
 import { ReportToolbar } from '@/pages/reports/components/report-toolbar';
 import {
     index as assetReportIndex,
@@ -31,31 +44,10 @@ import {
     print as assetReportPrint,
 } from '@/routes/tenant/reports/assets';
 
-type FilterState = Record<string, string | string[] | null | undefined>;
-
-/** Normalisasi nilai filter (buang kosong) untuk membandingkan draft vs diterapkan. */
-const normalizeFilters = (
-    source: Record<string, string | string[] | null | undefined>,
-): string => {
-    const entries: Record<string, string> = {};
-    Object.entries(source).forEach(([key, value]) => {
-        if (value === '' || value === null || value === undefined) {
-            return;
-        }
-
-        if (Array.isArray(value) && value.length === 0) {
-            return;
-        }
-
-        entries[key] = Array.isArray(value)
-            ? [...value].sort().join(',')
-            : value;
-    });
-
-    return Object.keys(entries)
-        .sort()
-        .map((key) => `${key}=${entries[key]}`)
-        .join('&');
+type ClassificationOption = {
+    value: string;
+    label: string;
+    level: string;
 };
 
 type Props = {
@@ -71,20 +63,56 @@ type Props = {
     };
     filters: Record<string, string | string[]>;
     departmentScoped: boolean;
-    summary: {
-        total_assets: number;
-        total_purchase_price: string;
-        total_acquisition_cost: string;
-    };
+    summary: ReportSummary;
     sort: { column: string; direction: 'asc' | 'desc' };
     items: { id: string; code: string; name: string }[];
     locations: { id: string; name: string }[];
     departments: { id_department: string; nama_department: string }[];
     employees: { id_employee: string; nama_employee: string }[];
+    classifications: ClassificationOption[];
 };
 
+const SEARCH_DEBOUNCE_MS = 350;
+
+/**
+ * Validasi filter dikembalikan server sebagai JSON 422 (bukan redirect
+ * Inertia). Ambil peta error dari body respons agar bisa ditampilkan inline
+ * tanpa memicu dialog error bawaan Inertia.
+ */
+function extractValidationErrors(
+    data: unknown,
+): Record<string, string | string[]> | null {
+    let payload = data;
+
+    if (typeof payload === 'string') {
+        try {
+            payload = JSON.parse(payload);
+        } catch {
+            return null;
+        }
+    }
+
+    if (typeof payload !== 'object' || payload === null) {
+        return null;
+    }
+
+    const errors = (payload as { errors?: unknown }).errors;
+
+    if (
+        typeof errors !== 'object' ||
+        errors === null ||
+        Array.isArray(errors)
+    ) {
+        return null;
+    }
+
+    return errors as Record<string, string | string[]>;
+}
+
 export default function AssetsReport() {
-    const page = usePage<Props & { tenant: string }>();
+    const page = usePage<
+        Props & { tenant?: { code?: string | number } | null }
+    >();
     const {
         assets,
         filters,
@@ -95,22 +123,74 @@ export default function AssetsReport() {
         locations,
         departments,
         employees,
+        classifications,
         tenant,
     } = page.props;
 
-    const reportUrl = assetReportIndex({ tenant }).url;
+    const tenantCode = tenant?.code ?? '';
+    const reportUrl = assetReportIndex({ tenant: tenantCode }).url;
     const isProcessing = useIsProcessing();
 
-    const [filterState, setFilterState] = useState<FilterState>({ ...filters });
+    const appliedSearch =
+        typeof filters.search === 'string' ? filters.search : '';
+    const [search, setSearch] = useState<string>(appliedSearch);
+    const [prevAppliedSearch, setPrevAppliedSearch] =
+        useState<string>(appliedSearch);
+    const [draftFilters, setDraftFilters] = useState<ReportFilterState>({
+        ...filters,
+    });
+    const [sheetOpen, setSheetOpen] = useState(false);
     const [filterErrors, setFilterErrors] = useState<
         Record<string, string | string[]>
     >({});
-    const [columns, setColumns] = useState<string[]>(DEFAULT_COLUMN_KEYS);
-    const [filtersOpen, setFiltersOpen] = useState(
-        () => Object.keys(filters).length > 0,
-    );
+    const [columns, setColumns] = useState<string[]>(() => {
+        if (typeof window === 'undefined') {
+            return DEFAULT_COLUMN_KEYS;
+        }
+
+        try {
+            const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                const valid = Array.isArray(parsed)
+                    ? parsed.filter((k: string) =>
+                          ASSET_REPORT_COLUMN_KEYS.includes(k),
+                      )
+                    : [];
+
+                if (valid.length > 0) {
+                    return valid;
+                }
+            }
+        } catch {
+            return DEFAULT_COLUMN_KEYS;
+        }
+
+        return DEFAULT_COLUMN_KEYS;
+    });
     const [detailAsset, setDetailAsset] = useState<AssetRow | null>(null);
     const [detailOpen, setDetailOpen] = useState(false);
+
+    const filtersRef = useRef<Record<string, string | string[]>>(filters);
+    const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    if (prevAppliedSearch !== appliedSearch) {
+        setPrevAppliedSearch(appliedSearch);
+        setSearch(appliedSearch);
+    }
+
+    useEffect(() => {
+        filtersRef.current = filters;
+    }, [filters]);
+
+    useEffect(() => {
+        return () => {
+            if (searchTimer.current) {
+                clearTimeout(searchTimer.current);
+            }
+        };
+    }, []);
 
     const openDetail = (asset: AssetRow) => {
         setDetailAsset(asset);
@@ -119,91 +199,149 @@ export default function AssetsReport() {
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    const valid = Array.isArray(parsed)
-                        ? parsed.filter((k: string) =>
-                              ASSET_REPORT_COLUMN_KEYS.includes(k),
-                          )
-                        : [];
-
-                    if (valid.length > 0) {
-                        setColumns(valid);
-                    }
-                } catch {}
-            }
-        }
-    }, []);
-
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(columns));
         }
     }, [columns]);
 
-    useEffect(() => {
-        setFilterState({ ...filters });
-    }, [filters]);
+    const cancelPendingSearch = () => {
+        if (searchTimer.current) {
+            clearTimeout(searchTimer.current);
+            searchTimer.current = null;
+        }
+    };
 
-    const applyFilters = () => {
-        const params: Record<string, string | string[]> = {};
-        Object.entries(filterState).forEach(([key, value]) => {
-            if (value === '' || value === null || value === undefined) {
-                return;
-            }
-
-            if (Array.isArray(value) && value.length === 0) {
-                return;
-            }
-
-            params[key] = value;
-        });
-        router.get(reportUrl, params, {
+    const runQuery = (state: ReportFilterState, onSuccess?: () => void) => {
+        router.get(reportUrl, buildFilterParams(state), {
             preserveState: true,
             preserveScroll: true,
             only: ['assets', 'filters', 'summary', 'sort'],
-            onSuccess: () => setFilterErrors({}),
+            onSuccess: () => {
+                setFilterErrors({});
+                onSuccess?.();
+            },
             onError: (errors) => {
                 setFilterErrors(errors as Record<string, string | string[]>);
-                setFiltersOpen(true);
+            },
+            onHttpException: (response) => {
+                if (response.status !== 422) {
+                    return;
+                }
+
+                const errors = extractValidationErrors(response.data);
+
+                if (!errors) {
+                    return;
+                }
+
+                setFilterErrors(errors);
+
+                return false;
             },
         });
     };
 
-    const resetFilters = () => {
-        setFilterState({});
+    const handleSearchChange = (value: string) => {
+        setSearch(value);
+        cancelPendingSearch();
+        searchTimer.current = setTimeout(() => {
+            const current = filtersRef.current;
+            const currentSearch =
+                typeof current.search === 'string' ? current.search : '';
+            const nextSearch = value.trim();
+
+            if (currentSearch === nextSearch) {
+                return;
+            }
+
+            runQuery({ ...current, search: nextSearch });
+        }, SEARCH_DEBOUNCE_MS);
+    };
+
+    const handleSearchClear = () => {
+        cancelPendingSearch();
+        setSearch('');
         setFilterErrors({});
-        router.get(
-            reportUrl,
-            {},
-            {
-                preserveState: true,
-                preserveScroll: true,
-                only: ['assets', 'filters', 'summary', 'sort'],
-            },
-        );
+        runQuery({ ...filtersRef.current, search: '' });
+    };
+
+    const handleQuickFilterChange = (key: QuickFilterKey, value: string) => {
+        cancelPendingSearch();
+        setFilterErrors({});
+        runQuery({
+            ...filtersRef.current,
+            search: search.trim(),
+            [key]: value,
+        });
     };
 
     const removeFilter = (key: string) => {
-        const rest = { ...filters };
+        cancelPendingSearch();
+        setFilterErrors({});
+        const rest: ReportFilterState = {
+            ...filtersRef.current,
+            search: search.trim(),
+        };
         delete rest[key];
-        setFilterState((state) => {
+
+        if (key === 'search') {
+            setSearch('');
+        }
+
+        runQuery(rest);
+    };
+
+    const resetFilters = () => {
+        cancelPendingSearch();
+        setSearch('');
+        setFilterErrors({});
+        runQuery({});
+    };
+
+    const openFilterSheet = () => {
+        setFilterErrors({});
+        setDraftFilters({
+            ...filtersRef.current,
+            search: search.trim(),
+        });
+        setSheetOpen(true);
+    };
+
+    const handleSheetOpenChange = (open: boolean) => {
+        if (!open) {
+            setFilterErrors({});
+            setDraftFilters({ ...filtersRef.current });
+        }
+
+        setSheetOpen(open);
+    };
+
+    const handleDraftChange = (key: string, value: string | string[]) => {
+        setDraftFilters((state) => ({ ...state, [key]: value }));
+        setFilterErrors((state) => {
+            if (!(key in state)) {
+                return state;
+            }
+
             const next = { ...state };
             delete next[key];
 
             return next;
         });
-        router.get(reportUrl, rest, {
-            preserveState: true,
-            preserveScroll: true,
-            only: ['assets', 'filters', 'summary', 'sort'],
+    };
+
+    const resetDraftFilters = () => {
+        setDraftFilters({});
+        setFilterErrors({});
+    };
+
+    const applyDraftFilters = () => {
+        runQuery(draftFilters, () => {
+            setSheetOpen(false);
         });
     };
 
-    const isDirty = normalizeFilters(filterState) !== normalizeFilters(filters);
+    const isDirty =
+        normalizeFilterState(draftFilters) !== normalizeFilterState(filters);
 
     const describeFilter = (key: string, value: ReportFilterValue): string => {
         if (key === 'item_id') {
@@ -223,6 +361,13 @@ export default function AssetsReport() {
             );
         }
 
+        if (key === 'classification') {
+            return (
+                classifications.find((c) => c.value === value)?.label ??
+                String(value)
+            );
+        }
+
         return formatFilterValue(key, value);
     };
 
@@ -230,6 +375,10 @@ export default function AssetsReport() {
         key,
         label: `${ASSET_REPORT_FILTER_LABELS[key] ?? key}: ${describeFilter(key, value)}`,
     }));
+    const activeCount = countActiveFilters(filters);
+    const hasActiveFilters = activeCount > 0;
+
+    const exportColumns = resolveExportColumns(columns);
 
     const exportFile = (format: 'xlsx' | 'pdf') => {
         const params = {
@@ -237,9 +386,12 @@ export default function AssetsReport() {
             sort: sort.column,
             direction: sort.direction,
             format,
-            columns,
+            columns: exportColumns,
         };
-        const url = assetReportExport({ tenant }, { query: params }).url;
+        const url = assetReportExport(
+            { tenant: tenantCode },
+            { query: params },
+        ).url;
         window.location.assign(url);
     };
 
@@ -250,9 +402,12 @@ export default function AssetsReport() {
             ...filters,
             sort: sort.column,
             direction: sort.direction,
-            columns,
+            columns: exportColumns,
         };
-        const url = assetReportPrint({ tenant }, { query: params }).url;
+        const url = assetReportPrint(
+            { tenant: tenantCode },
+            { query: params },
+        ).url;
         window.open(url, '_blank', 'noopener');
     };
 
@@ -297,159 +452,160 @@ export default function AssetsReport() {
 
     return (
         <>
-            <Head title="Laporan Daftar Aset" />
-            <VibrantBackground variant="default" className="opacity-70" />
+            <Head title="Pusat Laporan Aset" />
 
-            <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 p-4 md:gap-5 md:p-6">
-                <ReportPageHeader
-                    totalAssets={summary.total_assets}
-                    totalPurchasePrice={summary.total_purchase_price}
-                    totalAcquisitionCost={summary.total_acquisition_cost}
-                    departmentScoped={departmentScoped}
-                />
-
-                <ReportToolbar
-                    isProcessing={isProcessing}
-                    activeFilterCount={activeChips.length}
-                    filtersOpen={filtersOpen}
-                    onToggleFilters={() => setFiltersOpen((open) => !open)}
-                    rangeLabel={rangeLabel}
-                    exportTotal={assets.total}
-                    onExport={exportFile}
-                    onPrint={printReport}
-                >
-                    <AssetReportColumnPicker
-                        columns={columns}
-                        onChange={setColumns}
+            <div className="relative flex min-h-[100dvh] flex-1 flex-col bg-fc-canvas text-fc-ink">
+                <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 p-4 md:gap-5 md:p-6">
+                    <ReportPageHeader
+                        onExport={exportFile}
+                        isProcessing={isProcessing}
+                        departmentScoped={departmentScoped}
                     />
-                </ReportToolbar>
 
-                {activeChips.length > 0 && (
-                    <div
-                        role="group"
-                        aria-label="Filter aktif"
-                        className="flex flex-wrap items-center gap-1.5"
+                    <ReportTabs />
+
+                    <ReportSummaryCards summary={summary} />
+
+                    <ReportToolbar
+                        isProcessing={isProcessing}
+                        rangeLabel={rangeLabel}
+                        onPrint={printReport}
                     >
-                        {activeChips.map((chip) => (
-                            <button
-                                key={chip.key}
-                                type="button"
-                                onClick={() => removeFilter(chip.key)}
-                                className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-border bg-surface-sunken px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                            >
-                                {chip.label}
-                                <X className="size-3" aria-hidden />
-                                <span className="sr-only">
-                                    — hapus filter {chip.label}
-                                </span>
-                            </button>
-                        ))}
-                        {activeChips.length > 1 && (
-                            <button
-                                type="button"
-                                onClick={resetFilters}
-                                className="inline-flex h-7 items-center rounded-sm px-2 text-xs font-medium text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                            >
-                                Bersihkan semua
-                            </button>
-                        )}
-                    </div>
-                )}
-
-                <Collapsible open={filtersOpen} onOpenChange={setFiltersOpen}>
-                    <CollapsibleContent id="report-filter-panel">
-                        <AssetReportFilterPanel
-                            filterState={filterState}
-                            onChange={(key, value) =>
-                                setFilterState((state) => ({
-                                    ...state,
-                                    [key]: value,
-                                }))
-                            }
-                            onApply={applyFilters}
-                            onReset={resetFilters}
-                            isProcessing={isProcessing}
-                            activeCount={activeChips.length}
-                            isDirty={isDirty}
-                            errors={filterErrors}
-                            items={items}
-                            locations={locations}
-                            departments={departments}
-                            employees={employees}
+                        <AssetReportColumnPicker
+                            columns={columns}
+                            onChange={setColumns}
                         />
-                    </CollapsibleContent>
-                </Collapsible>
+                    </ReportToolbar>
 
-                <div
-                    className="overflow-hidden rounded-lg border border-border bg-card"
-                    aria-busy={isProcessing}
-                >
-                    {isEmpty && !isProcessing ? (
-                        <div className="p-6">
-                            <EmptyState
-                                variant="plain"
-                                icon={neverFilled ? PackageOpen : SearchX}
-                                title={
-                                    neverFilled
-                                        ? 'Belum ada aset tercatat'
-                                        : 'Tidak ada aset yang cocok'
-                                }
-                                description={
-                                    neverFilled
-                                        ? 'Aset yang sudah tersimpan akan muncul di laporan ini begitu ada data.'
-                                        : 'Coba ubah kata kunci atau lepas beberapa filter untuk memperluas hasil.'
-                                }
-                                action={
-                                    neverFilled ? undefined : (
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={resetFilters}
-                                        >
-                                            <X
-                                                className="mr-2 size-4"
-                                                aria-hidden
-                                            />
-                                            Reset semua filter
-                                        </Button>
-                                    )
-                                }
-                            />
-                        </div>
-                    ) : (
-                        <>
-                            <AssetReportTable
-                                assets={assets.data}
-                                columns={columns}
-                                sort={sort}
-                                onSort={onSort}
-                                onRowSelect={openDetail}
-                                loading={isProcessing}
-                                className="hidden md:block"
-                            />
-                            <div className="p-3 md:hidden">
-                                <AssetReportCards
-                                    assets={assets.data}
-                                    onRowSelect={openDetail}
-                                    loading={isProcessing}
+                    <AssetReportFilterToolbar
+                        search={search}
+                        status={
+                            typeof filters.status === 'string'
+                                ? filters.status
+                                : ''
+                        }
+                        condition={
+                            typeof filters.condition === 'string'
+                                ? filters.condition
+                                : ''
+                        }
+                        assetType={
+                            typeof filters.asset_type === 'string'
+                                ? filters.asset_type
+                                : ''
+                        }
+                        classification={
+                            typeof filters.classification === 'string'
+                                ? filters.classification
+                                : ''
+                        }
+                        classifications={classifications}
+                        activeCount={activeCount}
+                        hasActiveFilters={hasActiveFilters}
+                        isProcessing={isProcessing}
+                        sheetOpen={sheetOpen}
+                        onSearchChange={handleSearchChange}
+                        onSearchClear={handleSearchClear}
+                        onQuickFilterChange={handleQuickFilterChange}
+                        onOpenFilters={openFilterSheet}
+                        onReset={resetFilters}
+                    />
+
+                    <AssetReportActiveFilters
+                        chips={activeChips}
+                        onRemove={removeFilter}
+                        onReset={resetFilters}
+                    />
+
+                    <div
+                        className="overflow-hidden rounded-[10px] border border-fc-border bg-fc-panel shadow-fc"
+                        aria-busy={isProcessing}
+                    >
+                        {isEmpty && !isProcessing ? (
+                            <div className="p-6">
+                                <EmptyState
+                                    variant="plain"
+                                    icon={neverFilled ? PackageOpen : SearchX}
+                                    title={
+                                        neverFilled
+                                            ? 'Belum ada aset tercatat'
+                                            : 'Tidak ada aset yang cocok'
+                                    }
+                                    description={
+                                        neverFilled
+                                            ? 'Aset yang sudah tersimpan akan muncul di laporan ini begitu ada data.'
+                                            : 'Coba ubah kata kunci atau lepas beberapa filter untuk memperluas hasil.'
+                                    }
+                                    action={
+                                        neverFilled ? undefined : (
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={resetFilters}
+                                                className="h-11 min-h-11 rounded-lg border-fc-border bg-card text-xs font-semibold text-fc-ink shadow-none hover:bg-fc-track md:h-9 md:min-h-9 md:text-[13px]"
+                                            >
+                                                <X
+                                                    className="mr-2 size-4"
+                                                    aria-hidden
+                                                />
+                                                Reset semua filter
+                                            </Button>
+                                        )
+                                    }
                                 />
                             </div>
-                        </>
+                        ) : (
+                            <>
+                                <AssetReportTable
+                                    assets={assets.data}
+                                    columns={columns}
+                                    sort={sort}
+                                    onSort={onSort}
+                                    onRowSelect={openDetail}
+                                    loading={isProcessing}
+                                    className="hidden md:block"
+                                />
+                                <div className="p-3 md:hidden">
+                                    <AssetReportCards
+                                        assets={assets.data}
+                                        onRowSelect={openDetail}
+                                        loading={isProcessing}
+                                    />
+                                </div>
+                            </>
+                        )}
+                    </div>
+
+                    {assets.last_page > 1 && (
+                        <ReportPagination
+                            links={assets.links}
+                            currentPage={assets.current_page}
+                            lastPage={assets.last_page}
+                            from={assets.from}
+                            to={assets.to}
+                            total={assets.total}
+                            onPageChange={onPageChange}
+                        />
                     )}
                 </div>
-
-                {assets.last_page > 1 && (
-                    <ResourcePagination
-                        links={assets.links}
-                        currentPage={assets.current_page}
-                        lastPage={assets.last_page}
-                        from={assets.from}
-                        to={assets.to}
-                        total={assets.total}
-                        onPageChange={onPageChange}
-                    />
-                )}
             </div>
+
+            <AssetReportFilterSheet
+                open={sheetOpen}
+                filterState={draftFilters}
+                errors={filterErrors}
+                isProcessing={isProcessing}
+                isDirty={isDirty}
+                items={items}
+                locations={locations}
+                departments={departments}
+                employees={employees}
+                classifications={classifications}
+                onOpenChange={handleSheetOpenChange}
+                onChange={handleDraftChange}
+                onApply={applyDraftFilters}
+                onReset={resetDraftFilters}
+            />
 
             <AssetDetailSheet
                 asset={detailAsset}
@@ -460,11 +616,13 @@ export default function AssetsReport() {
     );
 }
 
-AssetsReport.layout = (props: { tenant?: string }) => ({
+AssetsReport.layout = (props: {
+    tenant?: { code?: string | number } | null;
+}) => ({
     breadcrumbs: [
         {
-            title: 'Laporan Daftar Aset',
-            href: assetReportIndex({ tenant: props.tenant ?? '' }).url,
+            title: 'Pusat Laporan Aset',
+            href: assetReportIndex({ tenant: props.tenant?.code ?? '' }).url,
         },
     ],
 });

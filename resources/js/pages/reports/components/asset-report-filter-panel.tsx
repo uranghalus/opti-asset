@@ -1,6 +1,6 @@
-import { ChevronDown, Filter } from 'lucide-react';
+import { ChevronDown, Filter, SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MultiSelect } from '@/components/multi-select';
 import { Button } from '@/components/ui/button';
 import {
@@ -31,6 +31,12 @@ import { cn } from '@/lib/utils';
 
 type FilterValue = string | string[] | null | undefined;
 
+type ClassificationOption = {
+    value: string;
+    label: string;
+    level: string;
+};
+
 type Props = {
     filterState: Record<string, FilterValue>;
     onChange: (key: string, value: FilterValue) => void;
@@ -44,9 +50,58 @@ type Props = {
     locations: { id: string; name: string }[];
     departments: { id_department: string; nama_department: string }[];
     employees: { id_employee: string; nama_employee: string }[];
+    classifications?: ClassificationOption[];
 };
 
 const ALL = 'all';
+
+/** Key filter lanjutan — di luar 8 field utama di panel FigCraft. */
+const ADVANCED_KEYS = [
+    'kode_asset',
+    'item_id',
+    'model',
+    'serial_number',
+    'part_number',
+    'has_photo',
+    'has_document',
+    'purchase_date_from',
+    'purchase_date_to',
+    'purchase_price_min',
+    'purchase_price_max',
+    'vendor_name',
+    'department_id',
+    'depreciation_method',
+    'acquisition_cost_min',
+    'acquisition_cost_max',
+    'useful_life_years_min',
+    'useful_life_years_max',
+    'accumulated_depreciation_min',
+    'accumulated_depreciation_max',
+    'has_type_override',
+    'type_override_reason',
+    'in_come_date_from',
+    'in_come_date_to',
+    'warranty_expire_from',
+    'warranty_expire_to',
+    'garansi_exp_from',
+    'garansi_exp_to',
+    'broken_date_from',
+    'broken_date_to',
+    'no_spb',
+    'document_number',
+    'notes',
+];
+
+const hasValue = (value: FilterValue): boolean => {
+    if (value === '' || value === null || value === undefined) {
+        return false;
+    }
+
+    return !(Array.isArray(value) && value.length === 0);
+};
+
+const controlClass =
+    'h-11 min-h-11 rounded-lg border-fc-border bg-card text-[13px] text-fc-ink';
 
 function Field({
     id,
@@ -62,14 +117,28 @@ function Field({
     children: ReactNode;
 }) {
     return (
-        <div className={className}>
-            <Label htmlFor={id}>{label}</Label>
+        <div className={cn('min-w-0', className)}>
+            <Label
+                htmlFor={id}
+                className="text-xs leading-4 font-medium text-fc-ink-muted"
+            >
+                {label}
+            </Label>
             <div className="mt-1.5">{children}</div>
-            {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
+            {error && (
+                <p className="mt-1 text-xs text-destructive" role="alert">
+                    {error}
+                </p>
+            )}
         </div>
     );
 }
 
+/**
+ * Panel filter laporan (frame FigCraft Laporan Data Aset): delapan field
+ * utama selalu terlihat; seluruh filter lain dikelompokkan di "Filter
+ * lanjutan" yang dapat dilipat agar panel tetap ringkas.
+ */
 export function AssetReportFilterPanel({
     filterState,
     onChange,
@@ -83,10 +152,24 @@ export function AssetReportFilterPanel({
     locations,
     departments,
     employees,
+    classifications = [],
 }: Props) {
+    const [advancedOpen, setAdvancedOpen] = useState<boolean>(() =>
+        ADVANCED_KEYS.some((key) => hasValue(filterState[key])),
+    );
     const [openSections, setOpenSections] = useState<Record<string, boolean>>({
         'Item Aset': true,
     });
+
+    useEffect(() => {
+        const hasAdvancedError = Object.keys(errors).some((key) =>
+            ADVANCED_KEYS.includes(key),
+        );
+
+        if (hasAdvancedError) {
+            setAdvancedOpen(true);
+        }
+    }, [errors]);
 
     const toggleSection = (name: string) => {
         setOpenSections((s) => ({ ...s, [name]: !s[name] }));
@@ -122,9 +205,8 @@ export function AssetReportFilterPanel({
             value={text(key)}
             onChange={(e) => onChange(key, e.target.value)}
             className={cn(
-                'h-10',
-                opts.mono && 'font-mono',
-                opts.mono && 'tabular-nums',
+                controlClass,
+                opts.mono && 'font-mono tabular-nums',
             )}
             placeholder={opts.placeholder}
         />
@@ -137,7 +219,7 @@ export function AssetReportFilterPanel({
             min="0"
             value={text(key)}
             onChange={(e) => onChange(key, e.target.value)}
-            className="h-10 tabular-nums"
+            className={cn(controlClass, 'tabular-nums')}
             placeholder="0"
         />
     );
@@ -156,7 +238,7 @@ export function AssetReportFilterPanel({
         placeholder: string,
     ) => (
         <Select {...selectProps(key)}>
-            <SelectTrigger id={`filter-${key}`} className="h-10">
+            <SelectTrigger id={`filter-${key}`} className={controlClass}>
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
             <SelectContent>
@@ -185,7 +267,10 @@ export function AssetReportFilterPanel({
                         error={errorOf('item_id')}
                     >
                         <Select {...selectProps('item_id')}>
-                            <SelectTrigger id="filter-item_id" className="h-10">
+                            <SelectTrigger
+                                id="filter-item_id"
+                                className={controlClass}
+                            >
                                 <SelectValue placeholder="Semua item" />
                             </SelectTrigger>
                             <SelectContent>
@@ -215,13 +300,6 @@ export function AssetReportFilterPanel({
             name: 'Informasi Produk',
             content: (
                 <>
-                    <Field
-                        id="filter-brand"
-                        label="Brand"
-                        error={errorOf('brand')}
-                    >
-                        {textInput('brand')}
-                    </Field>
                     <Field
                         id="filter-model"
                         label="Model"
@@ -317,28 +395,6 @@ export function AssetReportFilterPanel({
                         })}
                     </Field>
                     <Field
-                        id="filter-location_id"
-                        label="Lokasi"
-                        error={errorOf('location_id')}
-                    >
-                        <Select {...selectProps('location_id')}>
-                            <SelectTrigger
-                                id="filter-location_id"
-                                className="h-10"
-                            >
-                                <SelectValue placeholder="Semua lokasi" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value={ALL}>Semua</SelectItem>
-                                {locations.map((l) => (
-                                    <SelectItem key={l.id} value={l.id}>
-                                        {l.name}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </Field>
-                    <Field
                         id="filter-department_id"
                         label="Department"
                         error={errorOf('department_id')}
@@ -346,7 +402,7 @@ export function AssetReportFilterPanel({
                         <Select {...selectProps('department_id')}>
                             <SelectTrigger
                                 id="filter-department_id"
-                                className="h-10"
+                                className={controlClass}
                             >
                                 <SelectValue placeholder="Semua department" />
                             </SelectTrigger>
@@ -370,17 +426,6 @@ export function AssetReportFilterPanel({
             name: 'Tipe Aset & Data Akuntansi',
             content: (
                 <>
-                    <Field
-                        id="filter-asset_type"
-                        label="Tipe Aset"
-                        error={errorOf('asset_type')}
-                    >
-                        {optionsSelect(
-                            'asset_type',
-                            FILTER_ASSET_TYPE_OPTIONS,
-                            'Semua tipe',
-                        )}
-                    </Field>
                     <Field
                         id="filter-depreciation_method"
                         label="Metode Penyusutan"
@@ -449,7 +494,6 @@ export function AssetReportFilterPanel({
                         id="filter-type_override_reason"
                         label="Alasan Override"
                         error={errorOf('type_override_reason')}
-                        className="md:col-span-2"
                     >
                         {textInput('type_override_reason', {
                             placeholder: 'Cari alasan override…',
@@ -522,35 +566,6 @@ export function AssetReportFilterPanel({
             ),
         },
         {
-            name: 'Status & Kondisi',
-            content: (
-                <>
-                    <Field
-                        id="filter-status"
-                        label="Status"
-                        error={errorOf('status')}
-                    >
-                        {optionsSelect(
-                            'status',
-                            FILTER_STATUS_OPTIONS,
-                            'Semua status',
-                        )}
-                    </Field>
-                    <Field
-                        id="filter-condition"
-                        label="Kondisi"
-                        error={errorOf('condition')}
-                    >
-                        {optionsSelect(
-                            'condition',
-                            FILTER_CONDITION_OPTIONS,
-                            'Semua kondisi',
-                        )}
-                    </Field>
-                </>
-            ),
-        },
-        {
             name: 'Dokumen & Penanggung Jawab',
             content: (
                 <>
@@ -573,24 +588,6 @@ export function AssetReportFilterPanel({
                             mono: true,
                             placeholder: 'DOC-XXXX',
                         })}
-                    </Field>
-                    <Field
-                        id="filter-pic"
-                        label="PIC"
-                        error={errorOf('pic')}
-                        className="md:col-span-2"
-                    >
-                        <MultiSelect
-                            options={employees.map((e) => ({
-                                value: e.nama_employee,
-                                label: e.nama_employee,
-                            }))}
-                            value={picValue}
-                            onChange={(values) => onChange('pic', values)}
-                            placeholder="Pilih penanggung jawab"
-                            searchPlaceholder="Cari karyawan..."
-                            emptyText="Karyawan tidak ditemukan."
-                        />
                     </Field>
                 </>
             ),
@@ -617,32 +614,50 @@ export function AssetReportFilterPanel({
     ];
 
     return (
-        <div className="rounded-lg border bg-card p-4" aria-busy={isProcessing}>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                    <Filter className="size-4" />
-                    <span className="font-medium">Filter</span>
+        <section
+            aria-labelledby="report-filter-heading"
+            className="rounded-[10px] border border-fc-border bg-fc-panel p-4 shadow-fc sm:p-5"
+            aria-busy={isProcessing}
+        >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <Filter
+                        className="size-4 shrink-0 text-fc-indigo-ink"
+                        aria-hidden="true"
+                    />
+                    <h2
+                        id="report-filter-heading"
+                        className="font-jakarta text-[13px] leading-5 font-semibold text-fc-ink"
+                    >
+                        Filter laporan
+                    </h2>
                     {activeCount > 0 && (
-                        <span className="rounded-sm border border-primary-muted-border bg-primary-muted px-1.5 text-xs font-semibold text-primary tabular-nums">
+                        <span className="rounded-md border border-fc-indigo/20 bg-fc-indigo-tint px-1.5 py-0.5 text-xs font-semibold text-fc-indigo-ink tabular-nums">
                             {activeCount}
                         </span>
                     )}
                     {isDirty && (
-                        <span className="text-xs font-medium text-warning">
+                        <span className="text-xs font-medium text-fc-amber-deep">
                             Perubahan belum diterapkan
                         </span>
                     )}
                 </div>
                 <div className="flex gap-2">
                     <Button
+                        type="button"
                         variant="outline"
-                        size="sm"
                         onClick={onReset}
                         disabled={isProcessing}
+                        className="h-11 min-h-11 rounded-lg border-fc-border bg-card px-3 text-xs font-semibold text-fc-ink shadow-none hover:bg-fc-track md:h-9 md:min-h-9 md:text-[13px]"
                     >
                         Reset
                     </Button>
-                    <Button size="sm" onClick={onApply} disabled={isProcessing}>
+                    <Button
+                        type="button"
+                        onClick={onApply}
+                        disabled={isProcessing}
+                        className="h-11 min-h-11 rounded-lg bg-fc-primary px-3 text-xs font-semibold text-white shadow-none hover:bg-fc-primary-hover md:h-9 md:min-h-9 md:text-[13px] dark:text-fc-canvas"
+                    >
                         {isProcessing && <Spinner className="mr-2 size-4" />}
                         Terapkan
                     </Button>
@@ -651,8 +666,9 @@ export function AssetReportFilterPanel({
 
             {errorList.length > 0 && (
                 <div
-                    className="mb-4 rounded-md border border-destructive/30 bg-destructive/10 p-3"
+                    className="mb-4 rounded-lg border border-destructive/30 bg-destructive/10 p-3"
                     role="alert"
+                    tabIndex={-1}
                 >
                     <p className="mb-1 text-xs font-semibold text-destructive">
                         Filter tidak valid:
@@ -665,28 +681,201 @@ export function AssetReportFilterPanel({
                 </div>
             )}
 
-            {sections.map((section) => (
-                <Collapsible
-                    key={section.name}
-                    open={openSections[section.name]}
-                    onOpenChange={() => toggleSection(section.name)}
+            {/* Delapan field utama — selalu terlihat. */}
+            <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
+                <Field
+                    id="filter-asset_type"
+                    label="Tipe Aset"
+                    error={errorOf('asset_type')}
                 >
-                    <CollapsibleTrigger className="flex w-full items-center justify-between border-t border-border py-2 first:border-t-0">
-                        <span className="text-sm font-medium">
-                            {section.name}
+                    {optionsSelect(
+                        'asset_type',
+                        FILTER_ASSET_TYPE_OPTIONS,
+                        'Semua tipe',
+                    )}
+                </Field>
+
+                <Field
+                    id="filter-classification"
+                    label="Klasifikasi Aset"
+                    error={errorOf('classification')}
+                >
+                    <Select {...selectProps('classification')}>
+                        <SelectTrigger
+                            id="filter-classification"
+                            className={controlClass}
+                        >
+                            <SelectValue placeholder="Semua klasifikasi" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value={ALL}>Semua</SelectItem>
+                            {classifications.map((o) => (
+                                <SelectItem key={o.value} value={o.value}>
+                                    {o.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </Field>
+
+                <Field
+                    id="filter-brand"
+                    label="Merek / Tipe"
+                    error={errorOf('brand')}
+                >
+                    <Input
+                        id="filter-brand"
+                        value={text('brand')}
+                        onChange={(e) => onChange('brand', e.target.value)}
+                        className={controlClass}
+                        placeholder="Cari merek atau tipe…"
+                    />
+                </Field>
+
+                <Field
+                    id="filter-location_id"
+                    label="Lokasi Penempatan"
+                    error={errorOf('location_id')}
+                >
+                    <Select {...selectProps('location_id')}>
+                        <SelectTrigger
+                            id="filter-location_id"
+                            className={controlClass}
+                        >
+                            <SelectValue placeholder="Semua lokasi" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value={ALL}>Semua</SelectItem>
+                            {locations.map((l) => (
+                                <SelectItem key={l.id} value={l.id}>
+                                    {l.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </Field>
+
+                <Field
+                    id="filter-pic"
+                    label="PIC"
+                    error={errorOf('pic')}
+                >
+                    <MultiSelect
+                        options={employees.map((e) => ({
+                            value: e.nama_employee,
+                            label: e.nama_employee,
+                        }))}
+                        value={picValue}
+                        onChange={(values) => onChange('pic', values)}
+                        placeholder="Pilih penanggung jawab"
+                        searchPlaceholder="Cari karyawan..."
+                        emptyText="Karyawan tidak ditemukan."
+                        triggerClassName="min-h-11 rounded-lg border-fc-border bg-card text-[13px] font-normal text-fc-ink shadow-none"
+                    />
+                </Field>
+
+                <Field
+                    id="filter-status"
+                    label="Status Aset"
+                    error={errorOf('status')}
+                >
+                    {optionsSelect(
+                        'status',
+                        FILTER_STATUS_OPTIONS,
+                        'Semua status',
+                    )}
+                </Field>
+
+                <Field
+                    id="filter-condition"
+                    label="Kondisi Fisik"
+                    error={errorOf('condition')}
+                >
+                    {optionsSelect(
+                        'condition',
+                        FILTER_CONDITION_OPTIONS,
+                        'Semua kondisi',
+                    )}
+                </Field>
+
+                <Field
+                    id="filter-search"
+                    label="Kode Aset / No. Seri / Umur"
+                    error={errorOf('search')}
+                >
+                    <Input
+                        id="filter-search"
+                        value={text('search')}
+                        onChange={(e) => onChange('search', e.target.value)}
+                        className={controlClass}
+                        placeholder="Cari kode, no. seri, atau umur…"
+                    />
+                </Field>
+            </div>
+
+            {/* Semua filter lain di dalam panel lipat. */}
+            <Collapsible
+                open={advancedOpen}
+                onOpenChange={setAdvancedOpen}
+                className="mt-4 border-t border-fc-border pt-4"
+            >
+                <CollapsibleTrigger asChild>
+                    <button
+                        type="button"
+                        className="flex h-11 w-full items-center justify-between gap-2 rounded-lg text-left text-[13px] font-semibold text-fc-ink outline-none hover:text-fc-indigo-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                        aria-expanded={advancedOpen}
+                    >
+                        <span className="flex items-center gap-2">
+                            <SlidersHorizontal
+                                className="size-4 text-fc-ink-muted"
+                                aria-hidden="true"
+                            />
+                            Filter lanjutan
+                            {Object.keys(errors).some((key) =>
+                                ADVANCED_KEYS.includes(key),
+                            ) && (
+                                <span className="size-1.5 rounded-full bg-destructive" />
+                            )}
                         </span>
                         <ChevronDown
                             className={cn(
-                                'size-4 transition-transform',
-                                openSections[section.name] && 'rotate-180',
+                                'size-4 text-fc-ink-muted transition-transform duration-150',
+                                advancedOpen && 'rotate-180',
                             )}
+                            aria-hidden="true"
                         />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="grid grid-cols-1 gap-4 pb-3 md:grid-cols-2">
-                        {section.content}
-                    </CollapsibleContent>
-                </Collapsible>
-            ))}
-        </div>
+                    </button>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pt-2">
+                    {sections.map((section) => (
+                        <Collapsible
+                            key={section.name}
+                            open={openSections[section.name]}
+                            onOpenChange={() => toggleSection(section.name)}
+                        >
+                            <CollapsibleTrigger asChild>
+                                <button
+                                    type="button"
+                                    className="flex h-11 w-full items-center justify-between border-t border-fc-border text-left text-xs font-semibold text-fc-ink-muted outline-none first:border-t-0 hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                                >
+                                    <span>{section.name}</span>
+                                    <ChevronDown
+                                        className={cn(
+                                            'size-4 transition-transform duration-150',
+                                            openSections[section.name] &&
+                                                'rotate-180',
+                                        )}
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="grid grid-cols-1 gap-3 pb-3 md:grid-cols-2 xl:grid-cols-4">
+                                {section.content}
+                            </CollapsibleContent>
+                        </Collapsible>
+                    ))}
+                </CollapsibleContent>
+            </Collapsible>
+        </section>
     );
 }

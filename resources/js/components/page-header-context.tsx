@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 export type PageHeaderAction = {
     label: string;
     icon?: ReactNode;
+    tone?: 'primary' | 'teal';
     onClick: () => void;
 };
 

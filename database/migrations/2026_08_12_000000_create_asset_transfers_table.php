@@ -11,8 +11,10 @@ return new class extends Migration
         Schema::create('asset_transfers', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('tenant_id');
+            $table->string('to_tenant_id')->nullable();
 
             $table->uuid('asset_id');
+            $table->uuid('to_asset_id')->nullable();
             $table->uuid('from_location_id')->nullable();
             $table->uuid('to_location_id')->nullable();
             $table->uuid('from_department_id')->nullable();
@@ -30,12 +32,16 @@ return new class extends Migration
 
             $table->timestamps();
 
+            $table->index(['tenant_id', 'status']);
+            $table->index(['tenant_id', 'asset_id']);
+            $table->index('to_tenant_id');
+
             $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
             $table->foreign('asset_id')->references('id')->on('assets')->cascadeOnDelete();
             $table->foreign('from_location_id')->references('id')->on('locations')->nullOnDelete();
             $table->foreign('to_location_id')->references('id')->on('locations')->nullOnDelete();
-            $table->index(['tenant_id', 'status']);
-            $table->index(['tenant_id', 'asset_id']);
+            $table->foreign('to_tenant_id')->references('id')->on('tenants')->nullOnDelete();
+            $table->foreign('to_asset_id')->references('id')->on('assets')->nullOnDelete();
         });
     }
 

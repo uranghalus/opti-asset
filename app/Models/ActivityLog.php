@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
  * @property string $tenant_id
  * @property int|string|null $user_id
  * @property string|null $user_name
+ * @property string|null $user_role
  * @property string $action
  * @property string $subject_type
  * @property string|null $subject_id
@@ -30,6 +31,7 @@ class ActivityLog extends Model
     protected $fillable = [
         'user_id',
         'user_name',
+        'user_role',
         'action',
         'subject_type',
         'subject_id',

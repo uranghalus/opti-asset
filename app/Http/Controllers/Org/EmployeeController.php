@@ -6,8 +6,11 @@ use App\Actions\SyncUserRolesFromEmployeeAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AssignEmployeeRolesRequest;
 use App\Models\Department;
+use App\Models\Division;
 use App\Models\Employee;
 use App\Models\Tenant;
+use App\Services\RoleMatrixData;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -18,40 +21,125 @@ use Spatie\Permission\Models\Role;
 
 class EmployeeController extends Controller
 {
+    /** @var array<int, int> */
+    private const ALLOWED_PER_PAGE = [8, 16, 32];
+
+    /** @var array<int, string> */
+    private const ACCOUNT_FILTERS = ['linked', 'unlinked', 'admin_auditor'];
+
     /**
      * Display a listing of the employees.
      */
-    public function index(Request $request): Response
+    public function index(Request $request, RoleMatrixData $roleMatrixData): Response
     {
-        $query = Employee::query()->with('department', 'roles');
+        $search = $request->string('search')->trim()->toString();
+        $department = $request->string('department')->trim()->toString();
+        $division = $request->string('division')->trim()->toString();
+        $role = $request->string('role')->trim()->toString();
+        $account = $request->string('account')->trim()->toString();
+        $account = in_array($account, self::ACCOUNT_FILTERS, true) ? $account : '';
+        $perPage = (int) $request->integer('per_page', 8);
+        $perPage = in_array($perPage, self::ALLOWED_PER_PAGE, true) ? $perPage : 8;
 
-        if ($request->filled('search')) {
-            $search = $request->string('search')->trim()->toString();
-            $query->where(function ($q) use ($search) {
-                $q->where('nik_employee', 'like', "%{$search}%")
-                    ->orWhere('nama_employee', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+        $roles = Role::query()
+            ->where('guard_name', 'web')
+            ->orderBy('name')
+            ->get(['id', 'name']);
+
+        $role = $roles->contains('name', $role) ? $role : '';
+        $tab = $request->string('tab')->toString() === 'matrix' && Gate::allows('role.view')
+            ? 'matrix'
+            : 'data';
+
+        $matrixRole = '';
+        if ($tab === 'matrix') {
+            $requestedMatrixRole = $request->string('matrix_role')->trim()->toString();
+            $matrixRole = $roles->contains('name', $requestedMatrixRole)
+                ? $requestedMatrixRole
+                : (string) ($roles->first()?->name ?? '');
+        }
+
+        $query = Employee::query();
+
+        if ($search !== '') {
+            $like = "%{$search}%";
+
+            $query->where(function (Builder $query) use ($like): void {
+                $query->where('nik_employee', 'like', $like)
+                    ->orWhere('nama_employee', 'like', $like)
+                    ->orWhere('email', 'like', $like)
+                    ->orWhereHas('position', fn (Builder $position) => $position->where('nama_position', 'like', $like))
+                    ->orWhereHas('user', fn (Builder $user) => $user->where('email', 'like', $like));
             });
         }
 
-        if ($request->filled('department')) {
-            $query->where('id_department', $request->string('department'));
+        if ($department !== '') {
+            $query->where('id_department', $department);
         }
 
-        $employees = $query->orderBy('nama_employee', 'asc')
-            ->paginate(12)
+        if ($division !== '') {
+            $query->where('division_id', $division);
+        }
+
+        if ($role !== '') {
+            $query->whereHas('roles', fn (Builder $roles) => $roles->where('name', $role));
+        }
+
+        match ($account) {
+            'linked' => $query->whereHas('user'),
+            'unlinked' => $query->whereDoesntHave('user'),
+            'admin_auditor' => $query->whereHas('roles', fn (Builder $roles) => $roles
+                ->where('name', 'like', '%admin%')
+                ->orWhere('name', 'like', '%auditor%')),
+            default => null,
+        };
+
+        $employees = $query
+            ->with([
+                'department',
+                'division',
+                'position',
+                'roles',
+                'user:id,employee_id,name,email',
+            ])
+            ->orderBy('nama_employee', 'asc')
+            ->paginate($perPage)
             ->withQueryString();
 
-        return Inertia::render('Employees/Index', [
+        $props = [
             'employees' => $employees,
+            'stats' => [
+                'total_employees' => Employee::query()->count(),
+                'linked_accounts' => Employee::query()->whereHas('user')->count(),
+                'unlinked_accounts' => Employee::query()->whereDoesntHave('user')->count(),
+                'total_roles' => $roles->count(),
+            ],
             'departments' => Department::orderBy('nama_department')
                 ->get(['id_department', 'kode_department', 'nama_department']),
-            'roles' => Role::query()
-                ->where('guard_name', 'web')
-                ->orderBy('name')
-                ->get(['id', 'name']),
-            'filters' => $request->only(['search', 'department']),
-        ]);
+            'divisions' => Division::orderBy('nama_division')
+                ->get(['id_division', 'kode_division', 'nama_division']),
+            'roles' => $roles,
+            'filters' => [
+                'search' => $search,
+                'department' => $department,
+                'division' => $division,
+                'role' => $role,
+                'account' => $account,
+                'per_page' => $perPage,
+                'tab' => $tab,
+                'matrix_role' => $matrixRole,
+            ],
+        ];
+
+        if ($tab === 'matrix') {
+            $permissionGroups = $roleMatrixData->permissionGroups();
+
+            $props['roleMatrix'] = $roleMatrixData->roles();
+            $props['permissionGroups'] = $permissionGroups;
+            $props['roleStats'] = $roleMatrixData->stats($permissionGroups);
+        }
+
+        return Inertia::render('Employees/Index', $props);
     }
 
     /**
@@ -103,7 +191,7 @@ class EmployeeController extends Controller
     /**
      * Trigger sync with Optigate Portal.
      */
-    public function sync(): RedirectResponse
+    public function sync(string $tenant): RedirectResponse
     {
         try {
             Artisan::call('app:sync-employees', [
@@ -115,6 +203,6 @@ class EmployeeController extends Controller
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Gagal sinkronisasi: '.$th->getMessage()]);
         }
 
-        return redirect()->route('employees.index');
+        return redirect()->route('tenant.employees.index', ['tenant' => $tenant]);
     }
 }

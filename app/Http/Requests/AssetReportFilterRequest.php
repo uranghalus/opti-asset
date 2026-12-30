@@ -47,6 +47,10 @@ class AssetReportFilterRequest extends FormRequest
             'columns' => ['sometimes', 'array'],
             'columns.*' => ['string', 'in:'.implode(',', AssetReportExporter::columnKeys())],
 
+            // Pencarian gabungan & klasifikasi (filter utama laporan)
+            'search' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'classification' => ['sometimes', 'nullable', 'string', 'max:100', 'regex:/^(group|category|cluster|sub-cluster):[A-Za-z0-9-]+$/'],
+
             // Teks (contains)
             'kode_asset' => ['sometimes', 'nullable', 'string', 'max:100'],
             'brand' => ['sometimes', 'nullable', 'string', 'max:100'],

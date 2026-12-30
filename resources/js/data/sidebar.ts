@@ -12,7 +12,6 @@ import {
     Package,
     ScanLine,
     Shield,
-    ShieldCheck,
     Sliders,
     Tags,
     Upload,
@@ -232,15 +231,6 @@ export const sidebarData: SidebarData = {
                     title: 'Impor & Ekspor',
                     url: '/settings/import-export',
                     icon: Upload,
-                },
-                {
-                    title: 'Peran',
-                    url: '/roles',
-                    icon: ShieldCheck,
-                    permission: {
-                        resource: 'role',
-                        actions: ['view', 'create', 'update', 'delete'],
-                    },
                 },
                 {
                     title: 'Hak Akses',

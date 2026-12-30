@@ -13,6 +13,9 @@ return new class extends Migration
             $table->string('tenant_id');
             $table->string('code');
             $table->string('name');
+            $table->string('brand')->nullable();
+            $table->string('model')->nullable();
+            $table->unsignedSmallInteger('useful_life_years')->nullable();
             $table->uuid('category_id')->nullable();
             $table->uuid('department_id')->nullable();
             $table->text('description')->nullable();
@@ -27,7 +30,7 @@ return new class extends Migration
             $table->index('tenant_id');
 
             $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
-            $table->foreign('category_id')->references('id')->on('asset_categories')->nullOnDelete();
+            $table->foreign('category_id')->references('id')->on('categories')->nullOnDelete();
             $table->foreign('department_id')->references('id_department')->on('tb_department')->nullOnDelete();
         });
     }

@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('tb_employee', function (Blueprint $table) {
             $table->uuid('id_employee')->primary();
-
             $table->string('tenant_id')->nullable();
             $table->string('nik_employee')->nullable();
             $table->string('nama_employee');
@@ -19,11 +18,13 @@ return new class extends Migration
             $table->string('photo_url')->nullable();
             $table->uuid('id_department')->nullable();
             $table->uuid('id_position')->nullable();
+            $table->string('division_id')->nullable();
             $table->string('last_login_ip')->nullable();
             $table->timestamps();
 
-            $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
             $table->unique(['tenant_id', 'nik_employee']);
+            $table->unique(['tenant_id', 'email'], 'tb_employee_tenant_id_email_unique');
+            $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
         });
     }
 

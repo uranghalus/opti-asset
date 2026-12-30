@@ -360,7 +360,7 @@ class ItemCategoryLocationGateTest extends TestCase
         $this->user->revokePermissionTo('asset.location.create');
 
         $this->actingAs($this->user)
-            ->post(route('tenant.locations.store', ['tenant' => $this->tenant->code]), ['name' => 'Lokasi Tanpa Izin'])
+            ->post(route('tenant.locations.store', ['tenant' => $this->tenant->code]), ['code' => 'LOC-NO-AUTH', 'name' => 'Lokasi Tanpa Izin'])
             ->assertForbidden();
 
         $this->assertDatabaseMissing('locations', ['name' => 'Lokasi Tanpa Izin']);
@@ -371,7 +371,7 @@ class ItemCategoryLocationGateTest extends TestCase
         $this->actingAs($this->user)->get(route('tenant.locations.index', ['tenant' => $this->tenant->code]));
 
         $this->actingAs($this->user)
-            ->post(route('tenant.locations.store', ['tenant' => $this->tenant->code]), ['name' => 'Lokasi Dengan Izin'])
+            ->post(route('tenant.locations.store', ['tenant' => $this->tenant->code]), ['code' => 'LOC-AUTH', 'name' => 'Lokasi Dengan Izin'])
             ->assertRedirect(route('tenant.locations.index', ['tenant' => $this->tenant->code]));
 
         $this->assertDatabaseHas('locations', ['name' => 'Lokasi Dengan Izin']);
@@ -383,10 +383,10 @@ class ItemCategoryLocationGateTest extends TestCase
     {
         $this->user->revokePermissionTo('asset.location.edit');
 
-        $location = Location::factory()->create(['name' => 'Nama Awal']);
+        $location = Location::factory()->create(['code' => 'LOC-AWAL', 'name' => 'Nama Awal']);
 
         $this->actingAs($this->user)
-            ->patch(route('tenant.locations.update', ['tenant' => $this->tenant->code, 'location' => $location]), ['name' => 'Tidak Boleh Diubah'])
+            ->patch(route('tenant.locations.update', ['tenant' => $this->tenant->code, 'location' => $location]), ['code' => 'LOC-AWAL', 'name' => 'Tidak Boleh Diubah'])
             ->assertForbidden();
 
         $this->assertSame('Nama Awal', $location->refresh()->name);
@@ -396,10 +396,10 @@ class ItemCategoryLocationGateTest extends TestCase
     {
         $this->actingAs($this->user)->get(route('tenant.locations.index', ['tenant' => $this->tenant->code]));
 
-        $location = Location::factory()->create(['name' => 'Nama Awal']);
+        $location = Location::factory()->create(['code' => 'LOC-AWAL', 'name' => 'Nama Awal']);
 
         $this->actingAs($this->user)
-            ->patch(route('tenant.locations.update', ['tenant' => $this->tenant->code, 'location' => $location]), ['name' => 'Nama Baru'])
+            ->patch(route('tenant.locations.update', ['tenant' => $this->tenant->code, 'location' => $location]), ['code' => 'LOC-AWAL', 'name' => 'Nama Baru'])
             ->assertRedirect(route('tenant.locations.index', ['tenant' => $this->tenant->code]));
 
         $this->assertSame('Nama Baru', $location->refresh()->name);

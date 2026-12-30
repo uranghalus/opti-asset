@@ -51,7 +51,7 @@ import {
     store,
     update,
 } from '@/routes/permissions';
-import { index as rolesIndex } from '@/routes/roles';
+import { index as employeesIndex } from '@/routes/tenant/employees';
 
 type Permission = {
     id: number;
@@ -91,6 +91,10 @@ type PageProps = {
     permissions: PaginatedData<Permission>;
     filters: Filters;
     groups: GroupOption[];
+    tenant?: {
+        code?: string | number;
+        name?: string;
+    } | null;
 };
 
 // NOON action semantics — tertiary (teal) = read, primary (amber) = mutate,
@@ -182,8 +186,9 @@ function formatDate(value: string): string {
 }
 
 export default function PermissionsIndex() {
-    const { permissions, filters, groups } = usePage()
+    const { permissions, filters, groups, tenant } = usePage()
         .props as unknown as PageProps;
+    const tenantCode = (tenant?.code ?? '') as string | number;
 
     const [search, setSearch] = useState(filters.search);
     const [group, setGroup] = useState(filters.group);
@@ -459,7 +464,13 @@ export default function PermissionsIndex() {
                                 variant="outline"
                                 size="sm"
                                 className="h-auto rounded-xl px-4 py-2.5 text-sm"
-                                onClick={() => router.get(rolesIndex().url)}
+                                onClick={() =>
+                                    router.get(
+                                        employeesIndex({ tenant: tenantCode })
+                                            .url,
+                                        { tab: 'matrix' },
+                                    )
+                                }
                             >
                                 <Shield className="mr-2 size-4" />
                                 Kelola Peran

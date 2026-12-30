@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\ActivityLog;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -16,6 +17,21 @@ class RecordsActivity
 {
     /** @var array<int, string> */
     private const NOISE_ATTRIBUTES = ['updated_at', 'created_at'];
+
+    /**
+     * Urutan prioritas peran yang disimpan sebagai snapshot saat log dibuat.
+     * Sama dengan prioritas badge peran pada header aplikasi.
+     *
+     * @var array<int, string>
+     */
+    private const ROLE_PRIORITY = [
+        'super-admin',
+        'administrator',
+        'manager',
+        'staff-asset',
+        'akunting',
+        'guest',
+    ];
 
     public function created(Model $model): void
     {
@@ -69,12 +85,34 @@ class RecordsActivity
         ActivityLog::query()->create([
             'user_id' => $user?->getAuthIdentifier(),
             'user_name' => $user?->name,
+            'user_role' => $this->resolveRole($user),
             'action' => $action,
             'subject_type' => class_basename($model),
             'subject_id' => $model->getKey(),
             'subject_label' => $this->resolveLabel($model),
             'properties' => $properties,
         ]);
+    }
+
+    private function resolveRole(?User $user): ?string
+    {
+        if (! $user) {
+            return null;
+        }
+
+        $roles = $user->getRoleNames();
+
+        if ($roles->isEmpty()) {
+            return null;
+        }
+
+        foreach (self::ROLE_PRIORITY as $role) {
+            if ($roles->contains($role)) {
+                return $role;
+            }
+        }
+
+        return $roles->first();
     }
 
     private function resolveLabel(Model $model): ?string

@@ -303,12 +303,7 @@ export default function AssetsReport() {
             <VibrantBackground variant="default" className="opacity-70" />
 
             <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 p-4 md:gap-5 md:p-6">
-                <ReportPageHeader
-                    totalAssets={summary.total_assets}
-                    totalPurchasePrice={summary.total_purchase_price}
-                    totalAcquisitionCost={summary.total_acquisition_cost}
-                    departmentScoped={departmentScoped}
-                />
+                <ReportPageHeader departmentScoped={departmentScoped} />
 
                 <ReportToolbar
                     isProcessing={isProcessing}

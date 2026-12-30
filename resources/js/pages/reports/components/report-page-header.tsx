@@ -1,173 +1,88 @@
-import { Info } from 'lucide-react';
-import { Card } from '@/components/ui/card';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { useCountUp } from '@/hooks/use-count-up';
+import { FileSpreadsheet, FileText, Info } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type Props = {
-    /** Jumlah aset pada seluruh hasil filter — bukan hanya halaman ini. */
-    totalAssets: number;
-    /** String numerik dari backend (bukan angka yang dikarang). */
-    totalPurchasePrice: string;
-    totalAcquisitionCost?: string;
+    onExport?: (format: 'xlsx' | 'pdf') => void;
+    isProcessing?: boolean;
     /** Batasan akses department (dari AssetReportQuery). */
     departmentScoped: boolean;
 };
 
-/** Bilangan bulat dengan pemisah ribuan id-ID — aman untuk null/NaN. */
-const numInt = (value: number | null | undefined): string =>
-    Math.round(value ?? 0).toLocaleString('id-ID');
-
-/** Rupiah penuh sesuai DESIGN.md: `Rp1.250.000`. */
-const rpFull = (value: string | number | null | undefined): string => {
-    const parsed = Number(String(value ?? '').replace(/[^0-9.-]/g, ''));
-
-    return `Rp${numInt(Number.isFinite(parsed) ? parsed : 0)}`;
-};
-
-/** Rupiah ringkas untuk angka hero: `Rp12,5 jt`. Nilai penuh tetap di tooltip. */
-const rpCompact = (value: string | number | null | undefined): string => {
-    const parsed = Number(String(value ?? '').replace(/[^0-9.-]/g, ''));
-    const amount = Number.isFinite(parsed) ? parsed : 0;
-
-    if (amount === 0) {
-        return 'Rp0';
-    }
-
-    const formatted = new Intl.NumberFormat('id-ID', {
-        notation: 'compact',
-        maximumFractionDigits: 1,
-    }).format(amount);
-
-    return `Rp${formatted}`;
-};
-
-function MoneyStat({
-    label,
-    value,
-    scope,
-    className,
-}: {
-    label: string;
-    value: string | undefined;
-    scope: string;
-    className?: string;
-}) {
-    if (!value) {
-        return null;
-    }
-
-    return (
-        <div className={className}>
-            <dt className="text-xs font-medium text-muted-foreground">
-                {label}
-            </dt>
-            <dd>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <p className="mt-0.5 w-fit font-mono text-lg font-semibold text-foreground tabular-nums">
-                            {rpCompact(value)}
-                        </p>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                        <span className="font-mono tabular-nums">
-                            {rpFull(value)}
-                        </span>{' '}
-                        — {scope}
-                    </TooltipContent>
-                </Tooltip>
-            </dd>
-        </div>
-    );
-}
+const exportButtonClass =
+    'h-11 min-h-11 gap-2 rounded-lg px-3 text-xs font-semibold shadow-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-fc-primary/40 md:h-9 md:min-h-9 md:text-[13px]';
 
 /**
- * Masthead laporan: kartu opaque (tanpa glass), judul + deskripsi +
- * chip batasan akses, lalu kluster angka asimetris — satu angka hero
- * (total aset hasil filter) dan dua angka nilai dengan tooltip penjelas.
- * Semua angka berasal dari props; tidak ada angka yang dikarang.
+ * Header konten laporan (frame FigCraft Laporan Data Aset): judul, subjudul,
+ * dan aksi ekspor langsung. Shell/topbar tetap milik AppLayout — tidak
+ * menduplikasi tema atau avatar.
  */
 export function ReportPageHeader({
-    totalAssets,
-    totalPurchasePrice,
-    totalAcquisitionCost,
+    onExport,
+    isProcessing = false,
     departmentScoped,
 }: Props) {
-    const count = useCountUp(totalAssets);
-
     return (
-        <Card className="animate-in gap-6 rounded-lg border-border p-5 duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-2 sm:p-6">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <header className="flex flex-col gap-3">
+            <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                        Laporan · Aset
-                    </p>
-                    <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-[2rem]">
-                        Laporan Daftar Aset
+                    <h1 className="font-jakarta text-[18px] leading-6 font-semibold tracking-[-0.4px] text-fc-ink md:text-[22px] md:leading-7 md:tracking-[-0.5px]">
+                        <span className="md:hidden">Laporan Aset</span>
+                        <span className="hidden md:inline">
+                            Pusat Laporan Aset
+                        </span>
                     </h1>
-                    <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-                        Saring, tinjau, dan ekspor daftar aset. Tabel, Excel,
-                        PDF, dan halaman cetak selalu memakai satu hasil yang
-                        sama sesuai filter aktif.
+                    <p className="mt-1 max-w-prose text-xs leading-4 font-medium text-fc-ink-muted md:text-[12px]">
+                        Rekapitulasi data aset, mutasi, disposal, stock opname,
+                        dan pemeliharaan (FR-10)
                     </p>
-                    {departmentScoped && (
-                        <p className="mt-3 inline-flex items-center gap-2 rounded-sm border border-primary-muted-border bg-primary-muted px-2.5 py-1.5 text-xs font-medium text-primary">
-                            <Info className="size-3.5 shrink-0" aria-hidden />
-                            Anda hanya melihat aset pada department Anda.
-                        </p>
-                    )}
                 </div>
 
-                <div className="w-full shrink-0 lg:w-auto">
-                    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-6">
-                        <div>
-                            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                                Aset hasil filter
-                            </p>
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <p
-                                        aria-label={`Total aset hasil filter: ${numInt(totalAssets)}`}
-                                        className="mt-1 w-fit text-4xl leading-none font-extrabold tracking-tight text-primary tabular-nums lg:text-5xl"
-                                    >
-                                        {numInt(count)}
-                                    </p>
-                                </TooltipTrigger>
-                                <TooltipContent side="bottom">
-                                    Jumlah aset pada seluruh hasil filter —
-                                    bukan hanya baris halaman ini.
-                                </TooltipContent>
-                            </Tooltip>
-                        </div>
-
-                        <div
-                            aria-hidden
-                            className="hidden w-px self-stretch bg-border sm:block"
-                        />
-
-                        <dl className="flex gap-6">
-                            <MoneyStat
-                                label="Nilai pembelian"
-                                value={totalPurchasePrice}
-                                scope="total harga pembelian hasil filter"
+                {onExport && (
+                    <div className="flex shrink-0 items-center gap-2">
+                        <Button
+                            type="button"
+                            onClick={() => onExport('xlsx')}
+                            disabled={isProcessing}
+                            aria-label="Ekspor Excel"
+                            className={cn(
+                                exportButtonClass,
+                                'bg-fc-green text-white hover:bg-fc-green/90 dark:text-fc-canvas',
+                            )}
+                        >
+                            <FileSpreadsheet
+                                className="size-4"
+                                aria-hidden="true"
                             />
-                            <MoneyStat
-                                label="Nilai perolehan"
-                                value={totalAcquisitionCost}
-                                scope="total nilai perolehan hasil filter"
-                                className={cn(
-                                    totalPurchasePrice &&
-                                        'border-l border-border pl-6',
-                                )}
-                            />
-                        </dl>
+                            <span className="hidden sm:inline">
+                                Ekspor Excel
+                            </span>
+                            <span className="sm:hidden">XLS</span>
+                        </Button>
+                        <Button
+                            type="button"
+                            onClick={() => onExport('pdf')}
+                            disabled={isProcessing}
+                            aria-label="Ekspor PDF"
+                            className={cn(
+                                exportButtonClass,
+                                'bg-fc-primary text-white hover:bg-fc-primary-hover dark:text-fc-canvas',
+                            )}
+                        >
+                            <FileText className="size-4" aria-hidden="true" />
+                            <span className="hidden sm:inline">Ekspor PDF</span>
+                            <span className="sm:hidden">PDF</span>
+                        </Button>
                     </div>
-                </div>
+                )}
             </div>
-        </Card>
+
+            {departmentScoped && (
+                <p className="inline-flex w-fit items-center gap-2 rounded-lg border border-fc-sky/25 bg-fc-sky-tint px-3 py-2 text-xs font-medium text-fc-sky-deep">
+                    <Info className="size-4 shrink-0" aria-hidden="true" />
+                    Anda hanya melihat aset pada department Anda.
+                </p>
+            )}
+        </header>
     );
 }

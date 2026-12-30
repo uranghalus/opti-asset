@@ -271,9 +271,9 @@ class PermissionsInfrastructureTest extends TestCase
         $employee = $this->linkEmployeeToUser($this->user);
 
         $this->actingAs($this->user)
-            ->from(route('employees.index'))
-            ->post(route('employees.roles.update', $employee), ['roles' => ['manager']])
-            ->assertRedirect(route('employees.index'));
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.employees.roles.update', ['tenant' => $this->tenant->code, 'employee' => $employee]), ['roles' => ['manager']])
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $this->tenant->code]));
 
         $this->assertTrue($employee->fresh()->hasRole('manager'));
         $this->assertTrue($this->user->fresh()->hasRole('manager'));

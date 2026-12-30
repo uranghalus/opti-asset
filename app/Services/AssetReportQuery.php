@@ -3,6 +3,9 @@
 namespace App\Services;
 
 use App\Models\Asset;
+use App\Models\AssetCategory;
+use App\Models\AssetCluster;
+use App\Models\AssetSubCluster;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -143,6 +146,10 @@ class AssetReportQuery
             'item:id,code,name',
             'location:id,name',
             'department:id_department,nama_department',
+            'assetGroup:id,code,name',
+            'assetCategory:id,code,name',
+            'assetCluster:id,code,name',
+            'assetSubCluster:id,code,name',
         ]);
 
         $this->applyDepartmentFilter($query);
@@ -249,7 +256,158 @@ class AssetReportQuery
             }
         }
 
+        $this->applySearchFilter($query, $filters);
+        $this->applyClassificationFilter($query, $filters);
         $this->applyPicFilter($query, $filters);
+    }
+
+    /**
+     * Pencarian gabungan: kode aset, nomor seri, merek, model, serta
+     * nama/kode item terkait. Semua kolom dicocokkan dengan LIKE contains.
+     *
+     * @param  Builder<Asset>  $query
+     * @param  array<string, mixed>  $filters
+     */
+    private function applySearchFilter(Builder $query, array $filters): void
+    {
+        if (! $this->filled($filters, 'search')) {
+            return;
+        }
+
+        $value = trim((string) $filters['search']);
+
+        if ($value === '') {
+            return;
+        }
+
+        $query->where(function (Builder $q) use ($value): void {
+            $this->applyLike($q, 'kode_asset', $value);
+            $this->applyLike($q, 'serial_number', $value, 'or');
+            $this->applyLike($q, 'brand', $value, 'or');
+            $this->applyLike($q, 'model', $value, 'or');
+            $q->orWhereHas('item', function (Builder $itemQuery) use ($value): void {
+                $itemQuery->where(function (Builder $inner) use ($value): void {
+                    $this->applyLike($inner, 'name', $value);
+                    $this->applyLike($inner, 'code', $value, 'or');
+                });
+            });
+
+            $age = $this->parseAgeSearch($value);
+
+            if ($age !== null) {
+                $q->orWhereYear('purchase_date', now()->year - $age);
+            }
+        });
+    }
+
+    /**
+     * Parse pencarian umur, mis. "8" atau "8 tahun" → selisih tahun
+     * dari purchase_date sampai tahun berjalan.
+     */
+    private function parseAgeSearch(string $value): ?int
+    {
+        if (! preg_match('/^(\d{1,3})\s*(?:tahun|thn|th)?$/iu', trim($value), $matches)) {
+            return null;
+        }
+
+        $age = (int) $matches[1];
+
+        return $age <= 150 ? $age : null;
+    }
+
+    /**
+     * Filter klasifikasi (`level:id`, mis. `cluster:uuid`) yang mencakup
+     * turunan di bawah node terpilih agar aset pada sub-level tetap muncul.
+     *
+     * @param  Builder<Asset>  $query
+     * @param  array<string, mixed>  $filters
+     */
+    private function applyClassificationFilter(Builder $query, array $filters): void
+    {
+        $raw = $filters['classification'] ?? null;
+
+        if (! is_string($raw) || ! str_contains($raw, ':')) {
+            return;
+        }
+
+        [$level, $nodeId] = explode(':', $raw, 2);
+
+        if ($nodeId === '' || ! in_array($level, ['group', 'category', 'cluster', 'sub-cluster'], true)) {
+            return;
+        }
+
+        $query->where(function (Builder $q) use ($level, $nodeId): void {
+            $columns = match ($level) {
+                'group' => 'asset_group_id',
+                'category' => 'asset_category_id',
+                'cluster' => 'asset_cluster_id',
+                'sub-cluster' => 'asset_sub_cluster_id',
+            };
+
+            $q->where($columns, $nodeId);
+
+            $descendants = $this->classificationDescendants($level, $nodeId);
+
+            foreach ($descendants as $column => $ids) {
+                if ($ids !== []) {
+                    $q->orWhereIn($column, $ids);
+                }
+            }
+        });
+    }
+
+    /**
+     * ID turunan untuk node klasifikasi terpilih.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private function classificationDescendants(string $level, string $nodeId): array
+    {
+        if ($level === 'sub-cluster') {
+            return [];
+        }
+
+        if ($level === 'cluster') {
+            return [
+                'asset_sub_cluster_id' => AssetSubCluster::query()
+                    ->where('asset_cluster_id', $nodeId)
+                    ->pluck('id')
+                    ->all(),
+            ];
+        }
+
+        if ($level === 'category') {
+            $clusterIds = AssetCluster::query()
+                ->where('asset_category_id', $nodeId)
+                ->pluck('id')
+                ->all();
+
+            return [
+                'asset_cluster_id' => $clusterIds,
+                'asset_sub_cluster_id' => AssetSubCluster::query()
+                    ->whereIn('asset_cluster_id', $clusterIds)
+                    ->pluck('id')
+                    ->all(),
+            ];
+        }
+
+        $categoryIds = AssetCategory::query()
+            ->where('asset_group_id', $nodeId)
+            ->pluck('id')
+            ->all();
+        $clusterIds = AssetCluster::query()
+            ->whereIn('asset_category_id', $categoryIds)
+            ->pluck('id')
+            ->all();
+
+        return [
+            'asset_category_id' => $categoryIds,
+            'asset_cluster_id' => $clusterIds,
+            'asset_sub_cluster_id' => AssetSubCluster::query()
+                ->whereIn('asset_cluster_id', $clusterIds)
+                ->pluck('id')
+                ->all(),
+        ];
     }
 
     /**

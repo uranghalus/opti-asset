@@ -15,8 +15,11 @@ return new class extends Migration
             $table->decimal('book_value', 15, 8);
             $table->decimal('accumulated_depreciation', 15, 8);
             $table->text('notes')->nullable();
-            $table->unsignedBigInteger('recorded_by');
+            $table->unsignedBigInteger('recorded_by')->nullable();
             $table->timestamps();
+
+            $table->unique(['asset_id', 'period_ends_at']);
+            $table->index(['asset_id', 'period_ends_at']);
 
             $table->foreign('asset_id')
                 ->references('id')
@@ -28,10 +31,7 @@ return new class extends Migration
                 ->references('id')
                 ->on('users')
                 ->onUpdate('cascade')
-                ->onDelete('cascade');
-
-            $table->unique(['asset_id', 'period_ends_at']);
-            $table->index(['asset_id', 'period_ends_at']);
+                ->onDelete('set null');
         });
     }
 

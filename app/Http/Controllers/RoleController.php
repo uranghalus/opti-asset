@@ -8,48 +8,10 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Str;
-use Inertia\Inertia;
-use Inertia\Response;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class RoleController extends Controller
 {
-    public function index(Request $request): Response
-    {
-        Gate::authorize('role.view');
-
-        $perPage = min((int) $request->integer('per_page', 10), 100);
-
-        $search = $request->string('search')->trim()->toString();
-        $sort = $request->string('sort')->toString();
-
-        [$sortColumn, $sortDirection] = match ($sort) {
-            'name' => ['name', 'asc'],
-            '-name' => ['name', 'desc'],
-            'users' => ['users_count', 'desc'],
-            default => ['created_at', 'desc'],
-        };
-
-        $roles = Role::query()
-            ->with('permissions:id,name')
-            ->withCount('users')
-            ->when($search !== '', fn ($query) => $query->where('name', 'like', "%{$search}%"))
-            ->orderBy($sortColumn, $sortDirection)
-            ->paginate($perPage)
-            ->withQueryString();
-
-        return Inertia::render('roles/Index', [
-            'roles' => $roles,
-            'filters' => [
-                'search' => $search,
-                'sort' => $sort,
-            ],
-            'permissionGroups' => $this->permissionGroups(),
-        ]);
-    }
-
     public function store(StoreRoleRequest $request): RedirectResponse
     {
         Gate::authorize('role.create');
@@ -101,28 +63,5 @@ class RoleController extends Controller
         $role->syncPermissions($validated['permissions']);
 
         return back();
-    }
-
-    /**
-     * @return array<int, array{group: string, permissions: array<int, array{id: int, name: string}>}>
-     */
-    private function permissionGroups(): array
-    {
-        return Permission::query()
-            ->orderBy('name')
-            ->get()
-            ->groupBy(fn (Permission $permission) => Str::beforeLast($permission->name, '.'))
-            ->map(fn ($permissions, string $group) => [
-                'group' => $group,
-                'permissions' => $permissions
-                    ->map(fn (Permission $permission) => [
-                        'id' => $permission->id,
-                        'name' => $permission->name,
-                    ])
-                    ->values()
-                    ->all(),
-            ])
-            ->values()
-            ->all();
     }
 }

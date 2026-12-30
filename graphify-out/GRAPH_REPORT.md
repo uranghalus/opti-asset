@@ -1,91 +1,91 @@
-# Graph Report - opti-asset  (2026-12-23)
+# Graph Report - opti-asset  (2026-12-30)
 
 ## Corpus Check
-- 1082 files · ~1,280,382 words
+- 1093 files · ~1,302,368 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 103 file(s) not represented in the graph (top: .csv 53, (none) 21, .toml 4)
 
 ## Summary
-- 13943 nodes · 27657 edges · 707 communities (587 shown, 120 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 919 edges (avg confidence: 0.88)
+- 14133 nodes · 28742 edges · 695 communities (594 shown, 101 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 940 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0867d875`
+- Built from commit: `56d8a452`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Assets.tsx
-- cn
+- react
+- react
 - Illuminate\Foundation\Http\FormRequest
 - Inertia\Testing\AssertableInertia
-- asset-classification.tsx
+- asset-transfers/Index.tsx
 - .agents/skills/impeccable/scripts/live-browser.js
 - .cursor/skills/impeccable/scripts/live-browser.js
 - 205
-- package.json
+- cn
 - AssetReportPageTest
 - Illuminate\Http\Request
-- @inertiajs/react
+- Login.tsx
 - DesignSystemGenerator
 - resumeSession
 - resumeSession
-- asset-disposals/Index.tsx
+- AssetTest.php
 - Tenant
 - validate_data.py
 - setLiveState
-- Button
-- TestWebStackFreshness
+- Input
+- app-sidebar.tsx
 - categories/Index.tsx
-- sys
+- cip/generate.py
 - 🧱 Component Specifications
-- Illuminate\Support\Collection
-- assets/Show.tsx
-- ClassificationLevel
+- DashboardController
+- lucide-react
+- Illuminate\Database\Eloquent\Builder
 - ShadcnInstaller
 - Components
 - AssetTest
 - scripts/core.py
-- PermissionsInfrastructureTest
-- cip/core.py
+- Employees/Index.tsx
+- csv
 - setLiveState
-- AssetClassificationController.php
+- sidebar.tsx
 - 401 Unauthorized Page — Design Specification
 - AssetTransferDisposalGateTest
-- Illuminate\Foundation\Testing\RefreshDatabase
+- User
 - Inertia\Testing\AssertableInertia
 - DESIGN.md
-- _t
+- Oo
 - json
 - ItemTest
-- design_system.py
-- AssetController.php
-- Illuminate\Support\Str
-- SelectContent
+- test_design_system_mode.py
+- Browse.tsx
+- Button
 - utils.ts
+- package.json
 - CapitalizationThresholdTest
 - devDependencies
 - 4. Screen Inventory (All Pages Needed)
-- cn
+- App\Http\Controllers\AssetDisposalController
 - el
 - .agents/skills/impeccable/scripts/modern-screenshot.umd.js
 - .cursor/skills/impeccable/scripts/modern-screenshot.umd.js
-- Illuminate\Support\Facades\Schema
+- app-sidebar-layout.tsx
 - el
 - AssetTransferController.php
 - initPageChat
 - components.json
 - dropdown-menu (Radix `DropdownMenu` → Base UI `Menu`)
 - with
-- AssetStatus
-- Asset
+- EmployeeTest
+- app-sidebar-header.tsx
 - toolbar
-- .compute
+- Illuminate\Http\Request
 - .setUp
 - multitenancy.php
-- dr
-- DashboardController
+- r
+- PermissionsInfrastructureTest
 - Dashboard Minimal – Design
 - RolePermissionTest
 - ClassificationTypeTest.php
@@ -94,51 +94,51 @@
 - initPageChat
 - select
 - AssetDisposalController.php
-- _t
-- ClassificationTypeTest
+- Ot
+- AuditLogExporter
 - compilerOptions
 - bootstrap/app.php
 - 1. Feature Modules with Functional Requirements
-- SamlController
+- App\Http\Controllers\TenantController
 - v
-- Illuminate\Database\Eloquent\Relations\BelongsTo
-- TestDomainDetection
+- Asset
+- test_core.py
 - require
 - Laporan Pekerjaan - 4 Desember 2026
 - Review Focus
 - Components
 - AssetTest
 - slide_search_core.py
-- test_style_taxonomy.py
+- .setUp
 - Mobile-First Asset Management UI
 - Tailwind CSS Utility Reference
-- media-uploader.tsx
-- Laporan Pekerjaan - 4 Desember 2026
+- BrowseTest
+- AssetGroup
 - steps
 - logo/core.py
 - scripts
 - tl
-- vite.config.ts
-- SamlTenantResolver
+- Laporan Pekerjaan - 4 Desember 2026
+- locations/Index.tsx
 - .agents/skills/impeccable/SKILL.md
-- 3. Component-by-Component Audit
+- ImportAssetsAction
 - .cursor/skills/impeccable/SKILL.md
 - showToast
 - Implementation Plan: Fitur Laporan Aset
-- _e
+- _t
 - AGENTS.md
 - Asset Browse Filter Design
 - composer.json
 - require-dev
-- fetch-background.py
+- sys
 - updates
 - showToast
 - AgentsOrchestrator Agent Personality
-- ci
+- AuditLogTest.php
 - Brand Guidelines v1.0
 - Protokol Setiap Pekerjaan (WAJIB)
 - Inertia + React
-- EmployeeTest
+- Desain: Matriks Peran & Hak Akses di Tab 2 Halaman Karyawan & Pengguna
 - zo
 - Laporan Pekerjaan - 2 Desember 2026
 - mcp
@@ -146,8 +146,8 @@
 - Product
 - AGENTS.md — Konfigurasi Project & Memory
 - Design
-- TestSearchDomains
-- SamlTenantResolution
+- LocationTest
+- EmployeeSessionResolver
 - eslint.config.js
 - Task List: Fitur Laporan Aset
 - Database performance best practices
@@ -160,7 +160,7 @@
 - Socialite Authentication
 - initGlobalBar
 - Prerequisites
-- 2026_10_28_000000_drop_oidc_id_from_users_table.php
+- vite.config.ts
 - icon/generate.py
 - spacing
 - scripts
@@ -169,18 +169,18 @@
 - mountSvelteComponentVariant
 - Tailwind CSS Responsive Design
 - TestNativeDesktopStackFreshness
-- react
+- DisposedAssetGuardTest
 - .agents/skills/impeccable/reference/live.md
 - zo
 - BrowseTest
 - 2. User Roles and Permissions/Capabilities
 - permissions.ts
-- 2026_10_30_000001_add_is_super_admin_to_users_table.php
+- web.php
 - .cursor/skills/impeccable/reference/live.md
-- 2026_11_18_000001_add_employee_id_to_users_table.php
-- 2026_11_18_000003_add_unique_tenant_email_to_tb_employee.php
+- .agents/skills/laravel-best-practices/SKILL.md
+- CatalogRefreshTest
 - config
-- SamlController
+- 3. Component-by-Component Audit
 - Do Things the Laravel Way
 - Laravel Boost
 - 2026_08_11_100000_create_categories_table.php
@@ -189,67 +189,67 @@
 - Typography Specifications
 - High-Agency Frontend Skill
 - AssetControllerGateTest
-- Dashboard — Implementasi dari Figcraft (Ready for Dev)
+- AppServiceProvider.php
 - Security and Hardening
 - psr-4
 - laravel
 - Language
 - 0001_01_01_000001_create_cache_table.php
 - Illuminate\Database\Schema\Blueprint
-- 2026_07_24_131315_add_tenant_foreign_keys.php
+- CategoryTest
 - AssetDisposalTest
-- 2026_07_24_134507_add_hod_and_manager_to_department.php
-- AppServiceProvider.php
+- package.json
+- Error handling best practices
 - Laporan Pekerjaan - 30 November 2026
 - AssetTransferDisposalGateTest
-- AssetReportTest
-- 2026_08_11_100100_update_items_category_foreign_key.php
-- Illuminate\Database\Migrations\Migration
-- AssetReportExporter
+- EmployeeSessionResolver
+- Collection best practices
+- 2026_07_21_015244_add_department_table.php
+- .cursor/skills/laravel-best-practices/SKILL.md
 - Code Review and Quality
 - SyncTenantsTest
-- 2026_10_01_020121_add_classification_type_to_asset_classification_tables.php
+- ItemTest
 - 2026_10_01_020122_add_classification_type_foreign_keys_to_asset_classification_tables.php
-- 2026_10_01_041924_update_classification_unique_constraints_per_type.php
+- StockOpnameItemStatus
 - Opti-Asset — Information Architecture & Navigation Design
-- AssetReportQuery
+- Error handling best practices
 - Surface brief — Halaman Aset (`resources/js/pages/assets/Index.tsx`)
 - ArchitectUX Agent Personality
 - Spatie Laravel & PHP Guidelines (Reference)
 - Test-Driven Development
-- .cursor/skills/laravel-best-practices/SKILL.md
-- 2026_07_21_015244_add_department_table.php
+- media-uploader.tsx
+- Validation and forms best practices
 - Design System: Stitch Enterprise Ops (v3.0)
-- ItemCategoryLocationGateTest
+- TestWebStackFreshness
 - 6. User Stories
 - Illuminate\Database\Migrations\Migration
-- 2026_10_30_000001_add_columns_to_tenants_table.php
+- Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan
 - Logo Usage Rules
 - 2026_08_11_140000_create_asset_histories_table.php
-- 2024_01_01_000000_create_passkeys_table.php
-- App\Models\AssetGroup
+- Dashboard — Implementasi dari Figcraft (Ready for Dev)
+- xo
 - Component Specifications
 - App\Actions\GenerateAssetImportTemplateAction
 - html-token-validator.py
 - StreamedResponse
 - design_system.py
-- ItemTest
+- breadcrumb.tsx
 - Components
-- 2026_08_07_074655_create_tb_employee_table.php
-- test_text_layout_resilience.py
+- 2026_08_05_120053_create_asset_groups_table.php
+- 2026_08_05_120056_create_asset_sub_clusters_table.php
 - shadcn/ui Accessibility Patterns
 - TestThresholdGate
 - Brand Guardian Agent Personality
-- App\Http\Controllers\SuperAdminGrantController
+- 2026_08_07_070000_create_categories_table.php
 - UX Researcher Agent Personality
-- DashboardController
-- Plan — Tenant Sync Reconfiguration + SAML Login & Tenant Set (Approach B)
+- 2026_08_07_074655_create_tb_employee_table.php
+- 2026_08_07_074657_create_passkeys_table.php
 - DevOps Automator Agent Personality
 - Developer Agent Personality
-- SuperAdminGrantTest
+- 2026_08_07_080000_create_items_table.php
 - CapitalizationThresholdTest
-- DashboardTest.php
-- AssetDisposalFactory.php
+- Asset
+- TenantAccess
 - Dashboard — FigCraft (v4.x, dashboard + shell)
 - 2026_10_31_000003_create_tb_divisions_table.php
 - Inertia React Development
@@ -257,23 +257,23 @@
 - shadcn
 - 8. Non-Functional Requirements
 - 1652-laporan-pekerjaan-hari-ini.md
-- nl
+- auth.ts
 - Finance Tracker Agent Personality
 - Legal Compliance Checker Agent Personality
 - DESIGN_copy.md
 - Inertia React Development
-- CategoryTest
+- ItemCategoryLocationGateTest
 - generate-slide.py
-- cip/generate.py
-- classification-import.ts
-- LoginLanding
+- optionalDependencies
+- render-html.py
+- 2026_08_08_120000_create_capitalization_thresholds_table.php
 - radius
-- Illuminate\Support\Number
+- 2026_12_09_042102_create_stock_opnames_table.php
 - Desain Ulang Halaman Scan Barcode — Design Doc
 - UI Designer Agent Personality
 - Git Workflow and Versioning
 - Product Sprint Prioritizer Agent
-- DisposedAssetGuardTest
+- 2026_12_30_031308_add_user_role_to_activity_logs_table.php
 - Integration Agent Personality
 - Asset Approval Checklist
 - Logo AI Prompt Engineering
@@ -283,7 +283,7 @@
 - geo.cjs
 - Responsive Design
 - 287
-- optionalDependencies
+- App\Http\Controllers\PermissionController
 - API and Interface Design
 - Color Palette Management
 - Browser Testing with DevTools
@@ -310,9 +310,10 @@
 - QA Agent Personality
 - .cursor/skills/impeccable/reference/document.md
 - captureElementToBlob
-- AssetTransferStatus
+- Desain Redesain Halaman Klasifikasi Aset — mengikuti Stitch "Enterprise Asset Management UI"
 - Review Focus
 - Context Engineering
+- 2026_08_05_120055_create_asset_clusters_table.php
 - Design System
 - gray
 - .agents/skills/impeccable/reference/onboard.md
@@ -325,10 +326,10 @@
 - Code Simplification
 - Debugging and Error Recovery
 - DESIGN_copy.md
-- generate-slide.py
+- 2026_10_29_000001_create_super_admin_grants_table.php
 - Documentation and ADRs
 - During the session
-- During the session
+- uu
 - ASTGraph
 - ASTGraph
 - color
@@ -339,17 +340,17 @@
 - Routing by Task Type
 - fontSize
 - .agents/skills/laravel-best-practices/SKILL.md
-- AssetTransferTest
+- 2026_09_07_000002_create_asset_book_values_table.php
 - shadcn/ui Theming & Customization
 - TestTailwindConfigGenerator
 - co
-- Validation and forms best practices
+- app-mobile-nav.tsx
 - raw/ast_nodes.json（extract_ast.py 产出）
 - Asset Organization Guide
 - Primary Color Meanings
 - Core Logo Types
 - color
-- LinkUsersToEmployeesTest
+- nav-collapse.tsx
 - Planning and Task Breakdown
 - Analysis & Synthesis Instructions
 - t
@@ -362,16 +363,16 @@
 - createLiveBrowserSessionState
 - Interview Me
 - createLiveBrowserSessionState
-- jh
+- SyncTenantsTest
 - nexus-mapper — AI 项目探测协议
 - CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
 - onAnnotDown
 - Commands
 - Rc
 - onAnnotDown
-- Dashboard — FigCraft (v4.x, dashboard + shell)
-- 3. Endpoint Contract
-- dump.cjs
+- 2026_08_21_145310_create_asset_disposals_table.php
+- 2026_08_25_124309_create_activity_logs_table.php
+- DemoAccountSeeder
 - Design Principles
 - Design Principles
 - Asset Disposal (Penghapusan Aset) — FigCraft UI/UX Implementation Plan
@@ -379,12 +380,12 @@
 - Laravel Fortify Development
 - .agents/skills/impeccable/reference/animate.md
 - Handle `generate`
-- TailwindConfigGenerator
+- App\Http\Controllers\LocationController
 - Laravel Fortify Development
 - .cursor/skills/impeccable/reference/animate.md
 - Handle `generate`
 - createLiveBrowserDomHelpers
-- asset-disposals/shared.tsx
+- EmployeeController
 - outline.cjs
 - extract-colors.cjs
 - CIP Design Reference
@@ -392,17 +393,17 @@
 - Copywriting Formulas
 - tasteskill: Anti-Slop Frontend Skill
 - Appendix B - Canonical Sources (read these before reinventing)
-- SyncPositionsTest
+- Mail best practices
 - Idea Refine
 - Process
 - Copywriting Formulas
 - Design System: Taste Standard
-- CatalogRefreshTest
+- Illuminate\Database\Eloquent\Factories\Factory
 - Using Agent Skills
 - resolveLiveInjectionAnchor
-- Configuration best practices
+- use-count-up.ts
 - app.js
-- AssetReportFilterRequest
+- logo/core.py
 - Banner Design - Multi-Format Creative Banner System
 - Messaging Framework
 - Brand Voice Framework
@@ -419,7 +420,7 @@
 - Layout Patterns
 - Spec-Driven Development
 - Configuration best practices
-- BM25
+- 9. Asumsi dan Batasan
 - New visual work
 - .cursor/skills/impeccable/reference/optimize.md
 - update.md
@@ -433,13 +434,13 @@
 - jh
 - nl
 - .test_node_check_parses_generated_config
-- LinkUsersToEmployeesTest
-- main
-- rename.cjs
-- SuperAdminRbacTest
-- Database performance best practices
+- App\Http\Controllers\SuperAdminGrantController
+- TailwindConfigGenerator
+- test_style_taxonomy.py
+- 2. Tujuan dan Metrik Keberhasilan
+- 4. Ruang Lingkup (Scope)
 - Laporan Pekerjaan — 22 Desember 2026
-- HTTP client best practices
+- 3. Endpoint Contract
 - Primitive Tokens
 - embed-tokens.cjs
 - validate-tokens.cjs
@@ -454,18 +455,20 @@
 - Architecture best practices
 - alert-dialog
 - Tools
+- SuperAdminGrantTest
 - .cursor/skills/impeccable/reference/critique.md
 - Simplify the Design
 - Hardening Dimensions
 - Detection checklist
 - Process
 - 为 nexus-mapper 补充语言支持
-- Design System: Stitch Enterprise Ops (v3.0)
+- main
 - Core Visual Elements
 - inject-brand-context.cjs
 - CIP Design Style Guide
+- LinkUsersToEmployeesTest
 - primitive
-- Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan
+- HTTP client best practices
 - .agents/skills/impeccable/reference/clarify.md
 - Nielsen's 10 Heuristics
 - Generate Combined Critique Report
@@ -478,7 +481,7 @@
 - shadcn/ui
 - Tailwind CSS development
 - Routing and controller best practices
-- AssetReportQuery
+- classification-import.ts
 - .cursor/skills/impeccable/reference/clarify.md
 - Nielsen's 10 Heuristics
 - .cursor/skills/impeccable/reference/polish.md
@@ -486,7 +489,6 @@
 - Architecture best practices
 - .cursor/skills/laravel-best-practices/SKILL.md
 - Tailwind CSS development
-- Collection best practices
 - sync-brand-to-tokens.cjs
 - Brand
 - Slide Strategies
@@ -503,7 +505,6 @@
 - tooltip
 - dialog
 - Target wrapper shapes (golden-derived specifics)
-- SyncTenants
 - Slide Strategies
 - Spatie Laravel & PHP Guidelines
 - Wayfinder Development
@@ -514,7 +515,7 @@
 - Migration best practices
 - Queue and job best practices
 - Wayfinder Development
-- Validation and forms best practices
+- Surface brief — Dashboard Operasional Aset (`resources/js/pages/dashboard.tsx`)
 - Ideation Frameworks Reference
 - 11. COMPONENT EXECUTION GUIDELINES
 - 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE
@@ -524,7 +525,7 @@
 - Eloquent best practices
 - scroll-area
 - hover-card → preview-card
-- StockOpnameController.php
+- App\Http\Controllers\AssetTransferController
 - Registry Authoring and Addresses
 - Base vs Radix
 - Chat & Messaging
@@ -533,8 +534,7 @@
 - iOS platform
 - Caching best practices
 - Eloquent best practices
-- Design System: Stitch Enterprise Ops (v3.0)
-- Sprint Plan — Tenant Sync Reconfiguration + SAML Login & Tenant Set
+- restructure.cjs
 - Colors
 - enableInlineEdit
 - 9. AI TELLS (Forbidden Patterns)
@@ -544,16 +544,16 @@
 - Extract Flow
 - Shape
 - Blade and view best practices
-- GenerateAssetImportTemplateAction.php
+- AssetReportExporter
 - form
 - Forms & Inputs
 - Critical Rules
 - Endpoint tests
 - enableInlineEdit
-- 2025_08_14_170933_add_two_factor_columns_to_users_table.php
-- 2026_09_09_000000_make_recorded_by_nullable_in_asset_book_values_table.php
-- 2026_10_01_020122_add_classification_type_foreign_keys_to_asset_classification_tables.php
-- 2026_12_07_035725_add_is_active_and_asset_code_prefix_to_classification_tables.php
+- dbg.cjs
+- HTTP client best practices
+- GitStats
+- App\Http\Controllers\AssetController
 - Android platform
 - Persona-Based Design Testing
 - Extract Flow
@@ -562,10 +562,10 @@
 - Blade and view best practices
 - Task scheduling best practices
 - Endpoint tests
-- 2026_12_21_020850_add_destination_tenant_columns_to_asset_transfers_table.php
+- inspect.cjs
 - nexus-query — 代码结构精准查询
-- 2026_12_22_014502_add_brand_and_useful_life_years_to_items_table.php
-- 2026_12_23_052322_add_model_to_items_table.php
+- sections.cjs
+- LoginProvisioningServiceTest
 - Slides Reference
 - HTML Slide Template
 - APPENDICES - Real Source-Backed Reference Material
@@ -582,7 +582,7 @@
 - Impeccable Manual Edit Applier
 - .agents/skills/impeccable/scripts/live-browser-ignores.js
 - Collection best practices
-- .agents/skills/laravel-best-practices/SKILL.md
+- StockOpnameStatus
 - Convention and style best practices
 - 543
 - Class-string rewrites (layer 2)
@@ -595,7 +595,8 @@
 - Fakes, mocks, and determinism
 - Test suite performance
 - Reviewing tests
-- SyncDivisionsTest
+- 10. Rollout & Rollback
+- SyncEmployeesDuplicateEmailTest
 - Impeccable Asset Producer
 - Impeccable Finish Reviewer
 - Impeccable Manual Edit Applier
@@ -607,42 +608,31 @@
 - Impeccable Manual Edit Applier
 - .cursor/skills/impeccable/scripts/live-browser-ignores.js
 - Colors
-- Colors
-- HTTP client best practices
+- SecurityTest
+- icon.tsx
 - Mail best practices
 - Routing and controller best practices
-- 5. Shared-Prop Contract
-- global.d.ts
+- @types/react@^19.2.0
+- @types/react-dom@^19.2.0
 - Assertions
 - .cursor/skills/testing-best-practices/SKILL.md
 - Fakes, mocks, and determinism
 - Test suite performance
 - Reviewing tests
 - PROBE 协议 — 各阶段详细步骤
-- 2026_08_11_100000_create_categories_table.php
 - 2026_08_11_140000_create_asset_histories_table.php
-- 2026_10_29_000001_create_super_admin_grants_table.php
-- icon.tsx
-- Dashboard — FigCraft (v4.x, dashboard + shell)
 - 5. IMAGE COUNT & PAGE SLICING
 - Diagnostic Scan
 - Diagnostic Scan
 - .agents/skills/impeccable/reference/bolder.md
 - Visualize: Direction Comps & Asset Production
-- 2. Content
-- 8. Spesifikasi Halaman
 - StockOpnameItemStatus
 - Consumer-side prop changes (call sites, not wrappers)
 - Progress.Indicator → Progress.Indicator
-- 12. Rencana Pengujian & Verifikasi
-- Do's and Don'ts
-- 5. Prinsip Desain Target & Non-Goals
-- Do's and Don'ts
 - interface
 - Slides
 - Dashboard — FigCraft (v4.x, dashboard + shell)
 - Naming and structure
-- Illuminate\Http\Request
 - Diagnostic Scan
 - Diagnostic Scan
 - .cursor/skills/impeccable/reference/bolder.md
@@ -664,7 +654,6 @@
 - Impeccable Documenter
 - Factories and test data
 - Testing best practices
-- 2026_08_07_082000_drop_asset_type_from_items_table.php
 - $type
 - radius
 - 7. DIAL DEFINITIONS (Technical Reference)
@@ -691,53 +680,53 @@
 - secondary-foreground
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 391 edges
+1. `cn()` - 472 edges
 2. `205()` - 324 edges
-3. `543()` - 168 edges
-4. `User` - 165 edges
-5. `Button()` - 163 edges
-6. `Tenant` - 151 edges
-7. `TestCase` - 147 edges
-8. `lucide-react` - 138 edges
-9. `react` - 134 edges
-10. `Asset` - 102 edges
+3. `Button()` - 185 edges
+4. `543()` - 168 edges
+5. `User` - 165 edges
+6. `lucide-react` - 159 edges
+7. `Tenant` - 150 edges
+8. `TestCase` - 147 edges
+9. `react` - 143 edges
+10. `Asset` - 104 edges
 
 ## Surprising Connections (you probably didn't know these)
-- ``SamlTenantResolver`` --references--> `SamlTenantResolver`  [INFERRED]
-  planning/saml-login-tenant-sync-plan.md → app/Services/SamlTenantResolver.php
-- `8. Test Matrix — tests/Feature/TenantSwitchTest.php` --references--> `HandleInertiaRequests`  [INFERRED]
-  planning/tenant-switch-backend-blueprint.md → app/Http/Middleware/HandleInertiaRequests.php
-- ``users.tenant_id` null but pivots exist` --references--> `HandleInertiaRequests`  [INFERRED]
-  planning/tenant-switch-backend-blueprint.md → app/Http/Middleware/HandleInertiaRequests.php
-- ``SamlTenantResolution`` --references--> `SamlTenantResolution`  [INFERRED]
-  planning/saml-login-tenant-sync-plan.md → app/Services/SamlTenantResolution.php
-- ``LoginProvisioningService`` --references--> `LoginProvisioningService`  [INFERRED]
-  planning/saml-login-tenant-sync-plan.md → app/Services/LoginProvisioningService.php
+- `Non-goals dan anti-goals` --references--> `GenerateAssetCodeAction`  [INFERRED]
+  docs/superpowers/specs/2026-12-07-asset-classification-stitch-redesign-design.md → app/Actions/GenerateAssetCodeAction.php
+- `4.4 Inertia Integration Notes` --references--> `SamlController`  [INFERRED]
+  docs/401-page-design.md → app/Http/Controllers/Auth/SamlController.php
+- `8. Open Questions (for T-11 implementation)` --references--> `SamlController`  [INFERRED]
+  docs/401-page-design.md → app/Http/Controllers/Auth/SamlController.php
+- `Modified files — Backend` --references--> `LoginLanding`  [INFERRED]
+  planning/saml-login-tenant-sync-plan.md → app/Services/LoginLanding.php
+- `5. Verifikasi` --references--> `AssetControllerGateTest`  [INFERRED]
+  laporan-pekerjaan-2026-12-10.md → tests/Feature/AssetControllerGateTest.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (707 total, 120 thin omitted)
+## Communities (695 total, 101 thin omitted)
 
-### Community 0 - "Assets.tsx"
+### Community 0 - "react"
 Cohesion: 0.03
-Nodes (97): ClassificationContextPicker(), ClassificationContextPickerProps, matchesSelf(), PickerRow(), subtreeMatches(), EmptyState(), EmptyStateProps, PaginationLink (+89 more)
+Nodes (114): AlertError(), ClassificationContextPicker(), ClassificationContextPickerProps, matchesSelf(), PickerRow(), subtreeMatches(), PaginationLink, ResourcePagination() (+106 more)
 
-### Community 1 - "cn"
-Cohesion: 0.03
-Nodes (165): ADR-0002, lucide-react, ClassificationKpiStrip(), KpiItem, KpiCard(), KpiTone, TONE_STYLES, OpnameSummary() (+157 more)
+### Community 1 - "react"
+Cohesion: 0.05
+Nodes (64): Review Focus, Task 2: Tipe frontend + modal form (Sheet menjadi Dialog Stitch), Task 3: Halaman desktop — cascading explorer persis Stitch, Task 4: Mobile — statistik kartu, mode pill, picker konteks, kartu expand, Frontend — file dan struktur, Keputusan saya yang menyertai dokumen ini (silakan koreksi), react, DeleteState (+56 more)
 
 ### Community 2 - "Illuminate\Foundation\Http\FormRequest"
-Cohesion: 0.02
-Nodes (25): CreateTenantAction, CreateNewUser, ResetUserPassword, PasswordValidationRules, ProfileValidationRules, ImportAssetsRequest, PasswordUpdateRequest, ProfileUpdateRequest (+17 more)
+Cohesion: 0.03
+Nodes (18): ProfileValidationRules, AssetCategoryController, ImportAssetsRequest, PasswordUpdateRequest, ProfileDeleteRequest, ProfileUpdateRequest, TwoFactorAuthenticationRequest, StoreAssetRequest (+10 more)
 
 ### Community 3 - "Inertia\Testing\AssertableInertia"
 Cohesion: 0.04
 Nodes (32): closeIdx, fs, idx, t, fs, t, fs, fs (+24 more)
 
-### Community 4 - "asset-classification.tsx"
-Cohesion: 0.05
-Nodes (56): Review Focus, Task 2: Tipe frontend + modal form (Sheet menjadi Dialog Stitch), Task 3: Halaman desktop — cascading explorer persis Stitch, Task 4: Mobile — statistik kartu, mode pill, picker konteks, kartu expand, Task 5: Cleanup komponen lama dan verifikasi menyeluruh, Frontend — file dan struktur, Keputusan saya yang menyertai dokumen ini (silakan koreksi), DeleteState (+48 more)
+### Community 4 - "asset-transfers/Index.tsx"
+Cohesion: 0.04
+Nodes (75): Batas reuse, VARIANT_CLASSES, VibrantBackgroundProps, VibrantVariant, useIsProcessing(), Asset, assetLabel(), AssetTransfersIndex() (+67 more)
 
 ### Community 5 - ".agents/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
@@ -749,23 +738,27 @@ Nodes (130): addManualContextText(), applyGlobalBarLabelState(), applyParamValue
 
 ### Community 7 - "205"
 Cohesion: 0.03
-Nodes (84): 205(), Ab(), Af(), an(), Ap(), bc(), bp(), bs() (+76 more)
+Nodes (102): 205(), Ab(), ad(), Ae(), Af(), ah(), an(), Ap() (+94 more)
 
-### Community 8 - "package.json"
-Cohesion: 0.03
-Nodes (88): dependencies, clsx@^2.1.1, cmdk@^1.1.1, concurrently@^9.0.1, date-fns@^4.4.0, @fontsource/noto-sans-mono@^5.3.0, @fontsource-variable/public-sans@^5.3.0, html5-qrcode@^2.3.8 (+80 more)
+### Community 8 - "cn"
+Cohesion: 0.04
+Nodes (105): class-variance-authority, radix-ui, AssetSearchResult, EMPTY_RESULTS, GlobalSearch(), NamedSearchResult, ResultRow(), SearchResults (+97 more)
+
+### Community 9 - "AssetReportPageTest"
+Cohesion: 0.07
+Nodes (16): 2. Laporan Daftar Aset (Frontend), 3. Manajemen Lokasi, 4. Manajemen Pegawai, 5. Migration, 6. Verifikasi, Apa yang dilakukan (sebelum restart), Blocker / Masalah, File baru (untracked) (+8 more)
 
 ### Community 10 - "Illuminate\Http\Request"
-Cohesion: 0.16
-Nodes (17): H4: ThemeToggle, ThemeInitializer(), withApp(), Toaster(), TooltipProvider(), Appearance, applyTheme(), handleSystemThemeChange() (+9 more)
+Cohesion: 0.11
+Nodes (21): @fontsource/plus-jakarta-sans@^5.3.0, @fontsource-variable/inter@^5.3.0, @fontsource/plus-jakarta-sans, @fontsource-variable/inter, ThemeInitializer(), withApp(), Toaster(), TooltipProvider() (+13 more)
 
-### Community 11 - "@inertiajs/react"
-Cohesion: 0.04
-Nodes (71): class-variance-authority@^0.7.1, class-variance-authority, input-otp, @laravel/passkeys, @radix-ui/react-slot, react, AlertError(), AppLogo() (+63 more)
+### Community 11 - "Login.tsx"
+Cohesion: 0.09
+Nodes (27): AppearanceToggleTab(), BookValueHistory(), BookValueSnapshot, Heading(), EmptyState(), ManagePasskeys(), Props, ManageTwoFactor() (+19 more)
 
 ### Community 12 - "DesignSystemGenerator"
-Cohesion: 0.05
-Nodes (15): _contrast_ratio(), _derive_dark_palette(), DesignSystemGenerator, _filter_anti_patterns_for_mode(), _palette_is_dark(), _relative_luminance(), _select_palette_for_mode(), TestReasoningMatch (+7 more)
+Cohesion: 0.06
+Nodes (13): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows() (+5 more)
 
 ### Community 13 - "resumeSession"
 Cohesion: 0.06
@@ -775,61 +768,57 @@ Nodes (81): applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessio
 Cohesion: 0.06
 Nodes (81): applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), closedClipPath(), commitAcceptedVariantToDom(), completeParameterGenerationIfReady() (+73 more)
 
-### Community 15 - "asset-disposals/Index.tsx"
-Cohesion: 0.04
-Nodes (91): CountBadge(), DetailLink(), EmptyState(), FollowUpCard(), FollowUpCards(), FollowUpRow, FollowUpTab, FollowUpTable() (+83 more)
-
 ### Community 16 - "Tenant"
 Cohesion: 0.12
 Nodes (17): _apply_cli_customizations(), apply_max_nodes(), build_scan_filter(), collect_source_files(), _copy_lang_queries(), extract_file(), _file_module_id(), _load_builtin_languages() (+9 more)
 
 ### Community 17 - "validate_data.py"
 Cohesion: 0.06
-Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+35 more)
+Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
 
 ### Community 18 - "setLiveState"
 Cohesion: 0.08
 Nodes (72): abortSvelteComponentInjection(), applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession() (+64 more)
 
-### Community 19 - "Button"
-Cohesion: 0.04
-Nodes (143): ClassificationBulkDeleteDialog(), ClassificationDeleteDialog(), ClassificationForm(), ClassificationImportDialog(), ImportFlashPayload, TEMPLATE_CSV, PAGE_LEVEL_LABELS, DeleteUser() (+135 more)
+### Community 19 - "Input"
+Cohesion: 0.06
+Nodes (95): sonner, ASSET_OPTIONS, AssetForm(), AssetFormProps, CONDITION_OPTIONS, FieldError(), AssetTypeFilter(), SuperAdminGrantForm() (+87 more)
 
-### Community 20 - "TestWebStackFreshness"
-Cohesion: 0.05
-Nodes (7): _rows(), TestNativeDesktopStackFreshness, TestFixtureValidation, TestMetricMath, TestThresholdGate, _rows(), TestWebStackFreshness
+### Community 20 - "app-sidebar.tsx"
+Cohesion: 0.20
+Nodes (13): Sidebar (desktop), AppLogo(), AppLogoIcon(), AppSidebar(), NavCollapse(), PageProps, Tenant, TenantSelector() (+5 more)
 
 ### Community 21 - "categories/Index.tsx"
 Cohesion: 0.04
-Nodes (88): Execution, File Structure, Global Constraints, Master Kategori Redesign (FigCraft / DESIGN.md v4) — Implementation Plan, Task 2: Frontend — tulis ulang `categories/Index.tsx` + komponen mengikuti frame FigCraft 28080/28590, usePageHeader(), Checkbox(), CategoryLevelBadge() (+80 more)
+Nodes (82): File Structure, Checkbox(), CategoryLevelBadge(), CategoryPathChip(), CategoryUsageLink(), classificationPath(), CategoryLevelPills(), cardActionClass (+74 more)
 
-### Community 22 - "sys"
-Cohesion: 0.05
-Nodes (25): test_sync_parses_bundled_starter_template(), generate_html(), get_deliverable_info(), get_image_base64(), main(), format_brief(), format_results(), main() (+17 more)
+### Community 22 - "cip/generate.py"
+Cohesion: 0.19
+Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
 
 ### Community 23 - "🧱 Component Specifications"
 Cohesion: 0.04
 Nodes (47): 10. Audit Logs, 10. Breadcrumb, 11. Tenant Switcher, 12. Toast (Glass Premium), 13. Modal / Dialog, 14. Badge, 15. Avatar, 16. KPI Card (+39 more)
 
-### Community 24 - "Illuminate\Support\Collection"
-Cohesion: 0.15
-Nodes (3): {closure#3}(), {closure#1}(), ImportAssetsAction
+### Community 24 - "DashboardController"
+Cohesion: 0.09
+Nodes (20): DashboardController, Fase 1 — Audit visual & teknis di browser (~30 menit), Fase 2 — Perbaikan temuan audit (~30–45 menit), Fase 3 — Walkthrough tour (~1,5 jam), Fase 4 — Freshen visual kecil (~30 menit, setelah audit), Fase 5 — Verifikasi akhir (~30 menit), Goal, Konteks (+12 more)
 
-### Community 25 - "assets/Show.tsx"
-Cohesion: 0.11
-Nodes (24): AssetDetail, AssetShow(), assetTypeLabel(), CHAIN_LEVELS, Classification, CONDITION_STYLES, DetailItem(), FIELD_LABELS (+16 more)
+### Community 25 - "lucide-react"
+Cohesion: 0.05
+Nodes (67): jspdf, lucide-react, AssetInitial, AssetOption, Barcode(), barcodeDataUrl(), assetChainCode(), assetTitle() (+59 more)
 
-### Community 26 - "ClassificationLevel"
-Cohesion: 0.04
-Nodes (54): {closure#1}(), {closure#2}(), GenerateCategoriesFromClassificationsAction, ClassificationLevel, CATEGORY, CLUSTER, GROUP, SUBCLUSTER (+46 more)
+### Community 26 - "Illuminate\Database\Eloquent\Builder"
+Cohesion: 0.07
+Nodes (29): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#1}(), {closure#10}() (+21 more)
 
 ### Community 27 - "ShadcnInstaller"
 Cohesion: 0.05
 Nodes (3): main(), ShadcnInstaller, TestShadcnInstaller
 
 ### Community 28 - "Components"
-Cohesion: 0.14
-Nodes (14): Badges (Status / Tipe / Version), Buttons, Cards / Containers, Components, Dashboard (`resources/js/pages/dashboard.tsx`), Empty states, Inputs / Fields, Search bar (+6 more)
+Cohesion: 0.07
+Nodes (28): Badges (Status / Tipe / Version), Buttons, Cards / Containers, Components, Dashboard (`resources/js/pages/dashboard.tsx`), Data Aset & Detail Aset — FigCraft (v4.2), Design System: Stitch Enterprise Ops (v3.0), Do: (+20 more)
 
 ### Community 29 - "AssetTest"
 Cohesion: 0.11
@@ -839,41 +828,45 @@ Nodes (3): format_output(), generate_design_brief(), format_output()
 Cohesion: 0.06
 Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature() (+23 more)
 
-### Community 32 - "cip/core.py"
-Cohesion: 0.11
-Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
+### Community 31 - "Employees/Index.tsx"
+Cohesion: 0.06
+Nodes (67): EmployeeAccountChips(), EmployeeSearchInput(), AccountBadge(), EmployeeMobileCards(), EmployeeMobilePagination(), EmployeeSummaryCards(), AccountBadge(), EmployeeAvatar() (+59 more)
+
+### Community 32 - "csv"
+Cohesion: 0.05
+Nodes (19): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), generate_css_for_background() (+11 more)
 
 ### Community 33 - "setLiveState"
 Cohesion: 0.08
 Nodes (72): abortSvelteComponentInjection(), applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession() (+64 more)
 
-### Community 34 - "AssetClassificationController.php"
-Cohesion: 0.04
-Nodes (3): {closure#6}(), {closure#7}(), {closure#8}()
+### Community 34 - "sidebar.tsx"
+Cohesion: 0.17
+Nodes (23): SB3: NavUser, NavFooter(), NavMain(), SidebarContext, SidebarGroup(), SidebarGroupAction(), SidebarGroupContent(), SidebarGroupLabel() (+15 more)
 
 ### Community 35 - "401 Unauthorized Page — Design Specification"
-Cohesion: 0.08
-Nodes (23): 1.1 Color Palette, 1.2 Typography, 1.3 Layout, 1.4 Spacing, Borders, Shadows, 1. Visual Design, 3. Responsive Behavior, 401 Unauthorized Page — Design Specification, 5. Accessibility (WCAG AA) (+15 more)
+Cohesion: 0.06
+Nodes (34): 1.1 Color Palette, 1.2 Typography, 1.3 Layout, 1.4 Spacing, Borders, Shadows, 1. Visual Design, 2.1 Page Title, 2.2 Error Code, 2.3 Error Message (401 vs 403) (+26 more)
 
 ### Community 36 - "AssetTransferDisposalGateTest"
 Cohesion: 0.11
 Nodes (18): 7. Functional Requirements, FR-01 — Manajemen Data Aset, FR-02 — Manajemen Klasifikasi Aset, FR-03 — Manajemen Item Aset, FR-04 — Pencarian dan Filter Data, FR-05 — Scan Asset Menggunakan Barcode, FR-06 — Mutasi Aset, FR-07 — Asset Disposal (Penghapusan Aset) (+10 more)
 
-### Community 37 - "Illuminate\Foundation\Testing\RefreshDatabase"
-Cohesion: 0.01
-Nodes (49): MergeDuplicateRolesAction, {closure#1}(), LinkUsersToEmployees, {closure#40}(), CapitalizationThreshold, Employee, Tenant, User (+41 more)
+### Community 37 - "User"
+Cohesion: 0.02
+Nodes (39): MergeDuplicateRolesAction, SyncUserRolesFromEmployeeAction, Employee, Tenant, User, TenantPolicy, {closure#1}(), {closure#3}() (+31 more)
 
 ### Community 38 - "Inertia\Testing\AssertableInertia"
 Cohesion: 0.02
-Nodes (147): SyncUserRolesFromEmployeeAction, {closure#2}(), {closure#4}(), RoleController, StoreRoleRequest, UpdateRoleRequest, RolePermissionSeeder, {closure#1}() (+139 more)
+Nodes (167): {closure#1}(), {closure#2}(), {closure#1}(), {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}() (+159 more)
 
 ### Community 39 - "DESIGN.md"
-Cohesion: 0.15
-Nodes (12): 36px lg+. Angka besar adalah elemen pembaca utama kartu ringkasan., Brand & accent (Stitch / Cal palette), Dark theme, FigCraft — skala dashboard & shell (lihat "Dashboard — FigCraft (v4.0)")., FigCraft — v4.x (dashboard + shell). Lihat "Dashboard — FigCraft (v4.0)"., Hanya berlaku untuk pages/dashboard.tsx + components/dashboard/*; halaman lain tetap v3., Neutral (Stitch neutral palette), Nilai KPI Data Aset (frame FigCraft `573`/`1556`) — 26px mobile, 32px sm+, (+4 more)
+Cohesion: 0.07
+Nodes (26): 36px lg+. Angka besar adalah elemen pembaca utama kartu ringkasan., Brand & accent (Stitch / Cal palette), Dark theme, Data Aset & Detail Aset — FigCraft (v4.2), Design System: Stitch Enterprise Ops (v3.0), Do:, Do's and Don'ts, Don't: (+18 more)
 
-### Community 40 - "_t"
-Cohesion: 0.13
-Nodes (58): $a(), w(), ar(), i(), $b(), c(), ci(), d() (+50 more)
+### Community 40 - "Oo"
+Cohesion: 0.14
+Nodes (58): $a(), w(), i(), c(), ci(), d(), dc(), Df() (+50 more)
 
 ### Community 41 - "json"
 Cohesion: 0.12
@@ -883,37 +876,41 @@ Nodes (16): 1. [P1] Nol tooltip — seluruh lapisan komunikasi hilang, 2. [P1] T
 Cohesion: 0.14
 Nodes (13): 0. Aturan data (wajib), 1.1 Shell (sudah dikerjakan iterasi sebelumnya, acuan saja), 1.2 Main canvas (`743`), 1.3 Ringkasan populasi (`744`) — 4 kartu, grid 4 kolom (271px), h 114, radius 10, padding 20, gap 8, 1.4 Filter lanjutan (`789`), 1.5 Inventaris terkelompok (`939`), 1. Data Aset Desktop — frame `573` (1440px), 2. Data Aset Mobile — frame `1556` (390px) (+5 more)
 
-### Community 43 - "design_system.py"
-Cohesion: 0.03
-Nodes (31): detect_domain(), _load_csv(), search(), search_all(), _search_csv(), ansi_ljust(), _detect_page_type(), format_ascii_box() (+23 more)
+### Community 43 - "test_design_system_mode.py"
+Cohesion: 0.04
+Nodes (25): ansi_ljust(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), _filter_anti_patterns_for_mode(), format_ascii_box(), format_master_md(), format_page_override_md() (+17 more)
 
-### Community 44 - "AssetController.php"
-Cohesion: 0.03
-Nodes (39): GenerateAssetCodeAction, RecordAssetHistoryAction, {closure#2}(), {closure#3}(), AssetController, {closure#1}(), {closure#19}(), {closure#2}() (+31 more)
+### Community 44 - "Browse.tsx"
+Cohesion: 0.04
+Nodes (92): ADR-0002, Task 5: Cleanup komponen lama dan verifikasi menyeluruh, EmptyState(), EmptyStateProps, readValue(), useLocalStorage(), buildBrowseQuery(), rememberAssetListUrl() (+84 more)
 
-### Community 45 - "Illuminate\Support\Str"
-Cohesion: 0.06
-Nodes (9): TenantFactory, UserFactory, tenantScopedTables(), up(), AssetDisposalSeeder, AssetSeeder, DatabaseSeeder, DemoAccountSeeder (+1 more)
-
-### Community 46 - "SelectContent"
+### Community 45 - "Button"
 Cohesion: 0.05
-Nodes (92): jspdf, ASSET_OPTIONS, AssetForm(), AssetFormProps, AssetInitial, AssetOption, CONDITION_OPTIONS, FieldError() (+84 more)
+Nodes (108): input-otp, @laravel/passkeys, ClassificationBulkDeleteDialog(), ClassificationDeleteDialog(), ClassificationForm(), FormProps, LEVEL_OPTIONS, PARENT_FIELD (+100 more)
+
+### Community 46 - "utils.ts"
+Cohesion: 0.03
+Nodes (146): @inertiajs/react, ClassificationKpiStrip(), KpiItem, CountBadge(), DetailLink(), EmptyState(), FollowUpCard(), FollowUpCards() (+138 more)
+
+### Community 47 - "package.json"
+Cohesion: 0.05
+Nodes (44): dependencies, class-variance-authority@^0.7.1, cmdk@^1.1.1, cn@^0.5.2, date-fns@^4.4.0, html5-qrcode@^2.3.8, @inertiajs/react@^3.0.0, input-otp@^1.4.2 (+36 more)
 
 ### Community 48 - "CapitalizationThresholdTest"
 Cohesion: 0.14
 Nodes (14): 6.10 Pemeliharaan & Servis Berkala, 6.11 Kondisi Fisik Aset, 6.12 Pengguna, Hak Akses & Multi-Organisasi, 6.13 User Story Umum Sistem, 6.1 CRUD Asset, 6.2 CRUD Klasifikasi Asset, 6.3 CRUD Item, 6.4 Scan Asset Melalui Barcode (+6 more)
 
 ### Community 49 - "devDependencies"
-Cohesion: 0.05
-Nodes (43): controlStatements, paddingAroundControl, globals@^15.14.0, devDependencies, babel-plugin-react-compiler@^1.0.0, eslint@^9.17.0, eslint-config-prettier@^10.0.1, eslint-import-resolver-typescript@^4.4.4 (+35 more)
+Cohesion: 0.06
+Nodes (39): controlStatements, paddingAroundControl, globals@^15.14.0, devDependencies, babel-plugin-react-compiler@^1.0.0, eslint@^9.17.0, eslint-config-prettier@^10.0.1, eslint-import-resolver-typescript@^4.4.4 (+31 more)
 
 ### Community 50 - "4. Screen Inventory (All Pages Needed)"
 Cohesion: 0.08
 Nodes (24): 3. Non-Functional Requirements Relevant to UI/UX, 4. Screen Inventory (All Pages Needed), Accessibility / Inclusive Design, Asset Item Module, Asset Management Module, Audit Trail Module, Auditability (NFR-09), Backup & Recovery (NFR-11) (+16 more)
 
-### Community 51 - "cn"
-Cohesion: 0.05
-Nodes (71): radix-ui, Breadcrumbs(), AssetSearchResult, EMPTY_RESULTS, GlobalSearch(), NamedSearchResult, ResultRow(), SearchResults (+63 more)
+### Community 51 - "App\Http\Controllers\AssetDisposalController"
+Cohesion: 0.06
+Nodes (14): AssetDisposalStatus, Approved, Pending, Rejected, AssetStatus, ACTIVE, DISPOSED, LOANED (+6 more)
 
 ### Community 52 - "el"
 Cohesion: 0.08
@@ -927,9 +924,9 @@ Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 Cohesion: 0.09
 Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
-### Community 55 - "Illuminate\Support\Facades\Schema"
-Cohesion: 0.09
-Nodes (7): {closure#1}(), CreateTenantsTable, {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}()
+### Community 55 - "app-sidebar-layout.tsx"
+Cohesion: 0.11
+Nodes (24): 1. Audit Scope — Component Inventory, Data, Layout (root), Mobile, Shell / Wrapper, Tenant Switcher, UI Primitives (shadcn/ui), AppContent() (+16 more)
 
 ### Community 56 - "el"
 Cohesion: 0.08
@@ -955,33 +952,29 @@ Nodes (48): Arrow / Item / Group / Label / CheckboxItem / RadioGroup / RadioItem
 Cohesion: 0.10
 Nodes (20): runs-on, steps, jobs, ci, name, on, pull_request, push (+12 more)
 
-### Community 62 - "AssetStatus"
-Cohesion: 0.07
-Nodes (19): AssetDisposalStatus, Approved, Pending, Rejected, AssetStatus, ACTIVE, DISPOSED, LOANED (+11 more)
-
-### Community 63 - "Asset"
-Cohesion: 0.04
-Nodes (19): RunDepreciationCommand, {closure#35}(), {closure#10}(), {closure#2}(), {closure#4}(), {closure#5}(), {closure#8}(), Asset (+11 more)
+### Community 63 - "app-sidebar-header.tsx"
+Cohesion: 0.11
+Nodes (38): Header / Topbar, AppMobileHeader(), PageProps, AppSidebarHeader(), PageProps, resolveRoleLabel(), ROLE_LABELS, ROLE_PRIORITY (+30 more)
 
 ### Community 64 - "toolbar"
 Cohesion: 0.04
 Nodes (46): accordion, Accordion.Content → Accordion.Panel, Accordion.Header → Accordion.Header, Accordion.Item → Accordion.Item, Accordion.Root → Accordion.Root, Accordion.Trigger → Accordion.Trigger, Base UI only props worth knowing, Base UI only props worth knowing (+38 more)
+
+### Community 65 - "Illuminate\Http\Request"
+Cohesion: 0.04
+Nodes (17): ClassificationType, AKTIVA_TETAP, PERALATAN, AssetClassificationController, AssetDisposalController, LoginController, ItemController, DepartmentController (+9 more)
 
 ### Community 66 - ".setUp"
 Cohesion: 0.15
 Nodes (12): 1. Configure the provider, 2. Create redirect and callback routes, 3. Authenticate and store the user, 4. Customize the redirect (optional), 5. Verify, Adding a Provider, Additional Features, Available Providers (+4 more)
 
 ### Community 67 - "multitenancy.php"
-Cohesion: 0.15
+Cohesion: 0.09
 Nodes (10): TenantFinder, 11. Open Risks & Explicit Assumptions, 4. Tenant Resolution & Session Contract, Assumptions, Deleted / lost active tenant recovery, Logout behavior, Multi-tab session-sharing, Re-validate every request (+2 more)
 
-### Community 68 - "dr"
-Cohesion: 0.15
-Nodes (19): aa(), ao(), Bt(), dn(), dr(), en(), fo(), Ft() (+11 more)
-
-### Community 69 - "DashboardController"
-Cohesion: 0.09
-Nodes (18): DashboardController, Fase 1 — Audit visual & teknis di browser (~30 menit), Fase 2 — Perbaikan temuan audit (~30–45 menit), Fase 3 — Walkthrough tour (~1,5 jam), Fase 4 — Freshen visual kecil (~30 menit, setelah audit), Fase 5 — Verifikasi akhir (~30 menit), Goal, Konteks (+10 more)
+### Community 68 - "r"
+Cohesion: 0.14
+Nodes (24): ai(), Bt(), dn(), dr(), fo(), gn(), ir(), is() (+16 more)
 
 ### Community 70 - "Dashboard Minimal – Design"
 Cohesion: 0.15
@@ -1004,36 +997,44 @@ Cohesion: 0.04
 Nodes (44): Base UI only props worth knowing (checkbox), Base UI only props worth knowing (radio-group), Base UI only props worth knowing (select), Base UI only props worth knowing (slider), Base UI only props worth knowing (switch), checkbox, Checkbox.Indicator → Checkbox.Indicator, Checkbox.Root → Checkbox.Root (+36 more)
 
 ### Community 77 - "AssetDisposalController.php"
-Cohesion: 0.05
-Nodes (8): {closure#6}(), ImportClassificationsAction, GrantSuperAdminRole, SyncDepartments, SyncDivisions, SyncEmployees, SyncPositions, SyncTenantData
+Cohesion: 0.04
+Nodes (14): {closure#6}(), ImportClassificationsAction, BackfillClassificationTypeCommand, GrantSuperAdminRole, {closure#1}(), {closure#2}(), {closure#3}(), LinkUsersToEmployees (+6 more)
 
-### Community 78 - "_t"
-Cohesion: 0.06
-Nodes (52): Ae(), ah(), al(), As(), be(), bn(), Ce(), Cn() (+44 more)
+### Community 78 - "Ot"
+Cohesion: 0.18
+Nodes (17): al(), be(), Ce(), ge(), Je(), me(), Ne(), Ot() (+9 more)
+
+### Community 79 - "AuditLogExporter"
+Cohesion: 0.13
+Nodes (4): GenerateAssetImportTemplateAction, AuditLogController, AuditLogExporter, {closure#1}()
 
 ### Community 80 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowJs, baseUrl, esModuleInterop, forceConsistentCasingInFileNames, isolatedModules, jsx, module (+8 more)
 
 ### Community 81 - "bootstrap/app.php"
-Cohesion: 0.15
-Nodes (3): PreventRequestForgery, {closure#1}(), {closure#3}()
+Cohesion: 0.07
+Nodes (16): PreventRequestForgery, {closure#1}(), {closure#3}(), 1. What changes and why, 2. File map, 4. Task breakdown (atomic, testable, commit-able), 6. Verification (before declaring complete), 7. Effort estimate (+8 more)
 
 ### Community 82 - "1. Feature Modules with Functional Requirements"
 Cohesion: 0.12
 Nodes (15): 1. Feature Modules with Functional Requirements, Module A — Asset Data Management (FR-01), Module B — Asset Classification Management (FR-02), Module C — Asset Item Management (FR-03), Module D — Barcode / QR Scan (FR-04), Module E — Asset Mutation / Transfer (FR-05), Module F — Asset Disposal (FR-06), Module G — Reporting (FR-07) (+7 more)
 
-### Community 83 - "SamlController"
-Cohesion: 0.40
-Nodes (5): 4.1 Component Tree, 4.2 Reused shadcn/ui Components, 4.3 Props Interface (anticipated for T-11), 4.4 Inertia Integration Notes, 4. Component Structure (React / Inertia)
+### Community 83 - "App\Http\Controllers\TenantController"
+Cohesion: 0.09
+Nodes (5): CreateTenantAction, CreateNewUser, ResetUserPassword, PasswordValidationRules, TenantController
 
 ### Community 84 - "v"
-Cohesion: 0.09
-Nodes (32): Br(), Cw(), Dr(), F(), fa(), ha(), Jn(), li() (+24 more)
+Cohesion: 0.07
+Nodes (41): ar(), Br(), Cw(), Dr(), F(), ea(), fa(), ha() (+33 more)
 
-### Community 85 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
-Cohesion: 0.02
-Nodes (51): {closure#3}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#42}(), {closure#45}(), {closure#19}() (+43 more)
+### Community 85 - "Asset"
+Cohesion: 0.03
+Nodes (32): {closure#3}(), {closure#19}(), {closure#10}(), {closure#2}(), {closure#4}(), {closure#5}(), {closure#8}(), {closure#7}() (+24 more)
+
+### Community 86 - "test_core.py"
+Cohesion: 0.04
+Nodes (8): format_markdown(), generate_design_system(), TestBm25CoreBehavior, TestDiagnosticsContracts, TestDomainDetection, TestPersistence, TestSearchDomains, TestTokenizer
 
 ### Community 87 - "require"
 Cohesion: 0.12
@@ -1055,9 +1056,9 @@ Nodes (11): Anti-goals (kegagalan walau secara teknis "jalan"), Approaches (dipi
 Cohesion: 0.08
 Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion() (+9 more)
 
-### Community 93 - "test_style_taxonomy.py"
-Cohesion: 0.10
-Nodes (6): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution, read_rows(), TestStyleTaxonomy
+### Community 93 - ".setUp"
+Cohesion: 0.02
+Nodes (8): AssetTransferTest, PasswordResetTest, SyncDivisionsTest, SyncPositionsTest, SyncTenantDataTest, DepartmentTest, InertiaAuthEmployeeTest, SuperAdminRbacTest
 
 ### Community 94 - "Mobile-First Asset Management UI"
 Cohesion: 0.14
@@ -1067,13 +1068,9 @@ Nodes (13): Delivery Milestones, Evidence, Hypothesis, KPI Tracking, Mobile-Firs
 Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
-### Community 96 - "media-uploader.tsx"
-Cohesion: 0.19
-Nodes (14): ALLOWED_DOCS, ALLOWED_PHOTOS, CommittedItem(), MediaUploader(), MediaUploaderProps, PendingItem, PendingRow(), uploadFile() (+6 more)
-
-### Community 97 - "Laporan Pekerjaan - 4 Desember 2026"
-Cohesion: 0.15
-Nodes (13): Apa yang telah dikerjakan, Backend (PHP/Laravel), Catatan Penting, Dokumen, Frontend (React/Inertia), Konfigurasi & Tooling, Laporan Pekerjaan - 4 Desember 2026, Perubahan kode yang terdeteksi (4 Desember 2026 — belum di-commit) (+5 more)
+### Community 97 - "AssetGroup"
+Cohesion: 0.02
+Nodes (46): {closure#1}(), {closure#2}(), GenerateCategoriesFromClassificationsAction, {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), ClassificationLevel (+38 more)
 
 ### Community 98 - "steps"
 Cohesion: 0.14
@@ -1088,20 +1085,24 @@ Cohesion: 0.15
 Nodes (13): scripts, ci:check, dev, lint, lint:check, post-autoload-dump, post-create-project-cmd, post-root-package-install (+5 more)
 
 ### Community 101 - "tl"
-Cohesion: 0.12
-Nodes (36): ar(), bi(), di(), Dt(), ei(), fr(), Ga(), gl() (+28 more)
+Cohesion: 0.13
+Nodes (31): ar(), bi(), di(), Dt(), ei(), el(), fr(), gl() (+23 more)
 
-### Community 102 - "vite.config.ts"
+### Community 102 - "Laporan Pekerjaan - 4 Desember 2026"
 Cohesion: 0.15
-Nodes (12): @inertiajs/vite@^3.0.0, laravel-vite-plugin@^3.0.0, @tailwindcss/vite@^4.1.11, vite@^8.0.0, @vitejs/plugin-react@^5.2.0, @laravel/vite-plugin-wayfinder@^0.1.3, @inertiajs/vite, laravel-vite-plugin (+4 more)
+Nodes (13): Apa yang telah dikerjakan, Backend (PHP/Laravel), Catatan Penting, Dokumen, Frontend (React/Inertia), Konfigurasi & Tooling, Laporan Pekerjaan - 4 Desember 2026, Perubahan kode yang terdeteksi (4 Desember 2026 — belum di-commit) (+5 more)
+
+### Community 103 - "locations/Index.tsx"
+Cohesion: 0.06
+Nodes (53): Execution, Global Constraints, Master Kategori Redesign (FigCraft / DESIGN.md v4) — Implementation Plan, Task 2: Frontend — tulis ulang `categories/Index.tsx` + komponen mengikuti frame FigCraft 28080/28590, Keputusan desain (calls — silakan dikoreksi saat review), PageHeaderAction, PageHeaderContext, PageHeaderContextValue (+45 more)
 
 ### Community 104 - ".agents/skills/impeccable/SKILL.md"
 Cohesion: 0.07
 Nodes (28): Assess Adaptation Challenge, Implement & Verify, Recommended Actions, Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass (+20 more)
 
-### Community 105 - "3. Component-by-Component Audit"
-Cohesion: 0.07
-Nodes (27): 2. Design System Reference (from ui-ux-pro-max), 3. Component-by-Component Audit, 4. Cross-Cutting Issues, 5. Polish Recommendations (Priority Order), 6. Tenant Switcher Specific Recommendations, 7. Files Involved, 7. Next Steps (Awaiting User Review), H1: AppSidebarHeader (+19 more)
+### Community 105 - "ImportAssetsAction"
+Cohesion: 0.12
+Nodes (4): {closure#3}(), GenerateAssetCodeAction, {closure#1}(), ImportAssetsAction
 
 ### Community 106 - ".cursor/skills/impeccable/SKILL.md"
 Cohesion: 0.07
@@ -1115,9 +1116,9 @@ Nodes (38): abandonForeignSession(), clearStoredManualApplyState(), discardOrpha
 Cohesion: 0.12
 Nodes (17): Architecture Decisions, Backend (PHP), Files yang akan diubah/Dibuat, Filter yang ada di Create.tsx (AssetForm component):, Frontend (React/TSX), Generated (TypeScript), Implementation Plan: Fitur Laporan Aset, Open Questions (+9 more)
 
-### Community 109 - "_e"
-Cohesion: 0.10
-Nodes (33): ad(), at(), bt(), cd(), Ct(), Db(), r(), _e() (+25 more)
+### Community 109 - "_t"
+Cohesion: 0.11
+Nodes (40): As(), at(), $b(), Cn(), Ct(), _e(), Ee(), eo() (+32 more)
 
 ### Community 110 - "AGENTS.md"
 Cohesion: 0.20
@@ -1135,9 +1136,9 @@ Nodes (11): autoload-dev, psr-4, description, keywords, license, minimum-stabili
 Cohesion: 0.17
 Nodes (12): require-dev, fakerphp/faker, fruitcake/laravel-debugbar, larastan/larastan, laravel/boost, laravel/pail, laravel/pao, laravel/pint (+4 more)
 
-### Community 114 - "fetch-background.py"
-Cohesion: 0.16
-Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
+### Community 114 - "sys"
+Cohesion: 0.05
+Nodes (23): test_sync_parses_bundled_starter_template(), format_brief(), format_results(), main(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation() (+15 more)
 
 ### Community 115 - "updates"
 Cohesion: 0.17
@@ -1151,10 +1152,6 @@ Nodes (38): abandonForeignSession(), clearStoredManualApplyState(), discardOrpha
 Cohesion: 0.05
 Nodes (37): 🚀 Advanced Pipeline Capabilities, AgentsOrchestrator Agent Personality, Autonomous Operation, 🤖 Available Specialist Agents, Completion Summary Template, Context-Aware Agent Spawning, 🚨 Critical Rules You Must Follow, 🎨 Design & UX Agents (+29 more)
 
-### Community 118 - "ci"
-Cohesion: 0.21
-Nodes (14): ai(), ba(), ci(), e(), hl(), io(), jo(), jr() (+6 more)
-
 ### Community 119 - "Brand Guidelines v1.0"
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
@@ -1167,9 +1164,9 @@ Nodes (4): Protokol Setiap Pekerjaan (WAJIB), Sebelum mengerjakan, Selama menger
 Cohesion: 0.67
 Nodes (3): graphify, Inertia + React, Steps
 
-### Community 122 - "EmployeeTest"
-Cohesion: 0.04
-Nodes (14): AssetTransferStatus, Approved, Pending, Rejected, {closure#6}(), {closure#1}(), HandleInertiaRequests, 10. Rollout & Rollback (+6 more)
+### Community 122 - "Desain: Matriks Peran & Hak Akses di Tab 2 Halaman Karyawan & Pengguna"
+Cohesion: 0.18
+Nodes (10): 2026-12-30 (jawaban pemilik project), Berkas yang disentuh, Catatan builder-check, Desain: Matriks Peran & Hak Akses di Tab 2 Halaman Karyawan & Pengguna, Maksud dan alasan, Non-goals dan anti-goals, Struktur tab 2 (desktop >=lg, frame 31132), Struktur tab 2 (mobile <lg, frame 31687) (+2 more)
 
 ### Community 123 - "zo"
 Cohesion: 0.20
@@ -1199,9 +1196,9 @@ Nodes (7): AGENTS.md — Konfigurasi Project & Memory, Aturan Utama, Coding Phil
 Cohesion: 0.06
 Nodes (35): Banner Design (Built-in), Banner: Design Rules, Banner: Quick Size Reference, Banner: Top Art Styles, Banner: Workflow, CIP Design (Built-in), CIP: Generate Brief, CIP: Generate Mockups (+27 more)
 
-### Community 131 - "SamlTenantResolution"
-Cohesion: 0.10
-Nodes (14): SamlTenantResolution, 3. Subtask Breakdown, 6. Sprint-Level Definition of Done, Task A — Tenant Sync Reconfiguration (Backend + Frontend), Task B — SAML Login & Tenant Set (Approach B: onelogin/php-saml), 1. Sprint Goal, 2. Current State Reconciliation (read from codebase), 3. User Stories (testable units, with acceptance criteria) (+6 more)
+### Community 131 - "EmployeeSessionResolver"
+Cohesion: 0.04
+Nodes (46): SamlController, LoginLanding, {closure#1}(), LoginProvisioningService, SamlTenantResolution, SamlTenantResolver, 3. Interface contracts (exact names/signatures), `LoginLanding` (+38 more)
 
 ### Community 132 - "eslint.config.js"
 Cohesion: 0.27
@@ -1212,8 +1209,8 @@ Cohesion: 0.11
 Nodes (17): Checkpoint: Setelah Tasks 1.1-1.2, Checkpoint: Setelah Tasks 2.1-2.2, Checkpoint: Setelah Tasks 3.1-3.2, Checkpoint: Setelah Tasks 4.1, Implementation Plan: Asset Report Feature, Phase 1: Backend - Controller Methods, Phase 2: Routes, Phase 3: Frontend - Report Page (+9 more)
 
 ### Community 134 - "Database performance best practices"
-Cohesion: 0.20
-Nodes (9): Process large data sets incrementally, Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Process large data sets incrementally, Select only the columns you need (+1 more)
+Cohesion: 0.11
+Nodes (17): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Process large data sets incrementally, Select only the columns you need (+9 more)
 
 ### Community 135 - "Canvas Design System"
 Cohesion: 0.06
@@ -1247,12 +1244,12 @@ Nodes (34): agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesign
 Cohesion: 0.06
 Nodes (34): Accessibility, Available Domains, Available Stacks, Common Rules for Professional UI, Common Sticking Points, Example Workflow, How to Use This Skill, Icons & Visual Elements (+26 more)
 
-### Community 144 - "2026_10_28_000000_drop_oidc_id_from_users_table.php"
-Cohesion: 0.33
-Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+### Community 144 - "vite.config.ts"
+Cohesion: 0.15
+Nodes (12): @inertiajs/vite@^3.0.0, laravel-vite-plugin@^3.0.0, @tailwindcss/vite@^4.1.11, vite@^8.0.0, @vitejs/plugin-react@^5.2.0, @laravel/vite-plugin-wayfinder@^0.1.3, @inertiajs/vite, laravel-vite-plugin (+4 more)
 
 ### Community 145 - "icon/generate.py"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (13): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+5 more)
 
 ### Community 146 - "spacing"
@@ -1280,24 +1277,20 @@ Cohesion: 0.06
 Nodes (32): 1. Mobile-First Design, 2. Consistent Breakpoint Usage, 3. Test at Breakpoint Boundaries, 4. Use Container for Content Width, 5. Progressive Enhancement, 6. Avoid Too Many Breakpoints, Best Practices, Breakpoint System (+24 more)
 
 ### Community 152 - "TestNativeDesktopStackFreshness"
-Cohesion: 0.22
-Nodes (8): Global Constraints, Post-review corrections (2026-12-11, final review fix pass), Review Focus, Scan Barcode Redesign Implementation Plan, Task 1: Page shell — title row, mode selector, summary cards, Task 2: Left column — scanner panel with optical stage, HUD, USB/manual input, Task 3: Right column — verification card + session history, Task 4: Behavior wiring + full verification
-
-### Community 153 - "react"
-Cohesion: 0.03
-Nodes (159): Keputusan desain (calls — silakan dikoreksi saat review), Batas reuse, 1. Audit Scope — Component Inventory, Data, Header / Topbar, Layout (root), Mobile, SB3: NavUser (+151 more)
+Cohesion: 0.20
+Nodes (9): Global Constraints, Post-review corrections (2026-12-11, final review fix pass), Review Focus, Scan Barcode Redesign Implementation Plan, Task 1: Page shell — title row, mode selector, summary cards, Task 2: Left column — scanner panel with optical stage, HUD, USB/manual input, Task 3: Right column — verification card + session history, Task 4: Behavior wiring + full verification (+1 more)
 
 ### Community 154 - ".agents/skills/impeccable/reference/live.md"
 Cohesion: 0.06
 Nodes (29): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Cleanup (+21 more)
 
 ### Community 155 - "zo"
-Cohesion: 0.17
-Nodes (33): bd(), Cy(), dd(), Ey(), fd(), Gh(), Hd(), Ig() (+25 more)
+Cohesion: 0.15
+Nodes (37): ai(), bd(), cd(), Cy(), dd(), Ey(), fd(), Gh() (+29 more)
 
 ### Community 156 - "BrowseTest"
-Cohesion: 0.12
-Nodes (16): 1. Capability Model & Provisioning, 2. Authorization Matrix, 7. Observability, 8. Test Matrix — tests/Feature/TenantSwitchTest.php, 9. Change List (dependency order), Appendix: Contract Summary for Frontend (out of scope, for reference), Backend Blueprint: Tenant Switching, How frontend learns capability — compare (a) vs (b) (+8 more)
+Cohesion: 0.09
+Nodes (21): 1. Capability Model & Provisioning, 2. Authorization Matrix, 5. Shared-Prop Contract, 7. Observability, 8. Test Matrix — tests/Feature/TenantSwitchTest.php, 9. Change List (dependency order), Appendix: Contract Summary for Frontend (out of scope, for reference), Backend Blueprint: Tenant Switching (+13 more)
 
 ### Community 157 - "2. User Roles and Permissions/Capabilities"
 Cohesion: 0.25
@@ -1311,13 +1304,17 @@ Nodes (6): canSeeNavItem(), filterNavGroups(), PermissionChecker, PermissionMeta
 Cohesion: 0.06
 Nodes (29): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Cleanup (+21 more)
 
+### Community 161 - ".agents/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.25
+Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+
 ### Community 164 - "config"
 Cohesion: 0.29
 Nodes (7): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optimize-autoloader, preferred-install, sort-packages
 
-### Community 165 - "SamlController"
-Cohesion: 0.23
-Nodes (6): SamlController, {closure#1}(), LoginProvisioningService, 1. What changes and why, Task A — Tenant sync reconfiguration (backend + frontend), Task B — SAML login & tenant set
+### Community 165 - "3. Component-by-Component Audit"
+Cohesion: 0.07
+Nodes (27): 2. Design System Reference (from ui-ux-pro-max), 3. Component-by-Component Audit, 4. Cross-Cutting Issues, 5. Polish Recommendations (Priority Order), 6. Tenant Switcher Specific Recommendations, 7. Files Involved, 7. Next Steps (Awaiting User Review), H1: AppSidebarHeader (+19 more)
 
 ### Community 166 - "Do Things the Laravel Way"
 Cohesion: 0.40
@@ -1347,9 +1344,9 @@ Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common F
 Cohesion: 0.06
 Nodes (30): 10. FINAL PRE-FLIGHT CHECK, 1. ACTIVE BASELINE CONFIGURATION, 2. DEFAULT ARCHITECTURE & CONVENTIONS, 3. DESIGN ENGINEERING DIRECTIVES (Bias Correction), 4. CREATIVE PROACTIVITY (Anti-Slop Implementation), 5. PERFORMANCE GUARDRAILS, 6. TECHNICAL REFERENCE (Dial Definitions), 7. AI TELLS (Forbidden Patterns) (+22 more)
 
-### Community 174 - "Dashboard — Implementasi dari Figcraft (Ready for Dev)"
-Cohesion: 0.15
-Nodes (12): 1.1 Shell / layout, 1.2 Isi konten (urutan vertikal), 1.3 Halaman mobile (id 1348, 390×1190+), 1. Analisis Halaman — Desktop (id 2, 1440×1287), 2. Design tokens (dari file, bukan dari DESIGN.md), 3. Pemetaan ke kode yang ada, 4. Rencana implementasi (setelah keputusan di §5), 5. Pertanyaan terbuka (wajib dijawab sebelum coding) (+4 more)
+### Community 174 - "AppServiceProvider.php"
+Cohesion: 0.04
+Nodes (5): CapitalizationThreshold, {closure#11}(), {closure#4}(), EmailVerificationTest, DashboardTest
 
 ### Community 175 - "Security and Hardening"
 Cohesion: 0.06
@@ -1368,24 +1365,32 @@ Cohesion: 0.40
 Nodes (4): Browsing, Classification, Language, Opti-Asset
 
 ### Community 181 - "Illuminate\Database\Schema\Blueprint"
-Cohesion: 0.09
-Nodes (21): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}() (+13 more)
+Cohesion: 0.15
+Nodes (11): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}() (+3 more)
 
-### Community 184 - "2026_07_24_134507_add_hod_and_manager_to_department.php"
-Cohesion: 0.18
-Nodes (4): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}()
+### Community 184 - "package.json"
+Cohesion: 0.07
+Nodes (29): clsx@^2.1.1, concurrently@^9.0.1, @fontsource/noto-sans-mono@^5.3.0, @fontsource-variable/public-sans@^5.3.0, jsbarcode@^3.12.3, @radix-ui/react-checkbox@^1.1.4, @radix-ui/react-collapsible@^1.1.3, @radix-ui/react-tabs@^1.1.18 (+21 more)
 
-### Community 185 - "AppServiceProvider.php"
-Cohesion: 0.08
-Nodes (5): Usage, {closure#11}(), {closure#4}(), FortifyServiceProvider, Usage
+### Community 185 - "Error handling best practices"
+Cohesion: 0.25
+Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
 
 ### Community 186 - "Laporan Pekerjaan - 30 November 2026"
 Cohesion: 0.15
 Nodes (13): Apa yang telah dikerjakan, Backend (PHP/Laravel), Catatan Penting, Frontend (React/Inertia), Laporan Pekerjaan - 30 November 2026, Perubahan Kode yang Terdeteksi, Routes, Setup & Pre-work (+5 more)
 
-### Community 191 - "AssetReportExporter"
-Cohesion: 0.13
-Nodes (6): AssetReportExporter, {closure#2}(), {closure#3}(), {closure#6}(), {closure#7}(), {closure#8}()
+### Community 188 - "EmployeeSessionResolver"
+Cohesion: 0.14
+Nodes (9): AssetTransferStatus, Approved, Pending, Rejected, {closure#1}(), HandleInertiaRequests, EmployeeSessionResolver, RECOMMENDATION (+1 more)
+
+### Community 189 - "Collection best practices"
+Cohesion: 0.29
+Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
+
+### Community 191 - ".cursor/skills/laravel-best-practices/SKILL.md"
+Cohesion: 0.25
+Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
 
 ### Community 192 - "Code Review and Quality"
 Cohesion: 0.07
@@ -1399,9 +1404,17 @@ Nodes (7): after, before, fs, L, newRender, out, startIdx
 Cohesion: 0.29
 Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
 
+### Community 196 - "StockOpnameItemStatus"
+Cohesion: 0.33
+Nodes (4): StockOpnameItemStatus, Missing, Pending, Verified
+
 ### Community 197 - "Opti-Asset — Information Architecture & Navigation Design"
 Cohesion: 0.04
-Nodes (45): 10. Approval & Handoff, 1. Executive Summary, 2.1 Site Map — All 35 Screens by Module, 2.2 Content Hierarchy, 2.3 Role-Based Visibility Matrix, 2.4 Screen-to-Module Mapping (35 screens), 2. Information Architecture, 3.1 Navigation Architecture — Two-Tier System (+37 more)
+Nodes (44): 10. Approval & Handoff, 1. Executive Summary, 2.1 Site Map — All 35 Screens by Module, 2.2 Content Hierarchy, 2.3 Role-Based Visibility Matrix, 2.4 Screen-to-Module Mapping (35 screens), 2. Information Architecture, 3.1 Navigation Architecture — Two-Tier System (+36 more)
+
+### Community 198 - "Error handling best practices"
+Cohesion: 0.25
+Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
 
 ### Community 199 - "Surface brief — Halaman Aset (`resources/js/pages/assets/Index.tsx`)"
 Cohesion: 0.40
@@ -1419,17 +1432,25 @@ Nodes (29): API Routing, Artisan Commands, Authorization, Blade Templates, Class
 Cohesion: 0.07
 Nodes (29): Browser Testing with DevTools, Common Rationalizations, DAMP Over DRY in Tests, Decision Guide, Discover the Stack First, Name Tests Descriptively, One Assertion Per Concept, Overview (+21 more)
 
-### Community 203 - ".cursor/skills/laravel-best-practices/SKILL.md"
-Cohesion: 0.25
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+### Community 203 - "media-uploader.tsx"
+Cohesion: 0.19
+Nodes (14): ALLOWED_DOCS, ALLOWED_PHOTOS, CommittedItem(), MediaUploader(), MediaUploaderProps, PendingItem, PendingRow(), uploadFile() (+6 more)
+
+### Community 204 - "Validation and forms best practices"
+Cohesion: 0.29
+Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+
+### Community 206 - "TestWebStackFreshness"
+Cohesion: 0.05
+Nodes (7): _rows(), TestNativeDesktopStackFreshness, TestFixtureValidation, TestMetricMath, TestThresholdGate, _rows(), TestWebStackFreshness
 
 ### Community 207 - "6. User Stories"
 Cohesion: 0.29
 Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
 
-### Community 208 - "Illuminate\Database\Migrations\Migration"
-Cohesion: 0.10
-Nodes (5): {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#1}()
+### Community 209 - "Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan"
+Cohesion: 0.29
+Nodes (6): Execution, Global Constraints, Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan, Review Focus, Task 1: Backend migration — `brand` + `useful_life_years` + relasi assets + stats, Task 2: Rewrite items/Index.tsx — FigCraft v4 layout + dialogs + panel editor
 
 ### Community 210 - "Logo Usage Rules"
 Cohesion: 0.07
@@ -1438,6 +1459,14 @@ Nodes (28): Absolute Don'ts, Approved Backgrounds, Before Using Logo, Clear Spac
 ### Community 211 - "2026_08_11_140000_create_asset_histories_table.php"
 Cohesion: 0.38
 Nodes (6): doc, dump(), fillStr(), fs, rgba(), summary
+
+### Community 212 - "Dashboard — Implementasi dari Figcraft (Ready for Dev)"
+Cohesion: 0.15
+Nodes (12): 1.1 Shell / layout, 1.2 Isi konten (urutan vertikal), 1.3 Halaman mobile (id 1348, 390×1190+), 1. Analisis Halaman — Desktop (id 2, 1440×1287), 2. Design tokens (dari file, bukan dari DESIGN.md), 3. Pemetaan ke kode yang ada, 4. Rencana implementasi (setelah keputusan di §5), 5. Pertanyaan terbuka (wajib dijawab sebelum coding) (+4 more)
+
+### Community 213 - "xo"
+Cohesion: 0.15
+Nodes (22): bl(), bo(), fn(), hn(), ho(), ii(), ko(), $l() (+14 more)
 
 ### Community 214 - "Component Specifications"
 Cohesion: 0.07
@@ -1459,13 +1488,13 @@ Nodes (6): ANON, doc, dump(), fillStr(), fs, rgba()
 Cohesion: 0.33
 Nodes (5): Daftar tugas, Jalur yang TIDAK terverifikasi (perangkat keras), Rencana Perbaikan — Scan Station (`resources/js/pages/assets/Scan.tsx`), Setelah selesai, Verifikasi browser (localhost:8000/tenant-a/assets/scan)
 
+### Community 220 - "breadcrumb.tsx"
+Cohesion: 0.33
+Nodes (10): @radix-ui/react-slot@^1.2.3, @radix-ui/react-slot, Breadcrumbs(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList() (+2 more)
+
 ### Community 221 - "Components"
 Cohesion: 0.14
 Nodes (14): Badges (Status / Tipe / Version), Buttons, Cards / Containers, Components, Dashboard (`resources/js/pages/dashboard.tsx`), Empty states, Inputs / Fields, Search bar (+6 more)
-
-### Community 223 - "test_text_layout_resilience.py"
-Cohesion: 0.18
-Nodes (3): read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
 
 ### Community 224 - "shadcn/ui Accessibility Patterns"
 Cohesion: 0.07
@@ -1483,10 +1512,6 @@ Nodes (27): 🚀 Advanced Capabilities, Brand-First Approach, Brand Foundation F
 Cohesion: 0.07
 Nodes (27): 🚀 Advanced Capabilities, Behavioral Analysis Mastery, 🚨 Critical Rules You Must Follow, Ethical Research Practices, Insight Communication, 🔄 Learning & Memory, Pattern Recognition, Provide Actionable Insights (+19 more)
 
-### Community 244 - "Plan — Tenant Sync Reconfiguration + SAML Login & Tenant Set (Approach B)"
-Cohesion: 0.11
-Nodes (18): 2. File map, 3. Interface contracts (exact names/signatures), 4. Task breakdown (atomic, testable, commit-able), 6. Verification (before declaring complete), 7. Effort estimate, `LoginLanding`, `LoginProvisioningService`, Modified files — Backend (+10 more)
-
 ### Community 245 - "DevOps Automator Agent Personality"
 Cohesion: 0.07
 Nodes (27): 🚀 Advanced Capabilities, Automate Infrastructure and Deployments, Automation-First Approach, CI/CD Excellence, CI/CD Pipeline Architecture, 🚨 Critical Rules You Must Follow, DevOps Automator Agent Personality, Ensure System Reliability and Scalability (+19 more)
@@ -1494,6 +1519,14 @@ Nodes (27): 🚀 Advanced Capabilities, Automate Infrastructure and Deployments,
 ### Community 246 - "Developer Agent Personality"
 Cohesion: 0.07
 Nodes (27): 1. Task Analysis & Planning, 2. Premium Implementation, 3. Quality Assurance, 🚀 Advanced Capabilities, Advanced FluxUI Usage, 🚨 Critical Rules You Must Follow, Developer Agent Personality, FluxUI Component Mastery (+19 more)
+
+### Community 249 - "Asset"
+Cohesion: 0.07
+Nodes (12): RunDepreciationCommand, AssetBookValue, AssetObserver, AssetTypeAssigner, {closure#2}(), DepreciationCalculator, 12.1 Functional Requirements, 12.2 Non‑Functional & Lainnya (+4 more)
+
+### Community 250 - "TenantAccess"
+Cohesion: 0.20
+Nodes (6): TenantSwitchController, TenantAccessMiddleware, TenantAccess, TenantSwitchTarget, 3.3 Primary Navigation — Mobile Bottom Nav, 5. Integration notes
 
 ### Community 251 - "Dashboard — FigCraft (v4.x, dashboard + shell)"
 Cohesion: 0.40
@@ -1515,9 +1548,9 @@ Nodes (3): files, fs, rules
 Cohesion: 0.29
 Nodes (3): Changelog — Desember 2026, Log, Ringkasan
 
-### Community 259 - "nl"
-Cohesion: 0.40
-Nodes (3): aside, fs, t
+### Community 259 - "auth.ts"
+Cohesion: 0.20
+Nodes (9): Auth, EmployeeSession, TenantInfo, TwoFactorSecretKey, TwoFactorSetupData, @inertiajs/core, InertiaConfig, react (+1 more)
 
 ### Community 260 - "Finance Tracker Agent Personality"
 Cohesion: 0.07
@@ -1535,25 +1568,25 @@ Nodes (4): fs, L, t, toks
 Cohesion: 0.07
 Nodes (27): Basic Link Component, Basic Usage, Client-Side Navigation, Common Pitfalls, Deferred Props, Documentation, Form Component (Recommended), Form Component Reset Props (+19 more)
 
+### Community 264 - "ItemCategoryLocationGateTest"
+Cohesion: 0.05
+Nodes (12): 2026-12-23 (pasca-review, saat pra-implementasi), Aksesibilitas & tema, Catatan builder-check, Desain Redesain Halaman Master Kategori (`/categories`) — FigCraft + Backend, Maksud dan alasan, Pendekatan yang dipertimbangkan, Struktur halaman, Sumber acuan visual (+4 more)
+
 ### Community 265 - "generate-slide.py"
 Cohesion: 0.13
 Nodes (11): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+3 more)
 
-### Community 266 - "cip/generate.py"
-Cohesion: 0.19
-Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
+### Community 266 - "optionalDependencies"
+Cohesion: 0.15
+Nodes (13): optionalDependencies, lightningcss-linux-x64-gnu@^1.29.1, lightningcss-win32-x64-msvc@^1.29.1, @rollup/rollup-linux-x64-gnu@4.9.5, @rollup/rollup-win32-x64-msvc@4.9.5, @tailwindcss/oxide-linux-x64-gnu@^4.0.1, @tailwindcss/oxide-win32-x64-msvc@^4.0.1, lightningcss-linux-x64-gnu (+5 more)
 
-### Community 267 - "classification-import.ts"
-Cohesion: 0.24
-Nodes (9): Direction contract, Surface brief — Klasifikasi Aset (`resources/js/pages/asset-classification.tsx`), Tugas & isi, HIERARCHY_COLUMNS, ImportRow, inferMissingTypes(), normalizeHeaderCell(), normalizeTipe() (+1 more)
+### Community 267 - "render-html.py"
+Cohesion: 0.25
+Nodes (4): generate_html(), get_deliverable_info(), get_image_base64(), main()
 
 ### Community 269 - "radius"
 Cohesion: 0.11
 Nodes (27): $type, $value, lg, sm, $type, $value, $type, $value (+19 more)
-
-### Community 270 - "Illuminate\Support\Number"
-Cohesion: 0.50
-Nodes (4): 9.1 Asumsi, 9.2 Batasan, 9.3 Rencana Pengembangan (14 Minggu, 5 Fase), 9. Asumsi dan Batasan
 
 ### Community 271 - "Desain Ulang Halaman Scan Barcode — Design Doc"
 Cohesion: 0.50
@@ -1570,10 +1603,6 @@ Nodes (26): 1. Commit Early, Commit Often, 2. Atomic Commits, 3. Descriptive Mes
 ### Community 274 - "Product Sprint Prioritizer Agent"
 Cohesion: 0.07
 Nodes (26): Alignment Techniques, Capacity Planning, Continuous Improvement, Core Capabilities, Decision Framework, Kano Model Classification, Mitigation Strategies, Pre-Sprint Planning (Week Before) (+18 more)
-
-### Community 275 - "DisposedAssetGuardTest"
-Cohesion: 0.50
-Nodes (3): f, files, fs
 
 ### Community 276 - "Integration Agent Personality"
 Cohesion: 0.07
@@ -1611,9 +1640,9 @@ Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Ad
 Cohesion: 0.17
 Nodes (20): 287(), a(), c(), d(), E(), f(), h(), l() (+12 more)
 
-### Community 285 - "optionalDependencies"
-Cohesion: 0.50
-Nodes (3): doc, fs, nodeKeys
+### Community 285 - "App\Http\Controllers\PermissionController"
+Cohesion: 0.11
+Nodes (3): PermissionController, StorePermissionRequest, UpdatePermissionRequest
 
 ### Community 286 - "API and Interface Design"
 Cohesion: 0.08
@@ -1680,8 +1709,8 @@ Cohesion: 0.08
 Nodes (24): Accessibility Patterns, Alternative: Tailwind-Only Setup, Best Practices, Common Patterns, Component Layer: shadcn/ui, Component Library Guide, Component + Styling Setup, Core Stack (+16 more)
 
 ### Community 302 - "o"
-Cohesion: 0.12
-Nodes (20): bf(), Ec(), gf(), hf(), a(), i(), o(), jc() (+12 more)
+Cohesion: 0.11
+Nodes (22): bf(), Db(), r(), Ec(), Fb(), gf(), hf(), a() (+14 more)
 
 ### Community 303 - "CI/CD and Automation"
 Cohesion: 0.08
@@ -1719,9 +1748,9 @@ Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode 
 Cohesion: 0.11
 Nodes (23): averageRgb01(), captureAndEmit(), captureChromeNodes(), captureElementFromRenderedAncestor(), captureElementToBlob(), checkpointPayload(), compileShader(), cssColorToRgb01() (+15 more)
 
-### Community 312 - "AssetTransferStatus"
-Cohesion: 0.50
-Nodes (3): fs, L, out
+### Community 312 - "Desain Redesain Halaman Klasifikasi Aset — mengikuti Stitch "Enterprise Asset Management UI""
+Cohesion: 0.11
+Nodes (15): {closure#1}(), {closure#5}(), Aksesibilitas dan tema, Desain Redesain Halaman Klasifikasi Aset — mengikuti Stitch "Enterprise Asset Management UI", Maksud dan alasan, Mobile (di bawah `md`, mengikuti screen mobile Stitch), Modal Hapus, Modal Tambah dan Edit (sama-sama modal tengah, bukan Sheet) (+7 more)
 
 ### Community 313 - "Review Focus"
 Cohesion: 0.50
@@ -1783,9 +1812,9 @@ Nodes (12): 36px lg+. Angka besar adalah elemen pembaca utama kartu ringkasan., 
 Cohesion: 0.09
 Nodes (21): ADR Lifecycle, ADR Template, API Documentation, Architecture Decision Records (ADRs), Changelog Maintenance, Common Rationalizations, Document Known Gotchas, Documentation and ADRs (+13 more)
 
-### Community 334 - "ASTGraph"
-Cohesion: 0.10
-Nodes (3): ASTGraph, GitStats, main()
+### Community 332 - "uu"
+Cohesion: 0.60
+Nodes (6): uu(), a(), i(), l(), o(), r()
 
 ### Community 335 - "color"
 Cohesion: 0.15
@@ -1820,8 +1849,12 @@ Cohesion: 0.10
 Nodes (19): Base Color Presets, Best Practices, Color Customization, Color Format, Component Customization, CSS Variable System, Customize Styles, Customize Variants (+11 more)
 
 ### Community 346 - "co"
+Cohesion: 0.21
+Nodes (20): Al(), co(), eo(), gr(), Hr(), _i(), Ji(), kl() (+12 more)
+
+### Community 347 - "app-mobile-nav.tsx"
 Cohesion: 0.13
-Nodes (33): Al(), bo(), co(), el(), eo(), fn(), gr(), ho() (+25 more)
+Nodes (12): U1: `cn` Utility, Utilities, AppMobileNav(), isWithin(), NavItem, pathOf(), IsCurrentOrParentUrlFn, IsCurrentUrlFn (+4 more)
 
 ### Community 348 - "raw/ast_nodes.json（extract_ast.py 产出）"
 Cohesion: 0.10
@@ -1843,6 +1876,10 @@ Nodes (18): 1. Wordmark (Logotype), 2. Lettermark (Monogram), 3. Pictorial Mark 
 Cohesion: 0.11
 Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
+### Community 353 - "nav-collapse.tsx"
+Cohesion: 0.16
+Nodes (14): Sidebar Item Spec (per `SidebarNavItem` type), EMPTY_STATS, GROUP_ACCENTS, ICON_ACCENTS, NavCollapseProps, sidebarData, resolvePageTitle(), NavAccent (+6 more)
+
 ### Community 355 - "Planning and Task Breakdown"
 Cohesion: 0.11
 Nodes (18): Common Rationalizations, Output Files, Overview, Parallelization Opportunities, Plan Document Template, Planning and Task Breakdown, Red Flags, See Also (+10 more)
@@ -1852,8 +1889,8 @@ Cohesion: 0.11
 Nodes (18): 1. Define the Atmosphere, 2. Map the Color Palette, 3. Establish Typography Rules, 4. Define the Hero Section, 5. Describe Component Stylings, 6. Define Layout Principles, 7. Define Responsive Rules, 8. Encode Motion Philosophy (+10 more)
 
 ### Community 357 - "t"
-Cohesion: 0.17
-Nodes (18): t(), gn(), go(), Ht(), jt(), Mt(), nn(), qt() (+10 more)
+Cohesion: 0.16
+Nodes (19): t(), go(), hl(), Ht(), Jn(), jt(), Mt(), nn() (+11 more)
 
 ### Community 358 - "3. Logo Usage"
 Cohesion: 0.11
@@ -1915,18 +1952,6 @@ Nodes (14): nC(), Rc(), A(), c(), E(), f(), k(), O() (+6 more)
 Cohesion: 0.20
 Nodes (17): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), clampPlaceholderSize(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+9 more)
 
-### Community 374 - "Dashboard — FigCraft (v4.x, dashboard + shell)"
-Cohesion: 0.67
-Nodes (3): 2.1 Tujuan (Goals), 2.2 Metrik Keberhasilan, 2. Tujuan dan Metrik Keberhasilan
-
-### Community 375 - "3. Endpoint Contract"
-Cohesion: 0.25
-Nodes (8): 3. Endpoint Contract, CSRF, Failure semantics, FormRequest, Order of checks (strict), Rate-limiting recommendation, Route, Success response
-
-### Community 376 - "dump.cjs"
-Cohesion: 0.67
-Nodes (3): 4. Ruang Lingkup (Scope), In Scope, Out of Scope
-
 ### Community 377 - "Design Principles"
 Cohesion: 0.12
 Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Reference, Complete Banner Sizes, CTA Rules, Design Principles, Pinterest Research Queries, Print, Print Specs (+7 more)
@@ -1936,8 +1961,8 @@ Cohesion: 0.12
 Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Reference, Complete Banner Sizes, CTA Rules, Design Principles, Pinterest Research Queries, Print, Print Specs (+7 more)
 
 ### Community 379 - "Asset Disposal (Penghapusan Aset) — FigCraft UI/UX Implementation Plan"
-Cohesion: 0.14
-Nodes (13): 10. Checklist Aksesibilitas & Responsif, 11. Urutan Implementasi yang Disarankan, 13. Keputusan yang Perlu Disetujui Sebelum Implementasi, 1. Ringkasan Eksekutif, 2. Blocker FigCraft MCP & Workaround, 3. Bukti FigCraft & Coverage Gap, 4.1 Impeccable — temuan visual/UI, 4.2 UI/UX Pro Max — temuan UX, interaksi, aksesibilitas (+5 more)
+Cohesion: 0.05
+Nodes (33): 10. Checklist Aksesibilitas & Responsif, 12. Rencana Pengujian & Verifikasi, 1. Ringkasan Eksekutif, 2. Blocker FigCraft MCP & Workaround, 3. Bukti FigCraft & Coverage Gap, 4.1 Impeccable — temuan visual/UI, 4.2 UI/UX Pro Max — temuan UX, interaksi, aksesibilitas, 4. Audit Halaman Saat Ini (+25 more)
 
 ### Community 380 - "Doubt-Driven Development"
 Cohesion: 0.12
@@ -1945,7 +1970,7 @@ Nodes (15): Common Rationalizations, Cross-model escalation, Doubt-Driven Develo
 
 ### Community 381 - "Laravel Fortify Development"
 Cohesion: 0.12
-Nodes (15): Available Features, Best Practices, Custom Authentication Logic, Documentation, Email Verification Setup, Key Endpoints, Laravel Fortify Development, Passkeys Setup (+7 more)
+Nodes (16): Available Features, Best Practices, Custom Authentication Logic, Documentation, Email Verification Setup, Key Endpoints, Laravel Fortify Development, Passkeys Setup (+8 more)
 
 ### Community 382 - ".agents/skills/impeccable/reference/animate.md"
 Cohesion: 0.12
@@ -1955,9 +1980,13 @@ Nodes (14): Accessibility and control, Choose material by meaning, Find the job,
 Cohesion: 0.12
 Nodes (16): 1. Read the screenshot (if present), 2. Wrap the element, 3. Load the action's reference, 4. Plan three variants: identity first, then mode, then axes, 5. Apply the freeform prompt (if present), 6. Deliver variants, 7. Parameters (composition-sized, 0-4 per variant), 8. Signal done (+8 more)
 
+### Community 384 - "App\Http\Controllers\LocationController"
+Cohesion: 0.13
+Nodes (3): LocationController, StoreLocationRequest, UpdateLocationRequest
+
 ### Community 385 - "Laravel Fortify Development"
 Cohesion: 0.12
-Nodes (15): Available Features, Best Practices, Custom Authentication Logic, Documentation, Email Verification Setup, Key Endpoints, Laravel Fortify Development, Passkeys Setup (+7 more)
+Nodes (16): Available Features, Best Practices, Custom Authentication Logic, Documentation, Email Verification Setup, Key Endpoints, Laravel Fortify Development, Passkeys Setup (+8 more)
 
 ### Community 386 - ".cursor/skills/impeccable/reference/animate.md"
 Cohesion: 0.12
@@ -1971,9 +2000,9 @@ Nodes (16): 1. Read the screenshot (if present), 2. Wrap the element, 3. Load th
 Cohesion: 0.17
 Nodes (10): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+2 more)
 
-### Community 389 - "asset-disposals/shared.tsx"
-Cohesion: 0.12
-Nodes (10): 6. Rencana File & Batas Reuse, File yang diubah, DisposalAsset, DisposalFilters, DisposalRecord, DisposalStats, DisposalStatus, PaginatedData (+2 more)
+### Community 389 - "EmployeeController"
+Cohesion: 0.17
+Nodes (4): EmployeeController, AssignEmployeeRolesRequest, RoleMatrixData, Keputusan desain (calls — silakan dikoreksi saat review)
 
 ### Community 391 - "extract-colors.cjs"
 Cohesion: 0.22
@@ -1999,6 +2028,10 @@ Nodes (15): 0.A Read these signals first, 0.B Output a one-line "Design Read" be
 Cohesion: 0.13
 Nodes (15): Appendix B - Canonical Sources (read these before reinventing), Apple Liquid Glass (Apple platforms only), Atlassian, Bootstrap, Carbon, Fluent UI, GOV.UK, Material Web (+7 more)
 
+### Community 397 - "Mail best practices"
+Cohesion: 0.29
+Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
+
 ### Community 398 - "Idea Refine"
 Cohesion: 0.13
 Nodes (14): Anti-patterns to Avoid, Detailed Instructions, How It Works, Idea Refine, Output, Phase 1: Understand & Expand (Divergent), Phase 2: Evaluate & Converge, Phase 3: Sharpen & Ship (+6 more)
@@ -2015,6 +2048,10 @@ Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contra
 Cohesion: 0.13
 Nodes (14): 1. Visual Theme & Atmosphere, 2. Color Palette & Roles, 3. Typography Rules, 4. Component Stylings, 5. Hero Section, 6. Layout Principles, 7. Responsive Rules, 8. Motion & Interaction (Code-Phase Intent) (+6 more)
 
+### Community 402 - "Illuminate\Database\Eloquent\Factories\Factory"
+Cohesion: 0.03
+Nodes (17): ActivityLogFactory, AssetCategoryFactory, AssetClusterFactory, AssetDisposalFactory, AssetFactory, AssetGroupFactory, AssetSubClusterFactory, CategoryFactory (+9 more)
+
 ### Community 403 - "Using Agent Skills"
 Cohesion: 0.13
 Nodes (14): 1. Surface Assumptions, 2. Manage Confusion Actively, 3. Push Back When Warranted, 4. Enforce Simplicity, 5. Maintain Scope Discipline, 6. Verify, Don't Assume, Core Operating Behaviors, Failure Modes to Avoid (+6 more)
@@ -2023,17 +2060,17 @@ Nodes (14): 1. Surface Assumptions, 2. Manage Confusion Actively, 3. Push Back W
 Cohesion: 0.22
 Nodes (15): buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement(), buildSveltePropValuesV2(), cloneWithoutElements(), collectTextNodes(), collectVisibleTexts(), cssEscapeIdent(), elementMatchesOriginalMarkup() (+7 more)
 
-### Community 405 - "Configuration best practices"
-Cohesion: 0.29
-Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
+### Community 405 - "use-count-up.ts"
+Cohesion: 0.83
+Nodes (3): easeOutExpo(), prefersReducedMotion(), useCountUp()
 
 ### Community 406 - "app.js"
 Cohesion: 0.14
 Nodes (5): 526(), 606(), a(), d(), f()
 
-### Community 407 - "AssetReportFilterRequest"
-Cohesion: 0.15
-Nodes (3): AssetReportController, AssetReportFilterRequest, {closure#1}()
+### Community 407 - "logo/core.py"
+Cohesion: 0.12
+Nodes (6): BM25, detect_domain(), _load_csv(), search(), search_all(), _search_csv()
 
 ### Community 409 - "Banner Design - Multi-Format Creative Banner System"
 Cohesion: 0.14
@@ -2099,6 +2136,10 @@ Nodes (13): Common Rationalizations, Keeping the Spec Alive, Overview, Phase 0: 
 Cohesion: 0.33
 Nodes (5): Configuration best practices, Name repeated domain values, Protect production secrets, Read environment variables in configuration files, Use `App::environment()` for environment checks
 
+### Community 425 - "9. Asumsi dan Batasan"
+Cohesion: 0.50
+Nodes (4): 9.1 Asumsi, 9.2 Batasan, 9.3 Rencana Pengembangan (14 Minggu, 5 Fase), 9. Asumsi dan Batasan
+
 ### Community 426 - "New visual work"
 Cohesion: 0.14
 Nodes (14): 1. Decide what is already true, 2. Ask what will change the work, 3. Choose the right amount of invention, 4. Commit the world, 5. Record the decision, 6. Build with full commitment, 7. Inspect and finish, Both paths (+6 more)
@@ -2124,8 +2165,8 @@ Cohesion: 0.15
 Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
 ### Community 432 - "ei"
-Cohesion: 0.11
-Nodes (24): ai(), ao(), aw(), ei(), Ft(), G(), gd(), gn() (+16 more)
+Cohesion: 0.17
+Nodes (15): ao(), aw(), ei(), Ft(), gd(), gn(), ii(), io() (+7 more)
 
 ### Community 433 - "Component Composition"
 Cohesion: 0.15
@@ -2140,24 +2181,32 @@ Cohesion: 0.15
 Nodes (12): Common Rationalizations, Overview, Red Flags, Retrieval Safety: Treat Fetched Content as Data, Source-Driven Development, Step 1: Detect Stack and Versions, Step 2: Fetch Official Documentation, Step 3: Implement Following Documented Patterns (+4 more)
 
 ### Community 436 - "jh"
-Cohesion: 0.18
-Nodes (14): jh(), A(), c(), E(), f(), k(), O(), P() (+6 more)
+Cohesion: 0.21
+Nodes (11): jh(), A(), c(), E(), f(), k(), O(), P() (+3 more)
 
 ### Community 437 - "nl"
-Cohesion: 0.52
-Nodes (7): er(), il(), Ja(), nl(), ol(), sl(), tr()
+Cohesion: 0.24
+Nodes (13): aa(), en(), er(), Ft(), Ga(), ia(), il(), Ja() (+5 more)
 
-### Community 444 - "Database performance best practices"
-Cohesion: 0.29
-Nodes (6): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Select only the columns you need
+### Community 439 - "App\Http\Controllers\SuperAdminGrantController"
+Cohesion: 0.17
+Nodes (3): SuperAdminGrantController, StoreSuperAdminGrantRequest, UpdateSuperAdminGrantRequest
+
+### Community 443 - "2. Tujuan dan Metrik Keberhasilan"
+Cohesion: 0.67
+Nodes (3): 2.1 Tujuan (Goals), 2.2 Metrik Keberhasilan, 2. Tujuan dan Metrik Keberhasilan
+
+### Community 444 - "4. Ruang Lingkup (Scope)"
+Cohesion: 0.67
+Nodes (3): 4. Ruang Lingkup (Scope), In Scope, Out of Scope
 
 ### Community 445 - "Laporan Pekerjaan — 22 Desember 2026"
 Cohesion: 0.25
 Nodes (7): Apa yang dilakukan, Blocker / Hambatan, File yang diubah, Laporan Pekerjaan — 22 Desember 2026, Rencana Selanjutnya, Ringkasan, Terkait:
 
-### Community 446 - "HTTP client best practices"
-Cohesion: 0.29
-Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+### Community 446 - "3. Endpoint Contract"
+Cohesion: 0.25
+Nodes (8): 3. Endpoint Contract, CSRF, Failure semantics, FormRequest, Order of checks (strict), Rate-limiting recommendation, Route, Success response
 
 ### Community 447 - "Primitive Tokens"
 Cohesion: 0.17
@@ -2239,10 +2288,6 @@ Nodes (11): Edge cases, Glob mapping, Ground rules (read before you start), Infe
 Cohesion: 0.17
 Nodes (11): 为 nexus-mapper 补充语言支持, 优先方案：命令行补充, 备选方案：显式 JSON 配置文件, 推荐决策顺序, 步骤 1：确认语言名, 步骤 2：补扩展名映射, 步骤 3：按需补 query, 目标 (+3 more)
 
-### Community 468 - "Design System: Stitch Enterprise Ops (v3.0)"
-Cohesion: 0.18
-Nodes (11): Data Aset & Detail Aset — FigCraft (v4.2), Design System: Stitch Enterprise Ops (v3.0), Elevation & Depth, Layout & Navigation, Overview, Perubahan arah desain (v2.1 → v3.0), Perubahan arah desain (v3.0 → v4.0/v4.1), Shadow vocabulary (Stitch scale) (+3 more)
-
 ### Community 469 - "Core Visual Elements"
 Cohesion: 0.18
 Nodes (10): Color Palette, Colors, Core Visual Elements, Logo, Logo, Quick Checks, Typography, Typography (+2 more)
@@ -2259,9 +2304,9 @@ Nodes (10): Bold Dynamic, CIP Design Style Guide, Classic Traditional, Color Psy
 Cohesion: 0.18
 Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
 
-### Community 474 - "Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan"
+### Community 474 - "HTTP client best practices"
 Cohesion: 0.29
-Nodes (6): Execution, Global Constraints, Master Item Redesign (FigCraft / DESIGN.md v4) — Implementation Plan, Review Focus, Task 1: Backend migration — `brand` + `useful_life_years` + relasi assets + stats, Task 2: Rewrite items/Index.tsx — FigCraft v4 layout + dialogs + panel editor
+Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
 
 ### Community 475 - ".agents/skills/impeccable/reference/clarify.md"
 Cohesion: 0.18
@@ -2284,8 +2329,8 @@ Cohesion: 0.18
 Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Simplification, Verify Quality (+2 more)
 
 ### Community 480 - "AppServiceProvider"
-Cohesion: 0.26
-Nodes (4): Prevent lazy loading in development, AppServiceProvider, Prevent lazy loading in development, Gate::define vs Spatie permission lookup
+Cohesion: 0.19
+Nodes (3): AppServiceProvider, FortifyServiceProvider, Gate::define vs Spatie permission lookup
 
 ### Community 481 - "Security best practices"
 Cohesion: 0.18
@@ -2311,9 +2356,9 @@ Nodes (10): Basic usage, Common pitfalls, CSS-first configuration, Dark mode, Do
 Cohesion: 0.29
 Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
 
-### Community 487 - "AssetReportQuery"
-Cohesion: 0.25
-Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
+### Community 487 - "classification-import.ts"
+Cohesion: 0.24
+Nodes (9): Direction contract, Surface brief — Klasifikasi Aset (`resources/js/pages/asset-classification.tsx`), Tugas & isi, HIERARCHY_COLUMNS, ImportRow, inferMissingTypes(), normalizeHeaderCell(), normalizeTipe() (+1 more)
 
 ### Community 488 - ".cursor/skills/impeccable/reference/clarify.md"
 Cohesion: 0.18
@@ -2342,10 +2387,6 @@ Nodes (11): Apply cross-site request forgery protection, Audit dependencies, Aut
 ### Community 494 - "Tailwind CSS development"
 Cohesion: 0.18
 Nodes (10): Basic usage, Common pitfalls, CSS-first configuration, Dark mode, Documentation, Import syntax, Replaced utilities, Spacing (+2 more)
-
-### Community 495 - "Collection best practices"
-Cohesion: 0.29
-Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
 
 ### Community 496 - "sync-brand-to-tokens.cjs"
 Cohesion: 0.29
@@ -2451,9 +2492,9 @@ Nodes (9): Back off transient failures, Batch jobs for group coordination, Confi
 Cohesion: 0.20
 Nodes (9): Common Methods, Common Pitfalls, Documentation, Generate Routes, Import Patterns, Quick Reference, Verification, Wayfinder Development (+1 more)
 
-### Community 524 - "Validation and forms best practices"
-Cohesion: 0.29
-Nodes (6): Add cross-field validation after base rules, Express conditional rules clearly, Extract validation when it improves the boundary, Prefer readable rule syntax, Use only the validated data you intend, Validation and forms best practices
+### Community 524 - "Surface brief — Dashboard Operasional Aset (`resources/js/pages/dashboard.tsx`)"
+Cohesion: 0.33
+Nodes (5): Arah terpilih, Belum diputuskan, Direction contract, Surface brief — Dashboard Operasional Aset (`resources/js/pages/dashboard.tsx`), Tugas & isi
 
 ### Community 525 - "Ideation Frameworks Reference"
 Cohesion: 0.22
@@ -2491,9 +2532,9 @@ Nodes (9): Base UI only props worth knowing, CSS variables, Data attributes, scr
 Cohesion: 0.22
 Nodes (9): Arrow → Arrow, Base UI only props worth knowing (preview-card), Content → Positioner + Popup, CSS variables (preview-card), Data attributes (preview-card), hover-card → preview-card, Portal → Portal, Root → Root (+1 more)
 
-### Community 534 - "StockOpnameController.php"
-Cohesion: 0.16
-Nodes (7): StockOpnameItemStatus, Missing, Pending, Verified, StockOpnameStatus, Closed, Open
+### Community 534 - "App\Http\Controllers\AssetTransferController"
+Cohesion: 0.06
+Nodes (9): RecordAssetHistoryAction, AssetTransferController, {closure#6}(), StoreBulkAssetTransferRequest, 7.1 `index()` — tambah `stats`, 7.2 Payload aset untuk tampilan nama, 7.3 Perbaikan kontrak kecil di frontend, 7.4 Yang tidak berubah (+1 more)
 
 ### Community 535 - "Registry Authoring and Addresses"
 Cohesion: 0.22
@@ -2527,13 +2568,9 @@ Nodes (8): Caching best practices, Configure failover cache stores in production
 Cohesion: 0.22
 Nodes (8): Apply global scopes sparingly, Cast date and time attributes, Define attribute casts, Define precise relationship types, Eloquent best practices, Keep application queries model-aware, Use local scopes for reusable queries, Use `whereBelongsTo()` for relationship queries
 
-### Community 543 - "Design System: Stitch Enterprise Ops (v3.0)"
-Cohesion: 0.18
-Nodes (11): Data Aset & Detail Aset — FigCraft (v4.2), Design System: Stitch Enterprise Ops (v3.0), Elevation & Depth, Layout & Navigation, Overview, Perubahan arah desain (v2.1 → v3.0), Perubahan arah desain (v3.0 → v4.0/v4.1), Shadow vocabulary (Stitch scale) (+3 more)
-
-### Community 544 - "Sprint Plan — Tenant Sync Reconfiguration + SAML Login & Tenant Set"
-Cohesion: 0.10
-Nodes (17): 1. Sprint Goal, 2. Conventions to Follow (read from codebase), 4. Dependency Graph & Sequencing (Maximum Parallelism), 5. Verification & Quality Gates, 7. Risks & Mitigation, 8. Estimated Capacity Check, Frontend (every changed JS/TSX file), PHP (every changed PHP file) (+9 more)
+### Community 544 - "restructure.cjs"
+Cohesion: 0.40
+Nodes (3): aside, fs, t
 
 ### Community 545 - "Colors"
 Cohesion: 0.25
@@ -2571,6 +2608,10 @@ Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Res
 Cohesion: 0.25
 Nodes (7): Blade and view best practices, Prefer components for explicit interfaces, Return Blade fragments for partial rendering, Share compatible view data with a view composer, Share parent component props with `@aware`, Use `$attributes->merge()` in component templates, Use `@pushOnce` for per-component scripts
 
+### Community 554 - "AssetReportExporter"
+Cohesion: 0.06
+Nodes (11): AssetReportController, HandleAppearance, AssetReportFilterRequest, {closure#1}(), AssetReportExporter, {closure#2}(), {closure#3}(), {closure#6}() (+3 more)
+
 ### Community 555 - "form"
 Cohesion: 0.25
 Nodes (8): form, Form.Control → Field.Control, Form.Field → Field.Root, Form.Label → Field.Label, Form.Message → Field.Error, Form.Root → Form, Form.Submit → (none), Form.ValidityState → Field.Validity
@@ -2590,6 +2631,18 @@ Nodes (7): Endpoint coverage, Endpoint tests, How to write the test, Tenant isol
 ### Community 559 - "enableInlineEdit"
 Cohesion: 0.40
 Nodes (5): collectEditableTextRows(), visit(), enableInlineEdit(), onInlineInput(), wrapMixedContentTextNodes()
+
+### Community 560 - "dbg.cjs"
+Cohesion: 0.50
+Nodes (3): f, files, fs
+
+### Community 561 - "HTTP client best practices"
+Cohesion: 0.29
+Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
+
+### Community 563 - "App\Http\Controllers\AssetController"
+Cohesion: 0.03
+Nodes (19): AssetController, {closure#19}(), {closure#20}(), {closure#22}(), {closure#24}(), {closure#26}(), {closure#28}(), {closure#29}() (+11 more)
 
 ### Community 564 - "Android platform"
 Cohesion: 0.25
@@ -2623,9 +2676,17 @@ Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwan
 Cohesion: 0.25
 Nodes (7): Endpoint coverage, Endpoint tests, How to write the test, Tenant isolation, Test authorization at the policy level, Testing validation, Which layer owns which case
 
+### Community 572 - "inspect.cjs"
+Cohesion: 0.50
+Nodes (3): doc, fs, nodeKeys
+
 ### Community 573 - "nexus-query — 代码结构精准查询"
 Cohesion: 0.25
 Nodes (7): nexus-query — 代码结构精准查询, 五个查询模式, 何时调用, 前提：确保 ast_nodes.json 可用, 各模式核心价值, 场景速查, 执行守则
+
+### Community 574 - "sections.cjs"
+Cohesion: 0.50
+Nodes (3): fs, L, out
 
 ### Community 576 - "Slides Reference"
 Cohesion: 0.29
@@ -2691,17 +2752,17 @@ Nodes (6): globToRegex(), matchesScope(), normalizeIgnoreRule(), normalizeIgnore
 Cohesion: 0.29
 Nodes (6): Choose between `cursor()` and `lazy()`, Collection best practices, Use `#[CollectedBy]` for custom collection classes, Use higher-order messages for simple operations, Use `lazyById()` when updating records while iterating, Use `toQuery()` for bulk operations on collections
 
-### Community 592 - ".agents/skills/laravel-best-practices/SKILL.md"
-Cohesion: 0.25
-Nodes (5): Consistency first, Decision rules, How to apply, Laravel best practices, Rule index
+### Community 592 - "StockOpnameStatus"
+Cohesion: 0.40
+Nodes (3): StockOpnameStatus, Closed, Open
 
 ### Community 594 - "Convention and style best practices"
 Cohesion: 0.29
 Nodes (6): Convention and style best practices, Follow project naming conventions, Keep presentation code maintainable, Prefer clear, idiomatic syntax, Use utilities when they clarify intent, Write comments that explain why
 
 ### Community 595 - "543"
-Cohesion: 0.07
-Nodes (29): 543(), bl(), cr(), Gt(), hn(), It(), $l(), La() (+21 more)
+Cohesion: 0.08
+Nodes (28): 543(), ao(), ba(), ci(), cn(), cr(), e(), Gt() (+20 more)
 
 ### Community 596 - "Class-string rewrites (layer 2)"
 Cohesion: 0.29
@@ -2742,6 +2803,10 @@ Nodes (6): Common errors, Global fakes, How to find a slow test, How to run the 
 ### Community 605 - "Reviewing tests"
 Cohesion: 0.29
 Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Reviewing tests, Test value
+
+### Community 606 - "10. Rollout & Rollback"
+Cohesion: 0.40
+Nodes (5): 10. Rollout & Rollback, Deployment order, Quick-disable, Rollback steps, Seeding per environment
 
 ### Community 608 - "Impeccable Asset Producer"
 Cohesion: 0.29
@@ -2787,14 +2852,6 @@ Nodes (6): globToRegex(), matchesScope(), normalizeIgnoreRule(), normalizeIgnore
 Cohesion: 0.25
 Nodes (8): Colors, Dark theme, Neutral, Primary & accent, Semantic actions, Status (LOCKED — P1), Stitch → shadcn token map (light), Tipe Aset
 
-### Community 619 - "Colors"
-Cohesion: 0.25
-Nodes (7): Add context to exception classes, Choose where to report and render exceptions, Define JSON rendering for API routes, Error handling best practices, Mark exceptions the handler should not report, Prevent duplicate reports of one exception instance, Throttle high-volume exception reports
-
-### Community 620 - "HTTP client best practices"
-Cohesion: 0.29
-Nodes (6): Fake HTTP requests in tests, Handle errors explicitly, HTTP client best practices, Pool independent requests, Retry only safe operations, Set explicit timeouts
-
 ### Community 621 - "Mail best practices"
 Cohesion: 0.29
 Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail best practices, Queue slow mail delivery, Separate content and delivery tests, Use Markdown mailables when they fit
@@ -2802,14 +2859,6 @@ Nodes (6): Assert the delivery mode, Dispatch queued mail after commit, Mail bes
 ### Community 622 - "Routing and controller best practices"
 Cohesion: 0.29
 Nodes (6): Keep controllers focused on HTTP concerns, Organize controllers around resources, Routing and controller best practices, Scope nested bindings, Use implicit route model binding, Use resource routes for resourceful actions
-
-### Community 623 - "5. Shared-Prop Contract"
-Cohesion: 0.40
-Nodes (5): 5. Shared-Prop Contract, Exact shapes/types, Ordering, Scale strategy with threshold, Select strategy
-
-### Community 624 - "global.d.ts"
-Cohesion: 0.40
-Nodes (4): @inertiajs/core, InertiaConfig, react, InputHTMLAttributes
 
 ### Community 625 - "Assertions"
 Cohesion: 0.29
@@ -2835,10 +2884,6 @@ Nodes (6): Assertions, Coverage, Data and determinism, Names and structure, Revi
 Cohesion: 0.29
 Nodes (6): B — BENCHMARK 阶段, E — EMIT 阶段, O — OBJECT 阶段, P — PROFILE 阶段, PROBE 协议 — 各阶段详细步骤, R — REASON 阶段
 
-### Community 635 - "Dashboard — FigCraft (v4.x, dashboard + shell)"
-Cohesion: 0.29
-Nodes (7): Dashboard — FigCraft (v4.x, dashboard + shell), Kartu & kontrol, Komposisi, Palet & token, Shell (v4.1), Tipografi, Yang tidak boleh
-
 ### Community 636 - "5. IMAGE COUNT & PAGE SLICING"
 Cohesion: 0.33
 Nodes (6): 5. IMAGE COUNT & PAGE SLICING, Continuity Rule, Counting rule, Format, Section size variety, THIS IS THE PRIMARY OUTPUT RULE
@@ -2859,14 +2904,6 @@ Nodes (5): Before you finish, Scope is sovereign, The amplification, The skeleto
 Cohesion: 0.33
 Nodes (5): After approval: the comp becomes a spec, Generate three compositional options, One approval point, Plates and provenance, Visualize: Direction Comps & Asset Production
 
-### Community 643 - "2. Content"
-Cohesion: 0.33
-Nodes (6): 2.1 Page Title, 2.2 Error Code, 2.3 Error Message (401 vs 403), 2.4 Tenant Context (Optional), 2.5 Action Buttons, 2. Content
-
-### Community 644 - "8. Spesifikasi Halaman"
-Cohesion: 0.40
-Nodes (5): 8.1 Index — Daftar Penghapusan Aset, 8.2 Create — Ajukan Penghapusan Aset, 8.3 Edit — Edit Pengajuan Penghapusan, 8.4 Show — Detail Penghapusan Aset, 8. Spesifikasi Halaman
-
 ### Community 646 - "Consumer-side prop changes (call sites, not wrappers)"
 Cohesion: 0.33
 Nodes (5): Callback signature rule, Consumer-side prop changes (call sites, not wrappers), Per component, Sweep procedure, Universal
@@ -2874,22 +2911,6 @@ Nodes (5): Callback signature rule, Consumer-side prop changes (call sites, not 
 ### Community 647 - "Progress.Indicator → Progress.Indicator"
 Cohesion: 0.33
 Nodes (6): Base UI only props worth knowing, CSS variables, Data attributes, progress, Progress.Indicator → Progress.Indicator, Progress.Root → Progress.Root
-
-### Community 648 - "12. Rencana Pengujian & Verifikasi"
-Cohesion: 0.50
-Nodes (4): 12. Rencana Pengujian & Verifikasi, Tes backend (`tests/Feature/AssetDisposalTest.php`), Verifikasi frontend, Verifikasi manual/visual
-
-### Community 649 - "Do's and Don'ts"
-Cohesion: 0.67
-Nodes (3): Do:, Do's and Don'ts, Don't:
-
-### Community 650 - "5. Prinsip Desain Target & Non-Goals"
-Cohesion: 0.67
-Nodes (3): 5. Prinsip Desain Target & Non-Goals, Non-goals, Prinsip
-
-### Community 651 - "Do's and Don'ts"
-Cohesion: 0.67
-Nodes (3): Do:, Do's and Don'ts, Don't:
 
 ### Community 652 - "interface"
 Cohesion: 0.33
@@ -2906,10 +2927,6 @@ Nodes (7): Dashboard — FigCraft (v4.x, dashboard + shell), Kartu & kontrol, Ko
 ### Community 655 - "Naming and structure"
 Cohesion: 0.33
 Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
-
-### Community 658 - "Illuminate\Http\Request"
-Cohesion: 0.02
-Nodes (32): ClassificationType, AKTIVA_TETAP, PERALATAN, AssetCategoryController, AssetClassificationController, {closure#1}(), AssetDisposalController, AssetHistoryController (+24 more)
 
 ### Community 666 - "Diagnostic Scan"
 Cohesion: 0.33
@@ -3068,24 +3085,24 @@ Cohesion: 0.67
 Nodes (3): secondary-foreground, $type, $value
 
 ## Knowledge Gaps
-- **25 isolated node(s):** `Approved`, `Pending`, `Rejected`, `ACTIVE`, `DISPOSED` (+20 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6994 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **120 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **25 isolated node(s):** `Approved`, `Pending`, `Rejected`, `Missing`, `Pending` (+20 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7011 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **101 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TestCase` connect `Illuminate\Foundation\Testing\RefreshDatabase` to `SamlTenantResolution`, `AssetReportPageTest`, `AssetClassificationTest`, `LoginLanding`, `SyncPositionsTest`, `Naming and structure`, `Illuminate\Http\Request`, `PermissionsInfrastructureTest`, `Naming and structure`, `Sprint Plan — Tenant Sync Reconfiguration + SAML Login & Tenant Set`, `AssetClassificationController.php`, `Inertia\Testing\AssertableInertia`, `AssetControllerGateTest`, `utils.ts`, `AssetDisposalTest`, `LinkUsersToEmployeesTest`, `AssetTransferDisposalGateTest`, `AssetReportTest`, `SuperAdminRbacTest`, `Asset`, `.compute`, `RolePermissionTest`, `AssetDepartmentScopingTest`, `AssetDisposalController.php`, `ItemCategoryLocationGateTest`, `ClassificationTypeTest`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `AssetTransferTest`, `AssetTest`, `Test suite performance`, `Reviewing tests`, `ItemTest`, `SyncDivisionsTest`, `SamlTenantResolver`, `Test suite performance`, `Reviewing tests`, `SuperAdminGrantTest`, `CapitalizationThresholdTest`, `DashboardTest.php`, `EmployeeTest`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+- **Why does `TestCase` connect `User` to `LocationTest`, `EmployeeSessionResolver`, `ItemCategoryLocationGateTest`, `AssetReportPageTest`, `AssetClassificationTest`, `Naming and structure`, `AssetTest.php`, `DisposedAssetGuardTest`, `Naming and structure`, `Inertia\Testing\AssertableInertia`, `AssetControllerGateTest`, `AppServiceProvider.php`, `CategoryTest`, `AssetDisposalTest`, `AssetTransferDisposalGateTest`, `EmployeeSessionResolver`, `EmployeeTest`, `LoginProvisioningServiceTest`, `ItemTest`, `PermissionsInfrastructureTest`, `AssetDepartmentScopingTest`, `AssetDisposalController.php`, `SuperAdminGrantTest`, `LinkUsersToEmployeesTest`, `AssetTest`, `Test suite performance`, `.setUp`, `Reviewing tests`, `SyncEmployeesDuplicateEmailTest`, `BrowseTest`, `SecurityTest`, `SyncTenantsTest`, `Test suite performance`, `Reviewing tests`, `AuditLogTest.php`, `CapitalizationThresholdTest`, `Asset`?**
+  _High betweenness centrality (0.105) - this node is a cross-community bridge._
 - **Are the 42 inferred relationships involving `205()` (e.g. with `bd()` and `cf()`) actually correct?**
   _`205()` has 42 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Approved`, `Pending`, `Rejected` to the rest of the system?**
   _25 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Assets.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.032413388138578976 - nodes in this community are weakly interconnected._
-- **Why does `on()` connect `_t` to `205`, `_t`, `Fakes, mocks, and determinism`, `543`, `Fakes, mocks, and determinism`?**
-  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.030042512990080303 - nodes in this community are weakly interconnected._
+- **Why does `on()` connect `Oo` to `Fakes, mocks, and determinism`, `Fakes, mocks, and determinism`, `xo`, `205`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Are the 19 inferred relationships involving `543()` (e.g. with `ao()` and `bo()`) actually correct?**
   _`543()` has 19 INFERRED edges - model-reasoned connections that need verification._
-- **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.02713773681515617 - nodes in this community are weakly interconnected._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.050156739811912224 - nodes in this community are weakly interconnected._

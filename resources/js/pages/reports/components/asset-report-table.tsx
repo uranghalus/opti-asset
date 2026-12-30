@@ -9,7 +9,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { ASSET_REPORT_COLUMNS } from '@/lib/asset-report-columns';
+import { ASSET_REPORT_ALL_COLUMNS } from '@/lib/asset-report-columns';
 import type { AssetRow } from '@/lib/asset-report-columns';
 import { cn } from '@/lib/utils';
 import { CopyButton } from './copy-button';
@@ -39,7 +39,7 @@ export function AssetReportTable({
     className,
 }: Props) {
     const visibleCols = useMemo(() => {
-        return ASSET_REPORT_COLUMNS.filter((c) => columns.includes(c.key));
+        return ASSET_REPORT_ALL_COLUMNS.filter((c) => columns.includes(c.key));
     }, [columns]);
 
     const interactive = typeof onRowSelect === 'function';
@@ -56,8 +56,10 @@ export function AssetReportTable({
                 <TableHeader className="sticky top-0 z-10 bg-surface-sunken">
                     <TableRow className="hover:bg-transparent">
                         {visibleCols.map((col) => {
-                            const isSticky = col.key === STICKY_KEY;
-                            const isSorted = sort.column === col.key;
+                            const isSticky =
+                                col.sticky === true || col.key === STICKY_KEY;
+                            const sortKey = col.sortKey ?? col.key;
+                            const isSorted = sort.column === sortKey;
 
                             return (
                                 <TableHead
@@ -84,7 +86,7 @@ export function AssetReportTable({
                                         <Button
                                             variant="ghost"
                                             size="sm"
-                                            onClick={() => onSort(col.key)}
+                                            onClick={() => onSort(sortKey)}
                                             className="h-auto p-0 font-medium hover:bg-transparent"
                                         >
                                             {col.label}
@@ -122,30 +124,36 @@ export function AssetReportTable({
                                 key={`skeleton-${row}`}
                                 className="hover:bg-transparent"
                             >
-                                {visibleCols.map((col, cell) => (
-                                    <TableCell
-                                        key={col.key}
-                                        className={cn(
-                                            col.align === 'right' &&
-                                                'text-right',
-                                            col.align === 'center' &&
-                                                'text-center',
-                                            col.key === STICKY_KEY &&
-                                                'sticky left-0 z-10 border-r border-border bg-card',
-                                        )}
-                                    >
-                                        <Skeleton
+                                {visibleCols.map((col, cell) => {
+                                    const isSticky =
+                                        col.sticky === true ||
+                                        col.key === STICKY_KEY;
+
+                                    return (
+                                        <TableCell
+                                            key={col.key}
                                             className={cn(
-                                                'h-4',
-                                                col.key === STICKY_KEY
-                                                    ? 'w-28'
-                                                    : cell % 3 === 0
-                                                      ? 'w-3/4'
-                                                      : 'w-1/2',
+                                                col.align === 'right' &&
+                                                    'text-right',
+                                                col.align === 'center' &&
+                                                    'text-center',
+                                                isSticky &&
+                                                    'sticky left-0 z-10 border-r border-border bg-card',
                                             )}
-                                        />
-                                    </TableCell>
-                                ))}
+                                        >
+                                            <Skeleton
+                                                className={cn(
+                                                    'h-4',
+                                                    isSticky
+                                                        ? 'w-28'
+                                                        : cell % 3 === 0
+                                                          ? 'w-3/4'
+                                                          : 'w-1/2',
+                                                )}
+                                            />
+                                        </TableCell>
+                                    );
+                                })}
                             </TableRow>
                         ))
                     ) : assets.length === 0 ? (
@@ -198,12 +206,15 @@ export function AssetReportTable({
                                 )}
                             >
                                 {visibleCols.map((col) => {
-                                    const isSticky = col.key === STICKY_KEY;
+                                    const isSticky =
+                                        col.sticky === true ||
+                                        col.key === STICKY_KEY;
 
                                     return (
                                         <TableCell
                                             key={col.key}
                                             className={cn(
+                                                'align-top',
                                                 col.mono &&
                                                     'font-mono tabular-nums',
                                                 col.align === 'right' &&
@@ -215,7 +226,7 @@ export function AssetReportTable({
                                             )}
                                         >
                                             {isSticky && asset.kode_asset ? (
-                                                <span className="flex items-center gap-1.5">
+                                                <span className="flex items-start gap-1.5">
                                                     {col.render(asset)}
                                                     <CopyButton
                                                         value={asset.kode_asset}

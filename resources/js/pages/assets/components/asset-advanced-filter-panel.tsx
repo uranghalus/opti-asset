@@ -1,16 +1,41 @@
 import {
-    Check,
+    ChevronDown,
     FileDown,
     FileSpreadsheet,
     Filter,
     Info,
     RotateCcw,
+    Search,
+    Settings2,
     Tags,
     Upload,
+    X,
 } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
 import {
     Tooltip,
     TooltipContent,
@@ -19,13 +44,8 @@ import {
 import { cn } from '@/lib/utils';
 import { labelsBatch } from '@/routes/tenant/assets';
 
-import {
-    ASSET_TYPE_LABELS,
-    STATUS_LABELS,
-    actionButton,
-    fieldControl,
-    numId,
-} from './figma-tokens';
+import { AssetFilterSelect, AssetPresetToggle } from './asset-filter-controls';
+import { ASSET_TYPE_LABELS, STATUS_LABELS, numId } from './figma-tokens';
 
 export type Option = { value: string; label: string };
 
@@ -84,11 +104,14 @@ const TYPE_OPTIONS: Option[] = [
     { value: 'equipment', label: ASSET_TYPE_LABELS.equipment },
 ];
 
+const ACTION_BUTTON_CLASS =
+    'h-9 min-h-9 rounded-lg px-3 text-[13px] font-semibold shadow-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-fc-primary/40';
+
 /**
  * Panel "Filter Lanjutan & Pencarian Terstruktur" (frame FigCraft `789`):
- * baris judul + badge "Semua Kriteria", baris aksi (reset, cetak label massal,
- * impor spreadsheet, ekspor), grid 8 kontrol, lalu preset cepat + ringkasan
- * jumlah baris. Semua opsi berasal dari database.
+ * baris judul + badge jumlah kriteria aktif, baris aksi, grid 8 kontrol
+ * berbasis komponen shadcn, lalu preset cepat + ringkasan jumlah baris.
+ * Semua opsi berasal dari database.
  */
 export function AssetAdvancedFilterPanel({
     search,
@@ -125,313 +148,410 @@ export function AssetAdvancedFilterPanel({
         () => labelsBatch.url({ tenant: tenantCode }),
         [tenantCode],
     );
+    const [filtersOpen, setFiltersOpen] = useState(true);
+
+    const subNodeHint =
+        subNodes.length === 0
+            ? 'Pilih Klasifikasi (Group) terlebih dahulu agar sub-klasifikasi tersedia.'
+            : 'Kategori atau item di bawah grup terpilih.';
 
     return (
-        <section className="rounded-[10px] border border-fc-border bg-fc-panel p-4 shadow-fc sm:p-5">
-            <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
-                <div className="flex min-w-0 items-center gap-2">
-                    <Filter
-                        className="size-[18px] shrink-0 text-fc-primary"
+        <Card
+            role="region"
+            aria-labelledby="asset-filter-heading"
+            className="gap-0 rounded-[10px] border border-fc-border bg-fc-panel p-4 shadow-fc sm:p-5"
+        >
+            <Collapsible
+                open={filtersOpen}
+                onOpenChange={setFiltersOpen}
+                className="flex flex-col"
+            >
+                <CardHeader className="flex flex-col gap-3 p-0 md:flex-row md:flex-wrap md:items-center md:justify-between">
+                    <div className="flex min-w-0 items-center gap-2">
+                        <Filter
+                            className="size-[18px] shrink-0 text-fc-primary"
+                            aria-hidden="true"
+                        />
+                        <CardTitle
+                            id="asset-filter-heading"
+                            role="heading"
+                            aria-level={2}
+                            className="font-jakarta text-[15px] leading-[22px] font-semibold text-fc-ink"
+                        >
+                            Filter Lanjutan &amp; Pencarian Terstruktur
+                        </CardTitle>
+                        <Badge
+                            variant="secondary"
+                            aria-live="polite"
+                            className="h-6 shrink-0 rounded-md border-transparent bg-fc-primary-tint px-2 text-[12px] leading-none font-medium text-fc-indigo-ink"
+                        >
+                            {activeFilterCount > 0
+                                ? `${activeFilterCount} filter aktif`
+                                : 'Semua Kriteria'}
+                        </Badge>
+                        <FilterInfoButton
+                            ariaLabel="Info filter lanjutan"
+                            hint="Semua kriteria dapat digabung. Preset cepat memakai angka yang sama dengan baris yang ditampilkan."
+                        />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                        <CollapsibleTrigger asChild>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                className={cn(
+                                    ACTION_BUTTON_CLASS,
+                                    'border-transparent bg-transparent text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
+                                )}
+                            >
+                                {filtersOpen
+                                    ? 'Sembunyikan Filter'
+                                    : 'Tampilkan Filter'}
+                                <ChevronDown
+                                    className={cn(
+                                        'size-4 transition-transform duration-150',
+                                        filtersOpen && 'rotate-180',
+                                    )}
+                                    aria-hidden="true"
+                                />
+                            </Button>
+                        </CollapsibleTrigger>
+
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onReset}
+                            disabled={activeFilterCount === 0}
+                            className={cn(
+                                ACTION_BUTTON_CLASS,
+                                'border-fc-border bg-card text-fc-ink hover:bg-fc-track hover:text-fc-ink',
+                            )}
+                        >
+                            <RotateCcw className="size-4" aria-hidden="true" />
+                            Reset Filter
+                            {activeFilterCount > 0 && (
+                                <span className="ml-0.5 tabular-nums opacity-60">
+                                    ({activeFilterCount})
+                                </span>
+                            )}
+                        </Button>
+
+                        <FilterActionMenu
+                            labelsBatchHref={labelsBatchHref}
+                            onOpenImport={onOpenImport}
+                            onExport={onExport}
+                        />
+                    </div>
+                </CardHeader>
+
+                <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0">
+                    <CardContent className="mt-4 grid gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                        <FilterField
+                            id="asset-keyword"
+                            label="Kata Kunci / Nomor Seri"
+                            hint="Cari kode aset, nama, merek, model, atau serial number."
+                            className="sm:col-span-2"
+                        >
+                            <div className="relative">
+                                <Search
+                                    className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fc-ink-muted"
+                                    aria-hidden="true"
+                                />
+                                <Input
+                                    id="asset-keyword"
+                                    type="text"
+                                    value={search}
+                                    onChange={(event) =>
+                                        onSearchChange(event.target.value)
+                                    }
+                                    placeholder="Contoh: AST-2026, Genset, SN-…"
+                                    className="h-11 rounded-[13px] border-fc-border bg-card pr-10 pl-9 text-[13px] text-fc-ink placeholder:text-fc-ink-muted focus-visible:border-fc-primary focus-visible:ring-2 focus-visible:ring-fc-primary/30 md:text-[13px]"
+                                />
+                                {search && (
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={() => onSearchChange('')}
+                                        aria-label="Hapus kata kunci pencarian"
+                                        className="absolute top-1/2 right-1.5 size-7 min-h-7 min-w-7 -translate-y-1/2 rounded-full p-0 text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 sm:size-7 sm:min-h-7 sm:min-w-7"
+                                    >
+                                        <X
+                                            className="size-3.5"
+                                            aria-hidden="true"
+                                        />
+                                    </Button>
+                                )}
+                            </div>
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-type"
+                            label="Tipe Aset"
+                            hint="Aktiva Tetap atau Peralatan / Perlengkapan."
+                        >
+                            <AssetFilterSelect
+                                id="asset-type"
+                                value={assetType}
+                                onChange={onAssetTypeChange}
+                                options={TYPE_OPTIONS}
+                                placeholder="Semua Tipe Aset"
+                                searchPlaceholder="Cari tipe aset..."
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-group"
+                            label="Klasifikasi (Group)"
+                            hint="Batasi ke satu grup klasifikasi aset."
+                        >
+                            <AssetFilterSelect
+                                id="asset-group"
+                                value={groupId}
+                                onChange={onGroupChange}
+                                options={groups}
+                                placeholder="Semua Klasifikasi"
+                                searchPlaceholder="Cari klasifikasi..."
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-subnode"
+                            label="Klaster / Sub-Klasifikasi"
+                            hint={subNodeHint}
+                        >
+                            <AssetFilterSelect
+                                id="asset-subnode"
+                                value={subNodeId}
+                                onChange={onSubNodeChange}
+                                options={subNodes}
+                                placeholder="Semua Sub-Klasifikasi"
+                                searchPlaceholder="Cari sub-klasifikasi..."
+                                disabled={subNodes.length === 0}
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-status"
+                            label="Status Siklus Hidup"
+                            hint="Status terakhir unit (aktif, dipinjam, perbaikan, mutasi)."
+                        >
+                            <AssetFilterSelect
+                                id="asset-status"
+                                value={status}
+                                onChange={onStatusChange}
+                                options={STATUS_OPTIONS}
+                                placeholder="Semua Status"
+                                searchPlaceholder="Cari status..."
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-condition"
+                            label="Kondisi Fisik"
+                            hint="Kondisi pencatatan terakhir: baik, rusak ringan, rusak berat."
+                        >
+                            <AssetFilterSelect
+                                id="asset-condition"
+                                value={condition}
+                                onChange={onConditionChange}
+                                options={CONDITION_OPTIONS}
+                                placeholder="Semua Kondisi"
+                                searchPlaceholder="Cari kondisi..."
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-location"
+                            label="Lokasi / Gedung"
+                            hint="Lokasi penyimpanan atau gedung unit."
+                        >
+                            <AssetFilterSelect
+                                id="asset-location"
+                                value={location}
+                                onChange={onLocationChange}
+                                options={locations}
+                                placeholder="Semua Lokasi"
+                                searchPlaceholder="Cari lokasi..."
+                            />
+                        </FilterField>
+
+                        <FilterField
+                            id="asset-pic"
+                            label="Penanggung Jawab (PIC)"
+                            hint="Departemen pemegang aset."
+                        >
+                            <AssetFilterSelect
+                                id="asset-pic"
+                                value={department}
+                                onChange={onDepartmentChange}
+                                options={departments}
+                                placeholder="Semua PIC"
+                                searchPlaceholder="Cari PIC..."
+                            />
+                        </FilterField>
+                    </CardContent>
+                </CollapsibleContent>
+
+                <Separator className="my-4 bg-fc-border-soft" />
+
+                <CardFooter className="flex flex-col items-start gap-2 p-0 md:flex-row md:items-center md:justify-between">
+                    <div
+                        role="group"
+                        aria-label="Preset cepat"
+                        className="flex flex-wrap items-center gap-2"
+                    >
+                        <span className="shrink-0 text-[12px] font-medium text-fc-ink-muted">
+                            Preset Cepat:
+                        </span>
+                        <AssetPresetToggle
+                            active={preset === 'all'}
+                            onClick={() => onPresetChange('all')}
+                            tone="indigo"
+                            label={`Semua Unit (${numId(presetCounts.all ?? 0)})`}
+                        />
+                        <AssetPresetToggle
+                            active={preset === 'needs_repair'}
+                            onClick={() => onPresetChange('needs_repair')}
+                            tone="red"
+                            label={`Rusak Berat / Perbaikan (${numId(
+                                presetCounts.needs_repair ?? 0,
+                            )})`}
+                        />
+                        <AssetPresetToggle
+                            active={preset === 'loaned'}
+                            onClick={() => onPresetChange('loaned')}
+                            tone="amber"
+                            label={`Sedang Dipinjam (${numId(
+                                presetCounts.loaned ?? 0,
+                            )})`}
+                        />
+                        <AssetPresetToggle
+                            active={preset === 'fixed_asset'}
+                            onClick={() => onPresetChange('fixed_asset')}
+                            tone="teal"
+                            label={`Aktiva Tetap (${numId(
+                                presetCounts.fixed_asset ?? 0,
+                            )})`}
+                        />
+                    </div>
+
+                    <span className="shrink-0 text-[12px] font-medium text-fc-ink-muted tabular-nums">
+                        {rangeLabel}
+                    </span>
+                </CardFooter>
+            </Collapsible>
+        </Card>
+    );
+}
+
+function FilterActionMenu({
+    labelsBatchHref,
+    onOpenImport,
+    onExport,
+}: {
+    labelsBatchHref: string;
+    onOpenImport: () => void;
+    onExport: (format: 'xlsx' | 'pdf') => void;
+}) {
+    const [open, setOpen] = useState(false);
+
+    const runAction = (action: () => void) => {
+        setOpen(false);
+        action();
+    };
+
+    return (
+        <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+                <Button
+                    type="button"
+                    variant="outline"
+                    aria-haspopup="menu"
+                    className={cn(
+                        ACTION_BUTTON_CLASS,
+                        'border-fc-border bg-card text-fc-ink hover:bg-fc-track hover:text-fc-ink',
+                    )}
+                >
+                    <Settings2 className="size-4" aria-hidden="true" />
+                    Aksi
+                    <ChevronDown
+                        className={cn(
+                            'size-3.5 text-fc-ink-muted transition-transform duration-150',
+                            open && 'rotate-180',
+                        )}
                         aria-hidden="true"
                     />
-                    <h2 className="font-jakarta text-[15px] leading-[22px] font-semibold text-fc-ink">
-                        Filter Lanjutan & Pencarian Terstruktur
-                    </h2>
-                    <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-fc-primary-tint px-2 text-[12px] font-medium text-fc-indigo-ink">
-                        Semua Kriteria
-                    </span>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <button
-                                type="button"
-                                aria-label="Info filter lanjutan"
-                                className="-m-1 shrink-0 rounded-full p-1 text-fc-primary transition-colors duration-150 outline-none hover:bg-fc-track focus-visible:ring-2 focus-visible:ring-fc-primary/50"
-                            >
-                                <Info className="size-4" aria-hidden="true" />
-                            </button>
-                        </TooltipTrigger>
-                        <TooltipContent className="max-w-72 text-xs leading-relaxed">
-                            Semua kriteria dapat digabung. Preset cepat memakai
-                            angka yang sama dengan baris yang ditampilkan.
-                        </TooltipContent>
-                    </Tooltip>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={onReset}
-                        className={cn(
-                            actionButton,
-                            'border-fc-border bg-card text-fc-ink hover:bg-fc-track',
-                        )}
-                    >
-                        <RotateCcw className="size-4" aria-hidden="true" />
-                        Reset Filter
-                        {activeFilterCount > 0 && (
-                            <span className="ml-0.5 tabular-nums opacity-60">
-                                ({activeFilterCount})
-                            </span>
-                        )}
-                    </button>
-
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className={cn(
-                            actionButton,
-                            'h-9 border-fc-sky/20 bg-fc-sky-tint text-fc-sky-deep hover:bg-fc-sky-tint/70',
-                        )}
-                    >
-                        <a href={labelsBatchHref}>
-                            <Tags className="size-4" aria-hidden="true" />
-                            Cetak Label Massal
-                        </a>
-                    </Button>
-
-                    <button
-                        type="button"
-                        onClick={onOpenImport}
-                        className={cn(
-                            actionButton,
-                            'border-fc-teal/20 bg-fc-teal-tint text-fc-teal-ink hover:bg-fc-teal-tint/70',
-                        )}
-                    >
-                        <Upload className="size-4" aria-hidden="true" />
-                        Impor Spreadsheet
-                    </button>
-
-                    <div className="flex items-center gap-1">
-                        <button
-                            type="button"
-                            onClick={() => onExport('xlsx')}
-                            className={cn(
-                                actionButton,
-                                'border-fc-violet/20 bg-fc-violet-tint text-fc-violet hover:bg-fc-violet-tint/70',
-                            )}
-                        >
-                            <FileSpreadsheet
-                                className="size-4"
-                                aria-hidden="true"
-                            />
-                            Ekspor XLSX
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => onExport('pdf')}
-                            className={cn(
-                                actionButton,
-                                'border-fc-violet/20 bg-fc-violet-tint text-fc-violet hover:bg-fc-violet-tint/70',
-                            )}
-                        >
-                            <FileDown className="size-4" aria-hidden="true" />
-                            PDF
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <FilterField
-                    id="asset-keyword"
-                    label="Kata Kunci / Nomor Seri"
-                    hint="Cari kode aset, nama, merek, model, atau serial number."
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent
+                align="end"
+                side="bottom"
+                sideOffset={6}
+                className="z-[130] w-56 rounded-lg border-fc-border bg-popover p-1.5 text-fc-ink shadow-overlay"
+                role="menu"
+            >
+                <Button
+                    asChild
+                    variant="ghost"
+                    role="menuitem"
+                    className="h-9 min-h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-fc-ink hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
                 >
-                    <input
-                        id="asset-keyword"
-                        type="text"
-                        value={search}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder="Contoh: AST-2026, Genset, SN-…"
-                        className={fieldControl}
+                    <a href={labelsBatchHref} onClick={() => setOpen(false)}>
+                        <Tags
+                            className="size-4 text-fc-sky-deep"
+                            aria-hidden="true"
+                        />
+                        Cetak Label Massal
+                    </a>
+                </Button>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    role="menuitem"
+                    onClick={() => runAction(onOpenImport)}
+                    className="h-9 min-h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-fc-ink hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                >
+                    <Upload
+                        className="size-4 text-fc-teal-ink"
+                        aria-hidden="true"
                     />
-                </FilterField>
+                    Impor Spreadsheet
+                </Button>
 
-                <FilterField
-                    id="asset-type"
-                    label="Tipe Aset"
-                    hint="Aktiva Tetap atau Peralatan / Perlengkapan."
+                <Separator className="my-1 bg-fc-border-soft" />
+                <p className="px-2.5 pt-0.5 pb-1 text-[11px] font-semibold tracking-wide text-fc-ink-muted uppercase">
+                    Ekspor
+                </p>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    role="menuitem"
+                    onClick={() => runAction(() => onExport('xlsx'))}
+                    className="h-9 min-h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-fc-ink hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
                 >
-                    <select
-                        id="asset-type"
-                        value={assetType}
-                        onChange={(e) => onAssetTypeChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua Tipe Aset</option>
-                        {TYPE_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-group"
-                    label="Klasifikasi (Group)"
-                    hint="Batasi ke satu grup klasifikasi aset."
-                >
-                    <select
-                        id="asset-group"
-                        value={groupId}
-                        onChange={(e) => onGroupChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua Klasifikasi</option>
-                        {groups.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-subnode"
-                    label="Klaster / Sub-Klaster"
-                    hint="Kategori atau item di bawah grup terpilih."
-                    disabled={subNodes.length === 0}
-                >
-                    <select
-                        id="asset-subnode"
-                        value={subNodeId}
-                        onChange={(e) => onSubNodeChange(e.target.value)}
-                        className={cn(fieldControl, 'disabled:opacity-60')}
-                        disabled={subNodes.length === 0}
-                    >
-                        <option value="">Semua Sub-Klasifikasi</option>
-                        {subNodes.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-status"
-                    label="Status Siklus Hidup"
-                    hint="Status terakhir unit (aktif, dipinjam, perbaikan, mutasi)."
-                >
-                    <select
-                        id="asset-status"
-                        value={status}
-                        onChange={(e) => onStatusChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua Status</option>
-                        {STATUS_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-condition"
-                    label="Kondisi Fisik"
-                    hint="Kondisi pencatatan terakhir: baik, rusak ringan, rusak berat."
-                >
-                    <select
-                        id="asset-condition"
-                        value={condition}
-                        onChange={(e) => onConditionChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua Kondisi</option>
-                        {CONDITION_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-location"
-                    label="Lokasi / Gedung"
-                    hint="Lokasi penyimpanan atau gedung unit."
-                >
-                    <select
-                        id="asset-location"
-                        value={location}
-                        onChange={(e) => onLocationChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua Lokasi</option>
-                        {locations.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-
-                <FilterField
-                    id="asset-pic"
-                    label="Penanggung Jawab (PIC)"
-                    hint="Departemen pemegang aset."
-                >
-                    <select
-                        id="asset-pic"
-                        value={department}
-                        onChange={(e) => onDepartmentChange(e.target.value)}
-                        className={fieldControl}
-                    >
-                        <option value="">Semua PIC</option>
-                        {departments.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </FilterField>
-            </div>
-
-            <div className="mt-4 flex flex-col gap-2 border-t border-fc-border-soft pt-3 md:flex-row md:items-center md:justify-between">
-                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-                    <span className="shrink-0 text-[12px] font-medium text-fc-ink-muted">
-                        Preset Cepat:
-                    </span>
-                    <PresetChip
-                        active={preset === 'all'}
-                        onClick={() => onPresetChange('all')}
-                        tone="indigo"
-                        label={`Semua Unit (${numId(presetCounts.all ?? 0)})`}
+                    <FileSpreadsheet
+                        className="size-4 text-fc-violet"
+                        aria-hidden="true"
                     />
-                    <PresetChip
-                        active={preset === 'needs_repair'}
-                        onClick={() => onPresetChange('needs_repair')}
-                        tone="red"
-                        label={`Rusak Berat / Perbaikan (${numId(
-                            presetCounts.needs_repair ?? 0,
-                        )})`}
+                    Ekspor XLSX
+                </Button>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    role="menuitem"
+                    onClick={() => runAction(() => onExport('pdf'))}
+                    className="h-9 min-h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-fc-ink hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40"
+                >
+                    <FileDown
+                        className="size-4 text-fc-violet"
+                        aria-hidden="true"
                     />
-                    <PresetChip
-                        active={preset === 'loaned'}
-                        onClick={() => onPresetChange('loaned')}
-                        tone="amber"
-                        label={`Sedang Dipinjam (${numId(
-                            presetCounts.loaned ?? 0,
-                        )})`}
-                    />
-                    <PresetChip
-                        active={preset === 'fixed_asset'}
-                        onClick={() => onPresetChange('fixed_asset')}
-                        tone="teal"
-                        label={`Aktiva Tetap (${numId(
-                            presetCounts.fixed_asset ?? 0,
-                        )})`}
-                    />
-                </div>
-
-                <span className="shrink-0 text-[12px] font-medium text-fc-ink-muted tabular-nums">
-                    {rangeLabel}
-                </span>
-            </div>
-        </section>
+                    Ekspor PDF
+                </Button>
+            </PopoverContent>
+        </Popover>
     );
 }
 
@@ -440,76 +560,56 @@ function FilterField({
     label,
     hint,
     children,
-    disabled = false,
+    className,
 }: {
     id: string;
     label: string;
     hint: string;
-    children: React.ReactNode;
-    disabled?: boolean;
+    children: ReactNode;
+    className?: string;
 }) {
     return (
-        <div className="flex min-w-0 flex-col gap-1.5">
+        <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
             <div className="flex items-center justify-between gap-2">
-                <label
+                <Label
                     htmlFor={id}
                     className="text-[13px] leading-[18px] font-semibold text-fc-ink"
                 >
                     {label}
-                </label>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <button
-                            type="button"
-                            aria-label={`Info filter ${label}`}
-                            disabled={disabled}
-                            className="-m-1 shrink-0 rounded-full p-1 text-fc-ink-muted transition-colors duration-150 outline-none hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/50 disabled:opacity-40"
-                        >
-                            <Info className="size-3.5" aria-hidden="true" />
-                        </button>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-64 text-xs leading-relaxed">
-                        {hint}
-                    </TooltipContent>
-                </Tooltip>
+                </Label>
+                <FilterInfoButton
+                    ariaLabel={`Info filter ${label}`}
+                    hint={hint}
+                />
             </div>
             {children}
         </div>
     );
 }
 
-function PresetChip({
-    active,
-    onClick,
-    tone,
-    label,
+function FilterInfoButton({
+    ariaLabel,
+    hint,
 }: {
-    active: boolean;
-    onClick: () => void;
-    tone: 'indigo' | 'red' | 'amber' | 'teal';
-    label: string;
+    ariaLabel: string;
+    hint: string;
 }) {
-    const styles = {
-        indigo: 'border-transparent bg-fc-primary text-white',
-        red: 'border-fc-red/20 bg-fc-red-tint text-fc-red-deep',
-        amber: 'border-fc-amber/20 bg-fc-amber-tint text-fc-amber-deep',
-        teal: 'border-fc-teal/20 bg-fc-teal-tint text-fc-teal-ink',
-    } as const;
-
     return (
-        <button
-            type="button"
-            onClick={onClick}
-            aria-pressed={active}
-            className={cn(
-                'inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-3 text-[12px] font-medium transition-colors duration-150',
-                active
-                    ? styles[tone]
-                    : 'border-fc-border bg-card text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
-            )}
-        >
-            {active && <Check className="size-3.5" aria-hidden="true" />}
-            {label}
-        </button>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={ariaLabel}
+                    className="size-6 min-h-6 min-w-6 shrink-0 rounded-full p-0 text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 sm:size-6 sm:min-h-6 sm:min-w-6"
+                >
+                    <Info className="size-3.5" aria-hidden="true" />
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-64 text-xs leading-relaxed">
+                {hint}
+            </TooltipContent>
+        </Tooltip>
     );
 }

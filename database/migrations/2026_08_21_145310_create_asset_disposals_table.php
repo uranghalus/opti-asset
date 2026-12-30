@@ -6,13 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('asset_disposals', function (Blueprint $table) {
             $table->id();
+            $table->string('tenant_id');
             $table->foreignUuid('asset_id')->constrained('assets')->cascadeOnDelete();
             $table->text('reason')->nullable();
             $table->date('disposal_date')->nullable();
@@ -20,13 +18,11 @@ return new class extends Migration
             $table->string('status')->default('pending');
             $table->timestamps();
 
+            $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
             $table->foreign('disposed_by')->references('id')->on('users')->cascadeOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('asset_disposals');

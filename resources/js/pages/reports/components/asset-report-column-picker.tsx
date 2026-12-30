@@ -11,7 +11,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
-    ASSET_REPORT_COLUMNS,
+    ASSET_REPORT_ALL_COLUMNS,
     ASSET_REPORT_COLUMN_KEYS,
     DEFAULT_COLUMN_KEYS,
 } from '@/lib/asset-report-columns';
@@ -26,7 +26,7 @@ export function AssetReportColumnPicker({ columns, onChange }: Props) {
     const groups = useMemo(() => {
         const map = new Map<string, AssetReportColumn[]>();
 
-        for (const col of ASSET_REPORT_COLUMNS) {
+        for (const col of ASSET_REPORT_ALL_COLUMNS) {
             if (!map.has(col.group)) {
                 map.set(col.group, []);
             }
@@ -87,7 +87,12 @@ export function AssetReportColumnPicker({ columns, onChange }: Props) {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="h-9 gap-1.5">
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-11 min-h-11 gap-1.5 rounded-lg border-fc-border bg-card text-xs font-semibold text-fc-ink shadow-none hover:bg-fc-track md:h-9 md:min-h-9 md:text-[13px]"
+                >
                     <Columns3 className="size-4" />
                     Kolom
                     <span className="ml-1 hidden rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium tabular-nums sm:inline-flex">

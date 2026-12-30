@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Department;
+use App\Models\Division;
 use App\Models\Employee;
+use App\Models\Position;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Console\Command;
@@ -86,7 +88,7 @@ class EmployeeTest extends TestCase
         Employee::create(['nama_employee' => 'Agus', 'nik_employee' => 'NIK-002']);
 
         $this->actingAs($this->user)
-            ->get(route('employees.index'))
+            ->get(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Employees/Index')
@@ -100,9 +102,9 @@ class EmployeeTest extends TestCase
         $role = Role::create(['name' => 'manager', 'guard_name' => 'web']);
 
         $this->actingAs($this->user)
-            ->from(route('employees.index'))
-            ->post(route('employees.roles.update', $employee), ['roles' => ['manager']])
-            ->assertRedirect(route('employees.index'));
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.employees.roles.update', ['tenant' => $this->tenant->code, 'employee' => $employee]), ['roles' => ['manager']])
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $this->tenant->code]));
 
         $this->assertTrue($employee->fresh()->hasRole('manager'));
         $this->assertSame(1, $employee->fresh()->roles()->count());
@@ -116,9 +118,9 @@ class EmployeeTest extends TestCase
         $employee->assignRole($manager);
 
         $this->actingAs($this->user)
-            ->from(route('employees.index'))
-            ->post(route('employees.roles.update', $employee), ['roles' => ['staff']])
-            ->assertRedirect(route('employees.index'));
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.employees.roles.update', ['tenant' => $this->tenant->code, 'employee' => $employee]), ['roles' => ['staff']])
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $this->tenant->code]));
 
         $this->assertTrue($employee->fresh()->hasRole('staff'));
         $this->assertFalse($employee->fresh()->hasRole('manager'));
@@ -137,9 +139,9 @@ class EmployeeTest extends TestCase
         $this->user->assignRole($guest);
 
         $this->actingAs($this->user)
-            ->from(route('employees.index'))
-            ->post(route('employees.roles.update', $employee), ['roles' => []])
-            ->assertRedirect(route('employees.index'));
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.employees.roles.update', ['tenant' => $this->tenant->code, 'employee' => $employee]), ['roles' => []])
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $this->tenant->code]));
 
         $this->assertSame(0, $employee->fresh()->roles()->count());
 
@@ -154,8 +156,8 @@ class EmployeeTest extends TestCase
         $employee = Employee::factory()->create();
 
         $this->actingAs($this->user)
-            ->from(route('employees.index'))
-            ->post(route('employees.roles.update', $employee), ['roles' => ['ghost-role']])
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->post(route('tenant.employees.roles.update', ['tenant' => $this->tenant->code, 'employee' => $employee]), ['roles' => ['ghost-role']])
             ->assertSessionHasErrors('roles.0');
 
         $this->assertSame(0, $employee->fresh()->roles()->count());
@@ -168,7 +170,7 @@ class EmployeeTest extends TestCase
         $employee->assignRole($role);
 
         $this->actingAs($this->user)
-            ->get(route('employees.show', $employee))
+            ->get(route('tenant.employees.show', ['tenant' => $this->tenant->code, 'employee' => $employee]))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Employees/Show')
@@ -182,7 +184,7 @@ class EmployeeTest extends TestCase
         Employee::create(['nama_employee' => 'Agus', 'email' => 'agus@example.com']);
 
         $this->actingAs($this->user)
-            ->get(route('employees.index', ['search' => 'agus@example.com']))
+            ->get(route('tenant.employees.index', array_merge(['tenant' => $this->tenant->code], ['search' => 'agus@example.com'])))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('employees.total', 1)
                 ->where('employees.data.0.nama_employee', 'Agus')
@@ -196,7 +198,7 @@ class EmployeeTest extends TestCase
         Employee::create(['nama_employee' => 'Agus']);
 
         $this->actingAs($this->user)
-            ->get(route('employees.index', ['department' => $it->id_department]))
+            ->get(route('tenant.employees.index', array_merge(['tenant' => $this->tenant->code], ['department' => $it->id_department])))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('employees.total', 1)
                 ->where('employees.data.0.nama_employee', 'Budi')
@@ -213,7 +215,7 @@ class EmployeeTest extends TestCase
         ]);
 
         $this->actingAs($this->user)
-            ->get(route('employees.show', $employee))
+            ->get(route('tenant.employees.show', ['tenant' => $this->tenant->code, 'employee' => $employee]))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Employees/Show')
@@ -245,8 +247,8 @@ class EmployeeTest extends TestCase
         ]);
 
         $this->actingAs($this->user)
-            ->post(route('employees.sync'))
-            ->assertRedirect(route('employees.index'));
+            ->post(route('tenant.employees.sync', ['tenant' => $this->tenant->code]))
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $this->tenant->code]));
 
         $employee = Employee::where('nik_employee', 'NIK-001')->first();
         $this->assertNotNull($employee);
@@ -278,14 +280,14 @@ class EmployeeTest extends TestCase
         ]);
 
         $this->actingAs($this->user)
-            ->post(route('employees.sync'));
+            ->post(route('tenant.employees.sync', ['tenant' => $this->tenant->code]));
 
-        $other = Tenant::create(['id' => 'other', 'name' => 'Other Corp']);
+        $other = Tenant::create(['id' => 'other', 'code' => 'other', 'name' => 'Other Corp']);
+        $this->user->update(['is_super_admin' => true]);
 
         $this->actingAs($this->user)
-            ->withSession(['current_tenant_id' => 'other'])
-            ->post(route('employees.sync'))
-            ->assertRedirect(route('employees.index'));
+            ->post(route('tenant.employees.sync', ['tenant' => $other->code]))
+            ->assertRedirect(route('tenant.employees.index', ['tenant' => $other->code]));
 
         $this->assertSame(1, Employee::count());
         $employee = Employee::withoutGlobalScopes()->first();
@@ -338,5 +340,155 @@ class EmployeeTest extends TestCase
             'tenant_id' => $this->tenant->id,
             'email' => $email,
         ]);
+    }
+
+    public function test_index_exposes_stats_and_relations(): void
+    {
+        $division = Division::factory()->create(['tenant_id' => $this->tenant->id]);
+        $position = Position::factory()->create([
+            'tenant_id' => $this->tenant->id,
+            'division_id' => $division->id_division,
+            'nama_position' => 'Kepala Gudang',
+        ]);
+        $employee = Employee::factory()->create([
+            'division_id' => $division->id_division,
+            'id_position' => $position->id_position,
+        ]);
+        $role = Role::create(['name' => 'staff', 'guard_name' => 'web']);
+        $employee->assignRole($role);
+        $this->user->update(['employee_id' => $employee->id_employee]);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.employees.index', ['tenant' => $this->tenant->code]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Employees/Index')
+                ->where('stats.total_employees', 1)
+                ->where('stats.linked_accounts', 1)
+                ->where('stats.unlinked_accounts', 0)
+                ->where('stats.total_roles', 1)
+                ->where('employees.data.0.division.nama_division', $division->nama_division)
+                ->where('employees.data.0.position.nama_position', 'Kepala Gudang')
+                ->where('employees.data.0.user.email', $this->user->email)
+                ->where('employees.data.0.roles.0.name', 'staff'));
+    }
+
+    public function test_index_filters_by_account_relation_and_privileged_roles(): void
+    {
+        $linked = Employee::factory()->create(['nama_employee' => 'Budi']);
+        $unlinked = Employee::factory()->create(['nama_employee' => 'Agus']);
+        User::factory()->create([
+            'tenant_id' => $this->tenant->id,
+            'employee_id' => $linked->id_employee,
+        ]);
+
+        $auditor = Employee::factory()->create(['nama_employee' => 'Sari']);
+        $auditorRole = Role::create(['name' => 'auditor', 'guard_name' => 'web']);
+        $auditor->assignRole($auditorRole);
+
+        $index = route('tenant.employees.index', ['tenant' => $this->tenant->code]);
+
+        $this->actingAs($this->user)
+            ->get($index.'?account=linked')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Budi'));
+
+        $this->actingAs($this->user)
+            ->get($index.'?account=unlinked')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 2)
+                ->where('employees.data.0.nama_employee', 'Agus'));
+
+        $this->actingAs($this->user)
+            ->get($index.'?account=admin_auditor')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Sari'));
+    }
+
+    public function test_index_filters_by_division_and_role(): void
+    {
+        $division = Division::factory()->create([
+            'tenant_id' => $this->tenant->id,
+            'nama_division' => 'IT & Sistem',
+        ]);
+        $staff = Employee::factory()->create([
+            'nama_employee' => 'Budi',
+            'division_id' => $division->id_division,
+        ]);
+        $other = Employee::factory()->create(['nama_employee' => 'Agus']);
+
+        $staffRole = Role::create(['name' => 'staff', 'guard_name' => 'web']);
+        $managerRole = Role::create(['name' => 'manager', 'guard_name' => 'web']);
+        $staff->assignRole($staffRole);
+        $other->assignRole($managerRole);
+
+        $index = route('tenant.employees.index', ['tenant' => $this->tenant->code]);
+
+        $this->actingAs($this->user)
+            ->get($index.'?division='.$division->id_division)
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Budi')
+                ->where('filters.division', $division->id_division));
+
+        $this->actingAs($this->user)
+            ->get($index.'?role=staff')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Budi')
+                ->where('filters.role', 'staff'));
+    }
+
+    public function test_index_searches_by_position_and_linked_account_email(): void
+    {
+        $position = Position::factory()->create([
+            'tenant_id' => $this->tenant->id,
+            'nama_position' => 'Kepala Gudang',
+        ]);
+        $employee = Employee::factory()->create([
+            'nama_employee' => 'Agus',
+            'email' => 'agus@example.com',
+            'id_position' => $position->id_position,
+        ]);
+        User::factory()->create([
+            'tenant_id' => $this->tenant->id,
+            'employee_id' => $employee->id_employee,
+            'email' => 'akun.khusus@example.com',
+        ]);
+
+        $index = route('tenant.employees.index', ['tenant' => $this->tenant->code]);
+
+        $this->actingAs($this->user)
+            ->get($index.'?search=Kepala')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Agus'));
+
+        $this->actingAs($this->user)
+            ->get($index.'?search=akun.khusus@example.com')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('employees.total', 1)
+                ->where('employees.data.0.nama_employee', 'Agus'));
+    }
+
+    public function test_index_supports_per_page_and_defaults_to_eight(): void
+    {
+        Employee::factory()->count(9)->create();
+
+        $index = route('tenant.employees.index', ['tenant' => $this->tenant->code]);
+
+        $this->actingAs($this->user)
+            ->get($index)
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('employees.data', 8)
+                ->where('filters.per_page', 8));
+
+        $this->actingAs($this->user)
+            ->get($index.'?per_page=16')
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('employees.data', 9)
+                ->where('filters.per_page', 16));
     }
 }

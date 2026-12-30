@@ -36,6 +36,13 @@ return new class extends Migration
             $table->string('kode_asset', 100)->nullable();
             $table->dateTime('garansi_exp')->nullable();
             $table->string('status', 50)->default('ACTIVE');
+            $table->enum('asset_type', ['fixed_asset', 'equipment'])->nullable();
+            $table->decimal('acquisition_cost', 15, 8)->nullable();
+            $table->integer('useful_life_years')->nullable();
+            $table->enum('depreciation_method', ['straight_line', 'declining_balance', 'none'])->default('none');
+            $table->decimal('accumulated_depreciation', 15, 8)->default(0);
+            $table->unsignedBigInteger('capitalization_threshold_id')->nullable();
+            $table->text('type_override_reason')->nullable();
             $table->string('vendor_name', 100)->nullable();
 
             $table->uuid('asset_group_id')->nullable();
@@ -54,6 +61,7 @@ return new class extends Migration
             $table->index(['tenant_id', 'asset_category_id']);
             $table->index(['tenant_id', 'asset_cluster_id']);
             $table->index(['tenant_id', 'asset_sub_cluster_id']);
+            $table->index('asset_type');
 
             $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
             $table->foreign('item_id')->references('id')->on('items')->nullOnDelete();
@@ -63,6 +71,11 @@ return new class extends Migration
             $table->foreign('asset_category_id')->references('id')->on('asset_categories')->nullOnDelete();
             $table->foreign('asset_cluster_id')->references('id')->on('asset_clusters')->nullOnDelete();
             $table->foreign('asset_sub_cluster_id')->references('id')->on('asset_sub_clusters')->nullOnDelete();
+            $table->foreign('capitalization_threshold_id')
+                ->references('id')
+                ->on('capitalization_thresholds')
+                ->onUpdate('cascade')
+                ->onDelete('set null');
         });
     }
 

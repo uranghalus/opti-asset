@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Tenant;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreLocationRequest extends FormRequest
 {
@@ -12,12 +14,30 @@ class StoreLocationRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, string>>
+     * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
+        $tenantId = Tenant::current()?->id;
+
         return [
+            'code' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('locations', 'code')
+                    ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
+            ],
             'name' => ['required', 'string', 'max:255'],
+            'building' => ['nullable', 'string', 'max:255'],
+            'floor_zone' => ['nullable', 'string', 'max:255'],
+            'department_id' => [
+                'nullable',
+                'uuid',
+                Rule::exists('tb_department', 'id_department')
+                    ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
+            ],
+            'is_active' => ['sometimes', 'boolean'],
         ];
     }
 }

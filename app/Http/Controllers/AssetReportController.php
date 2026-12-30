@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\AssetStatus;
 use App\Http\Requests\AssetReportFilterRequest;
+use App\Models\AssetCategory;
+use App\Models\AssetCluster;
+use App\Models\AssetGroup;
+use App\Models\AssetSubCluster;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Item;
@@ -33,6 +37,24 @@ class AssetReportController extends Controller
         $reportQuery = new AssetReportQuery($request->queryFilters(), $request->user());
         $query = $reportQuery->build();
 
+        // Ringkasan dihitung sebelum paginate() agar tidak mewarisi
+        // limit/offset halaman, dan `condition` di-escape karena reserved
+        // word di MySQL.
+        $summaryRow = (clone $query)
+            ->toBase()
+            ->reorder()
+            ->selectRaw(
+                'COUNT(*) as total_assets,
+                COALESCE(SUM(CASE WHEN asset_type = ? THEN 1 ELSE 0 END), 0) as fixed_assets,
+                COALESCE(SUM(CASE WHEN asset_type = ? THEN 1 ELSE 0 END), 0) as equipment_assets,
+                COALESCE(SUM(CASE WHEN `condition` = ? THEN 1 ELSE 0 END), 0) as good_condition,
+                COALESCE(SUM(CASE WHEN `condition` IN (?, ?) THEN 1 ELSE 0 END), 0) as damaged_condition,
+                COALESCE(SUM(purchase_price), 0) as total_purchase_price,
+                COALESCE(SUM(acquisition_cost), 0) as total_acquisition_cost',
+                ['fixed_asset', 'equipment', 'Baik', 'Rusak Ringan', 'Rusak Berat'],
+            )
+            ->first();
+
         $assets = $query->paginate($request->perPage())->withQueryString();
 
         return Inertia::render('reports/Assets', [
@@ -40,9 +62,13 @@ class AssetReportController extends Controller
             'filters' => $filters,
             'departmentScoped' => $reportQuery->isDepartmentScoped(),
             'summary' => [
-                'total_assets' => $assets->total(),
-                'total_purchase_price' => (string) ((clone $query)->sum('purchase_price') ?? 0),
-                'total_acquisition_cost' => (string) ((clone $query)->sum('acquisition_cost') ?? 0),
+                'total_assets' => (int) ($summaryRow->total_assets ?? 0),
+                'fixed_assets' => (int) ($summaryRow->fixed_assets ?? 0),
+                'equipment_assets' => (int) ($summaryRow->equipment_assets ?? 0),
+                'good_condition' => (int) ($summaryRow->good_condition ?? 0),
+                'damaged_condition' => (int) ($summaryRow->damaged_condition ?? 0),
+                'total_purchase_price' => (string) ($summaryRow->total_purchase_price ?? 0),
+                'total_acquisition_cost' => (string) ($summaryRow->total_acquisition_cost ?? 0),
             ],
             'sort' => [
                 'column' => $request->sortColumn(),
@@ -52,6 +78,7 @@ class AssetReportController extends Controller
             'locations' => Location::query()->orderBy('name')->get(['id', 'name']),
             'departments' => Department::query()->orderBy('nama_department')->get(['id_department', 'nama_department']),
             'employees' => Employee::query()->orderBy('nama_employee')->get(['id_employee', 'nama_employee']),
+            'classifications' => $this->classificationOptions(),
         ]);
     }
 
@@ -116,6 +143,8 @@ class AssetReportController extends Controller
     private function filterSummary(array $filters): array
     {
         $labels = [
+            'search' => 'Pencarian',
+            'classification' => 'Klasifikasi',
             'kode_asset' => 'Kode Aset',
             'item_id' => 'Item',
             'brand' => 'Brand',
@@ -173,6 +202,7 @@ class AssetReportController extends Controller
     private function readableValue(string $key, mixed $value): string
     {
         return match ($key) {
+            'classification' => $this->classificationLabel((string) $value),
             'item_id' => (string) (Item::query()->whereKey($value)->value('name') ?? $value),
             'location_id' => (string) (Location::query()->whereKey($value)->value('name') ?? $value),
             'department_id' => (string) (Department::query()->whereKey($value)->value('nama_department') ?? $value),
@@ -192,5 +222,97 @@ class AssetReportController extends Controller
             'pic' => is_array($value) ? implode(', ', $value) : (string) $value,
             default => (string) $value,
         };
+    }
+
+    /**
+     * Opsi filter klasifikasi berurutan hierarki (group › category › cluster ›
+     * sub-cluster) dengan value `level:id` yang dipahami AssetReportQuery.
+     *
+     * @return array<int, array{value: string, label: string, level: string}>
+     */
+    private function classificationOptions(): array
+    {
+        $groups = AssetGroup::query()
+            ->orderBy('sort_order')
+            ->orderBy('code')
+            ->orderBy('name')
+            ->get(['id', 'code', 'name']);
+
+        $categories = AssetCategory::query()
+            ->orderBy('sort_order')
+            ->orderBy('code')
+            ->orderBy('name')
+            ->get(['id', 'asset_group_id', 'code', 'name']);
+
+        $clusters = AssetCluster::query()
+            ->orderBy('sort_order')
+            ->orderBy('code')
+            ->orderBy('name')
+            ->get(['id', 'asset_category_id', 'code', 'name']);
+
+        $subClusters = AssetSubCluster::query()
+            ->orderBy('sort_order')
+            ->orderBy('code')
+            ->orderBy('name')
+            ->get(['id', 'asset_cluster_id', 'code', 'name']);
+
+        $categoriesByGroup = $categories->groupBy('asset_group_id');
+        $clustersByCategory = $clusters->groupBy('asset_category_id');
+        $subClustersByCluster = $subClusters->groupBy('asset_cluster_id');
+
+        $options = [];
+
+        foreach ($groups as $group) {
+            $groupLabel = $this->classificationNodeLabel($group->code, $group->name);
+            $options[] = [
+                'value' => "group:{$group->id}",
+                'label' => $groupLabel,
+                'level' => 'group',
+            ];
+
+            foreach ($categoriesByGroup->get($group->id, collect()) as $category) {
+                $categoryLabel = $groupLabel.' › '.$this->classificationNodeLabel($category->code, $category->name);
+                $options[] = [
+                    'value' => "category:{$category->id}",
+                    'label' => $categoryLabel,
+                    'level' => 'category',
+                ];
+
+                foreach ($clustersByCategory->get($category->id, collect()) as $cluster) {
+                    $clusterLabel = $categoryLabel.' › '.$this->classificationNodeLabel($cluster->code, $cluster->name);
+                    $options[] = [
+                        'value' => "cluster:{$cluster->id}",
+                        'label' => $clusterLabel,
+                        'level' => 'cluster',
+                    ];
+
+                    foreach ($subClustersByCluster->get($cluster->id, collect()) as $subCluster) {
+                        $options[] = [
+                            'value' => "sub-cluster:{$subCluster->id}",
+                            'label' => $clusterLabel.' › '.$this->classificationNodeLabel($subCluster->code, $subCluster->name),
+                            'level' => 'sub-cluster',
+                        ];
+                    }
+                }
+            }
+        }
+
+        return $options;
+    }
+
+    private function classificationNodeLabel(?string $code, string $name): string
+    {
+        return trim(($code ? $code.' ' : '').$name);
+    }
+
+    private function classificationLabel(string $value): string
+    {
+        foreach ($this->classificationOptions() as $option) {
+            if ($option['value'] === $value) {
+                return $option['label'];
+            }
+        }
+
+        return $value;
     }
 }

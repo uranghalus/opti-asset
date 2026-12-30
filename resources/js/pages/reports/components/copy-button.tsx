@@ -70,7 +70,7 @@ export function CopyButton({
                     className={cn(
                         'relative inline-flex items-center justify-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                         showText ? 'h-7 px-2 text-xs font-medium' : 'size-7',
-                        'after:absolute after:-inset-1.5 after:content-[""]',
+                        'after:absolute after:-inset-2 after:content-[""]',
                         className,
                     )}
                 >

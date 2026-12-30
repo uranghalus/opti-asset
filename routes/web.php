@@ -50,6 +50,7 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
 
         Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::get('audit-logs/export', [AuditLogController::class, 'export'])->name('audit-logs.export');
 
         Route::get('asset-classification', [AssetClassificationController::class, 'index'])->name('asset-classification.index');
 
@@ -159,7 +160,6 @@ Route::middleware(['web', 'auth', 'tenant.access'])->group(function () {
 
     // Global routes — not tenant-scoped (D2: Role, Permission, Profile, organization excluded from {tenant} prefix)
     Route::prefix('roles')->name('roles.')->group(function () {
-        Route::get('/', [RoleController::class, 'index'])->name('index');
         Route::post('/', [RoleController::class, 'store'])->name('store');
         Route::patch('/{role}', [RoleController::class, 'update'])->name('update');
         Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy');

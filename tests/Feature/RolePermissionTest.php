@@ -6,6 +6,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -62,42 +63,98 @@ class RolePermissionTest extends TestCase
         return Role::create(['name' => $name, 'guard_name' => 'web']);
     }
 
-    public function test_roles_index_renders_with_permission_groups(): void
+    public function test_employees_matrix_tab_renders_role_matrix_with_permission_groups(): void
     {
         $this->makePermission('asset.location.view');
         $this->makePermission('asset.location.delete');
         $this->makePermission('inventory.view');
         $this->makeRole('manager');
+        $this->makeRole('administrator');
 
         $this->actingAs($this->user)
-            ->get(route('roles.index'))
+            ->get(route('tenant.employees.index', [
+                'tenant' => $this->tenant->code,
+                'tab' => 'matrix',
+            ]))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('roles/Index')
-                ->has('roles.data', 1)
-                ->where('roles.data.0.name', 'manager')
-                ->where('roles.data.0.users_count', 0)
+                ->component('Employees/Index')
+                ->where('filters.tab', 'matrix')
+                ->where('filters.matrix_role', 'administrator')
+                ->where('filters.role', '')
+                ->has('roleMatrix', 2)
+                ->where('roleMatrix.0.name', 'administrator')
+                ->where('roleMatrix.0.users_count', 0)
+                ->has('roleMatrix.0.permissions', 0)
+                ->where('roleMatrix.1.name', 'manager')
                 ->has('permissionGroups', 6)
                 ->where('permissionGroups.0.group', 'asset.location')
-                ->where('permissionGroups.2.group', 'inventory'));
+                ->where('permissionGroups.2.group', 'inventory')
+                ->where('roleStats.total_roles', 2)
+                ->where('roleStats.protected_modules', 6)
+                ->where('roleStats.total_permissions', 13)
+                ->where('roleStats.linked_accounts', 0));
     }
 
-    public function test_roles_index_searches_and_sorts(): void
+    public function test_matrix_tab_selects_requested_role_and_falls_back_to_first(): void
     {
-        $this->makeRole('super-admin');
+        $this->makeRole('administrator');
+        $manager = $this->makeRole('manager');
+        $manager->syncPermissions(['role.view']);
+        $this->user->assignRole($manager);
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.employees.index', [
+                'tenant' => $this->tenant->code,
+                'tab' => 'matrix',
+                'matrix_role' => 'manager',
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters.matrix_role', 'manager')
+                ->where('filters.role', '')
+                ->where('roleStats.linked_accounts', 1)
+                ->where('roleMatrix.1.name', 'manager')
+                ->has('roleMatrix.1.permissions', 1));
+
+        $this->actingAs($this->user)
+            ->get(route('tenant.employees.index', [
+                'tenant' => $this->tenant->code,
+                'tab' => 'matrix',
+                'matrix_role' => 'ghost-role',
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters.matrix_role', 'administrator'));
+    }
+
+    public function test_matrix_tab_falls_back_to_data_without_role_view_permission(): void
+    {
         $this->makeRole('manager');
+        $viewer = User::factory()->create(['tenant_id' => $this->tenant->id]);
+
+        $this->actingAs($viewer)
+            ->get(route('tenant.employees.index', [
+                'tenant' => $this->tenant->code,
+                'tab' => 'matrix',
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Employees/Index')
+                ->where('filters.tab', 'data')
+                ->where('filters.matrix_role', '')
+                ->missing('roleMatrix')
+                ->missing('permissionGroups')
+                ->missing('roleStats'));
+    }
+
+    public function test_roles_index_route_is_removed(): void
+    {
+        $this->assertFalse(Route::has('roles.index'));
 
         $this->actingAs($this->user)
-            ->get(route('roles.index', ['search' => 'manager']))
-            ->assertInertia(fn (Assert $page) => $page
-                ->where('roles.total', 1)
-                ->where('filters.search', 'manager'));
-
-        $this->actingAs($this->user)
-            ->get(route('roles.index', ['sort' => 'name']))
-            ->assertInertia(fn (Assert $page) => $page
-                ->where('roles.data.0.name', 'manager')
-                ->where('roles.data.1.name', 'super-admin'));
+            ->get('/roles')
+            ->assertStatus(405);
     }
 
     public function test_role_can_be_created(): void
@@ -116,7 +173,7 @@ class RolePermissionTest extends TestCase
         $this->makeRole('manager');
 
         $this->actingAs($this->user)
-            ->from(route('roles.index'))
+            ->from(route('tenant.employees.index', ['tenant' => $this->tenant->code, 'tab' => 'matrix']))
             ->post(route('roles.store'), ['name' => 'manager'])
             ->assertSessionHasErrors('name');
     }

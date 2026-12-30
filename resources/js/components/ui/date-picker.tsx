@@ -10,11 +10,14 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 interface DatePickerProps {
+  id?: string
   value?: Date | string | null
   onChange?: (date: string) => void
   disabled?: boolean
   placeholder?: string
   className?: string
+  "aria-invalid"?: boolean
+  "aria-describedby"?: string
 }
 
 export function toISODate(date: Date): string {
@@ -38,11 +41,14 @@ function parseDate(value: Date | string | null | undefined): Date | null {
 }
 
 export function DatePicker({
+  id,
   value,
   onChange,
   disabled,
   placeholder = "Pilih tanggal",
   className,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   const [selectedDate, setSelectedDate] = React.useState<Date | null>(() =>
@@ -77,8 +83,11 @@ export function DatePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
+          id={id}
           type="button"
           variant="outline"
+          aria-invalid={ariaInvalid}
+          aria-describedby={ariaDescribedBy}
           className={cn(
             "h-9 w-full justify-start gap-2 rounded-md border-input bg-transparent px-3 font-normal shadow-xs",
             "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
@@ -93,7 +102,7 @@ export function DatePicker({
           <ChevronDownIcon className="ml-auto size-4 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
+      <PopoverContent className="z-[140] w-auto p-0" align="start">
         <Calendar
           mode="single"
           selected={selectedDate ?? undefined}

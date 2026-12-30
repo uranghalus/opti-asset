@@ -34,6 +34,8 @@ export const FILTER_YES_NO_OPTIONS = [
  * AssetReportController::filterSummary() di backend.
  */
 export const ASSET_REPORT_FILTER_LABELS: Record<string, string> = {
+    search: 'Pencarian',
+    classification: 'Klasifikasi',
     kode_asset: 'Kode Aset',
     item_id: 'Item',
     brand: 'Brand',

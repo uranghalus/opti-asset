@@ -1,8 +1,7 @@
-import { Check } from 'lucide-react';
+import { Label } from '@/components/ui/label';
 
-import { cn } from '@/lib/utils';
-
-import { ASSET_TYPE_LABELS, STATUS_LABELS, fieldControl } from './figma-tokens';
+import { AssetFilterSelect, AssetPresetToggle } from './asset-filter-controls';
+import { ASSET_TYPE_LABELS, STATUS_LABELS } from './figma-tokens';
 
 type PresetKey = 'all' | 'needs_repair' | 'loaned' | 'fixed_asset';
 
@@ -18,7 +17,7 @@ const PRESETS: Array<{
 
 /**
  * Sheet filter mobile (frame FigCraft `1632`): pencarian, chip preset cepat,
- * lalu select status/kondisi/tipe/lokasi/PIC. Struktur sama dengan panel
+ * lalu pemilih status/kondisi/tipe/lokasi/PIC. Struktur sama dengan panel
  * desktop, hanya ditumpuk untuk layar sempit.
  */
 export function AssetFilterSheet({
@@ -55,25 +54,19 @@ export function AssetFilterSheet({
 }) {
     return (
         <div className="flex flex-col gap-4">
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+            <div
+                role="group"
+                aria-label="Preset cepat"
+                className="flex flex-wrap items-center gap-2"
+            >
                 {PRESETS.map((item) => (
-                    <button
+                    <AssetPresetToggle
                         key={item.key}
-                        type="button"
+                        active={preset === item.key}
                         onClick={() => onPresetChange(item.key)}
-                        aria-pressed={preset === item.key}
-                        className={cn(
-                            'inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-[12px] font-medium transition-colors duration-150',
-                            preset === item.key
-                                ? 'border-transparent bg-fc-primary text-white'
-                                : 'border-fc-border bg-card text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink',
-                        )}
-                    >
-                        {preset === item.key && (
-                            <Check className="size-3.5" aria-hidden="true" />
-                        )}
-                        {item.label}
-                    </button>
+                        tone={item.tone}
+                        label={item.label}
+                    />
                 ))}
             </div>
 
@@ -82,8 +75,9 @@ export function AssetFilterSheet({
                 label="Status Siklus Hidup"
                 value={status}
                 onChange={onStatusChange}
+                placeholder="Semua Status"
+                searchPlaceholder="Cari status..."
                 options={[
-                    { value: '', label: 'Semua Status' },
                     { value: 'ACT', label: STATUS_LABELS.ACT },
                     { value: 'LOAN', label: STATUS_LABELS.LOAN },
                     { value: 'RPR', label: STATUS_LABELS.RPR },
@@ -97,8 +91,9 @@ export function AssetFilterSheet({
                 label="Kondisi Fisik"
                 value={condition}
                 onChange={onConditionChange}
+                placeholder="Semua Kondisi"
+                searchPlaceholder="Cari kondisi..."
                 options={[
-                    { value: '', label: 'Semua Kondisi' },
                     { value: 'Baik', label: 'Baik' },
                     { value: 'Rusak Ringan', label: 'Rusak Ringan' },
                     { value: 'Rusak Berat', label: 'Rusak Berat' },
@@ -110,8 +105,9 @@ export function AssetFilterSheet({
                 label="Tipe Aset"
                 value={assetType}
                 onChange={onAssetTypeChange}
+                placeholder="Semua Tipe Aset"
+                searchPlaceholder="Cari tipe aset..."
                 options={[
-                    { value: '', label: 'Semua Tipe Aset' },
                     {
                         value: 'fixed_asset',
                         label: ASSET_TYPE_LABELS.fixed_asset,
@@ -125,13 +121,12 @@ export function AssetFilterSheet({
                 label="Lokasi / Gedung"
                 value={location}
                 onChange={onLocationChange}
-                options={[
-                    { value: '', label: 'Semua Lokasi' },
-                    ...locations.map((loc) => ({
-                        value: loc.value,
-                        label: loc.label,
-                    })),
-                ]}
+                placeholder="Semua Lokasi"
+                searchPlaceholder="Cari lokasi..."
+                options={locations.map((loc) => ({
+                    value: loc.value,
+                    label: loc.label,
+                }))}
             />
 
             <SheetSelect
@@ -139,13 +134,12 @@ export function AssetFilterSheet({
                 label="Penanggung Jawab (PIC)"
                 value={department}
                 onChange={onDepartmentChange}
-                options={[
-                    { value: '', label: 'Semua PIC' },
-                    ...departments.map((dept) => ({
-                        value: dept.value,
-                        label: dept.label,
-                    })),
-                ]}
+                placeholder="Semua PIC"
+                searchPlaceholder="Cari PIC..."
+                options={departments.map((dept) => ({
+                    value: dept.value,
+                    label: dept.label,
+                }))}
             />
         </div>
     );
@@ -156,34 +150,34 @@ function SheetSelect({
     label,
     value,
     onChange,
+    placeholder,
+    searchPlaceholder,
     options,
 }: {
     id: string;
     label: string;
     value: string;
     onChange: (value: string) => void;
+    placeholder: string;
+    searchPlaceholder: string;
     options: Array<{ value: string; label: string }>;
 }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <label
+            <Label
                 htmlFor={id}
                 className="text-[13px] leading-[18px] font-semibold text-fc-ink"
             >
                 {label}
-            </label>
-            <select
+            </Label>
+            <AssetFilterSelect
                 id={id}
                 value={value}
-                onChange={(e) => onChange(e.target.value)}
-                className={fieldControl}
-            >
-                {options.map((opt) => (
-                    <option key={opt.value || 'all'} value={opt.value}>
-                        {opt.label}
-                    </option>
-                ))}
-            </select>
+                onChange={onChange}
+                options={options}
+                placeholder={placeholder}
+                searchPlaceholder={searchPlaceholder}
+            />
         </div>
     );
 }

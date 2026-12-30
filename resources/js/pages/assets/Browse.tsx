@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
     Sheet,
     SheetContent,
@@ -782,18 +783,31 @@ export default function Browse({ pageProps }: BrowseProps) {
                     <div className="mt-4 flex flex-col gap-4">
                         <div className="relative">
                             <Search
-                                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fc-ink-muted"
+                                className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-fc-ink-muted"
                                 aria-hidden="true"
                             />
-                            <input
+                            <Input
                                 type="text"
                                 value={search}
                                 onChange={(e) =>
                                     handleSearchChange(e.target.value)
                                 }
                                 placeholder="Cari kode, nama, PIC..."
-                                className="h-11 w-full rounded-[13px] border border-fc-border bg-card pr-3 pl-9 text-[13px] text-fc-ink outline-none placeholder:text-fc-ink-muted focus:border-fc-primary focus:ring-2 focus:ring-fc-primary/30"
+                                aria-label="Cari aset"
+                                className="h-11 rounded-[13px] border-fc-border bg-card pr-10 pl-9 text-[13px] text-fc-ink placeholder:text-fc-ink-muted focus-visible:border-fc-primary focus-visible:ring-2 focus-visible:ring-fc-primary/30 md:text-[13px]"
                             />
+                            {search && (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => handleSearchChange('')}
+                                    aria-label="Hapus kata kunci pencarian"
+                                    className="absolute top-1/2 right-1.5 size-7 min-h-7 min-w-7 -translate-y-1/2 rounded-full p-0 text-fc-ink-muted hover:bg-fc-track hover:text-fc-ink focus-visible:ring-2 focus-visible:ring-fc-primary/40 sm:size-7 sm:min-h-7 sm:min-w-7"
+                                >
+                                    <X className="size-3.5" aria-hidden="true" />
+                                </Button>
+                            )}
                         </div>
 
                         <AssetFilterSheet

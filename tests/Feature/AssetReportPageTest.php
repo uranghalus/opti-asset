@@ -3,6 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Asset;
+use App\Models\AssetCategory;
+use App\Models\AssetCluster;
+use App\Models\AssetGroup;
+use App\Models\AssetSubCluster;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Tenant;
@@ -595,5 +599,169 @@ class AssetReportPageTest extends TestCase
             ->get($this->reportUrl())
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->has('assets.data', 1));
+    }
+
+    public function test_summary_aggregates_filtered_assets(): void
+    {
+        $this->makeAsset([
+            'asset_type' => 'fixed_asset',
+            'type_override_reason' => 'Koreksi manual',
+            'condition' => 'Baik',
+            'purchase_price' => 1000000,
+            'acquisition_cost' => 1200000,
+        ]);
+        $this->makeAsset([
+            'asset_type' => 'equipment',
+            'type_override_reason' => 'Koreksi manual',
+            'condition' => 'Rusak Ringan',
+            'purchase_price' => 2000000,
+            'acquisition_cost' => 2500000,
+        ]);
+        $this->makeAsset([
+            'asset_type' => 'equipment',
+            'type_override_reason' => 'Koreksi manual',
+            'condition' => 'Rusak Berat',
+            'purchase_price' => 3000000,
+            'acquisition_cost' => 3500000,
+        ]);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl())
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('summary.total_assets', 3)
+                ->where('summary.fixed_assets', 1)
+                ->where('summary.equipment_assets', 2)
+                ->where('summary.good_condition', 1)
+                ->where('summary.damaged_condition', 2)
+                ->where('summary.total_purchase_price', '6000000')
+                ->where('summary.total_acquisition_cost', '7200000')
+            );
+
+        // Ringkasan mengikuti filter aktif, bukan seluruh populasi.
+        $this->actingAs($user)
+            ->get($this->reportUrl(['condition' => 'Baik']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('summary.total_assets', 1)
+                ->where('summary.fixed_assets', 1)
+                ->where('summary.equipment_assets', 0)
+                ->where('summary.good_condition', 1)
+                ->where('summary.damaged_condition', 0)
+                ->where('summary.total_purchase_price', '1000000')
+            );
+
+        // Ringkasan tidak boleh terpengaruh limit/offset halaman aktif.
+        $this->actingAs($user)
+            ->get($this->reportUrl(['per_page' => 1, 'page' => 2]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('summary.total_assets', 3)
+                ->where('summary.fixed_assets', 1)
+                ->where('summary.equipment_assets', 2)
+                ->where('summary.good_condition', 1)
+                ->where('summary.damaged_condition', 2)
+            );
+    }
+
+    public function test_search_filter_matches_code_serial_brand_and_age(): void
+    {
+        $this->makeAsset([
+            'kode_asset' => 'AST-SEARCH-1',
+            'serial_number' => 'SN-ALPHA',
+            'brand' => 'Lenovo',
+            'purchase_date' => now()->subYears(8)->toDateString(),
+        ]);
+        $this->makeAsset([
+            'kode_asset' => 'AST-OTHER-2',
+            'serial_number' => 'SN-BETA',
+            'brand' => 'HP',
+            'purchase_date' => now()->subYears(2)->toDateString(),
+        ]);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['search' => 'SEARCH-1']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('assets.data.0.kode_asset', 'AST-SEARCH-1')
+            );
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['search' => 'SN-BETA']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('assets.data.0.kode_asset', 'AST-OTHER-2')
+            );
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['search' => '8 tahun']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('assets.data.0.kode_asset', 'AST-SEARCH-1')
+            );
+    }
+
+    public function test_classification_filter_includes_descendants_and_options_prop(): void
+    {
+        $group = AssetGroup::factory()->create(['code' => 'G1', 'name' => 'Elektronik']);
+        $category = AssetCategory::factory()->create([
+            'asset_group_id' => $group->id,
+            'code' => 'C1',
+            'name' => 'Komputer',
+        ]);
+        $cluster = AssetCluster::factory()->create([
+            'asset_category_id' => $category->id,
+            'code' => 'CL1',
+            'name' => 'Laptop',
+        ]);
+        $subCluster = AssetSubCluster::factory()->create([
+            'asset_cluster_id' => $cluster->id,
+            'code' => 'SC1',
+            'name' => 'Laptop Bisnis',
+        ]);
+
+        $this->makeAsset([
+            'kode_asset' => 'AST-GROUP',
+            'asset_group_id' => $group->id,
+            'asset_category_id' => $category->id,
+            'asset_cluster_id' => $cluster->id,
+            'asset_sub_cluster_id' => $subCluster->id,
+        ]);
+        $this->makeAsset(['kode_asset' => 'AST-NONE']);
+
+        $user = $this->newUserWithRole('akunting');
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['classification' => "group:{$group->id}"]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('assets.data.0.kode_asset', 'AST-GROUP')
+                ->where('assets.data.0.asset_group.name', 'Elektronik')
+                ->has('classifications', 4)
+                ->where('classifications.0.value', "group:{$group->id}")
+                ->where('classifications.0.label', 'G1 Elektronik')
+                ->where('classifications.3.value', "sub-cluster:{$subCluster->id}")
+            );
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['classification' => "cluster:{$cluster->id}"]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('assets.data', 1)
+                ->where('assets.data.0.kode_asset', 'AST-GROUP')
+            );
+
+        $this->actingAs($user)
+            ->get($this->reportUrl(['classification' => 'group:not-a-uuid']))
+            ->assertOk();
     }
 }
